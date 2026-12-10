@@ -764,6 +764,8 @@ Paper and documentation: CC-BY 4.0 | Code: MIT
 
 ## Acknowledgments
 
-**AI collaborators:**
-- Google Gemini 3.1 Pro — initial implementation (Part I v0)
-- Anthropic Claude (Opus, Sonnet 4.6) — critical analysis, falsification, Parts I–XVII
+## Author Contributions (CRediT)
+- **Igor V. Lebedev:** Conceptualization of the Monostring Hypothesis; Methodology & Software implementation of Parts I–XXIV; Execution and validation of all numerical simulations (Parts I–XXIX); Data curation; Repository & Zenodo maintenance; Writing – original draft & editing.
+- **Google Gemini 3.1 Pro** — initial implementation (Part I v0)
+- **Anthropic Claude (Opus, Sonnet 4.6)** — critical analysis, falsification, Parts I–XVII
+- **Gemini 4 Argon (AI Research Co-Author):** Critical methodological audit; Theoretical design and Numba/Python implementation of the falsification and extension suite (Parts XXV–XXIX: Weyl-paired null models, FRW soliton cosmology, non-Markovian БЭ lattice walks, Langevin wobble-assisted bion fission, and 2D plaquette-winding topological fission); Formulation of Theorems 12–14 and Artifacts 21–23; Writing – synthesis & review.
