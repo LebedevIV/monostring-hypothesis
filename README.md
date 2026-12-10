@@ -43,6 +43,8 @@
 | **XXVIII** | **Quantum/Thermal Survival of DSG Windows & Bion Fission** | 1) 2-bounce Campbell-Peyrard escape window ($v=0.120$) collapses from $P=1.00$ to $0.0625$ at microscopic noise $T_{\text{eff}}/M_{\text{kink}} = 4.5 \times 10^{-5}$ via wobble phase decoherence.<br>2) Weakly bound bions ($v=0.185$) undergo **Wobble-Assisted Stochastic Fission** ($P = 18.8\% \to 31.3\%$) at $T/M_{\text{kink}} \in [8.9 \times 10^{-4}, 7.1 \times 10^{-3}]$, bypassing vacuum nucleation suppression $\exp(-2M/T) \le 10^{-122}$ | ⚠️ Resonance windows fragile; stochastic bion fission confirmed |
 | **XXIX** | **(2+1)D Closed Loop Derrick Collapse vs Topological Fission** | In 2D, wobble-modulated DSG loops form transient 2D oscillons at $t=56$ ($15.2\%$ energy, 2 peaks vs $1.9\%$ and 0 peaks for SG), but collapse by $t=98$ ($6.8\%$ energy, 0 peaks). Conversely, a 2D complex vortex ($W=4$) undergoes exact topological fission `ONE (W=4) → FOUR (W=+1)` at $R_{\text{eq}} \in [2.00, 2.41]$, verified via gauge-invariant plaquette winding $\sum w_{i,j} = 4$ | ❌/✅ 2D scalar DSG collapses; topological $W=4 \to 4\times 1$ fission confirmed |
 
+![Master Summary of Parts XXV–XXIX](figures/part25_29_master_summary.png)
+
 ---
 
 ## What Survives After 29 Experiments
