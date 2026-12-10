@@ -1,8 +1,15 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite it."
+message: "If you use this software or falsification methodology, please cite it as below."
+title: "The Monostring Hypothesis: A Computational Falsification Study (Parts I–XXIX)"
+version: "2.0.0"
+date-released: 2026-12-10
 authors:
-  - family-names: Lebedev
-    given-names: Igor
+  - family-names: "Lebedev"
+    given-names: "Igor V."
+    affiliation: "Independent Researcher"
+  - name: "Gemini (AI Research Co-Author, Google DeepMind)"
+repository-code: "https://github.com/LebedevIV/monostring-hypothesis"
+license: MIT
 title: >-
   The Monostring Hypothesis: Twenty-Three
   Computational and Observational Experiments —
