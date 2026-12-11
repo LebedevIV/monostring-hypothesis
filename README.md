@@ -16,7 +16,7 @@ The **Monostring Hypothesis** (also formulated as the *Sole Oscillator* or *Sing
 
 Instead of stopping at suggestive numerical coincidences (such as $D_{\text{KY}} \approx 4.03$, $D_{\text{corr}}(E_6) \approx 3.02$, a $12.5\times$ gauge hierarchy, or a $-1.885$ spectral slope), this repository documents an uncompromising **29-part Popperian falsification campaign**. Every positive signal was subjected to adversarial null controls, symplectic tests, cross-algebra sweeps, and analytical proofs until **100% of the cosmological and algebraic claims were falsified or reduced to mathematical tautologies**, leaving behind a rigorous catalogue of **14 theorems**, **23 documented numerical/methodological artifacts**, and **two genuine nonlinear soliton fission mechanisms** (Parts XXIII–XXIV, XXVIII–XXIX).
 
-![Master Summary of Parts XXV–XXIX](figures/part25_29_master_summary.png)
+![Master Summary of Parts XXV–XXIX](figures/part25_29/part25_29_master_summary.png)
 
 ---
 
