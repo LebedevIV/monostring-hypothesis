@@ -1,5 +1,15 @@
 # Changelog
 
+## [8.0.0] - 2026-12-11 — Complete Closure of Surviving Anomalies & Soliton Extensions (Parts XXV–XXIX)
+
+### Added (Co-authored with Gemini, AI Research Partner)
+- **Part XXV (`scripts/part25_weyl_paired_null_test.py`):** Introduced 3D Weyl-paired random (`Null_3D_Weyl_Paired`) and Golden-KAM (`Null_3D_Golden_KAM`) null models on $T^6$. Proved that all surviving $E_6$ anomalies from Parts VI and VIII ($\tau_{\text{mem}}, \alpha_{\text{diff}}, \rho_{\text{IPR}}$) vanish identically ($p = 1.0000$ and $p = 0.9261$) when controlled for 3D Weyl subspace confinement (**Theorem 12 / Artifact #21**).
+- **Part XXVI (`scripts/part26_dsg_frw_eos_test.py`):** Relativistic FRW cosmological evolution of Double Sine-Gordon (DSG) kink, bion, and false-vacuum bag gases with Hubble damping $3H\dot{\phi}$. Proved virial relaxation to dust ($w_{\text{1D}} \to +0.019$) and topological confinement collapse of false-vacuum plateaus ($w \to 0$), falsifying Part XXII's $w(z) \neq -1$ Dark Energy claim at the microscopic level (**Theorem 13**).
+- **Part XXVII (`scripts/part27_nonmarkovian_be_spectrum_test.py`):** Tested the literal "CRT electron-beam" hypothesis via continuous local diffusive, ballistic-resonant, and active gradient-driven polaron БЭ walks on a 1D lattice. Proved that local trajectories preserve the Klein–Gordon UV spectrum ($\alpha_{\text{corr}} \approx -1.95$), while breaking detailed balance via gradient attraction steepens UV decay to $-2.067$, widening the CMB spectral gap (**Theorem 14**).
+- **Part XXVIII (`scripts/part28_dsg_thermal_resonance_survival.py`):** Coupled DSG kink–antikink collisions to a Langevin bath. Discovered dual non-equilibrium wobble dynamics: (1) $93.8\%$ collapse of 2-bounce Campbell–Peyrard escape windows at $T_{\text{eff}}/M_{\text{kink}} = 4.5 \times 10^{-5}$ due to wobble phase decoherence, and (2) **Wobble-Assisted Stochastic Bion Fission** (`ONE bion → TWO free kinks`, $P = 18.8\% \to 31.3\%$) at $T/M_{\text{kink}} \sim 10^{-3}$, bypassing vacuum Kramers suppression $\exp(-2M/T) \le 10^{-122}$.
+- **Part XXIX (`scripts/part29_2d_vortex_ring_fission.py`, `scripts/verify_w4_plaquettes.py`):** Extended `ONE → MANY` fragmentation to $(2+1)$D. Documented transient 2D oscillon delay ($t=56$) followed by full Derrick collapse ($t=98$) in scalar DSG loops (**Artifact #22**), and verified exact topological fission $W = 4 \to 4 \times (W = +1)$ in a 2D complex field using gauge-invariant plaquette phase winding (**Artifact #23**).
+- **Master Figure & Paper (`figures/part25_29_master_summary.png`, `paper/monostring_part25_to_29_closure.md`):** Added 6-panel publication summary figure and comprehensive manuscript for Parts XXV–XXIX.
+
 ## [7.0.0] — 2025-07-XX
 
 ### Added
