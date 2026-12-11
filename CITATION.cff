@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this software, falsification methodology, or catalogue of numerical artifacts, please cite it as below."
-title: "The Monostring Hypothesis: A Computational Falsification Study (Parts I–XXIX)"
+type: software
+title: "The Monostring Hypothesis: A Computational Falsification Study & Quantum Monism Synthesis (Parts I–XXXIII)"
 version: "20.1.0"
-doi: "10.5281/zenodo.19055145"
+doi: "10.5281/zenodo.19057198"
 date-released: 2026-12-11
 url: "https://github.com/LebedevIV/monostring-hypothesis"
 repository-code: "https://github.com/LebedevIV/monostring-hypothesis"
@@ -14,16 +15,37 @@ keywords:
   - computational falsification
   - Lie algebras
   - E6
-  - Coxeter exponents
   - Double Sine-Gordon
   - Campbell-Peyrard resonance windows
   - stochastic bion fission
-  - topological vortices
-  - numerical artifacts
+  - MERA tensor networks
+  - Page-Wootters mechanism
+  - Born rule
   - AI-assisted research
 authors:
   - family-names: "Lebedev"
     given-names: "Igor V."
     affiliation: "Independent Researcher"
-  - name: "Google Gemini (AI Research Co-Author: v0 Prototype & Parts XXV–XXIX Closure Suite)"
-  - name: "Anthropic Claude (AI Research Co-Author: Parts I–XXIV Adversarial Falsification Suite)"
+  - family-names: "Gemini"
+    given-names: "Google"
+    affiliation: "AI Research Co-Author (v0 Prototype & Parts XXV–XXXIII Suite)"
+  - family-names: "Claude"
+    given-names: "Anthropic"
+    affiliation: "AI Research Co-Author (Parts I–XXIV Adversarial Falsification Suite)"
+preferred-citation:
+  type: report
+  title: "The Monostring Hypothesis: A Computational Falsification Study & Quantum Monism Synthesis (Parts I–XXXIII)"
+  doi: "10.5281/zenodo.19055145"
+  year: 2026
+  month: 12
+  url: "https://doi.org/10.5281/zenodo.19055145"
+  authors:
+    - family-names: "Lebedev"
+      given-names: "Igor V."
+      affiliation: "Independent Researcher"
+    - family-names: "Gemini"
+      given-names: "Google"
+      affiliation: "AI Research Co-Author"
+    - family-names: "Claude"
+      given-names: "Anthropic"
+      affiliation: "AI Research Co-Author"
