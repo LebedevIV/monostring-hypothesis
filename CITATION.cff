@@ -1,42 +1,29 @@
 cff-version: 1.2.0
-message: "If you use this software or falsification methodology, please cite it as below."
+message: "If you use this software, falsification methodology, or catalogue of numerical artifacts, please cite it as below."
 title: "The Monostring Hypothesis: A Computational Falsification Study (Parts I–XXIX)"
 version: "2.0.0"
-date-released: 2026-12-10
+doi: "10.5281/zenodo.19055145"
+date-released: 2026-12-11
+url: "https://github.com/LebedevIV/monostring-hypothesis"
+repository-code: "https://github.com/LebedevIV/monostring-hypothesis"
+license: MIT
+keywords:
+  - emergent spacetime
+  - Monostring Hypothesis
+  - Sole Oscillator Hypothesis
+  - computational falsification
+  - Lie algebras
+  - E6
+  - Coxeter exponents
+  - Double Sine-Gordon
+  - Campbell-Peyrard resonance windows
+  - stochastic bion fission
+  - topological vortices
+  - numerical artifacts
+  - AI-assisted research
 authors:
   - family-names: "Lebedev"
     given-names: "Igor V."
     affiliation: "Independent Researcher"
-  - name: "Gemini (AI Research Co-Author, Google DeepMind)"
-repository-code: "https://github.com/LebedevIV/monostring-hypothesis"
-license: MIT
-title: >-
-  The Monostring Hypothesis: Twenty-Three
-  Computational and Observational Experiments —
-  Complete Falsification of Classical Program,
-  One Live Prediction Awaiting DESI Y5
-version: 17.0.0
-date-released: 2025-07-XX
-url: https://github.com/LebedevIV/monostring-hypothesis
-repository-code: https://github.com/LebedevIV/monostring-hypothesis
-license: CC-BY-4.0
-abstract: >-
-  Twenty-three computational experiments across
-  seven mathematical frameworks testing the
-  monostring (single protoelement) hypothesis.
-  Zero confirmed physical signals. One live
-  prediction: w(z)≠-1 consistent with DESI 2024.
-  Nine mathematical theorems discovered during
-  falsification. Fourteen artifacts documented.
-  Part XXIII adds dynamical string fission via
-  DNLS modulational instability and sine-Gordon
-  topological solitons.
-keywords:
-  - monostring
-  - quantum gravity
-  - emergent spacetime
-  - sine-Gordon
-  - topological solitons
-  - falsification
-  - DESI
-  - dark energy
+  - name: "Google Gemini (AI Research Co-Author: v0 Prototype & Parts XXV–XXIX Closure Suite)"
+  - name: "Anthropic Claude (AI Research Co-Author: Parts I–XXIV Adversarial Falsification Suite)"
