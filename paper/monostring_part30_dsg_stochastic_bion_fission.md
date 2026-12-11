@@ -127,3 +127,6 @@ We have demonstrated both numerically in the full $(1+1)$D Langevin PDE and anal
 [7] R. H. Goodman and R. Haberman, "Chaotic scattering and the $n$-bounce resonance in solitary-wave interactions," *Phys. Rev. Lett.* **98**, 104103 (2007).
 [8] N. S. Manton, K. Oleś, T. Romańczukiewicz, and A. Wereszczyński, "Collective coordinate model of $\phi^4$ kink collisions," *Phys. Rev. Lett.* **127**, 071601 (2021).
 [9] M. Büttiker and R. Landauer, "Nucleation theory of overdamped soliton motion," *Phys. Rev. A* **23**, 1397 (1981).
+[10] M. Inoue and S. G. Chung, "Bion Dissociation in Sine-Gordon System," *J. Phys. Soc. Jpn.* **46**, 1594 (1979).
+[11] F. C. Simas, A. R. Gomes, K. Z. Nobrega, and J. C. R. E. Oliveira, "Suppression of two-bounce windows in kink-antikink collisions," *JHEP* **09**, 104 (2016).
+[12] M. Mukhopadhyay and T. Vachaspati, "Resonance structures in kink-antikink scattering in a quantum vacuum," *Phys. Rev. D* **107**, 116017 (2023).
