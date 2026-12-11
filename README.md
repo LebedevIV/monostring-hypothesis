@@ -19,7 +19,7 @@ Instead of stopping at suggestive numerical coincidences (such as $D_{\text{KY}}
 2. **Standalone Nonlinear Soliton Discovery (Parts XXIII–XXIV, XXVIII–XXX):** In classical $(1+1)$D Double Sine-Gordon (DSG) field dynamics coupled to a low-temperature Langevin bath ($T_{\text{eff}} \ll M_{\text{kink}}$), we demonstrate a dual non-equilibrium effect—**Catastrophic Phase Decoherence of Campbell–Peyrard Resonance Windows** ($T_c/M_{\text{kink}} \sim 4.5\times 10^{-5}$) paired with **Wobble-Assisted Stochastic Bion Fission** ($P_{\text{fission}} = 14\%\text{--}70\%$ at $T/M_{\text{kink}} \sim 10^{-3}$, bypassing vacuum Kramers suppression $\exp(-2M/T) \le 10^{-122}$), verified via both full PDE simulations and a reduced 2-DOF Goodman–Haberman collective-coordinate ODE model ([`paper/monostring_part30_dsg_stochastic_bion_fission.md`](paper/monostring_part30_dsg_stochastic_bion_fission.md)).
 3. **Philosophical-Mathematical Epilogue — Quantum Monism (Parts XXXI–XXXII):** Translating the four philosophical postulates of the Single Protoelement from classical trajectories on $T^6$ into an **isometric Hilbert-space branching tensor network ($1 \to 2 \to 4 \to 8 \to 16$ qubits, MERA)** and a **zero-energy Wheeler–DeWitt universe ($\hat{H}_{\text{total}}|\Psi\rangle = 0$, Page–Wootters mechanism)** demonstrates how curved hyperbolic ($\text{AdS}_2$) spacetime ($r_{\text{AdS}} = 0.981$), Ryu–Takayanagi holographic scaling ($r_{\text{RT}} = 0.996$), and relational Schrödinger time ($\text{MSE} = 0.0$) self-assemble spontaneously ([`paper/monostring_epilogue_quantum_monism_en.md`](paper/monostring_epilogue_quantum_monism_en.md)).
 
-![Master Summary of Parts XXV–XXIX](figures/part25_29_master_summary.png)
+![Master Summary of Parts XXV–XXIX](figures/part25_29/part25_29_master_summary.png)
 
 ---
 
@@ -66,13 +66,13 @@ Instead of stopping at suggestive numerical coincidences (such as $D_{\text{KY}}
 ## Key Figures from Parts XXX–XXXII
 
 ### 1. Standalone Soliton Physics: Phase Decoherence of CPS Windows & Wobble-Assisted Bion Fission (Part XXX)
-![Part XXX Double Sine-Gordon Bion Fission Figure](figures/part30_dsg_bion_fission_figure.png)
+![Part XXX Double Sine-Gordon Bion Fission Figure](figures/part30/part30_dsg_bion_fission_figure.png)
 
 ### 2. Quantum Monism Epilogue: Isometric Fractal Branching (MERA) & Page–Wootters Time (Part XXXI)
-![Part XXXI Quantum Monism Epilogue Figure](figures/part31_quantum_monism_epilogue_figure.png)
+![Part XXXI Quantum Monism Epilogue Figure](figures/part31/part31_quantum_monism_epilogue_figure.png)
 
 ### 3. The Three Variational Phases of Quantum Monism: Spacetime Self-Assembly vs. Dimer Trap & GHZ Freeze (Part XXXII)
-![Part XXXII Three Variational Phases Figure](figures/part32_variational_spacetime_figure.png)
+![Part XXXII Three Variational Phases Figure](figures/part32/part32_variational_spacetime_figure.png)
 
 ---
 
