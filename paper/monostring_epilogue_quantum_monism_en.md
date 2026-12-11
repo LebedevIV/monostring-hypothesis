@@ -65,6 +65,26 @@ To eliminate the hand-tuned branching and resonance angles ($\alpha = 0.52, \the
 ![Three Variational Phases of Quantum Monism (Part XXXII)](../figures/part32_variational_spacetime_figure.png)
 
 This proves that smooth holographic spacetime ($r_{\text{RT}} = 0.9956, r_{\text{AdS}} = 0.9810$) is the unique variational attractor when self-organization simultaneously prevents collapse into a 1-bit GHZ repetition clone ($\Delta S > 0$), prevents monogamy-driven dimer fracture ($d_{\text{even}} \approx d_{\text{odd}}$), and preserves hierarchical locality ($d_1 < d_2 < \dots < d_8$).
+
+### 2.4 Experiment Part XXXIII: The "Continuous Wave → Sieve → Discrete Quanta" Bridge & Born's Rule $P(x) = |\psi(x)|^2$
+
+A final ontological tension remained between the continuous foundation of the Single Protoelement (Level 0) and the discrete nodes of the quantum branching fractal (Level 1): **If the primary being of the Protoelement is strictly continuous and deterministic, how do discrete quantum events and Born's probabilistic law $P(x) = |\psi(x)|^2$ emerge?**
+
+In §3 of `monostring_philosophy_en.md`, this transition was formulated through the **Sieve Analogy**:
+> *"At the fundamental level, there is no true 'randomness.' But as discrepancies accumulate, the process resembles sifting grains through a sieve: in each cycle, only a fraction of the grains pass through the mesh in pseudo-random places. This creates the probabilistic nature of quantum mechanics."*
+
+In `scripts/part33_resonance_sieve_born_rule_test.py`, we tested this mechanism mathematically while **strictly forbidding any random number generator (`uses_random_number_generator = False`)**. A multi-lobed continuous standing wave $\psi(x)$ on $[0, L]$ was subjected to deterministic multi-frequency shaking $B_{\text{det}}(x,t) = \sum_{m=1}^{12} \cos(\omega_m t)\sin(k_m x + \phi_m)$ with irrational frequencies $\omega_m = 3.7\sqrt{p_m}$ ($p_m$ being the first 12 primes):
+
+| Sieve Mechanism (Level 0 $\to$ Level 1 Bridge) | Pearson Correlation with Born's Rule $|\psi(x)|^2$ | Total Variation ($L_1$) Error | Waiting-Time Jitter ($\text{CV}$) | Bell CHSH Ceiling $|S_{\text{CHSH}}|$ |
+|---|---|---|---|---|
+| **1. Naive Instantaneous Threshold Sieve** ($|\psi(x)|^2 + 0.42 B_{\text{det}}(x,t) > 0.92$ — **Artifact #26**) | $r = 0.92780$ | $\mathbf{26.84\%}$ (Fails: secondary lobes starved to zero!) | — | $\le 2.0000$ |
+| **2. Cumulative Action-Discrepancy Sieve** ($\dot{\mathcal{A}}(x,t) = |\psi(x)|^2(1 + 0.65 B_{\text{det}})$, emitting a quantum at $\mathcal{A} \ge h_{\text{sieve}}$ — **Theorem 17**) | $\mathbf{r = 0.999996}$ | $\mathbf{0.172\%}$ ($19,627$ discrete quanta emitted) | $\mathbf{0.1490}$ (Pseudo-random quantum rain) | $\mathbf{2.0000}$ (Level 0 alone) $\to$ $\mathbf{2.8284}$ (with Level-1 MERA bridge $U_{\text{cross}}$) |
+
+![The Resonance Sieve Bridge and Born's Rule (Part XXXIII)](../figures/part33_resonance_sieve_figure.png)
+
+**Two Fundamental Conclusions (Theorem 17 & The Bell Boundary):**
+1. **Emergence of Discreteness and Born's Rule Without Randomness:** A naive static amplitude cutoff distorts the wave via the Kac–Rice level-crossing theorem ($26.84\%$ error, **Artifact #26**). Conversely, **continuous accumulation of phase-action discrepancy** $\dot{\mathcal{A}}(x,t) = |\psi(x)|^2(1 + B_{\text{det}}(x,t))$ with modulo-threshold reset at Planck's action quantum $\Delta\mathcal{A} = h_{\text{sieve}}$ converts a $100\%$ continuous deterministic wave into a pseudo-random stream of discrete quanta whose spatial density converges to Born's law $P(x) = |\psi(x)|^2$ with **$r = 0.999996$** ($0.172\%$ error).
+2. **Why Both Ontological Levels (Level 0 + Level 1) Are Mandatory:** Testing the CHSH Bell inequality (Panel **(d)**) establishes an exact boundary: a 1D classical wave sieve on Level 0 accounts for single-particle Born statistics $|\psi(x)|^2$, but is bounded by Bell's local limit $|S_{\text{CHSH}}| \le 2.0000$. Reaching the experimental quantum Tsirelson bound ($|S_{\text{CHSH}}| = 2\sqrt{2} \approx 2.8284$) requires that each discrete quantum passing through the Level-0 sieve triggers an isometric bifurcation ($W$) and cross-branch entanglement bridge ($U_{\text{cross}}$) in the Level-1 Hilbert-space fractal (Parts XXXI–XXXII).
 ---
 
 ## 3. Conclusion
