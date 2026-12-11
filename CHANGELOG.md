@@ -1,5 +1,12 @@
 # Changelog
 
+## [20.0.0] - 2026-12-11 — Standalone DSG Bion Fission Paper & Quantum Monism Epilogue (Parts XXX–XXXII)
+
+### Added (Co-authored with Google Gemini)
+- **Part XXX (`scripts/part30_dsg_bion_fission_study.py`, `paper/monostring_part30_dsg_stochastic_bion_fission.md`):** Eliminated Bion Apogee Aliasing (**Artifact #24**), mapped the full 2D phase diagram $P_{\text{escape}}(v_{\text{in}}, T_{\text{eff}})$, proved $0.0\%$ fission in wobble-free integrable Sine-Gordon ($\eta=0$), and verified both $T_c = 5\times 10^{-4}$ window collapse and $0\% \to 30\%$ stochastic bion fission via a reduced 2-DOF Goodman–Haberman collective-coordinate Langevin ODE (**Theorem 15**). Added literature comparison with Mukhopadhyay & Vachaspati (*Phys. Rev. D* 2023).
+- **Part XXXI (`scripts/part31_quantum_monism_epilogue_experiment.py`):** Philosophical-Mathematical Epilogue translating the 4 postulates of the Single Protoelement into an exact 16-qubit isometric binary branching MERA tensor network ($1\to 2\to 4\to 8\to 16, \dim\mathcal{H}=65,536$) and a Page–Wootters zero-energy universe ($\hat{H}_{\text{total}}|\Psi\rangle = 0$).
+- **Part XXXII (`scripts/part32_variational_spacetime_emergence.py`, `paper/monostring_epilogue_quantum_monism_en.md` & `_ru.md`):** Proved **Theorem 16 (Three Variational Phases of Quantum Monism)**, demonstrating spontaneous variational self-assembly of smooth hyperbolic $\text{AdS}_2$ spacetime ($r_{\text{RT}} = 0.9956, r_{\text{AdS}} = 0.9810$) vs. the Monogamy Dimerization Trap (**Artifact #25**) and 1-bit GHZ Super-Harmonic Freeze ("Informational Black Hole").
+
 ## [19.0.0] - 2026-12-11 — Complete Closure of Surviving Anomalies & Soliton Extensions (Parts XXV–XXX)
 
 ### Added (Co-authored with Gemini, AI Research Partner)
