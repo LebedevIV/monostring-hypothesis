@@ -1,0 +1,241 @@
+{
+  "experiment": "Part XXXI: Quantum Monism Epilogue — Isometric Fractal Branching & Page-Wootters Time",
+  "total_time_sec": 1.109642505645752,
+  "test1_emergent_ads_geometry": {
+    "MERA_oscillator_fractal": {
+      "triangle_inequality_compliance": 1.0,
+      "chord_distances_r": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "emergent_d_info_profile": [
+        2.5581,
+        2.9325,
+        3.2776,
+        3.779,
+        3.8848,
+        3.9015,
+        3.9959,
+        4.035
+      ],
+      "ads2_geodesic_reference": [
+        -0.0064,
+        0.6673,
+        1.0401,
+        1.2813,
+        1.4433,
+        1.5487,
+        1.6085,
+        1.6279
+      ],
+      "pearson_r_with_AdS2_metric": 0.9812,
+      "block_lengths_l_A": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "block_entropy_S_A": [
+        0.6376,
+        1.1434,
+        1.4392,
+        1.8088,
+        1.8053,
+        2.0042,
+        1.8722,
+        2.1365
+      ],
+      "pearson_r_Ryu_Takayanagi": 0.985,
+      "effective_central_charge_c_eff": 2.6029
+    },
+    "Control_A_tree_without_cross_resonance": {
+      "triangle_inequality_compliance": 0.9958,
+      "chord_distances_r": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "emergent_d_info_profile": [
+        1.9158,
+        2.863,
+        3.2525,
+        3.6166,
+        3.771,
+        3.9668,
+        4.179,
+        4.3877
+      ],
+      "ads2_geodesic_reference": [
+        -0.0064,
+        0.6673,
+        1.0401,
+        1.2813,
+        1.4433,
+        1.5487,
+        1.6085,
+        1.6279
+      ],
+      "pearson_r_with_AdS2_metric": 0.9897,
+      "block_lengths_l_A": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "block_entropy_S_A": [
+        0.4417,
+        0.4522,
+        0.6869,
+        0.4922,
+        0.8352,
+        0.7662,
+        0.9283,
+        0.5853
+      ],
+      "pearson_r_Ryu_Takayanagi": 0.6901,
+      "effective_central_charge_c_eff": 0.6687
+    },
+    "Control_B_unstructured_random_Haar": {
+      "triangle_inequality_compliance": 1.0,
+      "chord_distances_r": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "emergent_d_info_profile": [
+        10.0635,
+        9.9315,
+        10.0317,
+        9.8198,
+        9.9258,
+        9.8367,
+        10.1511,
+        10.246
+      ],
+      "ads2_geodesic_reference": [
+        -0.0064,
+        0.6673,
+        1.0401,
+        1.2813,
+        1.4433,
+        1.5487,
+        1.6085,
+        1.6279
+      ],
+      "pearson_r_with_AdS2_metric": 0.054,
+      "block_lengths_l_A": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "block_entropy_S_A": [
+        0.6931,
+        1.3862,
+        2.079,
+        2.7706,
+        3.4581,
+        4.1282,
+        4.7271,
+        5.045
+      ],
+      "pearson_r_Ryu_Takayanagi": 0.9297,
+      "effective_central_charge_c_eff": 7.7139
+    }
+  },
+  "test2_page_wootters_timeless_universe": {
+    "global_wheeler_dewitt_energy_E_total": 0.0,
+    "global_state_time_variance": 0.0,
+    "internal_pw_vs_schrodinger_MSE": 0.0,
+    "internal_time_oscillation_amplitude": 0.5581,
+    "unentangled_null_oscillation_amplitude": 0.0,
+    "sample_t_grid": [
+      0.0,
+      0.196,
+      0.393,
+      0.589,
+      0.785,
+      0.982,
+      1.178,
+      1.374
+    ],
+    "sample_pw_signal": [
+      -1.0,
+      -0.98094,
+      -0.92636,
+      -0.84365,
+      -0.74404,
+      -0.64105,
+      -0.54865,
+      -0.47938
+    ],
+    "sample_unentangled_signal": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+    ]
+  },
+  "test3_degrees_of_freedom_scaling": {
+    "generations_k": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "classical_E6_torus_D_corr": [
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      3.0
+    ],
+    "quantum_fractal_oscillators_N": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "quantum_hilbert_space_dim": [
+      2,
+      4,
+      16,
+      256,
+      65536
+    ]
+  }
+}
