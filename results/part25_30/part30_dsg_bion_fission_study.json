@@ -1,0 +1,164 @@
+{
+  "experiment": "Part XXX (v2): In-Depth DSG Bion Fission & Collective-Coordinate Theory",
+  "eta": 0.35,
+  "total_time_sec": 103.50048542022705,
+  "pillar1_2d_phase_diagram": {
+    "velocities_v_in": [
+      0.115,
+      0.12,
+      0.13,
+      0.15,
+      0.165,
+      0.18,
+      0.185,
+      0.19,
+      0.195,
+      0.205,
+      0.215
+    ],
+    "temperatures_T_eff": [
+      0.0,
+      0.0005,
+      0.003,
+      0.015,
+      0.06
+    ],
+    "escape_probability_matrix": {
+      "0.0": [
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "0.0005": [
+        0.0,
+        0.0,
+        1.0,
+        0.9,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.8
+      ],
+      "0.003": [
+        0.0,
+        0.2,
+        1.0,
+        0.6,
+        0.0,
+        0.0,
+        0.1,
+        0.1,
+        0.0,
+        0.0,
+        0.5
+      ],
+      "0.015": [
+        0.0,
+        0.0,
+        0.8,
+        0.6,
+        0.0,
+        0.0,
+        0.1,
+        0.1,
+        0.0,
+        0.1,
+        0.6
+      ],
+      "0.06": [
+        0.0,
+        0.3,
+        0.9,
+        0.7,
+        0.0,
+        0.1,
+        0.2,
+        0.1,
+        0.3,
+        0.3,
+        0.5
+      ]
+    }
+  },
+  "pillar2_wobble_vs_integrable_control": [
+    {
+      "T_eff": 0.0,
+      "P_fission_DSG_with_wobble": 0.0,
+      "P_fission_SG_without_wobble": 0.0,
+      "wobble_enhancement_factor": 1.0
+    },
+    {
+      "T_eff": 0.002,
+      "P_fission_DSG_with_wobble": 0.0714,
+      "P_fission_SG_without_wobble": 0.0,
+      "wobble_enhancement_factor": 72.43
+    },
+    {
+      "T_eff": 0.01,
+      "P_fission_DSG_with_wobble": 0.1429,
+      "P_fission_SG_without_wobble": 0.0,
+      "wobble_enhancement_factor": 143.86
+    },
+    {
+      "T_eff": 0.03,
+      "P_fission_DSG_with_wobble": 0.1429,
+      "P_fission_SG_without_wobble": 0.0,
+      "wobble_enhancement_factor": 143.86
+    },
+    {
+      "T_eff": 0.08,
+      "P_fission_DSG_with_wobble": 0.0714,
+      "P_fission_SG_without_wobble": 0.0,
+      "wobble_enhancement_factor": 72.43
+    }
+  ],
+  "pillar3_collective_coordinate_2dof_ode": {
+    "v_cr_cc": 0.14728033472803348,
+    "v_res_cc": 0.09606694560669457,
+    "v_bion_cc": 0.13623430962343097,
+    "n_mc_cc": 100,
+    "scan": [
+      {
+        "T_eff": 0.0,
+        "CC_window_survival_prob": 1.0,
+        "CC_bion_fission_prob": 0.0
+      },
+      {
+        "T_eff": 0.0005,
+        "CC_window_survival_prob": 0.0,
+        "CC_bion_fission_prob": 0.0
+      },
+      {
+        "T_eff": 0.002,
+        "CC_window_survival_prob": 0.0,
+        "CC_bion_fission_prob": 0.0
+      },
+      {
+        "T_eff": 0.01,
+        "CC_window_survival_prob": 0.01,
+        "CC_bion_fission_prob": 0.02
+      },
+      {
+        "T_eff": 0.03,
+        "CC_window_survival_prob": 0.04,
+        "CC_bion_fission_prob": 0.14
+      },
+      {
+        "T_eff": 0.08,
+        "CC_window_survival_prob": 0.14,
+        "CC_bion_fission_prob": 0.3
+      }
+    ]
+  }
+}
