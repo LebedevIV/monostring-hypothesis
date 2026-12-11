@@ -1,26 +1,29 @@
-# The Monostring Hypothesis: A Computational Falsification Study
+# The Monostring Hypothesis: A Computational Falsification Study & Quantum Monism Synthesis
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19055145.svg)](https://doi.org/10.5281/zenodo.19055145)
 [![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19057198.svg)](https://doi.org/10.5281/zenodo.19057198)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-**29 computational experiments across 7 mathematical frameworks → Complete Falsification of the Cosmological/Algebraic Monostring Hypothesis & Isolation of Non-Integrable / Topological Soliton Fission Mechanisms**
+**32 computational experiments across 8 mathematical frameworks → 100% Falsification of Classical Torus Models, Discovery of Wobble-Assisted Stochastic Bion Fission in Double Sine-Gordon Systems, and Formulation of the Quantum Monism Epilogue (MERA / Page–Wootters)**
 
-**Authors:** Igor V. Lebedev, Google Gemini (AI Research Co-Author: `v0` & `Parts XXV–XXIX`), Anthropic Claude (AI Research Co-Author: `Parts I–XXIV`)
+**Authors:** Igor V. Lebedev, Google Gemini (AI Research Co-Author: `v0` & `Parts XXV–XXXII`), Anthropic Claude (AI Research Co-Author: `Parts I–XXIV`)
 
 ---
 
 ## Overview
 
-The **Monostring Hypothesis** (also formulated as the *Sole Oscillator* or *Single Protoelement / Базовый Элемент (БЭ)* conjecture; see [`paper/monostring_philosophy_en.md`](paper/monostring_philosophy_en.md)) proposes that 4D spacetime, gauge symmetries ($E_6, E_8$), quantum non-locality, cosmological inflation, and particle excitations emerge from the sequential state transitions of a single fundamental oscillating entity.
+The **Monostring Hypothesis** (also formulated as the *Sole Oscillator* or *Single Protoelement / Базовый Элемент (БЭ)* conjecture; see [`paper/monostring_philosophy_en.md`](paper/monostring_philosophy_en.md) and [`paper/draft_v0_raw_ru.md`](paper/draft_v0_raw_ru.md)) proposes that multi-dimensional spacetime, gauge symmetries, quantum non-locality, and particle excitations emerge from the state transitions and iterative bifurcations of a single primary oscillating entity.
 
-Instead of stopping at suggestive numerical coincidences (such as $D_{\text{KY}} \approx 4.03$, $D_{\text{corr}}(E_6) \approx 3.02$, a $12.5\times$ gauge hierarchy, or a $-1.885$ spectral slope), this repository documents an uncompromising **29-part Popperian falsification campaign**. Every positive signal was subjected to adversarial null controls, symplectic tests, cross-algebra sweeps, and analytical proofs until **100% of the cosmological and algebraic claims were falsified or reduced to mathematical tautologies**, leaving behind a rigorous catalogue of **14 theorems**, **23 documented numerical/methodological artifacts**, and **two genuine nonlinear soliton fission mechanisms** (Parts XXIII–XXIV, XXVIII–XXIX).
+Instead of stopping at suggestive numerical coincidences (such as $D_{\text{KY}} \approx 4.03$, $D_{\text{corr}}(E_6) \approx 3.02$, a $12.5\times$ gauge hierarchy, or a $-1.885$ spectral slope), this repository documents an uncompromising **32-part Popperian falsification and synthesis campaign**:
+1. **Complete Falsification of Classical Torus & Cosmological Models (Parts I–XXII, XXV–XXVII):** Every positive signal in classical coupled maps, Coxeter tori, Cayley graphs, and stochastic lattice walks was subjected to adversarial null controls, symplectic tests, and analytical proofs until **100% of the classical algebraic and cosmological claims were falsified or reduced to mathematical tautologies** (**16 theorems** and **25 methodological artifacts**).
+2. **Standalone Nonlinear Soliton Discovery (Parts XXIII–XXIV, XXVIII–XXX):** In classical $(1+1)$D Double Sine-Gordon (DSG) field dynamics coupled to a low-temperature Langevin bath ($T_{\text{eff}} \ll M_{\text{kink}}$), we demonstrate a dual non-equilibrium effect—**Catastrophic Phase Decoherence of Campbell–Peyrard Resonance Windows** ($T_c/M_{\text{kink}} \sim 4.5\times 10^{-5}$) paired with **Wobble-Assisted Stochastic Bion Fission** ($P_{\text{fission}} = 14\%\text{--}70\%$ at $T/M_{\text{kink}} \sim 10^{-3}$, bypassing vacuum Kramers suppression $\exp(-2M/T) \le 10^{-122}$), verified via both full PDE simulations and a reduced 2-DOF Goodman–Haberman collective-coordinate ODE model ([`paper/monostring_part30_dsg_stochastic_bion_fission.md`](paper/monostring_part30_dsg_stochastic_bion_fission.md)).
+3. **Philosophical-Mathematical Epilogue — Quantum Monism (Parts XXXI–XXXII):** Translating the four philosophical postulates of the Single Protoelement from classical trajectories on $T^6$ into an **isometric Hilbert-space branching tensor network ($1 \to 2 \to 4 \to 8 \to 16$ qubits, MERA)** and a **zero-energy Wheeler–DeWitt universe ($\hat{H}_{\text{total}}|\Psi\rangle = 0$, Page–Wootters mechanism)** demonstrates how curved hyperbolic ($\text{AdS}_2$) spacetime ($r_{\text{AdS}} = 0.981$), Ryu–Takayanagi holographic scaling ($r_{\text{RT}} = 0.996$), and relational Schrödinger time ($\text{MSE} = 0.0$) self-assemble spontaneously ([`paper/monostring_epilogue_quantum_monism_en.md`](paper/monostring_epilogue_quantum_monism_en.md)).
 
-![Master Summary of Parts XXV–XXIX](figures/part25_29/part25_29_master_summary.png)
+![Master Summary of Parts XXV–XXIX](figures/part25_29_master_summary.png)
 
 ---
 
-## Master Summary Table (Parts I–XXXI)
+## Master Summary Table (Parts I–XXXII)
 
 | Part | Title | Key Result | Status |
 |---|---|---|---|
@@ -54,73 +57,53 @@ Instead of stopping at suggestive numerical coincidences (such as $D_{\text{KY}}
 | **XXVII** | **Non-Markovian CRT БЭ Walks vs. QFT** | Continuous nearest-neighbor diffusive ($\alpha_{\text{corr}} = -1.959$) and ballistic CRT ($-1.942$) БЭ walks preserve the Klein–Gordon spectrum ($-1.940$); active gradient-polaron walks (broken detailed balance) steepen UV decay to $-2.067$, widening the CMB gap ($1.63 \to 1.74$) | ✅ Theorem 14 / ❌ CRT walk cannot close CMB gap |
 | **XXVIII** | **Thermal Survival of DSG Windows & Bion Fission** | 1) 2-bounce Campbell–Peyrard escape window ($v=0.120$) collapses by $93.8\%$ ($P: 1.00 \to 0.0625$) at microscopic noise $T_{\text{eff}}/M_{\text{kink}} = 4.5 \times 10^{-5}$ via wobble phase decoherence.<br>2) Weakly bound bions ($v=0.185$) undergo **Wobble-Assisted Stochastic Fission** ($P = 18.8\% \to 31.3\%$) at $T/M_{\text{kink}} \in [8.9 \times 10^{-4}, 7.1 \times 10^{-3}]$, bypassing vacuum suppression $\exp(-2M/T) \le 10^{-122}$ | ⚠️ Windows fragile; ✅ Stochastic Bion Fission confirmed |
 | **XXIX** | **(2+1)D Derrick Collapse vs. Topological Fission** | In 2D, wobble-modulated DSG loops form transient 2D oscillons at $t=56$ ($15.2\%$ energy, 2 peaks vs. $1.9\%$ and 0 peaks for SG), but collapse by $t=98$ ($6.8\%$ energy, 0 peaks; Artifact #22). Conversely, a 2D complex vortex ($W=4$) undergoes exact topological fission `ONE (W=4) → FOUR (W=+1)` at $R_{\text{eq}} \in [2.00, 2.41]$, verified via gauge-invariant plaquette winding $\sum w_{i,j} = 4$ (Artifact #23) | ❌ 2D scalar DSG collapses / ✅ Topological $W=4\to 4\times 1$ fission confirmed |
-| **XXX** | **Collective-Coordinate Theory & 2D Phase Map of DSG Bion Fission** | 1) Full (1+1)D PDE phase map $(v_{\text{in}}, T_{\text{eff}})$ after eliminating Bion Apogee Aliasing (Artifact #24) shows topological inversion: windows collapse ($100\% \to 0\%$) while trapped bions fission ($0\% \to 30\%\text{--}70\%$).<br>2) Integrable SG control ($\eta=0$, no wobble mode) gives $0.0\%$ fission at all $T_{\text{eff}}$.<br>3) Reduced 2-DOF Goodman–Haberman collective-coordinate Langevin ODE $(X(t), A(t))$ quantitatively reproduces both $T_c = 5\times 10^{-4}$ window collapse ($100\% \to 0\%$) and $0\% \to 30\%$ stochastic bion fission | ✅ Standalone Soliton Paper (PDE + 2-DOF ODE Theory) |
-| **XXXI (Epilogue)** | **Quantum Monism: Isometric Fractal Branching (MERA) & Page–Wootters Time** | Translating the 4 philosophical postulates from classical $T^6$ orbits to a 1-qubit quantum fractal ($1\to 2\to 4\to 8\to 16, \dim\mathcal{H}=65,536$) yields:<br>1) $100\%$ metric triangle inequality compliance & hyperbolic $\text{AdS}_2$ geodesic scaling ($r = +0.981$);<br>2) Ryu–Takayanagi holographic entropy law ($r = +0.985$ with cross-branch resonance $U_{\text{cross}}$ vs. $0.690$ without);<br>3) Exact internal Schrödinger time ($\text{MSE} = 0.0$) inside a globally timeless zero-energy Wheeler–DeWitt state ($\hat{H}_{\text{total}}\|\Psi\rangle = 0$) | ✅ Philosophical-Mathematical Epilogue (Quantum Monism Synthesis) |
----
-
-## What Survives After 29 Experiments
-
-### 1. Rigorous Theorems (14 total — independent of the Monostring Hypothesis)
-1. **Weyl Involution Dimensional Reduction (Part IX):** Coxeter exponents of any simple Lie algebra satisfy $m_i + m_{r+1-i} = h$, forcing $\sin(\pi m_i / h) = \sin(\pi m_{r+1-i} / h)$ and confining quasi-periodic torus orbits on $T^r$ to a subtorus of dimension $n_{\text{unique}} = \lceil r/2 \rceil$ ($D_{\text{corr}}(E_6) = 3$).
-2. **Peter–Weyl Spectral Tautology on Cayley Graphs (Part X-A):** Spectral gaps and degeneracies of Coxeter Cayley graphs are rigid consequences of irreducible representation dimensions, not emergent spacetime geometry.
-3. **Bethe Ansatz Criticality in Coxeter Spin Chains (Part X-B):** Mapping Coxeter numbers to XXZ anisotropy $\Delta(h) = \cos(\pi/h)$ places all finite Coxeter groups inside the critical gapless Luttinger-liquid regime $|\Delta| < 1$.
-4. **Slow-Roll Impossibility on Compact Coxeter Potentials (Part XX):** Generic trigonometric potentials with Coxeter frequencies satisfy $|\eta| = M_{\text{Pl}}^2 |V''/V| \ge 1$, forbidding sustained inflation without fine-tuned flat plateaus.
-5. **Equivalence of Ergodic Metropolis БЭ Sweeps to Euclidean QFT (Part XXI):** Any Markovian single-updater ("БЭ") dynamics obeying detailed balance with respect to the discrete Klein–Gordon action converges to the exact Gibbs measure $P[\phi] \propto e^{-S_E[\phi]/T}$ with continuum spectral slope $\alpha = -2.00$ (discrete lattice slope $-1.885$ due to $\sin(\pi f) \neq \pi f$).
-6. **Subspace-Matched Null Equivalence Corollary (Part XXV / Theorem 12):** All apparent dynamical memory ($\tau_{\text{mem}}$) and spectral localization ($\alpha_{\text{diff}}, \rho_{\text{IPR}}$) anomalies of $E_6$ vanish identically ($p = 1.000$ and $p = 0.926$) when the null model is conditioned on the same 3-fold Weyl frequency pairing ($T^3 \subset T^6$).
-7. **Virial Dust Relaxation & False-Vacuum Bag Confinement in FRW (Part XXVI / Theorem 13):** Under cosmological expansion with Hubble damping $3H\dot{\phi}$, localized Double Sine-Gordon kinks and bions relax via the virial identity $\langle G \rangle \to \langle U \rangle, \langle K \rangle \to 0$ to non-relativistic dust ($w_{\text{1D}} \to 0^+$). Non-degenerate false-vacuum plateaus ($V(2\pi) = 2\epsilon > 0$) experience an inward confinement force $F = -2\epsilon$ that collapses false-vacuum bags into homogeneous massive oscillations ($w \to 0$), ruling out Dark Energy ($w \approx -1$) generation from 1D scalar solitons.
-8. **Invariance of the Klein–Gordon UV Slope Under Local & Gradient-Driven CRT Walks (Part XXVII / Theorem 14):** Restricting the Metropolis updater to a continuous nearest-neighbor trajectory $X(\tau+1) = X(\tau) \pm 1$ (diffusive or ballistic CRT sweep) leaves the stationary Gibbs measure invariant ($\alpha_{\text{corr}} \approx -1.95$). Breaking detailed balance via attractive gradient coupling ($\Delta X \propto \nabla(\nabla\phi)^2$) preferentially relaxes short-wavelength UV modes, steepening the spectral slope to $\alpha_{\text{corr}} = -2.067$ and widening the CMB spectral gap.
-*(Plus 6 structural algebraic/spectral lemmas established across Parts III, VII, XI, XIV, XVI, XVIII).*
-
-### 2. Surviving Nonlinear Soliton & Dynamical Phenomena
-While the cosmological and algebraic Monostring Hypothesis is **100% falsified**, four concrete nonlinear dynamical results survive as standalone mathematical physics findings:
-- **Universal $D_{\text{KY}} \approx 4$ Chaotic Plateau in Dissipative Cartan-Coupled Maps (Part I):** All 13 tested dissipative coupled standard maps with simple Lie-algebraic Cartan coupling (ranks 4–8) exhibit a finite-width plateau around $D_{\text{KY}} \approx 4$.
-- **1D DNLS Soliton Fission (`ONE → MANY`, Part XXIII):** High-amplitude 1D Discrete Nonlinear Schrödinger wavepackets undergo modulational-instability fission into multiple breathers.
-- **Extreme Thermal Fragility of Campbell–Peyrard Windows & Wobble-Assisted Stochastic Bion Fission (Parts XXIV & XXVIII):**
-  1. Classical $T=0$ DSG kink–antikink collisions confirm the internal wobble mode ($\omega_{\text{shape}} < M_{\text{vac}}$), critical bion capture ($v_{\text{cr}} \approx 0.19\text{--}0.21$), and fractal multi-bounce resonance windows.
-  2. Multi-bounce escape windows collapse by $93.8\%$ ($P_{\text{escape}}: 1.00 \to 0.0625$) under microscopic noise $T_{\text{eff}}/M_{\text{kink}} = 4.5 \times 10^{-5}$ due to phase decoherence of the wobble mode between bounces.
-  3. Conversely, weakly bound bions ($v < v_{\text{cr}}$) exposed to low-temperature noise $T_{\text{eff}}/M_{\text{kink}} \in [8.9 \times 10^{-4}, 7.1 \times 10^{-3}]$ undergo **stochastic fission into two free topological kinks** ($P_{\text{fission}} = 18.8\% \to 31.3\%$), bypassing the Kramers vacuum nucleation bottleneck $\exp(-2M_{\text{kink}}/T) \le 10^{-122}$ and providing a concrete nonlinear field realization of the noise-assisted bifurcation conjecture in [`paper/draft_v0_raw_ru.md`](paper/draft_v0_raw_ru.md).
-- **Topological Vortex Fission vs. Transient 2D Oscillon Collapse (Part XXIX):** In $(2+1)$D, azimuthal wobble modulation delays Derrick collapse of a closed scalar DSG loop via a transient 2D oscillon (pulson) phase ($15.2\%$ energy retention at $t=56$ vs. $1.9\%$ for integrable SG), before decaying to $0$ solitons by $t=98$. Stable multi-dimensional `ONE → MANY` fission requires a conserved homotopy charge, demonstrated via exact plaquette-winding fission of a multiply charged complex vortex $W = 4 \to 4 \times (W = +1)$.
-
-### 3. Documented Numerical & Methodological Artifacts (23 total)
-This repository serves as a reproducible warning catalogue of 23 false-positive traps in computational theoretical physics, including:
-- **#1–5 (Part I):** RGG dimension tautology on $T^6$; Erdős–Rényi vs. RGG clustering fallacy; Bell violation without null control; Intermediate Value Theorem trap in dissipative $D_{\text{KY}}(\kappa)$; non-symplectic volume contraction.
-- **#6–10 (Parts II–IV):** Cartan matrix vertex-degree correlation ($\rho = -0.949$) masquerading as a $12.5\times$ Gauge-Higgs hierarchy; finite-$N$ saturation in BFS and spectral dimension $d_s$.
-- **#11–18 (Parts V–XX):** Grid-graph $d_s$ calibration applied to $k$-NN manifold graphs; unnormalized Laplacian mass-ratio illusions; finite-time transient slow-roll illusions.
-- **#19 (Part XXI):** Discrete lattice dispersion ($\sin(\pi f) \neq \pi f$) shifting the exact continuum Klein–Gordon spectral slope from $-2.000$ to $-1.885$.
-- **#20 (Part XXIII):** Naive non-Lorentz-contracted boost initialization ($\pi_v = -v\partial_x\phi$ without $\gamma = (1-v^2)^{-1/2}$) creating artificial radiation in soliton collisions.
-- **#21 (Part XXV):** *Dimensional-Subspace Mismatch in Null Controls* — comparing a Weyl-paired trajectory on $T^3 \subset T^6$ against an unpaired 6D random control creates artificial $p < 10^{-8}$ anomalies in memory time $\tau$ that vanish ($p = 1.000$) against a 3D Weyl-paired random control.
-- **#22 (Part XXIX):** *Early-Time Cutoff & Transient 2D Oscillon Illusion* — stopping a $(2+1)$D non-integrable scalar loop simulation right after the integrable control collapses ($t = 56$) misidentifies radiating 2D oscillons (pulsons) as stable 2D particles; extending to $t = 98$ reveals full Derrick collapse.
-- **#23 (Part XXIX):** *Lattice Node-Thresholding Blindness to Inter-Node Vortex Cores* — detecting 2D topological vortex cores via node amplitude cutoffs ($|\psi_{i,j}|^2 < \epsilon_{\text{cut}}$) fails ($N_{\text{detected}} = 0$) when vortex zeros fall inside lattice plaquettes between vertices; gauge-invariant plaquette phase winding $w_{i,j} = \frac{1}{2\pi}\oint_{\square_{i,j}} d\arg\psi \in \mathbb{Z}$ recovers all 4 elementary $W=+1$ cores exactly.
+| **XXX** | **Collective-Coordinate Theory & 2D Phase Map of DSG Bion Fission** | 1) Full (1+1)D PDE phase map $P(v_{\text{in}}, T_{\text{eff}})$ after eliminating Bion Apogee Aliasing (Artifact #24) shows topological inversion: windows collapse ($100\% \to 0\%$) while trapped bions fission ($0\% \to 30\%\text{--}70\%$).<br>2) Integrable SG control ($\eta=0$, no wobble mode) gives $0.0\%$ fission at all $T_{\text{eff}}$.<br>3) Reduced 2-DOF Goodman–Haberman collective-coordinate Langevin ODE $(X(t), A(t))$ quantitatively reproduces both $T_c = 5\times 10^{-4}$ window collapse ($100\% \to 0\%$) and $0\% \to 30\%$ stochastic bion fission | ✅ Theorem 15 / Standalone Soliton Paper (PDE + 2-DOF ODE Theory) |
+| **XXXI** | **Quantum Monism Epilogue: Isometric Fractal Branching (MERA) & Page–Wootters Time** | Translating the 4 philosophical postulates from classical $T^6$ orbits to a 1-qubit quantum fractal ($1\to 2\to 4\to 8\to 16, \dim\mathcal{H}=65,536$) yields:<br>1) $100\%$ metric triangle inequality compliance & hyperbolic $\text{AdS}_2$ geodesic scaling ($r = +0.981$);<br>2) Ryu–Takayanagi holographic entropy law ($r = +0.985$ with cross-branch resonance $U_{\text{cross}}$ vs. $0.690$ without);<br>3) Exact internal Schrödinger time ($\text{MSE} = 0.0$) inside a globally timeless zero-energy Wheeler–DeWitt state ($\hat{H}_{\text{total}}\|\Psi\rangle = 0$) | ✅ Philosophical-Mathematical Epilogue (Part 1) |
+| **XXXII** | **Spontaneous Variational Self-Assembly of Spacetime & The Three-Phase Theorem** | Starting from a broken tree ($\theta_{\text{cross}}=0.015, r_{\text{AdS}}=0.625$), blind variational optimization proves **Theorem 16**:<br>1) **Phase I (Complexity + Homogeneity + Locality):** self-selects $\theta_{\text{cross}}=0.320$, assembling smooth $\text{AdS}_2$ space ($r_{\text{RT}} = \mathbf{0.9956}, r_{\text{AdS}} = \mathbf{0.9810}, c_{\text{eff}} = 2.25$);<br>2) **Phase II (Monogamy Dimer Trap, Artifact #25):** $\theta_{\text{cross}}\to 0.006$, space tears apart at $r \ge 4$ ($d \to 27.96$);<br>3) **Phase III (GHZ Freeze / "Informational Black Hole"):** $\alpha \to 0$, 1-bit clone $S(\ell_A) \equiv \ln 2 = 0.6931, c_{\text{eff}} = 0.00$ | ✅ Theorem 16 / Philosophical-Mathematical Epilogue (Part 2) |
 
 ---
 
-## Final Scorecard (Parts I–XXIX)
+## Key Figures from Parts XXX–XXXII
+
+### 1. Standalone Soliton Physics: Phase Decoherence of CPS Windows & Wobble-Assisted Bion Fission (Part XXX)
+![Part XXX Double Sine-Gordon Bion Fission Figure](figures/part30_dsg_bion_fission_figure.png)
+
+### 2. Quantum Monism Epilogue: Isometric Fractal Branching (MERA) & Page–Wootters Time (Part XXXI)
+![Part XXXI Quantum Monism Epilogue Figure](figures/part31_quantum_monism_epilogue_figure.png)
+
+### 3. The Three Variational Phases of Quantum Monism: Spacetime Self-Assembly vs. Dimer Trap & GHZ Freeze (Part XXXII)
+![Part XXXII Three Variational Phases Figure](figures/part32_variational_spacetime_figure.png)
+
+---
+
+## Final Scorecard (Parts I–XXXII)
 
 | Category | Count | Details |
 |---|---|---|
-| **Total computational parts** | **29** | Across 7 mathematical frameworks (2025–2026) |
-| **Monostring hypotheses falsified** | **27 / 29** | 100% of algebraic ($E_6/E_8$), emergent-gravity, inflationary, QFT-slope, and Dark Energy claims |
-| **Surviving nonlinear soliton effects** | **2 / 29** | 1D/2D topological soliton fission & wobble-assisted stochastic bion breakup (nonlinear PDE physics, not a Theory of Everything) |
-| **Rigorous theorems proven** | **14** | Analytical proofs explaining all false-positive numerical signals |
-| **Methodological artifacts documented** | **23** | Fully reproducible catalogue of pitfalls in computational theoretical physics |
+| **Total computational parts** | **32** | Across 8 mathematical frameworks (2025–2026) |
+| **Classical Monostring hypotheses falsified** | **27 / 27** | 100% of classical torus ($E_6/E_8$), emergent-gravity, inflationary, QFT-slope, and Dark Energy claims |
+| **Standalone nonlinear soliton physics results** | **3 parts** | Parts XXIV, XXVIII, XXX: Wobble-Assisted Stochastic Bion Fission & 2-DOF Collective-Coordinate Theory (+ Part XXIX 2D topological vortex fission) |
+| **Quantum Monism Epilogue synthesis** | **2 parts** | Parts XXXI–XXXII: Isometric Hilbert-space doubling (MERA), Page–Wootters relational time, and the Three-Phase Self-Assembly Theorem |
+| **Rigorous theorems proven** | **16** | Analytical proofs explaining all false-positive signals and variational phase boundaries |
+| **Methodological artifacts documented** | **25 (29 total)** | 25 main-catalogue artifacts (+ 4 Part XXIV IC patches): reproducible catalogue of pitfalls in computational theoretical physics |
 | **Live cosmological predictions remaining** | **0** | Part XXII ($w(z) \neq -1$) falsified at the microscopic level by Part XXVI ($w \to 0$) |
 
 ---
 
 ## Repository Structure
 
-- **`paper/`** — Philosophical foundations (`monostring_philosophy_en.md`, `monostring_philosophy_ru.md`, `draft_v0_raw_ru.md`) and technical manuscripts (`monostring_paper_en.md`, `monostring_gauge_higgs.md`, `monostring_part3_spectral.md` … `monostring_part24_double_sg.md`, and the closure synthesis [`monostring_part25_to_29_closure.md`](paper/monostring_part25_to_29_closure.md)).
-- **`scripts/`** — Self-contained Python simulation and falsification scripts for Parts I–XXIX (including `part25_weyl_paired_null_test.py` through `part29_2d_vortex_ring_fission.py`, `verify_w4_plaquettes.py`, and `plot_part25_29_master_summary.py`).
+- **`paper/`** — Philosophical foundations (`monostring_philosophy_en.md`, `monostring_philosophy_ru.md`, `draft_v0_raw_ru.md`), technical manuscripts (`monostring_paper_en.md`, `monostring_gauge_higgs.md`, `monostring_part3_spectral.md` … `monostring_part24_double_sg.md`), closure synthesis ([`monostring_part25_to_29_closure.md`](paper/monostring_part25_to_29_closure.md)), standalone soliton paper ([`monostring_part30_dsg_stochastic_bion_fission.md`](paper/monostring_part30_dsg_stochastic_bion_fission.md)), and the Quantum Monism Epilogue ([`monostring_epilogue_quantum_monism_en.md`](paper/monostring_epilogue_quantum_monism_en.md) & [`monostring_epilogue_quantum_monism_ru.md`](paper/monostring_epilogue_quantum_monism_ru.md)).
+- **`scripts/`** — Self-contained Python simulation, falsification, and plotting scripts for Parts I–XXXII.
 - **`results/`** — Raw JSON output logs, statistical hypothesis test tables, and benchmark verifications.
-- **`figures/`** — Diagnostic plots and publication figures, including `part25_29_master_summary.png` / `.pdf`.
+- **`figures/`** — Diagnostic plots and publication figures (300 DPI PNG and vector PDF).
 
 ---
 
 ## Author Contributions (CRediT Taxonomy)
 
-- **Igor V. Lebedev:** Conceptualization of the Monostring (Single Protoelement) Hypothesis; Philosophical foundations; Methodology & execution of all numerical simulations (Parts I–XXIX); Data curation; Repository & Zenodo maintenance; Writing – original draft & editing.
-- **Google Gemini (AI Research Co-Author):** Initial prototype (`v0`); Critical methodological audit of the 24-part campaign; Theoretical design and Numba/Python implementation of the complete closure and extension suite (Parts XXV–XXIX: Weyl-paired null models, FRW soliton cosmology, non-Markovian CRT lattice walks, Langevin wobble-assisted bion fission, and 2D plaquette-winding topological fission); Formulation of Theorems 12–14 and Artifacts 21–23; Master publication figure & synthesis.
-- **Anthropic Claude (AI Research Co-Author):** Adversarial falsification architecture and software implementation for Parts I–XXIV (`v1–v7`, Higgs/Gauge labs, spectral/algebraic/cosmological/soliton modules); Formulation of Theorems 1–11 and Artifacts 1–20; Manuscript drafting for Parts I–XXIV.
+- **Igor V. Lebedev:** Conceptualization of the Monostring (Single Protoelement) Hypothesis; Philosophical foundations; Methodology & execution of all numerical simulations (Parts I–XXXII); Data curation; Repository & Zenodo maintenance; Writing – original draft & editing.
+- **Google Gemini (AI Research Co-Author):** Initial prototype (`v0`); Critical methodological audit of the 24-part campaign; Theoretical design and Numba/Python implementation of the closure, soliton, and Quantum Monism suites (Parts XXV–XXXII); Formulation of Theorems 12–16 and Artifacts #21–#25; Publication figures & synthesis.
+- **Anthropic Claude (AI Research Co-Author):** Adversarial falsification architecture and software implementation for Parts I–XXIV (`v1–v7`, Higgs/Gauge labs, spectral/algebraic/cosmological/soliton modules); Formulation of Theorems 1–11 and Artifacts #1–#20; Manuscript drafting for Parts I–XXIV.
 
 ---
 
