@@ -1,0 +1,180 @@
+{
+  "experiment": "Part XXVIII: DSG Thermal/Quantum Resonance Survival & Bion Fission",
+  "eta": 0.35,
+  "v_cr_measured_T0": 0.125,
+  "v_res_tested": 0.12,
+  "v_bion_tested": 0.185,
+  "n_mc_trials_per_T": 16,
+  "total_time_sec": 33.27169322967529,
+  "T0_velocity_scan": [
+    {
+      "v_in": 0.11,
+      "escaped": 0,
+      "n_bounces": 7
+    },
+    {
+      "v_in": 0.115,
+      "escaped": 0,
+      "n_bounces": 2
+    },
+    {
+      "v_in": 0.12,
+      "escaped": 1,
+      "n_bounces": 2
+    },
+    {
+      "v_in": 0.125,
+      "escaped": 1,
+      "n_bounces": 1
+    },
+    {
+      "v_in": 0.13,
+      "escaped": 1,
+      "n_bounces": 1
+    },
+    {
+      "v_in": 0.135,
+      "escaped": 1,
+      "n_bounces": 1
+    },
+    {
+      "v_in": 0.14,
+      "escaped": 1,
+      "n_bounces": 1
+    },
+    {
+      "v_in": 0.145,
+      "escaped": 1,
+      "n_bounces": 1
+    },
+    {
+      "v_in": 0.15,
+      "escaped": 0,
+      "n_bounces": 3
+    },
+    {
+      "v_in": 0.155,
+      "escaped": 0,
+      "n_bounces": 7
+    },
+    {
+      "v_in": 0.16,
+      "escaped": 0,
+      "n_bounces": 14
+    },
+    {
+      "v_in": 0.165,
+      "escaped": 0,
+      "n_bounces": 15
+    },
+    {
+      "v_in": 0.17,
+      "escaped": 0,
+      "n_bounces": 15
+    },
+    {
+      "v_in": 0.175,
+      "escaped": 0,
+      "n_bounces": 15
+    },
+    {
+      "v_in": 0.18,
+      "escaped": 0,
+      "n_bounces": 8
+    },
+    {
+      "v_in": 0.185,
+      "escaped": 0,
+      "n_bounces": 4
+    },
+    {
+      "v_in": 0.19,
+      "escaped": 1,
+      "n_bounces": 3
+    },
+    {
+      "v_in": 0.195,
+      "escaped": 0,
+      "n_bounces": 11
+    },
+    {
+      "v_in": 0.2,
+      "escaped": 0,
+      "n_bounces": 13
+    },
+    {
+      "v_in": 0.205,
+      "escaped": 0,
+      "n_bounces": 13
+    },
+    {
+      "v_in": 0.21,
+      "escaped": 1,
+      "n_bounces": 1
+    },
+    {
+      "v_in": 0.215,
+      "escaped": 1,
+      "n_bounces": 1
+    },
+    {
+      "v_in": 0.22,
+      "escaped": 1,
+      "n_bounces": 1
+    },
+    {
+      "v_in": 0.225,
+      "escaped": 1,
+      "n_bounces": 1
+    },
+    {
+      "v_in": 0.23,
+      "escaped": 1,
+      "n_bounces": 1
+    }
+  ],
+  "thermal_noise_scan": [
+    {
+      "T_eff": 0.0,
+      "T_over_Mkink_ratio": 0.0,
+      "resonance_escape_probability": 1.0,
+      "stochastic_bion_fission_probability": 0.0,
+      "mean_bion_bounces": 4.0
+    },
+    {
+      "T_eff": 0.0005,
+      "T_over_Mkink_ratio": 4.5e-05,
+      "resonance_escape_probability": 0.0625,
+      "stochastic_bion_fission_probability": 0.0,
+      "mean_bion_bounces": 11.6875
+    },
+    {
+      "T_eff": 0.002,
+      "T_over_Mkink_ratio": 0.000179,
+      "resonance_escape_probability": 0.125,
+      "stochastic_bion_fission_probability": 0.0,
+      "mean_bion_bounces": 10.4375
+    },
+    {
+      "T_eff": 0.01,
+      "T_over_Mkink_ratio": 0.000893,
+      "resonance_escape_probability": 0.1875,
+      "stochastic_bion_fission_probability": 0.1875,
+      "mean_bion_bounces": 8.375
+    },
+    {
+      "T_eff": 0.03,
+      "T_over_Mkink_ratio": 0.002679,
+      "resonance_escape_probability": 0.125,
+      "stochastic_bion_fission_probability": 0.0625,
+      "mean_bion_bounces": 9.3125
+    },
+    {
+      "T_eff": 0.08,
+      "T_over_Mkink_ratio": 0.007143,
+      "resonance_escape_probability": 0.375,
+      "stochastic_bion_fission_probability": 0.3125,
+      "mean_bion_bounces": 9.3125
+    }
+  ]
+}

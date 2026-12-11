@@ -1,0 +1,136 @@
+{
+  "experiment": "Part XXV: Weyl-Paired & Diophantine Null Model Test",
+  "kappa": 0.015,
+  "n_trials": 24,
+  "total_time_sec": 65.89937233924866,
+  "raw_means": {
+    "E6_Coxeter": {
+      "D_corr": {
+        "mean": 3.0602902487879056,
+        "std": 0.09385319604062893
+      },
+      "tau_mem": {
+        "mean": 140.54166666666666,
+        "std": 4.252246138480489
+      },
+      "rho_IPR": {
+        "mean": 0.27979797979797977,
+        "std": 0.111911716192729
+      },
+      "alpha_diff": {
+        "mean": 0.16406758567390173,
+        "std": 0.05429343576628405
+      }
+    },
+    "Null_6D_Random": {
+      "D_corr": {
+        "mean": 5.284466565824068,
+        "std": 0.496272950662245
+      },
+      "tau_mem": {
+        "mean": 121.5,
+        "std": 5.809475019311125
+      },
+      "rho_IPR": {
+        "mean": 0.44848484848484843,
+        "std": 0.2752743017982003
+      },
+      "alpha_diff": {
+        "mean": 0.20159598201505005,
+        "std": 0.03011786696021638
+      }
+    },
+    "Null_3D_Weyl_Paired": {
+      "D_corr": {
+        "mean": 2.984115510911353,
+        "std": 0.14406461665652973
+      },
+      "tau_mem": {
+        "mean": 139.79166666666666,
+        "std": 8.251157326231407
+      },
+      "rho_IPR": {
+        "mean": 0.4646464646464646,
+        "std": 0.30900507159594165
+      },
+      "alpha_diff": {
+        "mean": 0.16718374480149686,
+        "std": 0.03477241786922263
+      }
+    },
+    "Null_3D_Golden_KAM": {
+      "D_corr": {
+        "mean": 3.033920118290524,
+        "std": 0.20616156321309448
+      },
+      "tau_mem": {
+        "mean": 138.95833333333334,
+        "std": 3.4336468303475174
+      },
+      "rho_IPR": {
+        "mean": 0.5732323232323232,
+        "std": 0.20880463982998348
+      },
+      "alpha_diff": {
+        "mean": 0.18013326911249203,
+        "std": 0.04433227549935857
+      }
+    }
+  },
+  "hypothesis_tests_vs_E6": {
+    "Null_6D_Random": {
+      "D_corr": {
+        "p_value": 3.06366423367317e-09,
+        "verdict": "SIGNIFICANT (p < 0.01)"
+      },
+      "tau_mem": {
+        "p_value": 5.424175307401944e-09,
+        "verdict": "SIGNIFICANT (p < 0.01)"
+      },
+      "rho_IPR": {
+        "p_value": 0.07075962505675,
+        "verdict": "NO DIFFERENCE (H0 holds)"
+      },
+      "alpha_diff": {
+        "p_value": 0.03283181089903758,
+        "verdict": "NO DIFFERENCE (H0 holds)"
+      }
+    },
+    "Null_3D_Weyl_Paired": {
+      "D_corr": {
+        "p_value": 0.09285974841735238,
+        "verdict": "NO DIFFERENCE (H0 holds)"
+      },
+      "tau_mem": {
+        "p_value": 1.0,
+        "verdict": "NO DIFFERENCE (H0 holds)"
+      },
+      "rho_IPR": {
+        "p_value": 0.1096903219161166,
+        "verdict": "NO DIFFERENCE (H0 holds)"
+      },
+      "alpha_diff": {
+        "p_value": 0.9260716380147049,
+        "verdict": "NO DIFFERENCE (H0 holds)"
+      }
+    },
+    "Null_3D_Golden_KAM": {
+      "D_corr": {
+        "p_value": 0.439382151717562,
+        "verdict": "NO DIFFERENCE (H0 holds)"
+      },
+      "tau_mem": {
+        "p_value": 0.11508212528365129,
+        "verdict": "NO DIFFERENCE (H0 holds)"
+      },
+      "rho_IPR": {
+        "p_value": 5.054363806089178e-06,
+        "verdict": "SIGNIFICANT (p < 0.01)"
+      },
+      "alpha_diff": {
+        "p_value": 0.30740948674816493,
+        "verdict": "NO DIFFERENCE (H0 holds)"
+      }
+    }
+  }
+}

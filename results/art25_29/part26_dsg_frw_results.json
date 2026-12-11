@@ -1,0 +1,50 @@
+{
+  "experiment": "Part XXVI: Double Sine-Gordon FRW Equation of State Test",
+  "grid_N": 1200,
+  "box_L": 120.0,
+  "t_max": 150.0,
+  "h0_hubble": 0.018,
+  "n_trials": 8,
+  "total_time_sec": 17.004961490631104,
+  "results": {
+    "SG_Integrable_Control": {
+      "model_id": 0,
+      "param": 0.0,
+      "w1d_early_mean": 0.013338147344933996,
+      "w1d_late_mean": 0.002470574396289176,
+      "w1d_late_std": 0.0014611762402057787,
+      "w3d_late_mean": -0.48145427692928344,
+      "w3d_late_std": 0.015207002835671467,
+      "late_virial_G_over_U": 0.7529386883528164,
+      "accelerating_DE_in_1D_virial": false,
+      "accelerating_DE_in_3D_network": true,
+      "DESI_2024_compatible_w_around_minus_08": false
+    },
+    "DSG_Wobble_Bions_Part24": {
+      "model_id": 1,
+      "param": 0.35,
+      "w1d_early_mean": 0.044490294360280985,
+      "w1d_late_mean": 0.018944086446974217,
+      "w1d_late_std": 0.0013440608920235405,
+      "w3d_late_mean": -0.49186066128079864,
+      "w3d_late_std": 0.002973210650625645,
+      "late_virial_G_over_U": 0.7860608759357615,
+      "accelerating_DE_in_1D_virial": false,
+      "accelerating_DE_in_3D_network": true,
+      "DESI_2024_compatible_w_around_minus_08": false
+    },
+    "DSG_FalseVacuum_Bags": {
+      "model_id": 2,
+      "param": 0.15,
+      "w1d_early_mean": -0.015761244680155974,
+      "w1d_late_mean": 0.008724250299756754,
+      "w1d_late_std": 0.0064044020261702665,
+      "w3d_late_mean": -0.021921682592164947,
+      "w3d_late_std": 0.016624897483283073,
+      "late_virial_G_over_U": 0.04527546869698354,
+      "accelerating_DE_in_1D_virial": false,
+      "accelerating_DE_in_3D_network": false,
+      "DESI_2024_compatible_w_around_minus_08": false
+    }
+  }
+}

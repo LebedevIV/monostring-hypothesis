@@ -1,0 +1,55 @@
+{
+  "experiment": "Part XXVII: Non-Markovian Local BE Walk vs Euclidean QFT Spectrum",
+  "lattice_N": 128,
+  "mass_m": 0.08,
+  "temperature_T": 1.0,
+  "n_sweeps": 2500,
+  "n_trials": 6,
+  "total_time_sec": 7.348096132278442,
+  "results": {
+    "Standard_Metropolis_Random": {
+      "mode_id": 0,
+      "raw_lattice_slope_mean": -1.6684265075856246,
+      "raw_lattice_slope_std": 0.012404662577501962,
+      "continuum_corrected_slope_mean": -1.9397981225920577,
+      "continuum_corrected_slope_std": 0.015469236149121721,
+      "remaining_CMB_gap": 1.6334265075856247,
+      "acceptance_rate": 0.7253087197580644,
+      "net_cursor_drift": 0.0,
+      "closes_CMB_gap_below_05": false
+    },
+    "Local_Diffusive_Walk_BE": {
+      "mode_id": 1,
+      "raw_lattice_slope_mean": -1.6860951135353954,
+      "raw_lattice_slope_std": 0.02509531032759905,
+      "continuum_corrected_slope_mean": -1.9587382337244748,
+      "continuum_corrected_slope_std": 0.02884041006070022,
+      "remaining_CMB_gap": 1.6510951135353955,
+      "acceptance_rate": 0.7254452284946237,
+      "net_cursor_drift": 0.0005577956989247312,
+      "closes_CMB_gap_below_05": false
+    },
+    "Active_Gradient_Polaron_BE": {
+      "mode_id": 2,
+      "raw_lattice_slope_mean": -1.7784602002063068,
+      "raw_lattice_slope_std": 0.021898107910900275,
+      "continuum_corrected_slope_mean": -2.0666289781703746,
+      "continuum_corrected_slope_std": 0.02703092634163266,
+      "remaining_CMB_gap": 1.7434602002063069,
+      "acceptance_rate": 0.7235479670698924,
+      "net_cursor_drift": 0.0011995967741935485,
+      "closes_CMB_gap_below_05": false
+    },
+    "Ballistic_Resonant_BE": {
+      "mode_id": 3,
+      "raw_lattice_slope_mean": -1.6707893562424416,
+      "raw_lattice_slope_std": 0.03422639448721935,
+      "continuum_corrected_slope_mean": -1.9423440126008649,
+      "continuum_corrected_slope_std": 0.0414327131501731,
+      "remaining_CMB_gap": 1.6357893562424417,
+      "acceptance_rate": 0.7250252016129033,
+      "net_cursor_drift": 0.002395833333333333,
+      "closes_CMB_gap_below_05": false
+    }
+  }
+}

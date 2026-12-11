@@ -1,0 +1,34 @@
+{
+  "experiment": "Part XXIX: (2+1)D Closed Loop Derrick Collapse vs Topological Fission",
+  "grid_size": 140,
+  "total_time_sec": 7.750894069671631,
+  "results": {
+    "Scalar_SG_Loop_2D_t56": {
+      "initial_energy": 569.5256488808774,
+      "final_energy": 10.595826722387585,
+      "energy_retention_ratio": 0.018604652386083845,
+      "surviving_2d_soliton_peaks": 0,
+      "derrick_collapse_occurred": true
+    },
+    "Scalar_DSG_Wobble_Loop_2D_t56": {
+      "initial_energy": 726.8925015477429,
+      "final_energy": 110.46750273035333,
+      "energy_retention_ratio": 0.15197226893266774,
+      "surviving_2d_soliton_peaks": 2
+    },
+    "Scalar_DSG_Wobble_Loop_2D_t98_late": {
+      "initial_energy": 726.8925015477429,
+      "final_energy": 49.589050610588295,
+      "energy_retention_ratio": 0.06822061103258083,
+      "surviving_2d_soliton_peaks": 0,
+      "derrick_collapse_occurred": true
+    },
+    "Topological_Complex_Vortex_W4_2D": {
+      "initial_topological_charge_W": 4,
+      "initial_cores": 1,
+      "final_elementary_vortex_cores": 0,
+      "mean_equilibrium_radius": 0.0,
+      "clean_topological_fission_ONE_to_MANY": false
+    }
+  }
+}
