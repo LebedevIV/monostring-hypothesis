@@ -4,9 +4,9 @@
 [![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19057198.svg)](https://doi.org/10.5281/zenodo.19057198)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-**32 computational experiments across 8 mathematical frameworks → 100% Falsification of Classical Torus Models, Discovery of Wobble-Assisted Stochastic Bion Fission in Double Sine-Gordon Systems, and Formulation of the Quantum Monism Epilogue (MERA / Page–Wootters)**
+**33 computational experiments across 8 mathematical frameworks → 100% Falsification of Classical Torus Models, Discovery of Wobble-Assisted Stochastic Bion Fission in Double Sine-Gordon Systems, and Formulation of the Quantum Monism Epilogue (MERA / Page–Wootters)**
 
-**Authors:** Igor V. Lebedev, Google Gemini (AI Research Co-Author: `v0` & `Parts XXV–XXXII`), Anthropic Claude (AI Research Co-Author: `Parts I–XXIV`)
+**Authors:** Igor V. Lebedev, Google Gemini (AI Research Co-Author: `v0` & `Parts XXV–XXXIII`), Anthropic Claude (AI Research Co-Author: `Parts I–XXIV`)
 
 ---
 
@@ -60,10 +60,10 @@ Instead of stopping at suggestive numerical coincidences (such as $D_{\text{KY}}
 | **XXX** | **Collective-Coordinate Theory & 2D Phase Map of DSG Bion Fission** | 1) Full (1+1)D PDE phase map $P(v_{\text{in}}, T_{\text{eff}})$ after eliminating Bion Apogee Aliasing (Artifact #24) shows topological inversion: windows collapse ($100\% \to 0\%$) while trapped bions fission ($0\% \to 30\%\text{--}70\%$).<br>2) Integrable SG control ($\eta=0$, no wobble mode) gives $0.0\%$ fission at all $T_{\text{eff}}$.<br>3) Reduced 2-DOF Goodman–Haberman collective-coordinate Langevin ODE $(X(t), A(t))$ quantitatively reproduces both $T_c = 5\times 10^{-4}$ window collapse ($100\% \to 0\%$) and $0\% \to 30\%$ stochastic bion fission | ✅ Theorem 15 / Standalone Soliton Paper (PDE + 2-DOF ODE Theory) |
 | **XXXI** | **Quantum Monism Epilogue: Isometric Fractal Branching (MERA) & Page–Wootters Time** | Translating the 4 philosophical postulates from classical $T^6$ orbits to a 1-qubit quantum fractal ($1\to 2\to 4\to 8\to 16, \dim\mathcal{H}=65,536$) yields:<br>1) $100\%$ metric triangle inequality compliance & hyperbolic $\text{AdS}_2$ geodesic scaling ($r = +0.981$);<br>2) Ryu–Takayanagi holographic entropy law ($r = +0.985$ with cross-branch resonance $U_{\text{cross}}$ vs. $0.690$ without);<br>3) Exact internal Schrödinger time ($\text{MSE} = 0.0$) inside a globally timeless zero-energy Wheeler–DeWitt state ($\hat{H}_{\text{total}}\|\Psi\rangle = 0$) | ✅ Philosophical-Mathematical Epilogue (Part 1) |
 | **XXXII** | **Spontaneous Variational Self-Assembly of Spacetime & The Three-Phase Theorem** | Starting from a broken tree ($\theta_{\text{cross}}=0.015, r_{\text{AdS}}=0.625$), blind variational optimization proves **Theorem 16**:<br>1) **Phase I (Complexity + Homogeneity + Locality):** self-selects $\theta_{\text{cross}}=0.320$, assembling smooth $\text{AdS}_2$ space ($r_{\text{RT}} = \mathbf{0.9956}, r_{\text{AdS}} = \mathbf{0.9810}, c_{\text{eff}} = 2.25$);<br>2) **Phase II (Monogamy Dimer Trap, Artifact #25):** $\theta_{\text{cross}}\to 0.006$, space tears apart at $r \ge 4$ ($d \to 27.96$);<br>3) **Phase III (GHZ Freeze / "Informational Black Hole"):** $\alpha \to 0$, 1-bit clone $S(\ell_A) \equiv \ln 2 = 0.6931, c_{\text{eff}} = 0.00$ | ✅ Theorem 16 / Philosophical-Mathematical Epilogue (Part 2) |
-
+| **XXXIII** | **The "Resonance Sieve" Bridge: Continuous Wave $\to$ Discrete Born Rule $\|\psi(x)\|^2$** | 1) With **zero** random number generators, a naive instantaneous threshold sieve fails Born's rule ($26.84\%$ error, Kac–Rice peak clipping; Artifact #26).<br>2) Cumulative action-discrepancy sifting ($\dot{\mathcal{A}} = \|\psi(x)\|^2(1+B_{\text{det}})$, firing at $\mathcal{A} \ge h_{\text{sieve}}$) emits $19,627$ pseudo-random discrete quanta ($\text{CV}=0.149$) matching $P_{\text{Born}}(x) = \|\psi(x)\|^2$ with **$r = 0.999996$** ($0.172\%$ error; Theorem 17).<br>3) Bell CHSH test proves Level-0 sieve alone is bounded by $\|S_{\text{CHSH}}\| = 2.000$, requiring Level-1 MERA bridges ($U_{\text{cross}}$) to reach $2\sqrt{2} = 2.8284$ | ✅ Theorem 17 / Continuous-to-Discrete Bridge (Epilogue Part 3) |
 ---
 
-## Key Figures from Parts XXX–XXXII
+## Key Figures from Parts XXX–XXXIII
 
 ### 1. Standalone Soliton Physics: Phase Decoherence of CPS Windows & Wobble-Assisted Bion Fission (Part XXX)
 ![Part XXX Double Sine-Gordon Bion Fission Figure](figures/part30/part30_dsg_bion_fission_figure.png)
@@ -74,18 +74,21 @@ Instead of stopping at suggestive numerical coincidences (such as $D_{\text{KY}}
 ### 3. The Three Variational Phases of Quantum Monism: Spacetime Self-Assembly vs. Dimer Trap & GHZ Freeze (Part XXXII)
 ![Part XXXII Three Variational Phases Figure](figures/part32/part32_variational_spacetime_figure.png)
 
+### 4. The "Resonance Sieve" Bridge: Continuous Wave to Discrete Born Rule & Bell Boundary (Part XXXIII)
+![Part XXXIII Resonance Sieve Figure](figures/part33/part33_resonance_sieve_figure.png)
+
 ---
 
 ## Final Scorecard (Parts I–XXXII)
 
 | Category | Count | Details |
 |---|---|---|
-| **Total computational parts** | **32** | Across 8 mathematical frameworks (2025–2026) |
+| **Total computational parts** | **33** | Across 8 mathematical frameworks (2025–2026) |
 | **Classical Monostring hypotheses falsified** | **27 / 27** | 100% of classical torus ($E_6/E_8$), emergent-gravity, inflationary, QFT-slope, and Dark Energy claims |
 | **Standalone nonlinear soliton physics results** | **3 parts** | Parts XXIV, XXVIII, XXX: Wobble-Assisted Stochastic Bion Fission & 2-DOF Collective-Coordinate Theory (+ Part XXIX 2D topological vortex fission) |
 | **Quantum Monism Epilogue synthesis** | **2 parts** | Parts XXXI–XXXII: Isometric Hilbert-space doubling (MERA), Page–Wootters relational time, and the Three-Phase Self-Assembly Theorem |
-| **Rigorous theorems proven** | **16** | Analytical proofs explaining all false-positive signals and variational phase boundaries |
-| **Methodological artifacts documented** | **25 (29 total)** | 25 main-catalogue artifacts (+ 4 Part XXIV IC patches): reproducible catalogue of pitfalls in computational theoretical physics |
+| **Rigorous theorems proven** | **17** | Analytical proofs explaining all false-positive signals and variational phase boundaries |
+| **Methodological artifacts documented** | **26 (30 total)** | 26 main-catalogue artifacts (+ 4 Part XXIV IC patches): reproducible catalogue of pitfalls in computational theoretical physics |
 | **Live cosmological predictions remaining** | **0** | Part XXII ($w(z) \neq -1$) falsified at the microscopic level by Part XXVI ($w \to 0$) |
 
 ---
