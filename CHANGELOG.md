@@ -1,6 +1,6 @@
 # Changelog
 
-## [8.0.0] - 2026-12-11 — Complete Closure of Surviving Anomalies & Soliton Extensions (Parts XXV–XXIX)
+## [19.0.0] - 2026-12-11 — Complete Closure of Surviving Anomalies & Soliton Extensions (Parts XXV–XXX)
 
 ### Added (Co-authored with Gemini, AI Research Partner)
 - **Part XXV (`scripts/part25_weyl_paired_null_test.py`):** Introduced 3D Weyl-paired random (`Null_3D_Weyl_Paired`) and Golden-KAM (`Null_3D_Golden_KAM`) null models on $T^6$. Proved that all surviving $E_6$ anomalies from Parts VI and VIII ($\tau_{\text{mem}}, \alpha_{\text{diff}}, \rho_{\text{IPR}}$) vanish identically ($p = 1.0000$ and $p = 0.9261$) when controlled for 3D Weyl subspace confinement (**Theorem 12 / Artifact #21**).
