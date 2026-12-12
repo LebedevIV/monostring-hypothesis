@@ -1,0 +1,26 @@
+# The Monostring Hypothesis: A Computational Falsification Study & Quantum Monism Synthesis
+
+> A 34-part computational theoretical physics campaign (18 proven theorems, 26 documented numerical artifacts) that completely falsifies classical torus models of the Monostring (Single Protoelement) Hypothesis, isolates Wobble-Assisted Stochastic Bion Fission in Double Sine-Gordon systems, and formulates a Quantum Monism synthesis via MERA tensor networks, Page-Wootters relational time, a deterministic Born-rule Action Sieve, and the QED2 Schwinger quark confinement model.
+
+## Core Context for AI Agents
+- [AGENTS.md](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/AGENTS.md): Complete AI co-author passport, hardware rules (Core i5 + Numba float64), 34-part architecture, and red-list of 26 numerical artifacts.
+- [README.md](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/README.md): Master summary table of all 34 experiments, 18 theorems, and scorecard.
+- [CITATION.cff](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/CITATION.cff): Bibliographic metadata and Zenodo DOIs (10.5281/zenodo.25109418 and 10.5281/zenodo.18890266).
+
+## Primary Manuscripts (paper/)
+- [Standalone Soliton Paper (Part XXX)](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/paper/monostring_part30_dsg_stochastic_bion_fission.md): Phase Decoherence of Campbell-Peyrard Windows and Wobble-Assisted Stochastic Bion Fission in Double Sine-Gordon (1+1D Langevin PDE + 2-DOF Collective-Coordinate ODE).
+- [Quantum Monism Epilogue (Parts XXXI-XXXIV, English)](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/paper/monostring_epilogue_quantum_monism_en.md): MERA isometric doubling (1->16 qubits), Page-Wootters zero-energy time, Three-Phase Self-Assembly Theorem, Deterministic Action Sieve (-> Born's rule |psi|^2), and QED2 Schwinger quark confinement & string breaking.
+- [Quantum Monism Epilogue (Parts XXXI-XXXIV, Russian)](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/paper/monostring_epilogue_quantum_monism_ru.md): Full Russian edition of the Philosophical-Mathematical Epilogue.
+- [Closure of Classical Anomalies (Parts XXV-XXIX)](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/paper/monostring_part25_to_29_closure.md): 3D Weyl-paired null model falsifying E6 memory (p=1.000), FRW soliton dust relaxation (w->0), non-Markovian CRT lattice walks, and 2D plaquette vortex fission.
+- [Part I Falsification Paper](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/paper/monostring_paper_en.md): Seven computational experiments that falsified dissipative torus compactification (symplectic D_KY = 2r).
+- [Philosophical Foundations (English)](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/paper/monostring_philosophy_en.md): Ontology of the Single Protoelement, CRT illusion, and the Sieve analogy.
+- [Philosophical Foundations (Russian)](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/paper/monostring_philosophy_ru.md): Russian philosophical foundations.
+
+## Key Simulation Scripts (scripts/)
+- [Part XXV Weyl Null Test](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/scripts/part25_weyl_paired_null_test.py): Proves Theorem 12 / Artifact #21 (p=1.000 against 3D Weyl-paired random frequencies).
+- [Part XXVI FRW Soliton EoS](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/scripts/part26_dsg_frw_eos_test.py): Proves Theorem 13 (virial dust relaxation & false-vacuum bag collapse in FRW).
+- [Part XXX DSG Bion Fission & 2-DOF CC ODE](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/scripts/part30_dsg_bion_fission_study.py): Full 2D phase map P(v_in, T_eff), integrable SG control (0% fission), and 2-DOF Goodman-Haberman ODE.
+- [Part XXXI MERA & Page-Wootters](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/scripts/part31_quantum_monism_epilogue_experiment.py): 1->16 qubit MERA emergent AdS2 geometry and zero-energy relational time.
+- [Part XXXII Variational Spacetime Self-Assembly](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/scripts/part32_variational_spacetime_emergence.py): Proves Theorem 16 (3 variational phases of branching quantum networks).
+- [Part XXXIII Deterministic Resonance Sieve](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/scripts/part33_resonance_sieve_born_rule_test.py): Proves Theorem 17 (0-RNG cumulative action sieve reproduces Born's rule |psi|^2 to r=0.999996).
+- [Part XXXIV QED2 Quark Confinement & String Breaking](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/scripts/part34_schwinger_quark_confinement_string_breaking.py): Proves Theorem 18 (Jordan-Wigner / Kogut-Susskind Dirac quarks, linear confinement, and string breaking at R=4).
