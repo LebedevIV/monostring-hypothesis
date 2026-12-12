@@ -3,7 +3,7 @@ message: "If you use this software, falsification methodology, or catalogue of n
 type: software
 title: "The Monostring Hypothesis: A Computational Falsification Study & Quantum Monism Synthesis (Parts I–XXXIV)"
 version: "20.2.0"
-doi: "10.5281/zenodo.19057198"
+doi: "10.5281/zenodo.18890266"
 date-released: 2026-12-11
 url: "https://github.com/LebedevIV/monostring-hypothesis"
 repository-code: "https://github.com/LebedevIV/monostring-hypothesis"
@@ -35,10 +35,10 @@ authors:
 preferred-citation:
   type: report
   title: "The Monostring Hypothesis: A Computational Falsification Study & Quantum Monism Synthesis (Parts I–XXXIV)"
-  doi: "10.5281/zenodo.19055145"
+  doi: "10.5281/zenodo.25109418"
   year: 2026
   month: 12
-  url: "https://doi.org/10.5281/zenodo.19055145"
+  url: "https://doi.org/10.5281/zenodo.25109418"
   authors:
     - family-names: "Lebedev"
       given-names: "Igor V."
