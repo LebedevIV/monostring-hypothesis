@@ -1,5 +1,12 @@
 # Changelog
 
+## [20.2.1] - 2026-12-12 — Lean 4 Formal Verification & Open-Standard AI Agent Infrastructure
+
+### Added (Co-authored with Google Gemini)
+- **Lean 4 Formal Verification (`formal/MonostringTheorems.lean`):** Machine-checked, axiom-free (`does not depend on any axioms`) formal proofs of core algebraic identities: Weyl involution $m_i + m_{r+1-i} = h$ for $E_6$ and $E_8$, Page–Wootters Wheeler–DeWitt zero-energy cancellation, MERA Hilbert-space dimension scaling ($2^{2^4} = 65,536$), and $\text{QED}_2$ Gauss-law electric flux screening during quantum string breaking.
+- **AI Agent & LLM Open Standards (`AGENTS.md`, `llms.txt`, `.agents/skills/*/SKILL.md`):** Added root context passport compliant with the Linux Foundation `AGENTS.md` standard, direct-link repository index compliant with the Answer.AI `llms.txt` specification, and three modular `SKILL.md` protocols compliant with the Anthropic `agentskills.io` standard.
+- **Monograph PDF Builder (`scripts/build_zenodo_monograph_pdf.py`):** Self-contained Python vector PDF compiler generating the 7-page A4 academic monograph for Zenodo.
+
 ## [20.2.0] - 2026-12-12 — Part XXXIV: Bridging to Real QFT — Dirac Quarks, Confinement & Quantum String Breaking
 
 ### Added (Co-authored with Google Gemini)
