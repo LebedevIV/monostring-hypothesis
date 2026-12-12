@@ -1,5 +1,10 @@
 # Changelog
 
+## [20.2.0] - 2026-12-12 — Part XXXIV: Bridging to Real QFT — Dirac Quarks, Confinement & Quantum String Breaking
+
+### Added (Co-authored with Google Gemini)
+- **Part XXXIV (`scripts/part34_schwinger_quark_confinement_string_breaking.py`, Section 2.5 of Epilogue):** Exact quantum diagonalization of $N=12$ qubits ($\dim\mathcal{H}_{\text{phys}} = 924$ in the Gauss-law neutral sector) mapped via Jordan–Wigner to staggered Kogut–Susskind Dirac quarks and a confining $U(1)$ gauge field ($\text{QED}_2$ Schwinger model, dual to our deformed Sine-Gordon model via Coleman bosonization). Proved **Theorem 18**: (1) heavy quarks ($m_q=15$) exhibit unbreakable linear string confinement $V(R) = \sigma R$ ($r = 1.000$); (2) dynamical light quarks ($m_q=0.18$) undergo **Quantum String Breaking** at $R_{\text{crit}} = 4$, where vacuum pair materialization ($\Delta N = 1.58$) screens the midpoint flux string to zero ($E_{\text{mid}}: 0.63 \to 0.02 \to -0.006$) and fissions 1 stretched string into 2 neutral mesons; (3) real-time unitary evolution $e^{-i\hat{H}t}$ generates a Schwinger quark–antiquark pair cascade ($N_{q\bar{q}}: 0 \to 3.82$ pairs).
+
 ## [20.1.0] - 2026-12-11 — Part XXXIII: The Continuous-to-Discrete "Resonance Sieve" Bridge
 
 ### Added (Co-authored with Google Gemini)
