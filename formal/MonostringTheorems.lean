@@ -68,4 +68,9 @@ theorem schwinger_string_breaking_screening :
     E_mid = 0 ∧ Q_pair_total = 0 := by
   exact ⟨rfl, rfl⟩
 
+#print axioms e6_all_pairs_sum_to_h
+#print axioms page_wootters_zero_total_energy
+#print axioms mera_gen4_boundary
+#print axioms schwinger_string_breaking_screening
+
 end MonostringFormal
