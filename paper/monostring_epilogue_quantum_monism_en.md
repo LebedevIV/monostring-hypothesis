@@ -85,6 +85,28 @@ In `scripts/part33_resonance_sieve_born_rule_test.py`, we tested this mechanism 
 **Two Fundamental Conclusions (Theorem 17 & The Bell Boundary):**
 1. **Emergence of Discreteness and Born's Rule Without Randomness:** A naive static amplitude cutoff distorts the wave via the Kac–Rice level-crossing theorem ($26.84\%$ error, **Artifact #26**). Conversely, **continuous accumulation of phase-action discrepancy** $\dot{\mathcal{A}}(x,t) = |\psi(x)|^2(1 + B_{\text{det}}(x,t))$ with modulo-threshold reset at Planck's action quantum $\Delta\mathcal{A} = h_{\text{sieve}}$ converts a $100\%$ continuous deterministic wave into a pseudo-random stream of discrete quanta whose spatial density converges to Born's law $P(x) = |\psi(x)|^2$ with **$r = 0.999996$** ($0.172\%$ error).
 2. **Why Both Ontological Levels (Level 0 + Level 1) Are Mandatory:** Testing the CHSH Bell inequality (Panel **(d)**) establishes an exact boundary: a 1D classical wave sieve on Level 0 accounts for single-particle Born statistics $|\psi(x)|^2$, but is bounded by Bell's local limit $|S_{\text{CHSH}}| \le 2.0000$. Reaching the experimental quantum Tsirelson bound ($|S_{\text{CHSH}}| = 2\sqrt{2} \approx 2.8284$) requires that each discrete quantum passing through the Level-0 sieve triggers an isometric bifurcation ($W$) and cross-branch entanglement bridge ($U_{\text{cross}}$) in the Level-1 Hilbert-space fractal (Parts XXXI–XXXII).
+
+### 2.5 Experiment Part XXXIV: Bridging to Real Quantum Field Theory — Emergent Dirac Quarks, Confinement, and Quantum String Breaking ($\text{QED}_2$ Schwinger Model)
+
+Finally, we bridge our qubit oscillator chain (Parts XXXI–XXXII), the threshold Action Sieve (Part XXXIII), and Double Sine-Gordon bion fission (Part XXX) directly to **relativistic Dirac fermions (quarks), confining gauge flux tubes, and meson formation** in real Quantum Field Theory.
+
+This bridge rests on two exact dualities of $(1+1)$D QFT:
+1. **Jordan–Wigner & Kogut–Susskind Staggered Fermions:** A chain of $N = 12$ qubit Pauli operators $(\sigma_j^+, \sigma_j^-, \sigma_j^z)$ maps via $\hat{\psi}_j = (\prod_{k<j}\sigma_k^z)\sigma_j^-$ onto a relativistic Dirac spinor field where even sites represent **quarks ($+q$)**, odd sites represent **antiquarks ($-\bar{q}$)**, and links carry a confining $U(1)$ electric gauge flux $\hat{E}_j = L_{\text{ext}}(j) + \sum_{k\le j}\hat{q}_k$ determined by Gauss's law.
+2. **Coleman–Mandelstam Bosonization (1975):** Under bosonization, the massive Schwinger model ($\text{QED}_2$) maps directly onto the multi-frequency deformed Sine-Gordon potential of Parts XXIV–XXX, where a topological $2\pi$-kink is an elementary quark $+q$ and a bound bion is a neutral meson $|q\bar{q}\rangle$.
+
+In `scripts/part34_schwinger_quark_confinement_string_breaking.py`, we performed exact diagonalization of the Kogut–Susskind Hamiltonian in the 924-dimensional physical zero-charge subspace ($\binom{12}{6} = 924$) for an external quark–antiquark probe separated by $R \in \{1\dots 9\}$ sites:
+
+| Physical QFT Regime ($\text{QED}_2, N=12, \dim\mathcal{H}_{\text{phys}}=924$) | Short-Range Potential $V(R=1..3)$ | Long-Range Potential $V(R=4..9)$ | Midpoint String Flux $E_{\text{mid}}(R=5..6)$ | Vacuum Quarks Created $\Delta N_{q+\bar{q}}$ | Physical Verdict |
+|---|---|---|---|---|---|
+| **1. Free Dirac Fermions** ($g = 0, m_q = 0.30$ — deconfined control) | $0.000$ | $0.000$ | — | $0.00$ | Deconfined free fermions |
+| **2. Heavy Quarks: Unbreakable Flux String** ($g = 1.1, m_q = 15.0$) | $0.605 \to 1.815$ | $2.420 \to \mathbf{5.445}$ | $\mathbf{1.0000}$ (unscreened) | $0.00$ | **Exact Linear Confinement** $V(R) = \sigma R$ ($r = 1.000$) |
+| **3. Dynamical Light Quarks** ($g = 1.1, m_q = 0.18, w_{\text{hop}} = 1.0$) | $0.321 \to 1.599$ (linear rise) | $\mathbf{1.633 \to 1.888}$ (**String Breaking Plateau!**) | $0.626 \to \mathbf{+0.025 \to -0.006}$ (**Flux Screened to Zero!**) | $0.31 \to \mathbf{1.58}$ ($\approx 1$ $q_{\text{vac}}\bar{q}_{\text{vac}}$ pair) | **Quantum String Breaking:** $(Q\bar{Q}) \to (Q\bar{q}_{\text{vac}}) + (q_{\text{vac}}\bar{Q})$ |
+
+![Emergent Dirac Quarks, Confinement, and Quantum String Breaking (Part XXXIV)](../figures/part34_schwinger_quark_confinement_figure.png)
+
+**Key Result (Theorem 18 — Quantum String Breaking as the QFT Dual of Bion Fission):**
+1. When the quark–antiquark separation reaches the critical threshold $R_{\text{crit}} = 4$, the electric flux-tube energy $\sigma R$ crosses the $2M_{\text{meson}}$ pair-creation threshold. A dynamical quark–antiquark pair ($\Delta N = 1.58$) pops out of the Dirac vacuum, screening the midpoint gauge flux to zero ($E_{\text{mid}}: 0.63 \to 0.02 \to -0.006$) and fissioning one stretched flux string into two color-neutral mesons.
+2. Under real-time unitary Schrödinger evolution ($|\Psi(t)\rangle = e^{-i\hat{H}t}|\Psi_{\text{string}}\rangle$, Panel **(c)**), an initial pure flux tube ($E = 1.0, N_{q\bar{q}} = 0$) unitarily decays into a real quark–antiquark pair cascade (peaking at $N_{q\bar{q}} = 3.82$ pairs at $t = 1.02$ and settling into quantum plasma oscillations around $\sim 2.7$ pairs while reducing the string flux to $0.47$).
 ---
 
 ## 3. Conclusion
