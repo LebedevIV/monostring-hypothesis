@@ -107,6 +107,8 @@ Instead of stopping at suggestive numerical coincidences (such as $D_{\text{KY}}
 - **`scripts/`** — Self-contained Python simulation, falsification, and plotting scripts for Parts I–XXXIV.
 - **`results/`** — Raw JSON output logs, statistical hypothesis test tables, and benchmark verifications.
 - **`figures/`** — Diagnostic plots and publication figures (300 DPI PNG and vector PDF).
+- **`formal/`** — Axiom-free **Lean 4** formal verification of core algebraic identities ([`formal/MonostringTheorems.lean`](formal/MonostringTheorems.lean): Weyl involution $m_i + m_{r+1-i} = h$ for $E_6/E_8$, Page–Wootters zero-energy cancellation, MERA Hilbert-space scaling, and $\text{QED}_2$ Gauss-law flux screening).
+- **`AGENTS.md`, `llms.txt` & `.agents/skills/`** — Open-standard AI co-author infrastructure (Linux Foundation `AGENTS.md`, Answer.AI `llms.txt`, and Anthropic `agentskills.io` `SKILL.md` modules).
 
 ---
 
