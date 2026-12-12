@@ -15,6 +15,3 @@ A 4-layer binary MERA ring ($N = 16$) has exact translation period 4 (`i = 0, 1,
 
 ## 3. Kogut–Susskind $\text{QED}_2$ Neutral-Sector Diagonalization ($N = 12, \dim\mathcal{H}_{\text{phys}} = 924$)
 Restrict the $2^{12} = 4096$ qubit space to states with `s.bit_count() == N // 2` ($\binom{12}{6} = 924$ states). Map spins to staggered quark charges $q_j = (z_j + (-1)^j)/2$ and integrate out the electric flux string via Gauss's law $E_j = L_{\text{ext}}(j) + \sum_{k=0}^j q_k$.
-```
-
----
