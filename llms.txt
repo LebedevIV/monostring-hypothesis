@@ -24,3 +24,9 @@
 - [Part XXXII Variational Spacetime Self-Assembly](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/scripts/part32_variational_spacetime_emergence.py): Proves Theorem 16 (3 variational phases of branching quantum networks).
 - [Part XXXIII Deterministic Resonance Sieve](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/scripts/part33_resonance_sieve_born_rule_test.py): Proves Theorem 17 (0-RNG cumulative action sieve reproduces Born's rule |psi|^2 to r=0.999996).
 - [Part XXXIV QED2 Quark Confinement & String Breaking](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/scripts/part34_schwinger_quark_confinement_string_breaking.py): Proves Theorem 18 (Jordan-Wigner / Kogut-Susskind Dirac quarks, linear confinement, and string breaking at R=4).
+
+## Formal Verification & Agent Skills
+- [Lean 4 Formal Proofs](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/formal/MonostringTheorems.lean): Machine-checked, axiom-free Lean 4 proofs of E6/E8 Weyl involution, Page-Wootters zero energy, MERA dimension scaling, and QED2 string-breaking charge screening.
+- [Skill: Popperian Falsification](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/.agents/skills/popperian-falsification/SKILL.md): Protocol for subspace-matched null controls and avoiding Artifacts #1-#26.
+- [Skill: Soliton PDEs & Collective Coordinates](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/.agents/skills/soliton-pde-collective-coords/SKILL.md): Protocol for relativistic kink collisions, plaquette winding, and 2-DOF Goodman-Haberman ODEs.
+- [Skill: Quantum MERA & Lattice QFT](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/.agents/skills/quantum-mera-lattice-qft/SKILL.md): Protocol for 16-qubit MERA tensor contractions and Kogut-Susskind QED2 exact diagonalization.
