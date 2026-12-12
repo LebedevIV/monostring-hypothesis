@@ -122,3 +122,7 @@ While the classical torus implementation of the Monostring Hypothesis (Parts I�
 [4] S. M. Carroll, C. Cao, and S. Michalakis, *Phys. Rev. D* **95**, 024031 (2017).
 [5] S. Ryu and T. Takayanagi, *Phys. Rev. Lett.* **96**, 181602 (2006).
 [6] D. N. Page and W. K. Wootters, *Phys. Rev. D* **27**, 2885 (1983).
+[7] S. Coleman, "Quantum sine-Gordon equation as the massive Thirring model," *Phys. Rev. D* **11**, 2088 (1975).
+[8] J. Kogut and L. Susskind, "Hamiltonian formulation of Wilson's lattice gauge theories," *Phys. Rev. D* **11**, 395 (1975).
+[9] S. Coleman, "More about the massive Schwinger model," *Annals of Physics* **101**, 239–267 (1976).
+[10] E. A. Martinez et al., "Real-time dynamics of lattice gauge theories with a few-qubit quantum computer," *Nature* **534**, 516–519 (2016).
