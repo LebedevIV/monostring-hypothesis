@@ -65,7 +65,9 @@ See [`paper/monostring_epilogue_quantum_monism_en.md`](paper/monostring_epilogue
 
 ## 4. Specialized Agent Skills (`skills/`)
 
-Before writing new simulation scripts or manuscripts, consult the modular skill protocols in `skills/`:
-- [`skills/01_popperian_falsification_protocol.md`](skills/01_popperian_falsification_protocol.md) — Subspace-matched null controls & avoiding Artifacts #1–#26.
-- [`skills/02_soliton_pde_and_collective_coords.md`](skills/02_soliton_pde_and_collective_coords.md) — Relativistic Langevin soliton PDEs, apogee-safe detectors, plaquette winding, and 2-DOF collective coordinates.
-- [`skills/03_quantum_mera_and_lattice_qft.md`](skills/03_quantum_mera_and_lattice_qft.md) — Pure-state tensor contractions, period-4 MERA unit-cell averaging, Page–Wootters states, and $\text{QED}_2$ neutral-sector diagonalization.
+## 4. Specialized Agent Skills (`.agents/skills/`)
+
+Before writing new simulation scripts or manuscripts, consult the modular skill protocols in `.agents/skills/`:
+- [`.agents/skills/popperian-falsification/SKILL.md`](.agents/skills/popperian-falsification/SKILL.md) — Subspace-matched null controls & avoiding Artifacts #1–#26.
+- [`.agents/skills/soliton-pde-collective-coords/SKILL.md`](.agents/skills/soliton-pde-collective-coords/SKILL.md) — Relativistic Langevin soliton PDEs, apogee-safe detectors, plaquette winding, and 2-DOF collective coordinates.
+- [`.agents/skills/quantum-mera-lattice-qft/SKILL.md`](.agents/skills/quantum-mera-lattice-qft/SKILL.md) — Pure-state tensor contractions, period-4 MERA unit-cell averaging, Page–Wootters states, and $\text{QED}_2$ neutral-sector diagonalization.
