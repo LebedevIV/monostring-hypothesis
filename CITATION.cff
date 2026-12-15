@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, falsification methodology, or catalogue of numerical artifacts, please cite it as below."
 type: software
 title: "The Monostring Hypothesis: A Computational Falsification Study & Quantum Monism Synthesis (Parts I–XXXIV)"
-version: "20.2.0"
+version: "21.0.0"
 doi: "10.5281/zenodo.18890266"
 date-released: 2026-12-11
 url: "https://github.com/LebedevIV/monostring-hypothesis"
