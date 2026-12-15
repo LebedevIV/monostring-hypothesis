@@ -1,0 +1,1100 @@
+{
+  "audit": "Forensic Verification: Exact Bogomolny DSG Kink + Reflection-Free L=160 + BAOAB",
+  "total_time_sec": 110.77,
+  "step1_exact_kink_spectrum": [
+    {
+      "eta": 0.0,
+      "m_eff_continuum": 1.0,
+      "M_kink_exact": 8.0,
+      "static_PDE_residual": 0.000636,
+      "zero_mode_omega0_sq": -9.8e-05,
+      "has_discrete_wobble_mode": false,
+      "omega_shape_exact": null,
+      "wobble_ratio_omega_over_m": 1.0,
+      "all_bound_omega_sq": [
+        -0.0001
+      ]
+    },
+    {
+      "eta": 0.2,
+      "m_eff_continuum": 1.34164,
+      "M_kink_exact": 8.96538,
+      "static_PDE_residual": 0.000927,
+      "zero_mode_omega0_sq": -0.000107,
+      "has_discrete_wobble_mode": true,
+      "omega_shape_exact": 1.1694,
+      "wobble_ratio_omega_over_m": 0.87162,
+      "all_bound_omega_sq": [
+        -0.00011,
+        1.36749
+      ]
+    },
+    {
+      "eta": 0.35,
+      "m_eff_continuum": 1.54919,
+      "M_kink_exact": 9.59491,
+      "static_PDE_residual": 0.00181,
+      "zero_mode_omega0_sq": -0.000209,
+      "has_discrete_wobble_mode": true,
+      "omega_shape_exact": 1.21475,
+      "wobble_ratio_omega_over_m": 0.78412,
+      "all_bound_omega_sq": [
+        -0.00021,
+        1.47561
+      ]
+    },
+    {
+      "eta": 0.5,
+      "m_eff_continuum": 1.73205,
+      "M_kink_exact": 10.17019,
+      "static_PDE_residual": 0.003073,
+      "zero_mode_omega0_sq": -0.000388,
+      "has_discrete_wobble_mode": true,
+      "omega_shape_exact": 1.24271,
+      "wobble_ratio_omega_over_m": 0.71748,
+      "all_bound_omega_sq": [
+        -0.00039,
+        1.54432
+      ]
+    },
+    {
+      "eta": 0.75,
+      "m_eff_continuum": 2.0,
+      "M_kink_exact": 11.04138,
+      "static_PDE_residual": 0.005554,
+      "zero_mode_omega0_sq": -0.000856,
+      "has_discrete_wobble_mode": true,
+      "omega_shape_exact": 1.27225,
+      "wobble_ratio_omega_over_m": 0.63612,
+      "all_bound_omega_sq": [
+        -0.00086,
+        1.61861
+      ]
+    },
+    {
+      "eta": 1.0,
+      "m_eff_continuum": 2.23607,
+      "M_kink_exact": 11.83154,
+      "static_PDE_residual": 0.008672,
+      "zero_mode_omega0_sq": -0.001534,
+      "has_discrete_wobble_mode": true,
+      "omega_shape_exact": 1.29123,
+      "wobble_ratio_omega_over_m": 0.57745,
+      "all_bound_omega_sq": [
+        -0.00153,
+        1.66727
+      ]
+    },
+    {
+      "eta": 1.5,
+      "m_eff_continuum": 2.64575,
+      "M_kink_exact": 13.24202,
+      "static_PDE_residual": 0.016693,
+      "zero_mode_omega0_sq": -0.003507,
+      "has_discrete_wobble_mode": true,
+      "omega_shape_exact": 1.31459,
+      "wobble_ratio_omega_over_m": 0.49687,
+      "all_bound_omega_sq": [
+        -0.00351,
+        1.72814
+      ]
+    }
+  ],
+  "step2_exact_T0_scans_L160": {
+    "0.35": {
+      "v_cr_exact": 0.25,
+      "max_energy_drift_T0": 0.000802,
+      "n_windows_found": 0,
+      "windows_v_and_bounces": [],
+      "n_bion_points": 33,
+      "scan": [
+        {
+          "v": 0.06,
+          "esc": 0,
+          "bounces": 1
+        },
+        {
+          "v": 0.065,
+          "esc": 0,
+          "bounces": 2
+        },
+        {
+          "v": 0.07,
+          "esc": 0,
+          "bounces": 2
+        },
+        {
+          "v": 0.075,
+          "esc": 0,
+          "bounces": 3
+        },
+        {
+          "v": 0.08,
+          "esc": 0,
+          "bounces": 4
+        },
+        {
+          "v": 0.085,
+          "esc": 0,
+          "bounces": 4
+        },
+        {
+          "v": 0.09,
+          "esc": 0,
+          "bounces": 5
+        },
+        {
+          "v": 0.095,
+          "esc": 0,
+          "bounces": 6
+        },
+        {
+          "v": 0.1,
+          "esc": 0,
+          "bounces": 7
+        },
+        {
+          "v": 0.105,
+          "esc": 0,
+          "bounces": 7
+        },
+        {
+          "v": 0.11,
+          "esc": 0,
+          "bounces": 8
+        },
+        {
+          "v": 0.115,
+          "esc": 0,
+          "bounces": 8
+        },
+        {
+          "v": 0.12,
+          "esc": 0,
+          "bounces": 9
+        },
+        {
+          "v": 0.125,
+          "esc": 0,
+          "bounces": 8
+        },
+        {
+          "v": 0.13,
+          "esc": 0,
+          "bounces": 9
+        },
+        {
+          "v": 0.135,
+          "esc": 0,
+          "bounces": 10
+        },
+        {
+          "v": 0.14,
+          "esc": 0,
+          "bounces": 10
+        },
+        {
+          "v": 0.145,
+          "esc": 0,
+          "bounces": 11
+        },
+        {
+          "v": 0.15,
+          "esc": 0,
+          "bounces": 10
+        },
+        {
+          "v": 0.155,
+          "esc": 0,
+          "bounces": 11
+        },
+        {
+          "v": 0.16,
+          "esc": 0,
+          "bounces": 6
+        },
+        {
+          "v": 0.165,
+          "esc": 0,
+          "bounces": 2
+        },
+        {
+          "v": 0.17,
+          "esc": 0,
+          "bounces": 2
+        },
+        {
+          "v": 0.175,
+          "esc": 0,
+          "bounces": 2
+        },
+        {
+          "v": 0.18,
+          "esc": 0,
+          "bounces": 3
+        },
+        {
+          "v": 0.185,
+          "esc": 0,
+          "bounces": 6
+        },
+        {
+          "v": 0.19,
+          "esc": 0,
+          "bounces": 12
+        },
+        {
+          "v": 0.195,
+          "esc": 0,
+          "bounces": 1
+        },
+        {
+          "v": 0.2,
+          "esc": 0,
+          "bounces": 3
+        },
+        {
+          "v": 0.205,
+          "esc": 0,
+          "bounces": 9
+        },
+        {
+          "v": 0.21,
+          "esc": 0,
+          "bounces": 6
+        },
+        {
+          "v": 0.215,
+          "esc": 0,
+          "bounces": 12
+        },
+        {
+          "v": 0.22,
+          "esc": 0,
+          "bounces": 10
+        },
+        {
+          "v": 0.225,
+          "esc": 0,
+          "bounces": 9
+        },
+        {
+          "v": 0.23,
+          "esc": 0,
+          "bounces": 10
+        },
+        {
+          "v": 0.235,
+          "esc": 0,
+          "bounces": 1
+        },
+        {
+          "v": 0.24,
+          "esc": 0,
+          "bounces": 1
+        },
+        {
+          "v": 0.245,
+          "esc": 0,
+          "bounces": 1
+        },
+        {
+          "v": 0.25,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.255,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.26,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.265,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.27,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.275,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.28,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.285,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.29,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.295,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.3,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.305,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.31,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.315,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.32,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.325,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.33,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.335,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.34,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.345,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.35,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.355,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.36,
+          "esc": 1,
+          "bounces": 1
+        }
+      ]
+    },
+    "0.75": {
+      "v_cr_exact": 0.225,
+      "max_energy_drift_T0": 0.001921,
+      "n_windows_found": 2,
+      "windows_v_and_bounces": [
+        [
+          0.135,
+          3
+        ],
+        [
+          0.205,
+          3
+        ]
+      ],
+      "n_bion_points": 23,
+      "scan": [
+        {
+          "v": 0.06,
+          "esc": 0,
+          "bounces": 1
+        },
+        {
+          "v": 0.065,
+          "esc": 0,
+          "bounces": 1
+        },
+        {
+          "v": 0.07,
+          "esc": 0,
+          "bounces": 2
+        },
+        {
+          "v": 0.075,
+          "esc": 0,
+          "bounces": 3
+        },
+        {
+          "v": 0.08,
+          "esc": 0,
+          "bounces": 3
+        },
+        {
+          "v": 0.085,
+          "esc": 0,
+          "bounces": 4
+        },
+        {
+          "v": 0.09,
+          "esc": 0,
+          "bounces": 4
+        },
+        {
+          "v": 0.095,
+          "esc": 0,
+          "bounces": 5
+        },
+        {
+          "v": 0.1,
+          "esc": 0,
+          "bounces": 4
+        },
+        {
+          "v": 0.105,
+          "esc": 0,
+          "bounces": 5
+        },
+        {
+          "v": 0.11,
+          "esc": 0,
+          "bounces": 2
+        },
+        {
+          "v": 0.115,
+          "esc": 0,
+          "bounces": 2
+        },
+        {
+          "v": 0.12,
+          "esc": 0,
+          "bounces": 3
+        },
+        {
+          "v": 0.125,
+          "esc": 0,
+          "bounces": 3
+        },
+        {
+          "v": 0.13,
+          "esc": 0,
+          "bounces": 3
+        },
+        {
+          "v": 0.135,
+          "esc": 1,
+          "bounces": 3
+        },
+        {
+          "v": 0.14,
+          "esc": 0,
+          "bounces": 3
+        },
+        {
+          "v": 0.145,
+          "esc": 0,
+          "bounces": 3
+        },
+        {
+          "v": 0.15,
+          "esc": 0,
+          "bounces": 14
+        },
+        {
+          "v": 0.155,
+          "esc": 0,
+          "bounces": 13
+        },
+        {
+          "v": 0.16,
+          "esc": 0,
+          "bounces": 2
+        },
+        {
+          "v": 0.165,
+          "esc": 0,
+          "bounces": 6
+        },
+        {
+          "v": 0.17,
+          "esc": 0,
+          "bounces": 1
+        },
+        {
+          "v": 0.175,
+          "esc": 0,
+          "bounces": 1
+        },
+        {
+          "v": 0.18,
+          "esc": 0,
+          "bounces": 1
+        },
+        {
+          "v": 0.185,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.19,
+          "esc": 0,
+          "bounces": 7
+        },
+        {
+          "v": 0.195,
+          "esc": 0,
+          "bounces": 14
+        },
+        {
+          "v": 0.2,
+          "esc": 0,
+          "bounces": 9
+        },
+        {
+          "v": 0.205,
+          "esc": 1,
+          "bounces": 3
+        },
+        {
+          "v": 0.21,
+          "esc": 0,
+          "bounces": 7
+        },
+        {
+          "v": 0.215,
+          "esc": 0,
+          "bounces": 1
+        },
+        {
+          "v": 0.22,
+          "esc": 0,
+          "bounces": 1
+        },
+        {
+          "v": 0.225,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.23,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.235,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.24,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.245,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.25,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.255,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.26,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.265,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.27,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.275,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.28,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.285,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.29,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.295,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.3,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.305,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.31,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.315,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.32,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.325,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.33,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.335,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.34,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.345,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.35,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.355,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.36,
+          "esc": 1,
+          "bounces": 1
+        }
+      ]
+    },
+    "1.5": {
+      "v_cr_exact": 0.185,
+      "max_energy_drift_T0": 0.002274,
+      "n_windows_found": 0,
+      "windows_v_and_bounces": [],
+      "n_bion_points": 14,
+      "scan": [
+        {
+          "v": 0.06,
+          "esc": 0,
+          "bounces": 0
+        },
+        {
+          "v": 0.065,
+          "esc": 0,
+          "bounces": 1
+        },
+        {
+          "v": 0.07,
+          "esc": 0,
+          "bounces": 2
+        },
+        {
+          "v": 0.075,
+          "esc": 0,
+          "bounces": 3
+        },
+        {
+          "v": 0.08,
+          "esc": 0,
+          "bounces": 4
+        },
+        {
+          "v": 0.085,
+          "esc": 0,
+          "bounces": 4
+        },
+        {
+          "v": 0.09,
+          "esc": 0,
+          "bounces": 5
+        },
+        {
+          "v": 0.095,
+          "esc": 0,
+          "bounces": 5
+        },
+        {
+          "v": 0.1,
+          "esc": 0,
+          "bounces": 7
+        },
+        {
+          "v": 0.105,
+          "esc": 0,
+          "bounces": 2
+        },
+        {
+          "v": 0.11,
+          "esc": 0,
+          "bounces": 3
+        },
+        {
+          "v": 0.115,
+          "esc": 0,
+          "bounces": 4
+        },
+        {
+          "v": 0.12,
+          "esc": 0,
+          "bounces": 1
+        },
+        {
+          "v": 0.125,
+          "esc": 0,
+          "bounces": 1
+        },
+        {
+          "v": 0.13,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.135,
+          "esc": 0,
+          "bounces": 1
+        },
+        {
+          "v": 0.14,
+          "esc": 0,
+          "bounces": 1
+        },
+        {
+          "v": 0.145,
+          "esc": 0,
+          "bounces": 8
+        },
+        {
+          "v": 0.15,
+          "esc": 0,
+          "bounces": 9
+        },
+        {
+          "v": 0.155,
+          "esc": 0,
+          "bounces": 9
+        },
+        {
+          "v": 0.16,
+          "esc": 0,
+          "bounces": 13
+        },
+        {
+          "v": 0.165,
+          "esc": 0,
+          "bounces": 1
+        },
+        {
+          "v": 0.17,
+          "esc": 0,
+          "bounces": 1
+        },
+        {
+          "v": 0.175,
+          "esc": 0,
+          "bounces": 1
+        },
+        {
+          "v": 0.18,
+          "esc": 0,
+          "bounces": 1
+        },
+        {
+          "v": 0.185,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.19,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.195,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.2,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.205,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.21,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.215,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.22,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.225,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.23,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.235,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.24,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.245,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.25,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.255,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.26,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.265,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.27,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.275,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.28,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.285,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.29,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.295,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.3,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.305,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.31,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.315,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.32,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.325,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.33,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.335,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.34,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.345,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.35,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.355,
+          "esc": 1,
+          "bounces": 1
+        },
+        {
+          "v": 0.36,
+          "esc": 1,
+          "bounces": 1
+        }
+      ]
+    }
+  },
+  "step3_exact_baoab_verification": {
+    "eta_tested": 0.75,
+    "v_window_exact": 0.135,
+    "v_bion_exact": 0.13,
+    "n_mc": 48,
+    "scan": [
+      {
+        "T_eff": 0.0,
+        "T_vac_measured_equipartition": 0.0,
+        "P_true_window_survival": 1.0,
+        "P_true_bion_fission": 0.0
+      },
+      {
+        "T_eff": 0.0005,
+        "T_vac_measured_equipartition": 9e-05,
+        "P_true_window_survival": 0.0,
+        "P_true_bion_fission": 0.0
+      },
+      {
+        "T_eff": 0.002,
+        "T_vac_measured_equipartition": 0.00037,
+        "P_true_window_survival": 0.0,
+        "P_true_bion_fission": 0.0
+      },
+      {
+        "T_eff": 0.01,
+        "T_vac_measured_equipartition": 0.0018,
+        "P_true_window_survival": 0.0208,
+        "P_true_bion_fission": 0.0417
+      },
+      {
+        "T_eff": 0.03,
+        "T_vac_measured_equipartition": 0.00546,
+        "P_true_window_survival": 0.0417,
+        "P_true_bion_fission": 0.0625
+      },
+      {
+        "T_eff": 0.06,
+        "T_vac_measured_equipartition": 0.01094,
+        "P_true_window_survival": 0.5208,
+        "P_true_bion_fission": 0.4375
+      }
+    ]
+  }
+}

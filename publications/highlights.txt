@@ -1,0 +1,5 @@
+• 55,000 exact float64 GPU runs map zero-drag phonon effects in DSG kink collisions.
+• 3-bounce and subkink CPS windows drop 50% at T/M_kink ~ 3e-7 with zero drag.
+• Adjacent bions show bell-shaped stochastic resonance peaks (11%–67%) at T ~ 1e-5.
+• Integrable SG breathers show 0/768 breakup across 4 decades of low temperature.
+• Continuum grid convergence (dx=0.10 vs 0.05) holds with Fisher p = 0.795–1.000.

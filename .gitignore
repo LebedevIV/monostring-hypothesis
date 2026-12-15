@@ -205,3 +205,11 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Local journal submission correspondence & superseded drafts
+publocations/
+publications_local/
+*Elsevier_Submission.pdf
+build_elsevier_submissions.py
+build_paper2_methodology_pdf.py
+pre_paper1_dsg_referee_figure.*

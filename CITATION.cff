@@ -25,6 +25,7 @@ keywords:
 authors:
   - family-names: "Lebedev"
     given-names: "Igor V."
+    orcid: "https://orcid.org/0009-0007-8694-0771"
     affiliation: "Independent Researcher"
   - family-names: "Gemini"
     given-names: "Google"
@@ -42,6 +43,7 @@ preferred-citation:
   authors:
     - family-names: "Lebedev"
       given-names: "Igor V."
+      orcid: "https://orcid.org/0009-0007-8694-0771"
       affiliation: "Independent Researcher"
     - family-names: "Gemini"
       given-names: "Google"
