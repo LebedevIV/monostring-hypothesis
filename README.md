@@ -65,6 +65,7 @@ Instead of stopping at suggestive numerical coincidences (such as $D_{\text{KY}}
 | **XXXII** | **Spontaneous Variational Self-Assembly of Spacetime & The Three-Phase Theorem** | Starting from a broken tree ($\theta_{\text{cross}}=0.015, r_{\text{AdS}}=0.625$), blind variational optimization proves **Theorem 16**:<br>1) **Phase I (Complexity + Homogeneity + Locality):** self-selects $\theta_{\text{cross}}=0.320$, assembling smooth $\text{AdS}_2$ space ($r_{\text{RT}} = \mathbf{0.9956}, r_{\text{AdS}} = \mathbf{0.9810}, c_{\text{eff}} = 2.25$);<br>2) **Phase II (Monogamy Dimer Trap, Artifact #25):** $\theta_{\text{cross}}\to 0.006$, space tears apart at $r \ge 4$ ($d \to 27.96$);<br>3) **Phase III (GHZ Freeze / "Informational Black Hole"):** $\alpha \to 0$, 1-bit clone $S(\ell_A) \equiv \ln 2 = 0.6931, c_{\text{eff}} = 0.00$ | ✅ Theorem 16 / Epilogue (Part 2) |
 | **XXXIII** | **The "Resonance Sieve" Bridge: Continuous Wave $\to$ Discrete Born Rule $\|\psi(x)\|^2$** | 1) With **zero** random number generators, a naive instantaneous threshold sieve fails Born's rule ($26.84\%$ error, Kac–Rice peak clipping; Artifact #26).<br>2) Cumulative action-discrepancy sifting ($\dot{\mathcal{A}} = \|\psi(x)\|^2(1+B_{\text{det}})$, firing at $\mathcal{A} \ge h_{\text{sieve}}$) emits $19,627$ pseudo-random discrete quanta ($\text{CV}=0.149$) matching $P_{\text{Born}}(x) = \|\psi(x)\|^2$ with **$r = 0.999996$** ($0.172\%$ error; Theorem 17).<br>3) Bell CHSH test proves Level-0 sieve alone is bounded by $\|S_{\text{CHSH}}\| = 2.000$, requiring Level-1 MERA bridges ($U_{\text{cross}}$) to reach $2\sqrt{2} = 2.8284$ | ✅ Theorem 17 / Continuous-to-Discrete Bridge (Epilogue Part 3) |
 | **XXXIV** | **Bridging to Real QFT: Dirac Quarks, Confinement & Quantum String Breaking ($\text{QED}_2$)** | Exact diagonalization of $N=12$ qubits ($\dim\mathcal{H}_{\text{phys}}=924$) mapped via Jordan–Wigner to Kogut–Susskind Dirac quarks + $U(1)$ gauge flux:<br>1) Heavy quarks ($m_q=15$): unbreakable linear confinement string $V(R) = \sigma R$ ($r=1.000$);<br>2) Dynamical light quarks ($m_q=0.18$): **Quantum String Breaking** at $R_{\text{crit}}=4$—a $q_{\text{vac}}\bar{q}_{\text{vac}}$ pair pops from vacuum ($\Delta N = 1.58$), screening central string flux to zero ($E_{\text{mid}}: 0.63 \to 0.02 \to 0.00$) and fissioning 1 flux string into 2 mesons;<br>3) Real-time unitary evolution $e^{-i\hat{H}t}$ generates a Schwinger quark-pair cascade ($N_{q\bar{q}}: 0 \to 3.82$ pairs) | ✅ Theorem 18 / Exact QFT Bridge (Epilogue Part 4) |
+| **XXXVI** | **Real Dirac Electron QFT $\leftrightarrow$ Quantum Monism & 1.64M-D Fully Quantized Two-Field Interaction ($\hat{\psi}\leftrightarrow\hat{\Phi}$)** | 1) Blind Part XXXII MERA fails on the real $N=16$ Dirac sea ($F=4.4\times 10^{-6}, \text{Var}(Q)=15.1$), whereas $U(1)$ pair-doubling 1-root MERA (GPU `autograd`, 56 params) hits $E=98.0\%, r_{\text{RT}}=0.99983$ ($m_e=0$) and **$E=99.996\%, F=0.99984$** ($m_e=0.70$).<br>2) $N=64$ Dirac–Yukawa QFT: spontaneous mass generation from $m_0=0$ ($g_c\approx 0.60$), real-time Higgs-bag bound pair oscillations (`Sep: 6.0 -> -2.88 -> 6.0`, $\Delta E/E_0=2.7\times 10^{-6}$) exposing band-top negative-mass inversion (**Artifact #30**), and Jackiw–Rebbi soliton zero modes ($|E_0|=1.8\times 10^{-7}, 99.3\%$ in kink cores).<br>3) **1,638,400-D fully quantized 2-field QFT** ($N=6, d_{\text{bos}}=4$, Kaggle Dual-T4): exact virtual-boson binding $E_{\text{bind}} = 0 \to -0.3866$ ($22.3\%$ mass defect, Fock convergence $0.19\%$ on $N=4$), critical peak in vacuum inter-field entanglement $S_{\text{ent}}(\hat{\psi}:\hat{\Phi}) = 0.550$ ($g=0.90$), $77\%$ condensate melt in 2e bag ($S_{\text{ent}}=1.171$), and on-site bunching $C(0)=+0.076$ vs $C(2)=-0.015$ | ✅ Theorem 19 / Artifact #30 (Two-Field QFT Bridge) |
 
 ---
 
@@ -85,18 +86,24 @@ Instead of stopping at suggestive numerical coincidences (such as $D_{\text{KY}}
 ### 5. Bridging to Real QFT: Emergent Dirac Quarks, Linear Confinement & Quantum String Breaking (Part XXXIV)
 ![Part XXXIV Schwinger Quark Confinement Figure](figures/part34/part34_schwinger_quark_confinement_figure.png)
 
+### 7. Real Dirac Electron QFT ↔ Quantum Monism, Yukawa Bound Pair & Jackiw–Rebbi Solitons (Part XXXVI, Stage 1)
+![Part XXXVI Stage 1 Real QFT Bridge](figures/part36/part36_qft_electron_boson_bridge_figure.png)
+
+### 8. GPU Autograd MERA Ceiling & 1,638,400-D Fully Quantized Two-Field QFT (Part XXXVI, Stage 2)
+![Part XXXVI Stage 2 Fully Quantized Two-Field QFT](figures/part36/part36_stage2_quantum_twofield_figure.png)
+
 ---
 
 ## Final Scorecard (Parts I–XXXIV)
 
 | Category | Count | Details |
 |---|---|---|
-| **Total computational parts** | **34** | Across 9 mathematical frameworks (2025–2026) |
+| **Total computational parts** | **36** | Across 9 mathematical frameworks (2025–2026) |
 | **Classical Monostring hypotheses falsified** | **27 / 27** | 100% of classical torus ($E_6/E_8$), emergent-gravity, inflationary, QFT-slope, and Dark Energy claims |
 | **Standalone nonlinear soliton physics results** | **3 parts** | Parts XXIV, XXVIII, XXX: Wobble-Assisted Stochastic Bion Fission & 2-DOF Collective-Coordinate Theory (+ Part XXIX 2D topological vortex fission) |
 | **Quantum Monism Epilogue & QFT synthesis** | **4 parts** | Parts XXXI–XXXIV: Isometric Hilbert-space doubling (MERA), Page–Wootters time, Three-Phase Self-Assembly, Deterministic Action Sieve ($\to |\psi|^2$), and $\text{QED}_2$ Quark Confinement / String Breaking |
-| **Rigorous theorems proven** | **18** | Analytical proofs explaining all false-positive signals, variational phase boundaries, ergodic Born-rule convergence, and Coleman–Jordan–Wigner QFT duality |
-| **Methodological artifacts documented** | **26 (30 total)** | 26 main-catalogue artifacts (+ 4 Part XXIV IC patches): reproducible catalogue of pitfalls in computational theoretical physics |
+| **Rigorous theorems proven** | **19** | Analytical proofs explaining all false-positive signals, variational phase boundaries, ergodic Born-rule convergence, and Coleman–Jordan–Wigner QFT duality |
+| **Methodological artifacts documented** | **26 (30 total)** | 26 main-catalogue artifacts (+ 4 Parts XXXI–XXXIV, XXXVIs): reproducible catalogue of pitfalls in computational theoretical physics |
 | **Live cosmological predictions remaining** | **0** | Part XXII ($w(z) \neq -1$) falsified at the microscopic level by Part XXVI ($w \to 0$) |
 
 ---

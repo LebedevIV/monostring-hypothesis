@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this software, falsification methodology, or catalogue of numerical artifacts, please cite it as below."
 type: software
-title: "The Monostring Hypothesis: A Computational Falsification Study & Quantum Monism Synthesis (Parts I–XXXIV)"
-version: "21.0.0"
+title: "The Monostring Hypothesis: A Computational Falsification Study & Quantum Monism Synthesis (Parts I–XXXVI)"
+version: "21.1.0"
 doi: "10.5281/zenodo.18890266"
-date-released: 2026-12-11
+date-released: 2026-12-18
 url: "https://github.com/LebedevIV/monostring-hypothesis"
 repository-code: "https://github.com/LebedevIV/monostring-hypothesis"
 license: MIT
@@ -22,6 +22,8 @@ keywords:
   - Page-Wootters mechanism
   - Born rule
   - AI-assisted research
+  - Yukawa interaction
+  - Jackiw-Rebbi solitons
 authors:
   - family-names: "Lebedev"
     given-names: "Igor V."
@@ -32,10 +34,10 @@ authors:
     affiliation: "AI Research Co-Author (v0 Prototype & Parts XXV–XXXIII Suite)"
   - family-names: "Claude"
     given-names: "Anthropic"
-    affiliation: "AI Research Co-Author (Parts I–XXIV Adversarial Falsification Suite)"
+    affiliation: "AI Research Co-Author (Parts I–XXXVI Adversarial Falsification Suite)"
 preferred-citation:
   type: report
-  title: "The Monostring Hypothesis: A Computational Falsification Study & Quantum Monism Synthesis (Parts I–XXXIV)"
+  title: "The Monostring Hypothesis: A Computational Falsification Study & Quantum Monism Synthesis (Parts I–XXXVI)"
   doi: "10.5281/zenodo.25109418"
   year: 2026
   month: 12

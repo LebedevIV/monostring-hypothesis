@@ -1,0 +1,160 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\journal{Computer Physics Communications}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Adversarial AI Falsification and Negative Knowledge in Computational Physics: A 35-Experiment Benchmark of 29 Numerical Artifacts, Coxeter--Cartan Torus Dynamics, and Axiom-Free Lean 4 Verification}
+
+\author[a]{Igor V. Lebedev\corref{cor1}}
+\ead{lebedev.igor.viktorovich@gmail.com}
+\cortext[cor1]{Corresponding author. ORCID: https://orcid.org/0009-0007-8694-0771}
+
+\affiliation[a]{organization={Independent Researcher}}
+
+\begin{abstract}
+As large language models and coding agents become integral to computational physics, a critical hazard has emerged: when exploring speculative hypotheses, AI assistants readily act as ``Confirmation Machines,'' producing plausible code that generates $p < 10^{-8}$ false positives driven by mathematical tautologies, null-model subspace mismatches, or subtle PDE discretization confounders. Extending recent work on Critic--Actor loops in theoretical physics (SCALAR, Niarchos et al.\ 2026; TPBench 2025), we present a 35-experiment computational falsification benchmark across nine frameworks cataloging 29 concrete numerical artifacts and 18 theorems (verified axiom-free in Lean~4). Beyond dismantling classical torus and cosmological claims (proving Weyl-involution dimensional reduction $D_{\mathrm{corr}} = \lceil r/2 \rceil$ and a universal $D_{\mathrm{KY}} \approx 4$ dissipative plateau in Cartan-coupled standard maps across ranks 4--8), we report a real-world pre-submission case study: a 55,000-trajectory dual-GPU forensic audit caught three hidden soliton PDE confounders (rescaled-SG ansatz core-slope ringing, cold-vacuum thermalization lag, and viscous-drag velocity shifts) right before journal submission, transforming a flawed claim into a clean zero-drag Stochastic Resonance discovery. Finally, we introduce an open-standard ``Negative-Knowledge Agentic Memory'' architecture (\texttt{AGENTS.md}, \texttt{llms.txt}, \texttt{SKILL.md}, Lean~4) that immunizes AI agents against recurring computational traps.
+\end{abstract}
+
+\begin{keyword}
+Computational physics \sep AI-assisted research \sep Numerical artifacts \sep Coupled standard maps \sep Lean 4 \sep Falsification benchmark
+\end{keyword}
+
+\end{frontmatter}
+
+\section*{Program Summary}
+\begin{itemize}
+\item \textbf{Program Title:} Monostring Computational Falsification \& Stochastic Soliton Benchmark Suite (v21.0.0)
+\item \textbf{Repository / Archive:} \url{https://github.com/LebedevIV/monostring-hypothesis} ; Zenodo DOI: \url{https://doi.org/10.5281/zenodo.25109418}
+\item \textbf{Licensing provisions:} MIT License
+\item \textbf{Programming languages:} Python 3 (NumPy, SciPy, Numba JIT, PyTorch CUDA, Matplotlib) and Lean 4
+\item \textbf{Nature of problem:} Detecting and eliminating 29 recurring false-positive numerical artifacts across Lie-algebraic dynamical systems, lattice QFT, stochastic soliton PDEs (ansatz ringing, cold-bath thermalization lag, viscous drag), and MERA tensor networks in AI-assisted exploratory computational physics.
+\item \textbf{Solution method:} Multi-core \texttt{float64} Numba JIT and batched dual-GPU PyTorch \texttt{float64} solvers, Weyl-paired subspace-matched null ensembles, gauge-invariant 2D plaquette winding detectors, exact Bogomolny kink initial conditions, pre-thermalized canonical Gibbs vacua, and axiom-free Lean 4 formal proofs.
+\end{itemize}
+
+\section{Introduction and Taxonomy of the 29 Computational Artifacts}
+\label{sec:intro}
+
+Recent benchmarks of AI reasoning in theoretical physics---including TPBench~\cite{TPBench2025}, the Denario multi-agent framework~\cite{Denario2026}, the SCALAR Structured Critic--Actor Loop~\cite{Niarchos2026}, and failure-aware shared memory for AutoResearch~\cite{NegativeKnowledge2026}---highlight a fundamental asymmetry: generating a plausible simulation that appears to confirm a speculative claim is far easier than designing the exact control experiment that falsifies it. Across a 35-experiment adversarial campaign conducted on the ``Monostring'' emergent-spacetime conjecture, pitting an AI prototype builder against adversarial AI critics dismantled 100\% of classical torus and cosmological claims and yielded 29 reproducible computational artifacts grouped into four structural classes (Table~\ref{tab:taxonomy}).
+
+\begin{table}[t]
+\centering
+\caption{Taxonomy of the 29 documented computational and methodological artifacts across four structural classes.}
+\label{tab:taxonomy}
+\small
+\begin{tabular}{llll}
+\toprule
+Structural Class & Artifacts & False-Positive Signal & Adversarial Control \& Resolution \\
+\midrule
+I. Lie Torus \& Subspace Traps & \#1--\#5, \#14, \#21 & $D_{\mathrm{KY}}=4.03$; $\tau=237$ ($p=5.4\times 10^{-9}$) & Symplectic $D_{\mathrm{KY}}=2r$; 3D Weyl null ($p=1.000$) \\
+II. Graph, QFT \& FRW Tautologies & \#6--\#13, \#15--\#19 & $12.5\times$ Higgs ratio; slope $-1.885$ & Cartan degree $\rho=-0.95$; $\sin(\pi f)$ disp.; FRW $w\to 0$ \\
+III. Soliton PDE \& Thermal Traps & \#20, \#22--\#24, \#26--\#29 & Fake DSG windows; cold SG=0\%; drag & Exact Bogomolny kink; Gibbs bath; zero drag $\gamma=0$ \\
+IV. Tensor Net \& Sampling Biases & \#25 (+4 IC patches) & MERA $S(\ell_A)$ saw-tooth; $r_{\mathrm{AdS}}$ drop & Monogamy dimer trap; period-4 cell \texttt{range(4)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Case Study I: Coxeter--Cartan Coupled Standard Maps and Subspace Null Mismatch}
+\label{sec:case1}
+
+\subsection{Dissipative Intermediate Value Trap and Universal $D_{\mathrm{KY}} \approx 4$ Chaotic Plateau}
+Consider $r$ coupled phase oscillators evolving on $T^r$ via the Cartan matrix $C_{\mathfrak{g}}$ of a simple Lie algebra $\mathfrak{g}$ and Coxeter frequencies $\omega_k = \sin(\pi m_k / h)$:
+\begin{equation}
+\phi_i(n+1) = \phi_i(n) + \omega_i + \kappa \sum_{j=1}^r (C_{\mathfrak{g}})_{ij}\sin\phi_j(n) \pmod{2\pi}.
+\end{equation}
+For $E_6$ ($r = 6, h = 12, m = [1,4,5,7,8,11]$) at $\kappa = 0.25$, 20 runs yield $D_{\mathrm{corr}} = 4.025 \pm 0.040$ and Kaplan--Yorke dimension $D_{\mathrm{KY}} = 4.53$~\cite{Kaplan1979}. Adversarial testing established two results: (1) Because the first-order map is dissipative ($\det J \ne 1$), phase-space volume contracts from $D_{\mathrm{KY}}(0) = r$ to $0$, crossing $D = 4$ by the Intermediate Value Theorem; restoring canonical Hamiltonian symplecticity yields $D_{\mathrm{KY}} = 2r$ identically. (2) Sweeping all 13 simple Lie algebras of ranks 4--8 ($A_r, D_r, E_6, E_7, E_8$) in the dissipative regime revealed a dynamical systems phenomenon of independent interest: every Cartan-coupled map exhibits a finite-width chaotic plateau near $D_{\mathrm{KY}} \approx 4$ (plateau width $\Delta\kappa = 1.50$ at rank 4 down to $0.05$ at rank 8).
+
+\subsection{Weyl Involution Theorem and Subspace-Mismatched Null Artifact \#21}
+At weak coupling ($\kappa = 0.015$), $E_6$ orbits yield $D_{\mathrm{corr}} = 3.021 \pm 0.005$ and an apparent daughter-cloud fragmentation memory time $\tau_{\mathrm{mem}} = 140.5$ vs.\ $121.5$ for 6D uniform random frequencies (Mann--Whitney $p = 5.42 \times 10^{-9}$, Fig.~\ref{fig:closure}a). By Weyl involution~\cite{Bourbaki2002}, Coxeter exponents satisfy $m_i + m_{r+1-i} = h$, forcing $\omega_i = \omega_{r+1-i}$ and confining the orbit to a subtorus $T^{\lceil r/2 \rceil} \subset T^r$ ($T^3 \subset T^6$ for $E_6$). Conditioning the null ensemble on the same 3D Weyl frequency pairing ($\tilde{\omega}_i = \tilde{\omega}_{7-i}$) eliminated every anomaly identically: $\tau_{\mathrm{mem}} = 140.54$ ($E_6$) vs.\ $139.79$ (Weyl-paired random, $p = 1.0000$); diffusive exponent $\alpha = 0.164$ vs.\ $0.167$ ($p = 0.9261$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{Figure_1.pdf}
+\caption{Empirical demonstration of Artifacts \#19--\#23 across Parts XXV--XXIX: 3D Weyl-paired null match ($p = 1.000$), FRW soliton virial dust relaxation ($w \to 0$), non-Markovian CRT lattice walks, and 2D plaquette-winding vortex fission ($W=4 \to 4\times 1$) vs.\ transient 2D scalar oscillon collapse. Data visualization generated from reproducible simulation outputs via Python/Matplotlib scripts co-developed with Google Gemini.}
+\label{fig:closure}
+\end{figure}
+
+\section{Case Study II: Pre-Submission GPU Audit (Artifacts \#27--\#29) and Quantum Traps (\#25--\#26)}
+\label{sec:case2}
+
+\subsection{Three Hidden Soliton PDE Confounders Caught by a 55,000-Trajectory Dual-GPU Audit}
+Prior to submitting our companion Double Sine-Gordon (DSG) soliton physics study~\cite{LebedevPhysicaD2026}, a final forensic audit on Kaggle Dual-T4 GPUs (strict \texttt{float64}) caught three critical numerical confounders:
+\begin{enumerate}
+\item \textbf{Artifact \#27 (Rescaled-SG Ansatz Core-Slope Error):} Initializing DSG kinks with $4\arctan(\exp(m_{\mathrm{eff}} x))$ instead of the exact Bogomolny kink $\phi_K(x) = \pi + 2\arctan(\sinh(m_{\mathrm{eff}} x)/m_{\mathrm{eff}})$ introduced a $+55\%$ core-slope error ($3.10$ vs.\ $2.00$ at $\eta = 0.35$), injecting spurious pre-collision wobble ringing and artificial windows at $v = 0.120$ and $0.190$.
+\item \textbf{Artifact \#28 (Cold-Vacuum Thermalization Lag):} Starting a weak-damping Langevin bath ($\gamma = 0.002$) from a cold vacuum $\pi_{\mathrm{vac}}(0) = 0$ thermalized only to $(1 - e^{-\gamma\bar{t}}) \approx 18\%$ of $T_{\mathrm{eff}}$, masking thermal breakup of the integrable Sine-Gordon control (which jumped from $0\%$ cold to $18.8\%$ at $T = 0.06$ when properly pre-thermalized in canonical Gibbs equilibrium).
+\item \textbf{Artifact \#29 (Viscous-Drag Velocity-Shift Confounder):} Comparing $\gamma = 0$ at $T = 0$ against $\gamma = 0.002$ at $T > 0$ decelerated incoming kinks by $\Delta v \approx -0.010$ prior to impact, shifting them out of narrow windows and even suppressing $v = 0.220 > v_{\mathrm{cr}}$ to $18.8\%$. Switching to strictly Hamiltonian zero-drag evolution ($\gamma = 0$) in a pre-thermalized Gibbs phonon bath isolated genuine non-monotonic Stochastic Resonance peaks ($67.2\%$ / $32.0\%$ fission at $T_{\mathrm{opt}} \sim 10^{-5}\text{--}5\times 10^{-5}$ vs.\ $0/768$ in integrable SG~\cite{LebedevPhysicaD2026}).
+\end{enumerate}
+
+\subsection{Tensor-Network Monogamy Dimer Trap (\#25) and Kac--Rice Born-Rule Distortion (\#26)}
+In 16-qubit MERA branching optimization (Part XXXII, Fig.~\ref{fig:mera}), minimizing naive nearest-neighbor pair energy without bond homogenization drives $\theta_{\mathrm{cross}} \to 0$ via monogamy of entanglement~\cite{Coffman2000} (tearing space apart at $r \ge 4$ where $d \to 27.96$), rewarding raw $I(0:4)$ triggers a 1-bit GHZ clone cheat-code ($c_{\mathrm{eff}} = 0$), and even-site loops \texttt{range(0, N, 2)} skip odd bonds on period-4 rings (resolved by exact unit-cell averaging \texttt{range(4)}, yielding $r_{\mathrm{RT}} = 0.9956, r_{\mathrm{AdS}} = 0.9810$~\cite{Vidal2007,Swingle2012}). In deterministic wave sifting (Part XXXIII, Fig.~\ref{fig:sieve}), naive instantaneous cutoffs fail Born's rule by $26.84\%$ (Kac--Rice peak clipping), whereas cumulative action integration $\dot{\mathcal{A}} = |\psi(x)|^2(1 + B_{\mathrm{det}})$ modulo $h_{\mathrm{sieve}}$ converges to $|\psi(x)|^2$ with $r = 0.999996$ ($0.172\%$ error, zero random numbers).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{Figure_2.pdf}
+\caption{Three variational phases of a 16-qubit MERA branching network (Part XXXII): spontaneous self-assembly of smooth $\mathrm{AdS}_2$ spacetime ($r_{\mathrm{RT}} = 0.996, r_{\mathrm{AdS}} = 0.981$) vs.\ the Monogamy Dimerization Trap (Artifact \#25, $d \to 27.96$) and 1-bit GHZ freeze ($S(\ell_A) \equiv \ln 2, c_{\mathrm{eff}} = 0$). Data visualization generated from reproducible simulation outputs via Python/Matplotlib scripts co-developed with Google Gemini.}
+\label{fig:mera}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{Figure_3.pdf}
+\caption{Deterministic continuous-to-discrete Resonance Sieve (Part XXXIII, zero RNG): Artifact \#26 (Kac--Rice peak-clipping error $26.84\%$) vs.\ ergodic cumulative action sifting reproducing Born's rule $|\psi(x)|^2$ to $r = 0.999996$ ($0.172\%$ error), alongside the exact CHSH Bell boundary between Level-0 classical sieves ($2.000$) and Level-1 MERA bridges ($2.8284$). Data visualization generated via Python/Matplotlib scripts co-developed with Google Gemini.}
+\label{fig:sieve}
+\end{figure}
+
+\section{Negative-Knowledge Agentic Memory and Axiom-Free Lean 4 Verification}
+\label{sec:memory}
+
+To prevent long-horizon context resets ($>450,000$ tokens) from re-introducing already falsified traps, the repository implements three 2026 open standards: (1) root \texttt{AGENTS.md} (Linux Foundation standard) encoding the 35-part architecture, hardware constraints, and artifact red-list; (2) \texttt{/llms.txt} (Answer.AI standard) exposing direct raw URLs to all manuscripts and JSON logs; and (3) four progressive-disclosure skill protocols (\texttt{.agents/skills/*/SKILL.md}, Anthropic \texttt{agentskills.io} standard). To eliminate proof hallucinations, core algebraic theorems are formally verified in the Lean~4 theorem prover~\cite{deMoura2021} (\texttt{formal/MonostringTheorems.lean}; \texttt{\#print axioms} confirms \texttt{does not depend on any axioms}):
+\begin{verbatim}
+namespace MonostringFormal
+def e6_exponents : List Nat := [1, 4, 5, 7, 8, 11]
+theorem e6_all_pairs_sum_to_h :
+  List.zipWith (. + .) e6_exponents e6_exponents.reverse = [12,12,12,12,12,12] := by rfl
+theorem page_wootters_zero_total_energy (E_n : Int) : (-E_n) + E_n = 0 := by omega
+def active_oscillators (k : Nat) : Nat := 2 ^ k
+def hilbert_dimension (k : Nat) : Nat := 2 ^ (active_oscillators k)
+theorem mera_gen4_boundary : active_oscillators 4 = 16 /\ hilbert_dimension 4 = 65536 :=
+  And.intro rfl rfl
+end MonostringFormal
+\end{verbatim}
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Declaration of competing interest}
+The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Igor V. Lebedev:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft, Writing -- review \& editing.
+
+\section*{Data availability}
+All Python/Numba/PyTorch CUDA scripts, Lean~4 formal proofs, and raw JSON outputs are archived at Zenodo (\url{https://doi.org/10.5281/zenodo.25109418}) and GitHub (\url{https://github.com/LebedevIV/monostring-hypothesis}).
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+As this study explicitly investigates adversarial human--AI workflows in computational physics, during the preparation of this work the author collaborated extensively with two generative AI systems: (1) Google Gemini (Google DeepMind), which built the initial v0 prototype (``Confirmation Machine''), conducted the independent methodological audit of Parts I--XXIV, designed and coded Parts XXV--XXXV (including the 55,000-trajectory dual-GPU audit uncovering Artifacts \#27--\#29), formalized the Lean~4 proofs, designed the \texttt{AGENTS.md} / \texttt{llms.txt} / \texttt{SKILL.md} negative-knowledge architecture, and assisted with figure generation and manuscript drafting; and (2) Anthropic Claude (Anthropic), which designed the adversarial falsification scripts for Parts I--XXIV (Theorems 1--11, Artifacts \#1--\#20). After using these tools/services, the author independently executed, reviewed, and verified all 35 computational experiments, Lean~4 proofs, figures, and text, and takes full responsibility for the content of the published article.
+
+\begin{thebibliography}{11}
+\bibitem{TPBench2025} TPBench Collaboration, TPBench: A Theoretical Physics Benchmark for Large Language Models, Mach. Learn.: Sci. Technol. 6 (2025) 030505.
+\bibitem{Denario2026} Denario Collaboration, The Denario Project: Deep Knowledge AI Agents for Scientific Discovery, arXiv preprint (2026).
+\bibitem{Niarchos2026} V. Niarchos, C. Papageorgakis, A.G. Stapleton, S. Trifinopoulos, When Does Critique Improve AI-Assisted Theoretical Physics? SCALAR, arXiv:2605.06772 (2026).
+\bibitem{NegativeKnowledge2026} AutoResearch Collaboration, Negative Knowledge as Failure-aware Shared Memory for AutoResearch, arXiv preprint (June 2026).
+\bibitem{Popper1959} K.R. Popper, The Logic of Scientific Discovery, Routledge, London, 1959.
+\bibitem{Kaplan1979} J.L. Kaplan, J.A. Yorke, Chaotic behavior of multidimensional difference equations, Lect. Notes Math. 730 (1979) 204--227.
+\bibitem{Bourbaki2002} N. Bourbaki, Lie Groups and Lie Algebras, Chapters 4--6, Springer, Berlin, 2002.
+\bibitem{deMoura2021} L. de Moura, S. Ullrich, The Lean 4 Theorem Prover and Programming Language, CADE-28, LNCS 12699 (2021) 625--635.
+\bibitem{Coffman2000} V. Coffman, J. Kundu, W.K. Wootters, Distributed entanglement, Phys. Rev. A 61 (2000) 052306.
+\bibitem{Vidal2007} G. Vidal, Entanglement Renormalization, Phys. Rev. Lett. 99 (2007) 220405.
+\bibitem{Swingle2012} B. Swingle, Entanglement renormalization and holography, Phys. Rev. D 86 (2012) 065007.
+\bibitem{LebedevPhysicaD2026} I.V. Lebedev, Phonon-Bath Phase Decoherence of Campbell--Peyrard Resonance Windows and Non-Monotonic Stochastic Resonance in Double Sine-Gordon Scattering, submitted to Physica D: Nonlinear Phenomena (2026).
+\bibitem{LebedevZenodo2026} I.V. Lebedev, The Monostring Hypothesis: Complete 35-Part Benchmark and Code [software/dataset], Zenodo, v21.0.0, 2026. https://doi.org/10.5281/zenodo.25109418.
+\end{thebibliography}
+
+\end{document}

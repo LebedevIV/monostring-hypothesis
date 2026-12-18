@@ -1,5 +1,11 @@
 # Changelog
 
+## [21.1.0] - 2026-12-18 — Part XXXVI: Reverse Bridge from Real Dirac Electron QFT & 1,638,400-D Fully Quantized Two-Field Interaction
+
+### Added (Co-authored with Google Gemini)
+- **Part XXXVI Stage 1 (`scripts/part36/part36_qft_electron_boson_bridge.py`, `part36_fix_bridge2b_dirac_cone.py`):** Bidirectional test connecting real Dirac electron QFT to our MERA and soliton models. Falsified unconstrained Part XXXII MERA against the $N=16$ Dirac sea ($F=4.4\times 10^{-6}, \text{Var}(Q)=15.1$), demonstrated spontaneous chiral Higgs mass generation from $m_0=0$ on $N=64$ ($g_c\approx 0.60$), observed real-time boson-mediated bound-pair oscillations (`Sep: 6.00 -> -2.88 -> 6.00`, $\Delta E/E_0=2.73\times 10^{-6}$) after exposing **Artifact #30** (band-top $p=0$ negative effective mass inversion in staggered fermions), and confirmed Jackiw–Rebbi topological electron zero modes ($|E_0|=1.78\times 10^{-7}, 99.27\%$ localized in kink cores).
+- **Part XXXVI Stage 2 (`scripts/part36/kaggle_t4x2_part36_stage2_quantum_twofield.py`, Kaggle Dual-T4 GPU `float64`):** Upgraded 1-root $U(1)$ MERA via PyTorch analytic `autograd` to $E=98.01\%, F=0.7992, r_{\text{RT}}=0.99983$ ($m_e=0$) and **$E=99.9963\%, F=0.99984$** ($m_e=0.70$). Executed exact matrix-free DVR GPU Lanczos on a **1,638,400-dimensional fully quantized two-field QFT** ($N=6, d_{\text{bos}}=4$, verified to $0.19\%$ Fock convergence on $N=4, d=3\dots 6$), proving **Theorem 19**: virtual-boson two-electron binding energy $E_{\text{bind}} = 0 \to -0.3866$ ($22.3\%$ mass defect, zero direct $e$–$e$ coupling), a non-monotonic critical peak in vacuum inter-field entanglement $S_{\text{ent}}(\hat{\psi}:\hat{\Phi}) = 0.5499$ at $g\approx 0.90$, $77\%$ Higgs condensate melting in the 2-electron bag ($S_{\text{ent}}=1.1707$), and short-range on-site electron bunching ($C_{\text{pair}}(0)=+0.0761$ vs. $C(2)=-0.0150$).
+
 ## [20.2.1] - 2026-12-12 — Lean 4 Formal Verification & Open-Standard AI Agent Infrastructure
 
 ### Added (Co-authored with Google Gemini)
