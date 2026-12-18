@@ -4,7 +4,7 @@
 [![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18890266.svg)](https://doi.org/10.5281/zenodo.18890266)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-**34 computational experiments across 9 mathematical frameworks → 100% Falsification of Classical Torus Models, Discovery of Wobble-Assisted Stochastic Bion Fission in Double Sine-Gordon Systems, and Formulation of the Quantum Monism Epilogue (MERA / Page–Wootters / Resonance Sieve / QED₂ Quark Confinement & String Breaking)**
+**36 computational experiments across 9 mathematical frameworks → 100% Falsification of Classical Torus Models, Discovery of Wobble-Assisted Stochastic Bion Fission in Double Sine-Gordon Systems, and Formulation of the Quantum Monism Epilogue (MERA / Page–Wootters / Resonance Sieve / QED₂ Quark Confinement & String Breaking)**
 
 **Authors:** Igor V. Lebedev, Google Gemini (AI Research Co-Author: `v0` & `Parts XXV–XXXIV`), Anthropic Claude (AI Research Co-Author: `Parts I–XXIV`)
 
