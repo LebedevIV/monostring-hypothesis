@@ -24,24 +24,66 @@
     background: var(--bg);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.45;
+    line-height: 1.48;
     min-height: 100vh;
   }
+
+  /* Audience-level cognitive layer visibility */
+  body[data-level="basic"] .hide-basic,
+  body[data-level="basic"] .only-adv,
+  body[data-level="basic"] .only-pro { display: none !important; }
+
+  body[data-level="advanced"] .only-basic,
+  body[data-level="advanced"] .only-pro { display: none !important; }
+
+  body[data-level="pro"] .only-basic,
+  body[data-level="pro"] .only-adv,
+  body[data-level="pro"] .not-pro { display: none !important; }
+
   header {
     background: linear-gradient(135deg, #0f172a 0%, #172554 60%, #1e1b4b 100%);
     border-bottom: 1px solid var(--border);
-    padding: 16px 24px;
+    padding: 15px 22px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
   }
-  .title-block h1 { font-size: 1.28rem; font-weight: 700; letter-spacing: 0.2px; }
-  .title-block p { font-size: 0.84rem; color: #b7c8e4; margin-top: 3px; }
-  .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .title-block h1 { font-size: 1.24rem; font-weight: 700; letter-spacing: 0.2px; }
+  .title-block p { font-size: 0.82rem; color: #b7c8e4; margin-top: 3px; }
+  .header-right { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+
+  .level-pill {
+    display: inline-flex;
+    background: #0a1020;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .lvl-btn {
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 0.77rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .lvl-btn:hover { color: var(--text); }
+  .lvl-btn.active {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    box-shadow: 0 0 10px rgba(56,189,248,0.3);
+  }
+  .lvl-btn.active[data-lvl="basic"] { background: linear-gradient(135deg, #16a34a, #059669); }
+  .lvl-btn.active[data-lvl="pro"] { background: linear-gradient(135deg, #7c3aed, #4f46e5); }
+
   .badge {
-    font-size: 0.74rem; font-weight: 600; padding: 4px 10px;
+    font-size: 0.74rem; font-weight: 600; padding: 5px 10px;
     border-radius: 999px; background: rgba(56,189,248,0.14);
     border: 1px solid rgba(56,189,248,0.35); color: var(--accent);
     text-decoration: none;
@@ -49,18 +91,18 @@
   .badge:hover { background: rgba(56,189,248,0.26); }
   .lang-btn {
     background: var(--panel2); color: var(--text); border: 1px solid var(--accent);
-    border-radius: 8px; padding: 5px 12px; font-size: 0.8rem; font-weight: 700;
+    border-radius: 8px; padding: 5px 11px; font-size: 0.78rem; font-weight: 700;
     cursor: pointer;
   }
   .lang-btn:hover { background: var(--accent); color: #06101e; }
 
   nav.tabs {
     display: flex; flex-wrap: wrap; gap: 8px;
-    padding: 12px 24px; background: #0e1524; border-bottom: 1px solid var(--border);
+    padding: 11px 22px; background: #0e1524; border-bottom: 1px solid var(--border);
   }
   .tab-btn {
     background: var(--panel); color: var(--muted); border: 1px solid var(--border);
-    border-radius: 9px; padding: 9px 15px; font-size: 0.84rem; font-weight: 600;
+    border-radius: 9px; padding: 9px 14px; font-size: 0.83rem; font-weight: 600;
     cursor: pointer; transition: all 0.16s ease;
   }
   .tab-btn:hover { color: var(--text); border-color: var(--accent); }
@@ -74,7 +116,7 @@
   .sim-section.active { display: block; }
 
   .grid-layout {
-    display: grid; grid-template-columns: 1fr 330px; gap: 16px; align-items: start;
+    display: grid; grid-template-columns: 1fr 340px; gap: 16px; align-items: start;
   }
   @media (max-width: 960px) { .grid-layout { grid-template-columns: 1fr; } }
 
@@ -82,17 +124,30 @@
     background: var(--panel); border: 1px solid var(--border);
     border-radius: 12px; padding: 14px;
   }
-  .card h2 { font-size: 1.02rem; margin-bottom: 6px; color: #f1f5f9; }
-  .desc { font-size: 0.83rem; color: var(--muted); margin-bottom: 12px; }
+  .card h2 { font-size: 1.01rem; margin-bottom: 6px; color: #f1f5f9; }
+  .desc { font-size: 0.83rem; color: var(--muted); margin-bottom: 11px; }
+
+  .eq-banner {
+    background: #0a1120;
+    border: 1px solid #2b3f66;
+    border-left: 3px solid var(--purple);
+    border-radius: 7px;
+    padding: 7px 11px;
+    margin-bottom: 10px;
+    font-family: "Cambria Math", "Times New Roman", Georgia, monospace;
+    font-size: 0.83rem;
+    color: #e2d9f3;
+    overflow-x: auto;
+  }
 
   canvas {
     width: 100%; display: block; border-radius: 8px;
     background: #070b14; border: 1px solid #1e2c45;
   }
 
-  .controls-group { margin-bottom: 12px; }
+  .controls-group { margin-bottom: 11px; }
   .ctrl-label {
-    display: flex; justify-content: space-between; font-size: 0.8rem;
+    display: flex; justify-content: space-between; font-size: 0.79rem;
     margin-bottom: 4px; color: #cbd5e1;
   }
   .ctrl-label span.val { color: var(--accent); font-family: monospace; font-weight: 700; }
@@ -119,8 +174,8 @@
   .metric {
     background: #0c1322; border: 1px solid #1e2c45; border-radius: 8px; padding: 8px 10px;
   }
-  .metric .m-k { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
-  .metric .m-v { font-size: 0.96rem; font-weight: 700; font-family: monospace; color: var(--accent); margin-top: 2px; }
+  .metric .m-k { font-size: 0.69rem; color: var(--muted); text-transform: uppercase; }
+  .metric .m-v { font-size: 0.94rem; font-weight: 700; font-family: monospace; color: var(--accent); margin-top: 2px; }
   .metric .m-v.green { color: var(--green); }
   .metric .m-v.orange { color: var(--orange); }
   .metric .m-v.red { color: var(--red); }
@@ -128,62 +183,58 @@
   .note-box {
     margin-top: 10px; padding: 9px 11px; border-radius: 8px;
     background: rgba(56,189,248,0.08); border-left: 3px solid var(--accent);
-    font-size: 0.78rem; color: #cbd5e1;
+    font-size: 0.79rem; color: #cbd5e1;
   }
-  
-.popsci-wrap {
-    margin-top: 26px;
-    border-top: 1px solid var(--border);
-    padding-top: 22px;
+  .note-box.basic-tone { background: rgba(34,197,94,0.08); border-left-color: var(--green); }
+  .note-box.pro-tone { background: rgba(168,85,247,0.09); border-left-color: var(--purple); font-size: 0.77rem; }
+
+  /* Bottom Popular Science Section (Basic & Advanced) */
+  .popsci-wrap {
+    margin-top: 26px; border-top: 1px solid var(--border); padding-top: 22px;
   }
   .popsci-hero {
     background: linear-gradient(135deg, rgba(14,165,233,0.10), rgba(168,85,247,0.10));
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px 20px;
-    margin-bottom: 16px;
+    border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px;
   }
   .popsci-hero h2 { font-size: 1.12rem; color: #f8fafc; margin-bottom: 8px; }
   .popsci-hero p { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 8px; }
   .popsci-hero p:last-child { margin-bottom: 0; }
   .popsci-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    margin-bottom: 16px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px;
   }
   @media (max-width: 820px) { .popsci-grid { grid-template-columns: 1fr; } }
   .popsci-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px 18px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
   }
-  .popsci-card h3 {
-    font-size: 0.96rem;
-    color: var(--accent);
-    margin-bottom: 7px;
-  }
+  .popsci-card h3 { font-size: 0.96rem; color: var(--accent); margin-bottom: 7px; }
   .popsci-card p { font-size: 0.84rem; color: #cbd5e1; margin-bottom: 7px; }
   .popsci-card p:last-child { margin-bottom: 0; }
   .popsci-try {
-    font-size: 0.80rem;
-    color: #86efac;
-    background: rgba(34,197,94,0.08);
-    border-left: 3px solid var(--green);
-    padding: 6px 10px;
-    border-radius: 6px;
-    margin-top: 8px;
+    font-size: 0.80rem; color: #86efac; background: rgba(34,197,94,0.08);
+    border-left: 3px solid var(--green); padding: 6px 10px; border-radius: 6px; margin-top: 8px;
   }
   .popsci-honesty {
-    background: rgba(245,158,11,0.08);
-    border: 1px solid rgba(245,158,11,0.32);
-    border-radius: 12px;
-    padding: 15px 18px;
-    font-size: 0.84rem;
-    color: #e2e8f0;
+    background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.32);
+    border-radius: 12px; padding: 15px 18px; font-size: 0.84rem; color: #e2e8f0;
   }
-  .popsci-honesty h3 { font-size: 0.95rem; color: var(--orange); margin-bottom: 6px; }  
+  .popsci-honesty h3 { font-size: 0.95rem; color: var(--orange); margin-bottom: 6px; }
+
+  /* Bottom Professional Technical Spec Section (Pro mode ONLY) */
+  .pro-section {
+    margin-top: 24px; border-top: 1px solid var(--border); padding-top: 20px;
+  }
+  .pro-table {
+    width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.79rem;
+  }
+  .pro-table th, .pro-table td {
+    border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top;
+  }
+  .pro-table th { background: #162136; color: #f8fafc; font-weight: 700; }
+  .pro-table td { background: #0d1424; color: #cbd5e1; }
+  .pro-table a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .pro-table a:hover { text-decoration: underline; }
+  .pro-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
   footer {
     text-align: center; padding: 16px; color: var(--muted); font-size: 0.78rem;
     border-top: 1px solid var(--border); margin-top: 20px;
@@ -191,21 +242,37 @@
   footer a { color: var(--accent); text-decoration: none; }
 </style>
 </head>
-<body>
+<body data-level="advanced">
 
 <header>
   <div class="title-block">
-    <h1 data-en="The Monostring Hypothesis — Live Interactive Physics Lab"
+    <h1 data-en="The Monostring Hypothesis — Interactive Physics Lab"
         data-ru="Гипотеза Моноструны — Интерактивная физическая лаборатория">
-        The Monostring Hypothesis — Live Interactive Physics Lab
+        The Monostring Hypothesis — Interactive Physics Lab
     </h1>
-    <p data-en="Real-time Float64 numerical solvers in the browser | 36 Experiments · 19 Theorems · 30 Artifacts · Lean 4"
-       data-ru="Настоящие численные решатели Float64 прямо в браузере | 36 экспериментов · 19 теорем · 30 артефактов · Lean 4">
-       Real-time Float64 numerical solvers in the browser | 36 Experiments · 19 Theorems · 30 Artifacts · Lean 4
+    <p class="only-basic"
+       data-en="Explore waves, quanta, emergent space, and particles live in your browser — no formulas required!"
+       data-ru="Исследуй волны, кванты, рождение пространства и частицы прямо в браузере — без сложных формул!">
+       Explore waves, quanta, emergent space, and particles live in your browser — no formulas required!
+    </p>
+    <p class="only-adv"
+       data-en="Real-time Float64 numerical solvers at 60 FPS | 36 Experiments · 19 Theorems · 30 Artifacts · Lean 4"
+       data-ru="Настоящие численные решатели Float64 на 60 FPS | 36 экспериментов · 19 теорем · 30 артефактов · Lean 4">
+       Real-time Float64 numerical solvers at 60 FPS | 36 Experiments · 19 Theorems · 30 Artifacts · Lean 4
+    </p>
+    <p class="only-pro"
+       data-en="Live FP64 PDE/Unitary/Jacobi Solvers | Companion to Physica D & CPC Submissions (v21.1.0, 55k GPU + 1.64M-D Lanczos)"
+       data-ru="Живые FP64-решатели (PDE / Sträng–Trotter / Якоби) | Приложение к подачам в Physica D и CPC (v21.1.0)">
+       Live FP64 PDE/Unitary/Jacobi Solvers | Companion to Physica D & CPC Submissions (v21.1.0, 55k GPU + 1.64M-D Lanczos)
     </p>
   </div>
   <div class="header-right">
-    <a class="badge" href="https://github.com/LebedevIV/monostring-hypothesis" target="_blank">GitHub Repo (v21.1.0)</a>
+    <div class="level-pill" role="group" aria-label="Audience Level">
+      <button class="lvl-btn" id="lvlBasic" data-lvl="basic" data-en="🌱 Explorer" data-ru="🌱 Популярный">🌱 Explorer</button>
+      <button class="lvl-btn active" id="lvlAdv" data-lvl="advanced" data-en="🔭 Enthusiast" data-ru="🔭 Продвинутый">🔭 Enthusiast</button>
+      <button class="lvl-btn" id="lvlPro" data-lvl="pro" data-en="⚛️ Physicist" data-ru="⚛️ Профессионал">⚛️ Physicist</button>
+    </div>
+    <a class="badge" href="https://github.com/LebedevIV/monostring-hypothesis" target="_blank">GitHub (v21.1.0)</a>
     <a class="badge" href="https://doi.org/10.5281/zenodo.25109418" target="_blank">Zenodo DOI</a>
     <button class="lang-btn" id="langToggle">🌐 Русский</button>
   </div>
@@ -213,24 +280,24 @@
 
 <nav class="tabs">
   <button class="tab-btn active" data-tab="tab-dsg"
-          data-en="1. DSG Solitons & Stochastic Resonance (Part XXXV)"
-          data-ru="1. Солитоны DSG и Стохастический Резонанс (Part XXXV)">
-          1. DSG Solitons & Stochastic Resonance (Part XXXV)
+          data-en="1. Solitons & Stochastic Resonance"
+          data-ru="1. Солитоны и Стохастический Резонанс">
+          1. Solitons & Stochastic Resonance
   </button>
   <button class="tab-btn" data-tab="tab-sieve"
-          data-en="2. Resonance Sieve → Born Rule (Part XXXIII)"
-          data-ru="2. Решето с крупой → Правило Борна (Part XXXIII)">
-          2. Resonance Sieve → Born Rule (Part XXXIII)
+          data-en="2. Resonance Sieve → Born Rule"
+          data-ru="2. Решето с крупой → Правило Борна">
+          2. Resonance Sieve → Born Rule
   </button>
   <button class="tab-btn" data-tab="tab-mera"
-          data-en="3. Quantum Monism MERA & 3 Phases (Parts XXXI–XXXII)"
-          data-ru="3. Квантовый Монизм MERA и 3 Фазы (Parts XXXI–XXXII)">
-          3. Quantum Monism MERA & 3 Phases (Parts XXXI–XXXII)
+          data-en="3. Emergent Spacetime (MERA 3 Phases)"
+          data-ru="3. Ткань пространства (3 фазы MERA)">
+          3. Emergent Spacetime (MERA 3 Phases)
   </button>
   <button class="tab-btn" data-tab="tab-qft"
-          data-en="4. Dirac Electrons ↔ Boson Field & Solitons (Part XXXVI)"
-          data-ru="4. Электроны Дирака ↔ Бозонное поле и Солитоны (Part XXXVI)">
-          4. Dirac Electrons ↔ Boson Field & Solitons (Part XXXVI)
+          data-en="4. Real Electrons ↔ Boson Field"
+          data-ru="4. Электроны Дирака ↔ Бозонное поле">
+          4. Real Electrons ↔ Boson Field
   </button>
 </nav>
 
@@ -239,59 +306,99 @@
   <section id="tab-dsg" class="sim-section active">
     <div class="grid-layout">
       <div class="card">
-        <h2 data-en="Relativistic Double Sine-Gordon Kink–Antikink Collision (Exact Bogomolny Kink, Zero Drag γ = 0)"
-            data-ru="Релятивистское столкновение кинк–антикинк DSG (Точный кинк Богомольного, γ = 0)">
-            Relativistic Double Sine-Gordon Kink–Antikink Collision (Exact Bogomolny Kink, Zero Drag γ = 0)
+        <h2 class="only-basic"
+            data-en="Two Wave-Particles Collide: When Tiny Noise Traps — or Frees — Them"
+            data-ru="Столкновение двух волн-частиц: как крошечный шум запирает — или освобождает — их">
+            Two Wave-Particles Collide: When Tiny Noise Traps — or Frees — Them
         </h2>
-        <p class="desc"
-           data-en="Live (1+1)D Störmer–Verlet PDE on a canonical pre-thermalized Gibbs phonon bath. Cyan = field φ(x,t); Orange glow = local energy density; Bottom = midpoint φ(0,t) trace showing bounces."
-           data-ru="Живой (1+1)D PDE-решатель Штёрмера — Верле на каноническом вакууме Гиббса. Голубой = поле φ(x,t); Оранжевое свечение = плотность энергии; Внизу = след центра φ(0,t) с отскоками.">
-           Live (1+1)D Störmer–Verlet PDE on a canonical pre-thermalized Gibbs phonon bath. Cyan = field φ(x,t); Orange glow = local energy density; Bottom = midpoint φ(0,t) trace showing bounces.
+        <h2 class="only-adv"
+            data-en="Relativistic Double Sine-Gordon Kink–Antikink Collision (Exact Bogomolny Kink, Zero Drag)"
+            data-ru="Релятивистское столкновение кинк–антикинк DSG (Точный кинк Богомольного, γ = 0)">
+            Relativistic Double Sine-Gordon Kink–Antikink Collision (Exact Bogomolny Kink, Zero Drag)
+        </h2>
+        <h2 class="only-pro"
+            data-en="(1+1)D Double Sine-Gordon Zero-Drag Phonon Bath Scattering (Part XXXV — Physica D Submission)"
+            data-ru="(1+1)D рассеяние кинков DSG на фононной бане без трения (Part XXXV — подача в Physica D)">
+            (1+1)D Double Sine-Gordon Zero-Drag Phonon Bath Scattering (Part XXXV — Physica D Submission)
+        </h2>
+
+        <div class="eq-banner only-pro">
+          ∂²ₜφ − ∂²ₓφ + sin(φ) + 2η sin(2φ) = 0  |  φ_K(x) = π + 2 arctan(sinh(m_eff·x)/m_eff),  m_eff = √(1+4η) = 2.000,  ω_shape = 1.27225,  γ ≡ 0 (Gibbs IC)
+        </div>
+
+        <p class="desc only-basic"
+           data-en="Watch two glowing wave-particles fly toward each other and ring like tuning forks! Orange glow = energy. The bottom chart tracks their bounces at the center. When both escape off-screen, a fresh collision starts automatically."
+           data-ru="Смотри, как две светящиеся волны-частицы сталкиваются и звенят как камертоны! Оранжевое свечение — энергия. Нижний график записывает отскоки в центре. Когда частицы улетают за край, опыт сам начинается заново.">
+           Watch two glowing wave-particles fly toward each other and ring like tuning forks! Orange glow = energy. The bottom chart tracks their bounces at the center. When both escape off-screen, a fresh collision starts automatically.
+        </p>
+        <p class="desc only-adv"
+           data-en="Live (1+1)D Störmer–Verlet PDE on a pre-thermalized Gibbs phonon bath (γ = 0 interior). Cyan = field φ(x,t); Orange = energy density; Bottom = midpoint φ(0,t) bounce trace. Auto-restarts strictly after kinks physically exit |x| < 25."
+           data-ru="Живой (1+1)D решатель Штёрмера — Верле на каноническом вакууме Гиббса (γ = 0 внутри). Голубой = поле φ(x,t); Оранжевый = плотность энергии; Внизу = след центра φ(0,t). Автоперезапуск строго после физического выхода кинков за |x| < 25.">
+           Live (1+1)D Störmer–Verlet PDE on a pre-thermalized Gibbs phonon bath (γ = 0 interior). Cyan = field φ(x,t); Orange = energy density; Bottom = midpoint φ(0,t) bounce trace. Auto-restarts strictly after kinks physically exit |x| < 25.
+        </p>
+        <p class="desc only-pro"
+           data-en="Exact Bogomolny kink IC eliminates +55% rescaled-SG core-slope ringing (Artifact #27); Gibbs pre-thermalization eliminates cold-vacuum lag (Artifact #28); Hamiltonian γ ≡ 0 eliminates viscous drag shift Δv ≈ −0.01 (Artifact #29). Exit detector: ∫ sin⁴(φ/2) dx < 0.06."
+           data-ru="Точный кинк Богомольного устраняет ошибку наклона +55% (Артефакт #27); пре-термализация Гиббса убирает недогрев вакуума (#28); γ ≡ 0 убирает торможение Δv ≈ −0.01 (#29). Детектор выхода: ∫ sin⁴(φ/2) dx < 0.06.">
+           Exact Bogomolny kink IC eliminates +55% rescaled-SG core-slope ringing (Artifact #27); Gibbs pre-thermalization eliminates cold-vacuum lag (Artifact #28); Hamiltonian γ ≡ 0 eliminates viscous drag shift Δv ≈ −0.01 (Artifact #29). Exit detector: ∫ sin⁴(φ/2) dx < 0.06.
         </p>
         <canvas id="canvasDSG" width="880" height="470"></canvas>
       </div>
+
       <div class="card">
-        <h2 data-en="Presets & Parameters" data-ru="Пресеты и параметры">Presets & Parameters</h2>
+        <h2 data-en="Experiments & Controls" data-ru="Эксперименты и управление">Experiments & Controls</h2>
         <div class="btn-row">
-          <button class="btn primary" id="dsgPlayPause">Pause</button>
-          <button class="btn" id="dsgReset">Restart Collision</button>
+          <button class="btn primary" id="dsgPlayPause" data-en="Pause" data-ru="Пауза">Pause</button>
+          <button class="btn" id="dsgReset" data-en="Restart" data-ru="Перезапуск">Restart</button>
         </div>
         <div class="btn-row">
-          <button class="btn ok" id="dsgPreWin"
-                  data-en="3-Bounce Window (v=0.137, T=0)" data-ru="Окно 3-bounce (v=0.137, T=0)">3-Bounce Window (v=0.137, T=0)</button>
+          <button class="btn ok active-mode" id="dsgPreWin"
+                  data-en="3-Bounce Escape (T = 0)" data-ru="3 отскока и разлёт (T = 0)">3-Bounce Escape (T = 0)</button>
           <button class="btn warn" id="dsgPreDecoh"
-                  data-en="Phonon Decoherence (T=5e-5)" data-ru="Декогеренция окна (T=5e-5)">Phonon Decoherence (T=5e-5)</button>
+                  data-en="Tiny Noise Traps Them (T=5e-5)" data-ru="Крошечный шум запирает их!">Tiny Noise Traps Them (T=5e-5)</button>
           <button class="btn" id="dsgPreBion"
-                  data-en="Trapped Bion (v=0.116, T=0)" data-ru="Захваченный бион (v=0.116, T=0)">Trapped Bion (v=0.116, T=0)</button>
+                  data-en="Trapped Pair / Bion (T = 0)" data-ru="Захваченная пара / Бион (T = 0)">Trapped Pair / Bion (T = 0)</button>
           <button class="btn" id="dsgPreSR"
-                  data-en="Stochastic Resonance (v=0.116, T=5e-5)" data-ru="Стохаст. Резонанс (v=0.116, T=5e-5)">Stochastic Resonance (v=0.116, T=5e-5)</button>
-          <button class="btn" id="dsgPreSG"
-                  data-en="Integrable SG Control (η=0)" data-ru="Интегрируемый SG (η=0)">Integrable SG Control (η=0)</button>
+                  data-en="Noise Frees Pair! (Stoch. Res.)" data-ru="Шум освобождает! (Стох. резонанс)">Noise Frees Pair! (Stoch. Res.)</button>
+          <button class="btn hide-basic" id="dsgPreSG"
+                  data-en="Integrable SG Control (η = 0)" data-ru="Интегрируемый контроль SG (η = 0)">Integrable SG Control (η = 0)</button>
         </div>
 
-        <div class="controls-group">
-          <div class="ctrl-label"><span data-en="Impact velocity v_in" data-ru="Скорость удара v_in">Impact velocity v_in</span><span class="val" id="dsgValV">0.137</span></div>
-          <input type="range" id="dsgSliderV" min="0.06" max="0.28" step="0.001" value="0.137">
-        </div>
-        <div class="controls-group">
-          <div class="ctrl-label"><span data-en="Non-integrability η (wobble mode)" data-ru="Неинтегрируемость η (wobble-мода)">Non-integrability η (wobble mode)</span><span class="val" id="dsgValEta">0.75</span></div>
-          <input type="range" id="dsgSliderEta" min="0.00" max="1.00" step="0.05" value="0.75">
-        </div>
-        <div class="controls-group">
-          <div class="ctrl-label"><span data-en="Phonon Bath T_eff (log scale)" data-ru="Фононная баня T_eff">Phonon Bath T_eff (log scale)</span><span class="val" id="dsgValT">0.00e+0</span></div>
-          <input type="range" id="dsgSliderT" min="0" max="100" step="1" value="0">
+        <div class="hide-basic">
+          <div class="controls-group">
+            <div class="ctrl-label"><span data-en="Impact velocity v_in" data-ru="Скорость удара v_in">Impact velocity v_in</span><span class="val" id="dsgValV">0.137</span></div>
+            <input type="range" id="dsgSliderV" min="0.06" max="0.28" step="0.001" value="0.137">
+          </div>
+          <div class="controls-group">
+            <div class="ctrl-label"><span data-en="Non-integrability η (wobble)" data-ru="Неинтегрируемость η (wobble)">Non-integrability η (wobble)</span><span class="val" id="dsgValEta">0.75</span></div>
+            <input type="range" id="dsgSliderEta" min="0.00" max="1.00" step="0.05" value="0.75">
+          </div>
+          <div class="controls-group">
+            <div class="ctrl-label"><span data-en="Phonon Bath T_eff (log)" data-ru="Фононная баня T_eff (лог)">Phonon Bath T_eff (log)</span><span class="val" id="dsgValT">0.00e+0</span></div>
+            <input type="range" id="dsgSliderT" min="0" max="100" step="1" value="0">
+          </div>
         </div>
 
         <div class="metrics-box">
-          <div class="metric"><div class="m-k">Time t</div><div class="m-v" id="dsgMetT">0.0</div></div>
-          <div class="metric"><div class="m-k">Core Signal</div><div class="m-v orange" id="dsgMetCore">0.00</div></div>
-          <div class="metric"><div class="m-k">Kink Mass M</div><div class="m-v" id="dsgMetM">11.04</div></div>
-          <div class="metric"><div class="m-k">State</div><div class="m-v green" id="dsgMetState">Approaching</div></div>
+          <div class="metric"><div class="m-k" data-en="Time t" data-ru="Время t">Time t</div><div class="m-v" id="dsgMetT">0.0</div></div>
+          <div class="metric"><div class="m-k" data-en="Outcome" data-ru="Статус">Outcome</div><div class="m-v green" id="dsgMetState">Colliding</div></div>
+          <div class="metric hide-basic"><div class="m-k">Core ∫sin⁴(φ/2)</div><div class="m-v orange" id="dsgMetCore">0.00</div></div>
+          <div class="metric hide-basic"><div class="m-k">Kink Mass M</div><div class="m-v" id="dsgMetM">11.04</div></div>
         </div>
-        <div class="note-box"
-             data-en="Physics (Physica D, 55,000 GPU runs): At η=0.75, the internal wobble mode (ω_shape=1.272 < m_eff=2.0) creates fractal bounce windows. Tiny zero-drag phonon baths (T/M ~ 3e-7) decohere windows, while adjacent trapped bions show a non-monotonic Stochastic Resonance peak (up to 67% breakup vs 0/768 in integrable SG)."
-             data-ru="Физика (Physica D, 55 000 прогонов GPU): При η=0.75 внутренняя wobble-мода (ω_shape=1.272 < m_eff=2.0) создаёт фрактальные окна отскоков. Крошечный фононный шум без трения (T/M ~ 3e-7) разрушает окна, но вызывает немонотонный колокол Стохастического Резонанса у соседних бионов (до 67% распада против 0/768 в интегрируемом SG).">
-             Physics (Physica D, 55,000 GPU runs): At η=0.75, the internal wobble mode (ω_shape=1.272 < m_eff=2.0) creates fractal bounce windows. Tiny zero-drag phonon baths (T/M ~ 3e-7) decohere windows, while adjacent trapped bions show a non-monotonic Stochastic Resonance peak (up to 67% breakup vs 0/768 in integrable SG).
+
+        <div class="note-box basic-tone only-basic"
+             data-en="Try button 1 ('3-Bounce Escape'): the particles bounce 3 times and fly apart! Now click button 2 ('Tiny Noise Traps Them'): almost invisible background ripples ruin their rhythm and lock them together. Yet on button 4, the exact same ripples kick a trapped pair free!"
+             data-ru="Нажми кнопку 1 («3 отскока и разлёт»): частицы ударяются 3 раза и разлетаются! Теперь нажми кнопку 2 («Крошечный шум запирает их»): почти незаметная рябь сбивает ритм и запирает их в пару. А на кнопке 4 точно такая же рябь выталкивает запертую пару на свободу!">
+             Try button 1 ('3-Bounce Escape'): the particles bounce 3 times and fly apart! Now click button 2 ('Tiny Noise Traps Them'): almost invisible background ripples ruin their rhythm and lock them together. Yet on button 4, the exact same ripples kick a trapped pair free!
+        </div>
+        <div class="note-box only-adv"
+             data-en="Physica D finding (55,000 dual-GPU runs): At η=0.75, the wobble mode (ω_shape=1.272 < m_eff=2.0) creates 22 bounce windows below v_cr=0.217. Zero-drag baths decohere windows at T/M ~ 3e-7 while creating a bell-shaped Stochastic Resonance peak (up to 67% breakup vs 0/768 in integrable SG)."
+             data-ru="Результат для Physica D (55 000 прогонов GPU): При η=0.75 wobble-мода (ω_shape=1.272 < m_eff=2.0) создаёт 22 окна ниже v_cr=0.217. Фононная баня без трения разрушает окна при T/M ~ 3e-7, но даёт пик Стохастического Резонанса у соседних бионов (до 67% против 0/768 в SG).">
+             Physica D finding (55,000 dual-GPU runs): At η=0.75, the wobble mode (ω_shape=1.272 < m_eff=2.0) creates 22 bounce windows below v_cr=0.217. Zero-drag baths decohere windows at T/M ~ 3e-7 while creating a bell-shaped Stochastic Resonance peak (up to 67% breakup vs 0/768 in integrable SG).
+        </div>
+        <div class="note-box pro-tone only-pro"
+             data-en="55k Kaggle T4×2 FP64 benchmark (L=240, t_max=220, N_MC=128): Above-threshold control v=0.225 stays 99.2–100%; 3-bounce (0.1370) & subkink (0.1700) T_1/2/M ≈ 3e-7; SR peaks 67.2% (0.1135, T=1e-5) & 32.0% (0.1160, T=5e-5); SG η=0 gives 0/768 across 4 decades; grid convergence dx=0.10 vs 0.05: Fisher p = 0.795, 1.000."
+             data-ru="Бенчмарк Kaggle T4×2 FP64 (55 000 траекторий, L=240, t_max=220): контроль v=0.225 на 99.2–100%; окна T_1/2/M ≈ 3e-7; пики SR 67.2% (0.1135) и 32.0% (0.1160); контроль SG η=0: 0/768 на 4 декадах T; сходимость dx=0.10 vs 0.05: Fisher p = 0.795 и 1.000.">
+             55k Kaggle T4×2 FP64 benchmark (L=240, t_max=220, N_MC=128): Above-threshold control v=0.225 stays 99.2–100%; 3-bounce (0.1370) & subkink (0.1700) T_1/2/M ≈ 3e-7; SR peaks 67.2% (0.1135, T=1e-5) & 32.0% (0.1160, T=5e-5); SG η=0 gives 0/768 across 4 decades; grid convergence dx=0.10 vs 0.05: Fisher p = 0.795, 1.000.
         </div>
       </div>
     </div>
@@ -301,49 +408,89 @@
   <section id="tab-sieve" class="sim-section">
     <div class="grid-layout">
       <div class="card">
-        <h2 data-en="Deterministic Continuous Wave → Resonance Sieve → Quantum Born Rule |ψ(x)|²"
+        <h2 class="only-basic"
+            data-en="The Shaking Sieve: How a Smooth Wave Drops Individual Quantum Dots (Zero Randomness!)"
+            data-ru="Решето с крупой: как гладкая волна высыпает штучные кванты без единой случайности!">
+            The Shaking Sieve: How a Smooth Wave Drops Individual Quantum Dots (Zero Randomness!)
+        </h2>
+        <h2 class="only-adv"
+            data-en="Deterministic Continuous Wave → Resonance Sieve → Quantum Born Rule |ψ(x)|²"
             data-ru="Детерминированная непрерывная волна → Решето → Правило Борна |ψ(x)|²">
             Deterministic Continuous Wave → Resonance Sieve → Quantum Born Rule |ψ(x)|²
         </h2>
-        <p class="desc"
-           data-en="ZERO random number generators (Math.random is never called!). Top: Continuous standing wave shaken by 10 prime-root harmonics √p_m. Middle: Discrete quanta dropping out of the sieve. Bottom: Live histogram vs exact Born probability |ψ(x)|²."
-           data-ru="НОЛЬ генераторов случайных чисел (Math.random не вызывается!). Вверху: непрерывная стоячая волна под тряской 10 гармоник √p_m. В центре: дискретные крупинки-кванты, высыпающиеся из решета. Внизу: живая гистограмма против точной кривой |ψ(x)|².">
-           ZERO random number generators (Math.random is never called!). Top: Continuous standing wave shaken by 10 prime-root harmonics √p_m. Middle: Discrete quanta dropping out of the sieve. Bottom: Live histogram vs exact Born probability |ψ(x)|².
+        <h2 class="only-pro"
+            data-en="Zero-RNG Action-Flux Sifting vs. Kac–Rice Peak Clipping (Part XXXIII — Theorem 17 & Artifact #26)"
+            data-ru="Детерминированное фазовое сито vs искажение Каца — Райса (Part XXXIII — Теорема 17 и Артефакт #26)">
+            Zero-RNG Action-Flux Sifting vs. Kac–Rice Peak Clipping (Part XXXIII — Theorem 17 & Artifact #26)
+        </h2>
+
+        <div class="eq-banner only-pro">
+          d𝒜(x,t)/dt = |ψ(x)|² · max(0, 1 + B_det(x,t)),  B_det = (B/√10) Σ cos(k_m x − √p_m·t + φ_m);  fire quantum at 𝒜 ≥ h_sieve  |  CHSH: |S_L0| ≤ 2.00 → |S_L1| = 2√2
+        </div>
+
+        <p class="desc only-basic"
+           data-en="Imagine grain on a shaking sieve: the blue wave on top is 100% smooth and predictable (0 random numbers used!). Yet glowing grains fall through at unpredictable spots — and pile up into the EXACT white quantum curve below!"
+           data-ru="Представь крупу на трясущемся решете: синяя волна сверху на 100% гладкая и предсказуемая (0 случайных чисел!). Но светящиеся крупинки сыплются в непредсказуемых точках — и складываются ТОЧНО в белую квантовую кривую внизу!">
+           Imagine grain on a shaking sieve: the blue wave on top is 100% smooth and predictable (0 random numbers used!). Yet glowing grains fall through at unpredictable spots — and pile up into the EXACT white quantum curve below!
+        </p>
+        <p class="desc only-adv"
+           data-en="ZERO calls to Math.random()! Top: Continuous standing wave shaken by 10 incommensurate √p_m harmonics. Middle: Discrete quanta dropping from the sieve. Bottom: Live histogram vs exact Born probability |ψ(x)|²."
+           data-ru="НОЛЬ вызовов Math.random()! Вверху: непрерывная стоячая волна под тряской 10 несоизмеримых гармоник √p_m. В центре: высыпающиеся кванты. Внизу: живая гистограмма против точного правила Борна |ψ(x)|².">
+           ZERO calls to Math.random()! Top: Continuous standing wave shaken by 10 incommensurate √p_m harmonics. Middle: Discrete quanta dropping from the sieve. Bottom: Live histogram vs exact Born probability |ψ(x)|².
+        </p>
+        <p class="desc only-pro"
+           data-en="Demonstrates ergodic conversion of continuous wave intensity |ψ(x)|² into discrete pseudo-random clicks (r = 0.999996, 0.172% error in Part XXXIII) vs. naive static-threshold failure (26.84% Kac–Rice clipping). Strictly bounded by Bell CHSH ≤ 2.00 without Level-1 MERA entanglement."
+           data-ru="Эргодическое преобразование плотности волны |ψ(x)|² в поток дискретных квантов (r = 0.999996, ошибка 0.172% в Part XXXIII) против провала мгновенного порога (26.84%, Кац — Райс). Ограничено неравенством Белла |S_CHSH| ≤ 2.00 без мостов MERA Уровня 1.">
+           Demonstrates ergodic conversion of continuous wave intensity |ψ(x)|² into discrete pseudo-random clicks (r = 0.999996, 0.172% error in Part XXXIII) vs. naive static-threshold failure (26.84% Kac–Rice clipping). Strictly bounded by Bell CHSH ≤ 2.00 without Level-1 MERA entanglement.
         </p>
         <canvas id="canvasSieve" width="880" height="470"></canvas>
       </div>
+
       <div class="card">
-        <h2 data-en="Sieve Mode (Theorem 17 vs Artifact #26)" data-ru="Режим Решета (Теорема 17 vs Артефакт #26)">Sieve Mode (Theorem 17 vs Artifact #26)</h2>
+        <h2 data-en="Sieve Mode" data-ru="Режим Решета">Sieve Mode</h2>
         <div class="btn-row">
           <button class="btn ok active-mode" id="sieveModeCum"
-                  data-en="Cumulative Phase Sieve (Born Rule!)" data-ru="Накопительное Решето (Правило Борна!)">Cumulative Phase Sieve (Born Rule!)</button>
+                  data-en="Cumulative Sieve (Matches |ψ|²)" data-ru="Накопительное Решето (Правило Борна!)">Cumulative Sieve (Matches |ψ|²)</button>
           <button class="btn warn" id="sieveModeNaive"
-                  data-en="Naive Instant Threshold (Artifact #26)" data-ru="Наивный порог (Артефакт #26)">Naive Instant Threshold (Artifact #26)</button>
+                  data-en="Naive Threshold (Breaks! #26)" data-ru="Наивный порог (Ошибка! #26)">Naive Threshold (Breaks! #26)</button>
         </div>
         <div class="btn-row">
-          <button class="btn primary" id="sievePlayPause">Pause</button>
-          <button class="btn" id="sieveReset">Clear Histogram</button>
+          <button class="btn primary" id="sievePlayPause" data-en="Pause" data-ru="Пауза">Pause</button>
+          <button class="btn" id="sieveReset" data-en="Clear Histogram" data-ru="Сбросить график">Clear Histogram</button>
         </div>
 
-        <div class="controls-group">
-          <div class="ctrl-label"><span data-en="Harmonic Shaking Amplitude B" data-ru="Амплитуда тряски сита B">Harmonic Shaking Amplitude B</span><span class="val" id="sieveValB">0.75</span></div>
-          <input type="range" id="sieveSliderB" min="0.00" max="0.95" step="0.05" value="0.75">
-        </div>
-        <div class="controls-group">
-          <div class="ctrl-label"><span data-en="Sieve Quantum Threshold h_sieve" data-ru="Порог ячейки сита h_sieve">Sieve Quantum Threshold h_sieve</span><span class="val" id="sieveValH">1.20</span></div>
-          <input type="range" id="sieveSliderH" min="0.40" max="2.50" step="0.10" value="1.20">
+        <div class="hide-basic">
+          <div class="controls-group">
+            <div class="ctrl-label"><span data-en="Harmonic Shaking B" data-ru="Амплитуда тряски B">Harmonic Shaking B</span><span class="val" id="sieveValB">0.75</span></div>
+            <input type="range" id="sieveSliderB" min="0.00" max="0.95" step="0.05" value="0.75">
+          </div>
+          <div class="controls-group">
+            <div class="ctrl-label"><span data-en="Quantum Threshold h_sieve" data-ru="Порог ячейки h_sieve">Quantum Threshold h_sieve</span><span class="val" id="sieveValH">1.20</span></div>
+            <input type="range" id="sieveSliderH" min="0.40" max="2.50" step="0.10" value="1.20">
+          </div>
         </div>
 
         <div class="metrics-box">
-          <div class="metric"><div class="m-k">RNG Calls</div><div class="m-v green">0 (EXACT)</div></div>
-          <div class="metric"><div class="m-k">Quanta Emitted</div><div class="m-v" id="sieveMetN">0</div></div>
-          <div class="metric"><div class="m-k">Pearson r vs |ψ|²</div><div class="m-v green" id="sieveMetR">0.0000</div></div>
-          <div class="metric"><div class="m-k">L1 Error %</div><div class="m-v orange" id="sieveMetErr">0.00%</div></div>
+          <div class="metric"><div class="m-k" data-en="Random Calls" data-ru="Случ. чисел">Random Calls</div><div class="m-v green">0 (EXACT)</div></div>
+          <div class="metric"><div class="m-k" data-en="Quanta Dropped" data-ru="Выпало квантов">Quanta Dropped</div><div class="m-v" id="sieveMetN">0</div></div>
+          <div class="metric"><div class="m-k" data-en="Match Score r" data-ru="Точность r">Match Score r</div><div class="m-v green" id="sieveMetR">0.0000</div></div>
+          <div class="metric"><div class="m-k" data-en="Error %" data-ru="Ошибка %">Error %</div><div class="m-v orange" id="sieveMetErr">0.00%</div></div>
         </div>
-        <div class="note-box"
-             data-en="Watch what happens when you switch to Naive Instant Threshold (Artifact #26): Kac–Rice peak clipping starves the two smaller lobes to near-zero (~27% error!). In Cumulative Phase-Action mode (Theorem 17), pseudo-random discrete quanta converge strictly to Born's rule (r → 0.9999+)."
-             data-ru="Переключи на «Наивный порог (Артефакт #26)» и смотри: искажение Каца — Райса оставляет два малых горба волны пустыми (ошибка ~27%!). В Накопительном Решете (Теорема 17) поток псевдослучайных квантов сходится точно к правилу Борна (r → 0.9999+).">
-             Watch what happens when you switch to Naive Instant Threshold (Artifact #26): Kac–Rice peak clipping starves the two smaller lobes to near-zero (~27% error!). In Cumulative Phase-Action mode (Theorem 17), pseudo-random discrete quanta converge strictly to Born's rule (r → 0.9999+).
+
+        <div class="note-box basic-tone only-basic"
+             data-en="Notice how green bars grow right onto the white curve with ZERO random numbers! Now click the red button ('Naive Threshold'): only the tallest peak spills through while the two side hills starve to zero!"
+             data-ru="Смотри, как зелёные столбики ложатся точно на белую кривую при НУЛЕ случайных чисел! А теперь нажми красную кнопку («Наивный порог»): сыплется только самый высокий пик, а боковые горбы остаются пустыми!">
+             Notice how green bars grow right onto the white curve with ZERO random numbers! Now click the red button ('Naive Threshold'): only the tallest peak spills through while the two side hills starve to zero!
+        </div>
+        <div class="note-box only-adv"
+             data-en="Artifact #26 (Kac–Rice Distortion): Instantaneous thresholding clips only tall peaks (~27% error). Cumulative action-discrepancy sifting (Theorem 17) hits r → 0.9999+ — yet Bell CHSH proves a classical Level-0 wave alone cannot exceed |S|=2.0 without Level-1 entanglement bridges."
+             data-ru="Артефакт #26 (Кац — Райс): мгновенный порог обрезает малые горбы (ошибка ~27%). Накопительное фазовое решето (Теорема 17) даёт r → 0.9999+ — но тест Белла доказывает, что без квантовых мостов Уровня 1 предел равен |S_CHSH| = 2.0.">
+             Artifact #26 (Kac–Rice Distortion): Instantaneous thresholding clips only tall peaks (~27% error). Cumulative action-discrepancy sifting (Theorem 17) hits r → 0.9999+ — yet Bell CHSH proves a classical Level-0 wave alone cannot exceed |S|=2.0 without Level-1 entanglement bridges.
+        </div>
+        <div class="note-box pro-tone only-pro"
+             data-en="Part XXXIII Python benchmark (19,627 quanta, CV_ISI=0.149, 0 RNGs): Cumulative sieve achieves r=0.999996 (0.172% TV error) vs. naive threshold 26.84% error. Explicit CHSH check confirms Level-0 local-hidden-phase ceiling |S|=2.0000 vs. Level-1 MERA entanglement Tsirelson bound 2√2 = 2.8284."
+             data-ru="Бенчмарк Part XXXIII (19 627 квантов, CV=0.149, 0 RNG): накопительное сито r=0.999996 (ошибка 0.172%) против наивного порога 26.84%. Тест Белла CHSH: Уровень 0 ограничен |S|=2.0000; мосты MERA Уровня 1 дают предел Цирельсона 2√2 = 2.8284.">
+             Part XXXIII Python benchmark (19,627 quanta, CV_ISI=0.149, 0 RNGs): Cumulative sieve achieves r=0.999996 (0.172% TV error) vs. naive threshold 26.84% error. Explicit CHSH check confirms Level-0 local-hidden-phase ceiling |S|=2.0000 vs. Level-1 MERA entanglement Tsirelson bound 2√2 = 2.8284.
         </div>
       </div>
     </div>
@@ -353,51 +500,91 @@
   <section id="tab-mera" class="sim-section">
     <div class="grid-layout">
       <div class="card">
-        <h2 data-en="Live Exact 8-Qubit MERA Fractal (1 → 2 → 4 → 8, dim H = 256) & Three Variational Phases"
+        <h2 class="only-basic"
+            data-en="How Space Is Woven from Quantum Links — And How It Tears or Collapses"
+            data-ru="Как ткань пространства сшивается из квантовых связей — и как она рвётся или схлопывается">
+            How Space Is Woven from Quantum Links — And How It Tears or Collapses
+        </h2>
+        <h2 class="only-adv"
+            data-en="Live Exact 8-Qubit MERA Fractal (1 → 2 → 4 → 8, dim H = 256) & Three Variational Phases"
             data-ru="Живой точный 8-кубитный MERA-фрактал (1 → 2 → 4 → 8, dim H = 256) и 3 фазы бытия">
             Live Exact 8-Qubit MERA Fractal (1 → 2 → 4 → 8, dim H = 256) & Three Variational Phases
         </h2>
-        <p class="desc"
-           data-en="Left: Exact emergent entanglement web (link brightness = live quantum mutual information I(i:j), node layout = emergent distance). Right: Exact live Ryu–Takayanagi block entropy S(ℓ_A) via Hermitian eigensolver."
-           data-ru="Слева: живая сеть квантовой запутанности (яркость связей = точная взаимная информация I(i:j)). Справа: точный профиль голографической энтропии блоков S(ℓ_A) (метод Якоби в реальном времени).">
-           Left: Exact emergent entanglement web (link brightness = live quantum mutual information I(i:j), node layout = emergent distance). Right: Exact live Ryu–Takayanagi block entropy S(ℓ_A) via Hermitian eigensolver.
+        <h2 class="only-pro"
+            data-en="Exact 256-D Isometric Binary MERA Pure-State Contraction & Hermitian Jacobi RT Spectrum (Parts XXXI–XXXII)"
+            data-ru="Точный 256-мерный бинарный MERA-тензор и эрмитов решатель Якоби для спектра Рю — Таканаги (Parts XXXI–XXXII)">
+            Exact 256-D Isometric Binary MERA Pure-State Contraction & Hermitian Jacobi RT Spectrum (Parts XXXI–XXXII)
+        </h2>
+
+        <div class="eq-banner only-pro">
+          W(α): |0⟩ → cos α|00⟩ + sin α|01⟩, |1⟩ → cos α|11⟩ − sin α|10⟩  |  d_info(i,j) = −ln(I(i:j)/I₀),  S(ℓ_A) = (c_eff/3) ln((N/π) sin(πℓ_A/N)) + s₀
+        </div>
+
+        <p class="desc only-basic"
+           data-en="Left: One central oscillator splits into 8 nodes connected by glowing quantum threads. Brighter threads = closer in emergent space! Right: Live complexity curve showing how much real space exists."
+           data-ru="Слева: один центральный осциллятор делится на 8 узлов, прошитых светящимися квантовыми нитями. Ярче нить — ближе точки в пространстве! Справа: живой график сложности, показывающий, живо ли пространство.">
+           Left: One central oscillator splits into 8 nodes connected by glowing quantum threads. Brighter threads = closer in emergent space! Right: Live complexity curve showing how much real space exists.
+        </p>
+        <p class="desc only-adv"
+           data-en="Left: Exact emergent entanglement web (link brightness = live quantum mutual information I(i:j)). Right: Exact live Ryu–Takayanagi block entropy S(ℓ_A) computed via Hermitian Jacobi eigensolver at 60 FPS."
+           data-ru="Слева: живая сеть квантовой запутанности (яркость связей = точная взаимная информация I(i:j)). Справа: точный профиль энтропии блоков S(ℓ_A) через эрмитов решатель Якоби на 60 FPS.">
+           Left: Exact emergent entanglement web (link brightness = live quantum mutual information I(i:j)). Right: Exact live Ryu–Takayanagi block entropy S(ℓ_A) computed via Hermitian Jacobi eigensolver at 60 FPS.
+        </p>
+        <p class="desc only-pro"
+           data-en="Period-4 unit-cell averaged S(ℓ_A) and I(i:j) computed live from the exact 2⁸ = 256 pure statevector. Full 16-qubit (65,536-D) blind variational optimization in Part XXXII yields Theorem 16 (3 attractors: AdS₂ r_RT=0.9956, Monogamy Dimer Trap Artifact #25, and 1-bit GHZ freeze)."
+           data-ru="Усреднённые по ячейке периода 4 точные S(ℓ_A) и I(i:j) из 256-мерного вектора состояния. Полный 16-кубитный (65 536-D) вариационный расчёт в Part XXXII доказывает Теорему 16 (AdS₂ r_RT=0.9956, Ловушка димеров Артефакт #25 и 1-битный клон GHZ).">
+           Period-4 unit-cell averaged S(ℓ_A) and I(i:j) computed live from the exact 2⁸ = 256 pure statevector. Full 16-qubit (65,536-D) blind variational optimization in Part XXXII yields Theorem 16 (3 attractors: AdS₂ r_RT=0.9956, Monogamy Dimer Trap Artifact #25, and 1-bit GHZ freeze).
         </p>
         <canvas id="canvasMERA" width="880" height="470"></canvas>
       </div>
+
       <div class="card">
-        <h2 data-en="Three Phases (Theorem 16)" data-ru="Три фазы бытия (Теорема 16)">Three Phases (Theorem 16)</h2>
+        <h2 data-en="Three Phases of Space (Theorem 16)" data-ru="Три фазы пространства (Теорема 16)">Three Phases of Space (Theorem 16)</h2>
         <div class="btn-row">
           <button class="btn ok active-mode" id="meraPhase1"
-                  data-en="Phase I: Living AdS₂ Spacetime" data-ru="Фаза I: Живое пространство AdS₂">Phase I: Living AdS₂ Spacetime</button>
+                  data-en="Phase I: Living AdS₂ Space" data-ru="Фаза I: Живое пространство AdS₂">Phase I: Living AdS₂ Space</button>
           <button class="btn warn" id="meraPhase2"
-                  data-en="Phase II: Dimer Trap (Artifact #25)" data-ru="Фаза II: Ловушка димеров (#25)">Phase II: Dimer Trap (Artifact #25)</button>
+                  data-en="Phase II: Torn into Pairs (#25)" data-ru="Фаза II: Разрыв на пары (#25)">Phase II: Torn into Pairs (#25)</button>
           <button class="btn" id="meraPhase3"
                   data-en="Phase III: 1-Bit GHZ Black Hole" data-ru="Фаза III: 1-битная Чёрная Дыра GHZ">Phase III: 1-Bit GHZ Black Hole</button>
         </div>
 
-        <div class="controls-group">
-          <div class="ctrl-label"><span data-en="Branching angle α (0 = GHZ clone)" data-ru="Угол ветвления α (0 = клон GHZ)">Branching angle α (0 = GHZ clone)</span><span class="val" id="meraValA">0.50</span></div>
-          <input type="range" id="meraSliderA" min="0.00" max="1.57" step="0.01" value="0.50">
-        </div>
-        <div class="controls-group">
-          <div class="ctrl-label"><span data-en="Intra-branch resonance θ_intra" data-ru="Внутриветвевой резонанс θ_intra">Intra-branch resonance θ_intra</span><span class="val" id="meraValI">0.35</span></div>
-          <input type="range" id="meraSliderI" min="0.00" max="1.20" step="0.01" value="0.35">
-        </div>
-        <div class="controls-group">
-          <div class="ctrl-label"><span data-en="Cross-branch stitching θ_cross" data-ru="Межветвевая сшивка θ_cross">Cross-branch stitching θ_cross</span><span class="val" id="meraValC">0.42</span></div>
-          <input type="range" id="meraSliderC" min="0.00" max="1.20" step="0.01" value="0.42">
+        <div class="hide-basic">
+          <div class="controls-group">
+            <div class="ctrl-label"><span data-en="Branching α (0 = GHZ clone)" data-ru="Угол ветвления α (0 = GHZ)">Branching α (0 = GHZ clone)</span><span class="val" id="meraValA">0.50</span></div>
+            <input type="range" id="meraSliderA" min="0.00" max="1.57" step="0.01" value="0.50">
+          </div>
+          <div class="controls-group">
+            <div class="ctrl-label"><span data-en="Intra-branch θ_intra" data-ru="Внутриветвевой θ_intra">Intra-branch θ_intra</span><span class="val" id="meraValI">0.35</span></div>
+            <input type="range" id="meraSliderI" min="0.00" max="1.20" step="0.01" value="0.35">
+          </div>
+          <div class="controls-group">
+            <div class="ctrl-label"><span data-en="Cross-branch θ_cross" data-ru="Межветвевой θ_cross">Cross-branch θ_cross</span><span class="val" id="meraValC">0.42</span></div>
+            <input type="range" id="meraSliderC" min="0.00" max="1.20" step="0.01" value="0.42">
+          </div>
         </div>
 
         <div class="metrics-box">
-          <div class="metric"><div class="m-k">Ryu–Takayanagi r</div><div class="m-v green" id="meraMetRT">0.99</div></div>
-          <div class="metric"><div class="m-k">Central Charge c_eff</div><div class="m-v" id="meraMetC">1.80</div></div>
-          <div class="metric"><div class="m-k">Even Bond MI</div><div class="m-v" id="meraMetMIe">0.30</div></div>
-          <div class="metric"><div class="m-k">Odd Cross MI</div><div class="m-v orange" id="meraMetMIo">0.28</div></div>
+          <div class="metric"><div class="m-k" data-en="Space Smoothness r" data-ru="Гладкость r_RT">Space Smoothness r</div><div class="m-v green" id="meraMetRT">0.99</div></div>
+          <div class="metric"><div class="m-k" data-en="Active Complexity c" data-ru="Сложность c_eff">Active Complexity c</div><div class="m-v" id="meraMetC">1.80</div></div>
+          <div class="metric hide-basic"><div class="m-k">Even Bond MI</div><div class="m-v" id="meraMetMIe">0.30</div></div>
+          <div class="metric hide-basic"><div class="m-k">Odd Cross MI</div><div class="m-v orange" id="meraMetMIo">0.28</div></div>
         </div>
-        <div class="note-box"
-             data-en="Drag θ_cross toward 0 and watch the emergent spacetime fabric tear apart into isolated dimers (Artifact #25)! Drag α → 0 and watch all degrees of freedom freeze into a single 1-bit GHZ super-harmonic (S ≡ ln 2 = 0.693, c_eff = 0 — an Informational Black Hole)."
-             data-ru="Потяни θ_cross к нулю и смотри, как ткань пространства рвётся на изолированные димеры (Артефакт #25)! Потяни α → 0 — и все степени свободы схлопнутся в 1-битную супергармонику GHZ (S ≡ ln 2 = 0.693, c_eff = 0 — Информационная Чёрная Дыра).">
-             Drag θ_cross toward 0 and watch the emergent spacetime fabric tear apart into isolated dimers (Artifact #25)! Drag α → 0 and watch all degrees of freedom freeze into a single 1-bit GHZ super-harmonic (S ≡ ln 2 = 0.693, c_eff = 0 — an Informational Black Hole).
+
+        <div class="note-box basic-tone only-basic"
+             data-en="Click all 3 buttons! In Phase I, green & blue quantum links weave a smooth circular universe. In Phase II, the green cross-links snap and space rips into 4 isolated pairs. In Phase III, everything freezes into a single pulsing purple 1-bit point — an Informational Black Hole!"
+             data-ru="Покликай все 3 кнопки! В Фазе I зелёные и синие квантовые связи сшивают живое пространство. В Фазе II зелёные мосты обрываются, и мир рвётся на 4 изолированные пары. В Фазе III всё замерзает в одну фиолетовую 1-битную точку — Информационную Чёрную Дыру!">
+             Click all 3 buttons! In Phase I, green & blue quantum links weave a smooth circular universe. In Phase II, the green cross-links snap and space rips into 4 isolated pairs. In Phase III, everything freezes into a single pulsing purple 1-bit point — an Informational Black Hole!
+        </div>
+        <div class="note-box only-adv"
+             data-en="Drag θ_cross → 0 to trigger the Monogamy Dimer Trap (Artifact #25: odd links vanish, S(ℓ) drops at even cuts). Drag α → 0 to collapse into a 1-bit GHZ super-harmonic (S ≡ ln 2 = 0.693, c_eff = 0). Adding U(1) charge conservation in Part XXXVI matches the real Dirac sea to F = 99.984%!"
+             data-ru="Сдвинь θ_cross → 0 и увидишь Ловушку димеров (Артефакт #25: нечётные связи гаснут, на S(ℓ) появляется пила). Сдвинь α → 0 — коллапс в 1-битный клон GHZ (S ≡ ln 2 = 0.693, c_eff = 0). А при добавлении U(1)-заряда в Part XXXVI этот фрактал совпадает с морем Дирака на 99.984%!">
+             Drag θ_cross → 0 to trigger the Monogamy Dimer Trap (Artifact #25: odd links vanish, S(ℓ) drops at even cuts). Drag α → 0 to collapse into a 1-bit GHZ super-harmonic (S ≡ ln 2 = 0.693, c_eff = 0). Adding U(1) charge conservation in Part XXXVI matches the real Dirac sea to F = 99.984%!
+        </div>
+        <div class="note-box pro-tone only-pro"
+             data-en="Part XXXII (N=16, 65,536-D): Blind attractor achieves r_RT=0.9956, r_AdS=0.9810, c_eff=2.25; Dimer trap sends d(r≥4)→27.96. Part XXXVI GPU autograd test: unconstrained MERA fails on the real Dirac sea (F=4.4e-6, Var(Q)=15.1), whereas U(1) pair-doubling MERA (56 params) hits r_RT=0.99983 (m=0) & F=0.99984 (m=0.70)."
+             data-ru="Part XXXII (N=16, 65 536-D): живой аттрактор r_RT=0.9956, r_AdS=0.9810, c_eff=2.25; ловушка димеров d(r≥4)→27.96. Part XXXVI (GPU autograd): слепой MERA проваливается на море Дирака (F=4.4e-6), но U(1)-парный MERA (56 пар.) даёт r_RT=0.99983 (m=0) и F=0.99984 (m=0.70).">
+             Part XXXII (N=16, 65,536-D): Blind attractor achieves r_RT=0.9956, r_AdS=0.9810, c_eff=2.25; Dimer trap sends d(r≥4)→27.96. Part XXXVI GPU autograd test: unconstrained MERA fails on the real Dirac sea (F=4.4e-6, Var(Q)=15.1), whereas U(1) pair-doubling MERA (56 params) hits r_RT=0.99983 (m=0) & F=0.99984 (m=0.70).
         </div>
       </div>
     </div>
@@ -407,149 +594,154 @@
   <section id="tab-qft" class="sim-section">
     <div class="grid-layout">
       <div class="card">
-        <h2 data-en="Live Quantum Dirac Sea (N = 48) + 2 Electrons ↔ Dynamical Boson Field Φ(x,t) (Part XXXVI)"
+        <h2 class="only-basic"
+            data-en="How Two Electrons Pull Each Other Without Touching (Like Balls on a Trampoline!)"
+            data-ru="Как два электрона притягиваются, не касаясь друг друга (как шары на батуте!)">
+            How Two Electrons Pull Each Other Without Touching (Like Balls on a Trampoline!)
+        </h2>
+        <h2 class="only-adv"
+            data-en="Live Quantum Dirac Sea (N = 48) + 2 Electrons ↔ Dynamical Boson Field Φ(x,t) (Part XXXVI)"
             data-ru="Живое море Дирака (N = 48) + 2 электрона ↔ Динамическое бозонное поле Φ(x,t) (Part XXXVI)">
             Live Quantum Dirac Sea (N = 48) + 2 Electrons ↔ Dynamical Boson Field Φ(x,t) (Part XXXVI)
         </h2>
-        <p class="desc"
-           data-en="100% unitary Sträng–Trotter evolution of 24 filled Dirac sea orbitals + 2 valence electrons (Cyan = e↑, Magenta = e↓, ZERO direct e–e coupling!) coupled to dynamical Higgs/Yukawa field Φ(x,t) (Gold curve). Bottom: live separation ⟨x↓⟩ − ⟨x↑⟩."
-           data-ru="100% унитарная эволюция 24 орбиталей моря Дирака + 2 электронов (Голубой = e↑, Розовый = e↓, НОЛЬ прямого e–e взаимодействия!) на живом бозонном поле Φ(x,t) (Золотая кривая). Внизу: живое расстояние ⟨x↓⟩ − ⟨x↑⟩.">
-           100% unitary Sträng–Trotter evolution of 24 filled Dirac sea orbitals + 2 valence electrons (Cyan = e↑, Magenta = e↓, ZERO direct e–e coupling!) coupled to dynamical Higgs/Yukawa field Φ(x,t) (Gold curve). Bottom: live separation ⟨x↓⟩ − ⟨x↑⟩.
+        <h2 class="only-pro"
+            data-en="(1+1)D 2-Flavor Kogut–Susskind Dirac–Yukawa Real-Time QFT & Jackiw–Rebbi Solitons (Part XXXVI)"
+            data-ru="(1+1)D 2-спиновая КТП Дирака — Юкавы в реальном времени и солитоны Джекива — Ребби (Part XXXVI)">
+            (1+1)D 2-Flavor Kogut–Susskind Dirac–Yukawa Real-Time QFT & Jackiw–Rebbi Solitons (Part XXXVI)
+        </h2>
+
+        <div class="eq-banner only-pro">
+          Ĥ = ½ Σ s_j (ĉ†_j ĉ_{j+1} + h.c.) + g Σ (−1)^j Φ_j (n̂_↑ + n̂_↓ − 1) + Σ [½Π²_j + ½c²_B(∇Φ)² + ½ω²_B Φ²_j]  |  ZERO direct e–e term!
+        </div>
+
+        <p class="desc only-basic"
+           data-en="Cyan & Magenta clouds = two quantum electrons with ZERO direct attraction. Gold line = a second field they both stand on. Watch them bend the gold field downward, roll into the shared dip, pass right through each other, and orbit!"
+           data-ru="Голубое и розовое облака — два электрона, между которыми НЕТ прямого притяжения. Золотая линия — второе поле, на котором они стоят. Смотри, как они прогибают золотую линию, скатываются в общую яму, пролетают насквозь и кружатся в паре!">
+           Cyan & Magenta clouds = two quantum electrons with ZERO direct attraction. Gold line = a second field they both stand on. Watch them bend the gold field downward, roll into the shared dip, pass right through each other, and orbit!
+        </p>
+        <p class="desc only-adv"
+           data-en="100% unitary Sträng–Trotter evolution of 24 filled Dirac sea orbitals + 2 valence electrons (Cyan = e↑, Magenta = e↓, ZERO direct e–e force!) coupled to dynamical Higgs/Yukawa field Φ(x,t) (Gold). Bottom: live separation ⟨x↓⟩ − ⟨x↑⟩."
+           data-ru="100% унитарная эволюция 24 орбиталей моря Дирака + 2 электронов (Голубой = e↑, Розовый = e↓, НОЛЬ прямого e–e взаимодействия!) на живом поле Φ(x,t) (Золотая кривая). Внизу: живое расстояние ⟨x↓⟩ − ⟨x↑⟩.">
+           100% unitary Sträng–Trotter evolution of 24 filled Dirac sea orbitals + 2 valence electrons (Cyan = e↑, Magenta = e↓, ZERO direct e–e force!) coupled to dynamical Higgs/Yukawa field Φ(x,t) (Gold). Bottom: live separation ⟨x↓⟩ − ⟨x↑⟩.
+        </p>
+        <p class="desc only-pro"
+           data-en="2nd-order time-reversible Sträng–Trotter unitary propagator + Verlet back-reaction (ΔE/E₀ = 2.7e-6, Pauli orthogonality 3.8e-14 in Python N=64). Exposes Artifact #30 (staggered band-top p=0 negative effective mass). Verified non-perturbatively in 1,638,400-D fully quantized GPU DVR Lanczos."
+           data-ru="Симметричное унитарное расщепление Sträng–Trotter + Verlet (ΔE/E₀ = 2.7e-6, ортогональность Паули 3.8e-14 на N=64). Вскрывает Артефакт #30 (отрицательная масса при p=0). Полностью подтверждено в 1 638 400-D квантованном GPU DVR-Ланцоше.">
+           2nd-order time-reversible Sträng–Trotter unitary propagator + Verlet back-reaction (ΔE/E₀ = 2.7e-6, Pauli orthogonality 3.8e-14 in Python N=64). Exposes Artifact #30 (staggered band-top p=0 negative effective mass). Verified non-perturbatively in 1,638,400-D fully quantized GPU DVR Lanczos.
         </p>
         <canvas id="canvasQFT" width="880" height="470"></canvas>
       </div>
+
       <div class="card">
-        <h2 data-en="Two-Field Regimes (Theorem 19 & Artifact #30)" data-ru="Режимы двух полей (Теорема 19 и Артефакт #30)">Two-Field Regimes (Theorem 19 & Artifact #30)</h2>
+        <h2 data-en="Field Interaction Regimes" data-ru="Режимы взаимодействия полей">Field Interaction Regimes</h2>
         <div class="btn-row">
-          <button class="btn primary" id="qftPlayPause">Pause</button>
-          <button class="btn" id="qftReset">Reset</button>
+          <button class="btn primary" id="qftPlayPause" data-en="Pause" data-ru="Пауза">Pause</button>
+          <button class="btn" id="qftReset" data-en="Reset" data-ru="Сброс">Reset</button>
         </div>
         <div class="btn-row">
           <button class="btn ok active-mode" id="qftModeBound"
-                  data-en="1. Yukawa Bound Pair (p=π/2, Dynamical Φ)" data-ru="1. Связанная пара Юкавы (p=π/2, живое Φ)">1. Yukawa Bound Pair (p=π/2, Dynamical Φ)</button>
+                  data-en="1. Live Field: Bound Pair!" data-ru="1. Живое поле: притяжение в пару!">1. Live Field: Bound Pair!</button>
           <button class="btn" id="qftModeFrozen"
-                  data-en="2. Same-Mass Frozen-Φ Control" data-ru="2. Контроль: замороженное Φ">2. Same-Mass Frozen-Φ Control</button>
-          <button class="btn warn" id="qftModeArt30"
-                  data-en="3. Artifact #30: Band-Top p=0 (m_eff < 0)" data-ru="3. Артефакт #30: p=0 (m_eff < 0)">3. Artifact #30: Band-Top p=0 (m_eff < 0)</button>
+                  data-en="2. Frozen Field (Control)" data-ru="2. Замороженное поле (Контроль)">2. Frozen Field (Control)</button>
+          <button class="btn warn hide-basic" id="qftModeArt30"
+                  data-en="3. Artifact #30: Band-Top p=0" data-ru="3. Артефакт #30: p=0 (m_eff < 0)">3. Artifact #30: Band-Top p=0</button>
           <button class="btn" id="qftModeJR"
-                  data-en="4. Jackiw–Rebbi Soliton Zero Modes" data-ru="4. Солитон Джекива — Ребби (E=0)">4. Jackiw–Rebbi Soliton Zero Modes</button>
+                  data-en="4. Soliton Trap (Jackiw–Rebbi)" data-ru="4. Ловушка-солитон (Джекив — Ребби)">4. Soliton Trap (Jackiw–Rebbi)</button>
         </div>
 
-        <div class="controls-group">
-          <div class="ctrl-label"><span data-en="Yukawa Coupling g" data-ru="Константа связи Юкавы g">Yukawa Coupling g</span><span class="val" id="qftValG">0.90</span></div>
-          <input type="range" id="qftSliderG" min="0.65" max="1.05" step="0.05" value="0.90">
+        <div class="hide-basic">
+          <div class="controls-group">
+            <div class="ctrl-label"><span data-en="Yukawa Coupling g" data-ru="Связь Юкавы g">Yukawa Coupling g</span><span class="val" id="qftValG">0.90</span></div>
+            <input type="range" id="qftSliderG" min="0.65" max="1.05" step="0.05" value="0.90">
+          </div>
         </div>
 
         <div class="metrics-box">
-          <div class="metric"><div class="m-k">Time t</div><div class="m-v" id="qftMetT">0.0</div></div>
-          <div class="metric"><div class="m-k">Sep ⟨x↓⟩−⟨x↑⟩</div><div class="m-v green" id="qftMetSep">6.00</div></div>
-          <div class="metric"><div class="m-k">Higgs Bag min Φ</div><div class="m-v orange" id="qftMetPhi">0.60</div></div>
-          <div class="metric"><div class="m-k">Condensate v₀</div><div class="m-v" id="qftMetV0">0.60</div></div>
+          <div class="metric"><div class="m-k" data-en="Time t" data-ru="Время t">Time t</div><div class="m-v" id="qftMetT">0.0</div></div>
+          <div class="metric"><div class="m-k" data-en="Distance" data-ru="Расстояние">Distance</div><div class="m-v green" id="qftMetSep">6.00</div></div>
+          <div class="metric hide-basic"><div class="m-k">Higgs Bag min Φ</div><div class="m-v orange" id="qftMetPhi">0.60</div></div>
+          <div class="metric hide-basic"><div class="m-k">Condensate v₀</div><div class="m-v" id="qftMetV0">0.60</div></div>
         </div>
-        <div class="note-box"
-             data-en="Mode 1: Watch two electrons with ZERO direct force dig a shared golden Higgs bag (punching Φ below zero!), pull together, pass through each other, and lock into bound oscillations! Mode 3 exposes Artifact #30: without the staggered Dirac phase (-1)^(j/2), negative effective mass turns the same attractive bag into repulsion!"
-             data-ru="Режим 1: Два электрона с НУЛЕВЫМ прямым взаимодействием роют общий золотой хиггсовский мешок (продавливая Φ ниже нуля!), притягиваются, пролетают насквозь и входят в связанную орбиту! Режим 3 показывает Артефакт #30: без фазы (-1)^(j/2) отрицательная масса превращает ту же яму в отталкивание!">
-             Mode 1: Watch two electrons with ZERO direct force dig a shared golden Higgs bag (punching Φ below zero!), pull together, pass through each other, and lock into bound oscillations! Mode 3 exposes Artifact #30: without the staggered Dirac phase (-1)^(j/2), negative effective mass turns the same attractive bag into repulsion!
+
+        <div class="note-box basic-tone only-basic"
+             data-en="Compare button 1 vs button 2! On button 2 ('Frozen Field'), the gold trampoline is locked stiff — so the two electrons stay fixed at distance 6.0. On button 1 ('Live Field'), they bend the gold field, pull together, pass through each other, and oscillate as a bound pair! On button 4, a twist in the gold field traps an electron motionless inside its core."
+             data-ru="Сравни кнопку 1 и кнопку 2! На кнопке 2 («Замороженное поле») золотой батут застыл — электроны стоят на расстоянии 6.0. На кнопке 1 («Живое поле») они прогибают поле, сближаются, пролетают насквозь и кружатся связанной парой! А на кнопке 4 узел в золотом поле намертво запирает электрон внутри своего ядра.">
+             Compare button 1 vs button 2! On button 2 ('Frozen Field'), the gold trampoline is locked stiff — so the two electrons stay fixed at distance 6.0. On button 1 ('Live Field'), they bend the gold field, pull together, pass through each other, and oscillate as a bound pair! On button 4, a twist in the gold field traps an electron motionless inside its core.
+        </div>
+        <div class="note-box only-adv"
+             data-en="Mode 1 (Dirac cone p=π/2, m_eff>0): two free electrons punch a Higgs bag (Φ<0!) and form a bound Yukawa pair. Mode 3 (Artifact #30): a naive phaseless Gaussian sits at band-top p=0 (m_eff<0), inverting attraction into repulsion! Mode 4: exact E=0 Jackiw–Rebbi modes locked 99.3% inside kink cores."
+             data-ru="Режим 1 (дно конуса p=π/2, m_eff>0): два свободных электрона продавливают хиггсовский мешок (Φ<0!) и входят в орбиту. Режим 3 (Артефакт #30): гауссиан без фазы садится на вершину зоны p=0 (m_eff<0), инвертируя притяжение в отталкивание! Режим 4: моды E=0 (99.3% в ядрах кинков).">
+             Mode 1 (Dirac cone p=π/2, m_eff>0): two free electrons punch a Higgs bag (Φ<0!) and form a bound Yukawa pair. Mode 3 (Artifact #30): a naive phaseless Gaussian sits at band-top p=0 (m_eff<0), inverting attraction into repulsion! Mode 4: exact E=0 Jackiw–Rebbi modes locked 99.3% inside kink cores.
+        </div>
+        <div class="note-box pro-tone only-pro"
+             data-en="Stage 2 Kaggle T4×2 exact 1,638,400-D fully quantized QFT (N=6, d_bos=4; 0.19% Fock audit on N=4, d=3..6): Virtual-boson E_bind = 0 → −0.3866 (22.3% mass defect at g=1.10); vacuum inter-field entanglement peaks at g≈0.90 (S_ent=0.550 → 0.310); 2e bag melts ⟨Φ⟩ by 77% (S_ent=1.171) with on-site bunching C(0)=+0.076 vs C(2)=−0.015."
+             data-ru="Этап 2 Kaggle T4×2 (1 638 400-D полностью квантованная КТП, N=6, d=4; сходимость Фока 0.19% на N=4): энергия связи E_bind = 0 → −0.3866 (дефект массы 22.3%); критический пик запутанности вакуума S_ent(ψ:Φ)=0.550 при g=0.90; 2e-мешок проплавляет ⟨Φ⟩ на 77% (S_ent=1.171), слипание C(0)=+0.076 vs C(2)=−0.015.">
+             Stage 2 Kaggle T4×2 exact 1,638,400-D fully quantized QFT (N=6, d_bos=4; 0.19% Fock audit on N=4, d=3..6): Virtual-boson E_bind = 0 → −0.3866 (22.3% mass defect at g=1.10); vacuum inter-field entanglement peaks at g≈0.90 (S_ent=0.550 → 0.310); 2e bag melts ⟨Φ⟩ by 77% (S_ent=1.171) with on-site bunching C(0)=+0.076 vs C(2)=−0.015.
         </div>
       </div>
     </div>
   </section>
-<!-- ==================== POPULAR SCIENCE GUIDE (EN / RU) ==================== -->
-  <section class="popsci-wrap">
+
+  <!-- ==================== POPULAR SCIENCE GUIDE (EXPLORER & ENTHUSIAST) ==================== -->
+  <section class="popsci-wrap not-pro">
     <div class="popsci-hero">
-      <h2 data-en="What Is This Project About? (A Plain-Language Guide)"
+      <h2 data-en="What Is This Project About? (Plain-Language Guide)"
           data-ru="О чём это исследование? (Научно-популярный гид простыми словами)">
-          What Is This Project About? (A Plain-Language Guide)
+          What Is This Project About? (Plain-Language Guide)
       </h2>
-      <p data-en="Look around the universe: every electron in your body is identical to every electron in a distant galaxy to the last decimal place. Why? This project began with a bold philosophical question — the Monostring (Sole Oscillator) Hypothesis: could space, time, and particles emerge from a single primordial oscillation splitting and resonating with itself?"
+      <p data-en="Look around the universe: every electron in your body is identical to every electron in a distant galaxy to the last decimal place. Why? This project began with a bold philosophical question — the Monostring Hypothesis: could space, time, and particles emerge from a single primordial oscillation splitting and resonating with itself?"
          data-ru="Во Вселенной около 10⁸⁸ электронов — и каждый из них в точности, до последнего знака, копия другого. Почему? Это исследование началось со смелого философского вопроса — Гипотезы Моноструны: могут ли пространство, время и частицы вырасти из одного-единственного первичного колебания, которое делится и вступает в резонанс само с собой?">
-         Look around the universe: every electron in your body is identical to every electron in a distant galaxy to the last decimal place. Why? This project began with a bold philosophical question — the Monostring (Sole Oscillator) Hypothesis: could space, time, and particles emerge from a single primordial oscillation splitting and resonating with itself?
+         Look around the universe: every electron in your body is identical to every electron in a distant galaxy to the last decimal place. Why? This project began with a bold philosophical question — the Monostring Hypothesis: could space, time, and particles emerge from a single primordial oscillation splitting and resonating with itself?
       </p>
-      <p data-en="Instead of falling in love with a pretty metaphor or asking AI to agree with us, we turned AI models (Claude & Gemini) into ruthless Popperian skeptics. Across 36 computational experiments, we completely falsified our own early classical models (exposing 30 subtle numerical traps along the way!) — and discovered what genuinely works in real nonlinear physics, quantum information, and quantum field theory. Every animation above is NOT a cartoon: your browser is solving real physics equations live at 60 frames per second."
-         data-ru="Вместо того чтобы влюбиться в красивую метафору и заставить ИИ поддакивать, мы наняли ИИ (Claude и Gemini) на роль безжалостных попперовских критиков. В 36 вычислительных экспериментах мы честно и полностью опровергли свои ранние классические модели (поймав по пути 30 хитрых численных ловушек!) — и на очищенном фундаменте нашли то, что реально работает в нелинейной физике, квантовой информации и теории поля. Все анимации выше — НЕ «мультики»: ваш браузер прямо сейчас решает настоящие уравнения физики со скоростью 60 кадров в секунду.">
-         Instead of falling in love with a pretty metaphor or asking AI to agree with us, we turned AI models (Claude & Gemini) into ruthless Popperian skeptics. Across 36 computational experiments, we completely falsified our own early classical models (exposing 30 subtle numerical traps along the way!) — and discovered what genuinely works in real nonlinear physics, quantum information, and quantum field theory. Every animation above is NOT a cartoon: your browser is solving real physics equations live at 60 frames per second.
+      <p data-en="Instead of falling in love with a pretty metaphor or letting AI act as a 'Yes-Man,' we turned AI models (Claude & Gemini) into ruthless Popperian skeptics. Across 36 computational experiments, we completely falsified our early classical models (catching 30 subtle numerical traps along the way!) — and discovered what genuinely works in nonlinear physics, quantum information, and quantum field theory. Every animation above is NOT a cartoon: your browser is solving real physics equations live at 60 FPS."
+         data-ru="Вместо того чтобы влюбиться в красивую метафору и заставить ИИ поддакивать, мы наняли ИИ (Claude и Gemini) на роль безжалостных попперовских критиков. В 36 вычислительных экспериментах мы честно и полностью опровергли ранние классические модели (поймав по пути 30 хитрых численных ловушек!) — и на очищенном фундаменте нашли то, что реально работает в нелинейной физике, квантовой информации и теории поля. Все анимации выше — НЕ «мультики»: ваш браузер прямо сейчас решает настоящие уравнения физики со скоростью 60 кадров в секунду.">
+         Instead of falling in love with a pretty metaphor or letting AI act as a 'Yes-Man,' we turned AI models (Claude & Gemini) into ruthless Popperian skeptics. Across 36 computational experiments, we completely falsified our early classical models (catching 30 subtle numerical traps along the way!) — and discovered what genuinely works in nonlinear physics, quantum information, and quantum field theory. Every animation above is NOT a cartoon: your browser is solving real physics equations live at 60 FPS.
       </p>
     </div>
 
     <div class="popsci-grid">
       <div class="popsci-card">
-        <h3 data-en="1. Solitons & Stochastic Resonance — When Noise Breaks Particles Free"
-            data-ru="1. Солитоны и Стохастический Резонанс — когда шум помогает частицам вырваться">
-            1. Solitons & Stochastic Resonance — When Noise Breaks Particles Free
+        <h3 data-en="1. Solitons & Stochastic Resonance — When Noise Sets Particles Free"
+            data-ru="1. Солитоны и Стохастический Резонанс — когда шум освобождает частицы">
+            1. Solitons & Stochastic Resonance — When Noise Sets Particles Free
         </h3>
-        <p data-en="Solitons (kinks) are stable, particle-like twists in a wave field. When two Double Sine-Gordon kinks collide, they ring like tiny tuning forks. If their internal vibration hits the exact right phase, they bounce apart through narrow 'resonance windows'; otherwise, they lock into a trembling bound pair (a bion)."
-           data-ru="Солитоны (кинки) — это устойчивые «узлы» волны, ведущие себя как элементарные частицы. Сталкиваясь, кинки Double Sine-Gordon начинают «звенеть» внутренней вибрацией, как камертоны. Если фаза звона совпадёт точно, они разлетаются через узкие «резонансные окна»; иначе — слипаются в дрожащую связанную пару (бион).">
-           Solitons (kinks) are stable, particle-like twists in a wave field. When two Double Sine-Gordon kinks collide, they ring like tiny tuning forks. If their internal vibration hits the exact right phase, they bounce apart through narrow 'resonance windows'; otherwise, they lock into a trembling bound pair (a bion).
+        <p data-en="Solitons are stable, particle-like twists in a wave field. When two collide, they ring like tiny tuning forks. Hit the right timing and they bounce apart; miss it and they lock into a trembling bound pair (a bion). In 55,000 dual-GPU runs (submitted to Physica D), we found a clean duality: microscopic vacuum noise breaks fragile escape timing, yet the exact same noise kicks trapped pairs over the edge into freedom — a peak that vanishes completely (0/768) without the internal tuning-fork vibration."
+           data-ru="Солитоны — устойчивые «узлы» волны, ведущие себя как частицы. Сталкиваясь, они звенят как камертоны: совпала фаза — разлетаются, нет — слипаются в дрожащую пару (бион). В 55 000 прогонах на двух GPU (подано в Physica D) мы открыли дуальность: крошечный шум вакуума разрушает точный ритм разлёта, но ровно тот же шум выталкивает запертые пары на свободу — пик, который полностью исчезает (0/768), если убрать внутренний звон.">
+           Solitons are stable, particle-like twists in a wave field. When two collide, they ring like tiny tuning forks. Hit the right timing and they bounce apart; miss it and they lock into a trembling bound pair (a bion). In 55,000 dual-GPU runs (submitted to Physica D), we found a clean duality: microscopic vacuum noise breaks fragile escape timing, yet the exact same noise kicks trapped pairs over the edge into freedom — a peak that vanishes completely (0/768) without the internal tuning-fork vibration.
         </p>
-        <p data-en="Using 55,000 dual-GPU simulations (submitted to Physica D), we found a striking duality: even microscopic vacuum ripples destroy those fragile escape windows, yet the very same ripples can kick nearby trapped bions over the edge into freedom — a bell-shaped Stochastic Resonance peak that completely vanishes (0 out of 768) without the internal tuning-fork mode."
-           data-ru="В 55 000 прогонах на двух GPU (подано в журнал Physica D) мы открыли удивительную дуальность: микроскопическая рябь вакуума мгновенно разрушает хрупкие окна разлёта, но ровно та же рябь способна вытолкнуть соседний захваченный бион на свободу — образуя колоколообразный пик Стохастического Резонанса, который полностью исчезает (0 из 768), если убрать внутреннюю вибрацию.">
-           Using 55,000 dual-GPU simulations (submitted to Physica D), we found a striking duality: even microscopic vacuum ripples destroy those fragile escape windows, yet the very same ripples can kick nearby trapped bions over the edge into freedom — a bell-shaped Stochastic Resonance peak that completely vanishes (0 out of 768) without the internal tuning-fork mode.
-        </p>
-        <div class="popsci-try"
-             data-en="Try on Tab 1: Run '3-Bounce Window (T=0)' to watch them escape, then click 'Phonon Decoherence' — a tiny 0.00005 ripple traps them!"
-             data-ru="Попробуй на Вкладке 1: запусти «Окно 3-bounce (T=0)», чтобы увидеть разлёт, а потом нажми «Декогеренция окна» — крошечная рябь 0.00005 запирает их в бион!">
-             Try on Tab 1: Run '3-Bounce Window (T=0)' to watch them escape, then click 'Phonon Decoherence' — a tiny 0.00005 ripple traps them!
-        </div>
       </div>
 
       <div class="popsci-card">
-        <h3 data-en="2. The 'Resonance Sieve' — How a Continuous Wave Produces Discrete Quanta"
-            data-ru="2. «Решето с крупой» — как непрерывная волна рождает штучные кванты">
-            2. The 'Resonance Sieve' — How a Continuous Wave Produces Discrete Quanta
+        <h3 data-en="2. The 'Resonance Sieve' — Continuous Wave to Discrete Quanta"
+            data-ru="2. «Решето с крупой» — от непрерывной волны к штучным квантам">
+            2. The 'Resonance Sieve' — Continuous Wave to Discrete Quanta
         </h3>
-        <p data-en="One of quantum mechanics' oldest puzzles: a wave function ψ(x) is smooth and continuous, yet detectors click in discrete, random-looking dots following Born's rule P(x) = |ψ(x)|². Imagine grain poured onto a shaking sieve: both the grain and the mesh are continuous, yet individual grains fall through at unpredictable spots."
-           data-ru="Одна из главных загадок квантового мира: волна ψ(x) гладкая и непрерывная, но на детекторе вспыхивают отдельные случайные точки по правилу Борна P(x) = |ψ(x)|². Представь крупу на трясущемся решете: и крупа, и сетка непрерывны, но крупинки высыпаются поштучно в псевдослучайных местах.">
-           One of quantum mechanics' oldest puzzles: a wave function ψ(x) is smooth and continuous, yet detectors click in discrete, random-looking dots following Born's rule P(x) = |ψ(x)|². Imagine grain poured onto a shaking sieve: both the grain and the mesh are continuous, yet individual grains fall through at unpredictable spots.
+        <p data-en="Why does a smooth quantum wave produce discrete, seemingly random detector clicks? Picture grain poured onto a shaking sieve: both grain and mesh are continuous, yet individual grains fall through at unpredictable places. With ZERO random numbers, cumulative phase sifting reproduces quantum Born's rule |ψ(x)|² to 99.9996% — while revealing how naive height cutoffs fail badly (Artifact #26) and where Bell's theorem demands real quantum entanglement."
+           data-ru="Почему гладкая квантовая волна даёт отдельные случайные вспышки на детекторе? Представь крупу на трясущемся решете: и крупа, и сетка непрерывны, но крупинки высыпаются поштучно в непредсказуемых точках. С НУЛЁМ случайных чисел накопительное фазовое решето воспроизводит правило Борна |ψ(x)|² с точностью 99.9996% — вскрывая провал наивного порога (Артефакт #26) и точную границу теоремы Белла.">
+           Why does a smooth quantum wave produce discrete, seemingly random detector clicks? Picture grain poured onto a shaking sieve: both grain and mesh are continuous, yet individual grains fall through at unpredictable places. With ZERO random numbers, cumulative phase sifting reproduces quantum Born's rule |ψ(x)|² to 99.9996% — while revealing how naive height cutoffs fail badly (Artifact #26) and where Bell's theorem demands real quantum entanglement.
         </p>
-        <p data-en="With ZERO random numbers (pure deterministic sine/cosine waves), this experiment reveals a sharp trap: a naive height threshold fails badly (Artifact #26, starving the smaller wave peaks), whereas cumulative phase-action sifting reproduces Born's probability curve to 99.9996% correlation — while still respecting Bell's theorem (non-local entanglement requires Tab 3!)."
-           data-ru="С НУЛЁМ случайных чисел (только детерминированные волны) этот опыт вскрывает ловушку: наивный мгновенный порог проваливается (Артефакт #26, малые горбы остаются пустыми), а накопительное фазовое решето воспроизводит квантовое правило Борна с точностью 99.9996% — при строгом уважении границы теоремы Белла (для нелокальной запутанности нужна Вкладка 3!).">
-           With ZERO random numbers (pure deterministic sine/cosine waves), this experiment reveals a sharp trap: a naive height threshold fails badly (Artifact #26, starving the smaller wave peaks), whereas cumulative phase-action sifting reproduces Born's probability curve to 99.9996% correlation — while still respecting Bell's theorem (non-local entanglement requires Tab 3!).
-        </p>
-        <div class="popsci-try"
-             data-en="Try on Tab 2: Let the green bars hug the white |ψ(x)|² curve (r → 0.999+), then flip to 'Naive Instant Threshold' and watch the side lobes starve!"
-             data-ru="Попробуй на Вкладке 2: дай зелёным столбикам слиться с белой кривой |ψ(x)|² (r → 0.999+), а затем переключи на «Наивный порог» и посмотри, как исчезнут боковые горбы!">
-             Try on Tab 2: Let the green bars hug the white |ψ(x)|² curve (r → 0.999+), then flip to 'Naive Instant Threshold' and watch the side lobes starve!
-        </div>
       </div>
 
       <div class="popsci-card">
-        <h3 data-en="3. Emergent Spacetime — Stitching Geometry from Quantum Entanglement"
-            data-ru="3. Эмерджентное пространство — как ткань геометрии сшивается из запутанности">
-            3. Emergent Spacetime — Stitching Geometry from Quantum Entanglement
+        <h3 data-en="3. Emergent Spacetime — Stitching Geometry from Entanglement"
+            data-ru="3. Эмерджентное пространство — сшивка геометрии из запутанности">
+            3. Emergent Spacetime — Stitching Geometry from Entanglement
         </h3>
-        <p data-en="Why did our early classical 'bead on a 6D torus' model fail? Because 6 classical numbers can never grow into a universe of 10⁸⁸ particles. In Quantum Monism (MERA tensor networks), a single primordial qubit doubles recursively (1 → 2 → 4 → 8 → 16), and 'distance' is simply how strongly two branches are entangled."
-           data-ru="Почему провалилась ранняя классическая модель «бусинки на 6D-торе»? Потому что 6 чисел никогда не превратятся в 10⁸⁸ частиц. В Квантовом Монизме (тензорные сети MERA) один первичный кубит рекурсивно удваивается (1 → 2 → 4 → 8 → 16), а «расстояние» — это просто мера квантовой запутанности между ветвями.">
-           Why did our early classical 'bead on a 6D torus' model fail? Because 6 classical numbers can never grow into a universe of 10⁸⁸ particles. In Quantum Monism (MERA tensor networks), a single primordial qubit doubles recursively (1 → 2 → 4 → 8 → 16), and 'distance' is simply how strongly two branches are entangled.
+        <p data-en="Our early classical 'bead on a torus' failed because 6 classical numbers can never grow into 10⁸⁸ particles. When a single quantum qubit doubles recursively (1 → 2 → 4 → 8 → 16) with cross-branch links, 'distance' emerges from entanglement strength. We proved three sharp phases: living curved space, space torn into isolated pairs (Dimer Trap #25), and a 1-bit GHZ 'Informational Black Hole' with zero internal degrees of freedom."
+           data-ru="Ранняя классическая модель «бусинки на торе» провалилась: 6 чисел не могут вырасти в 10⁸⁸ частиц. Когда один квантовый кубит рекурсивно удваивается (1 → 2 → 4 → 8 → 16) с межветвевым резонансом, «расстояние» рождается из силы запутанности. Мы доказали три фазы: живое искривлённое пространство, разрыв на изолированные пары (Артефакт #25) и 1-битную «Информационную Чёрную Дыру» GHZ без степеней свободы.">
+           Our early classical 'bead on a torus' failed because 6 classical numbers can never grow into 10⁸⁸ particles. When a single quantum qubit doubles recursively (1 → 2 → 4 → 8 → 16) with cross-branch links, 'distance' emerges from entanglement strength. We proved three sharp phases: living curved space, space torn into isolated pairs (Dimer Trap #25), and a 1-bit GHZ 'Informational Black Hole' with zero internal degrees of freedom.
         </p>
-        <p data-en="We proved that this quantum tree has exactly three phases: (I) living curved AdS₂ spacetime when cross-branch links stay active; (II) a torn universe of isolated pairs when cross-links snap (Monogamy Dimer Trap); and (III) an 'Informational Black Hole' (GHZ freeze) where all nodes become 1-bit clones and geometry collapses to a single point."
-           data-ru="Мы доказали, что у такого квантового дерева есть ровно три фазы: (I) живое искривлённое пространство AdS₂ при активных межветвевых связях; (II) разорванное пространство изолированных пар при обрыве связей (Ловушка димеров); и (III) «Информационная Чёрная Дыра» (заморозка GHZ), где все узлы становятся клонами 1 бита и пространство схлопывается в точку.">
-           We proved that this quantum tree has exactly three phases: (I) living curved AdS₂ spacetime when cross-branch links stay active; (II) a torn universe of isolated pairs when cross-links snap (Monogamy Dimer Trap); and (III) an 'Informational Black Hole' (GHZ freeze) where all nodes become 1-bit clones and geometry collapses to a single point.
-        </p>
-        <div class="popsci-try"
-             data-en="Try on Tab 3: Click all 3 phase buttons (or drag θ_cross to 0) and watch the exact live 256-D quantum web tear apart or collapse into a 1-bit purple core!"
-             data-ru="Попробуй на Вкладке 3: покликай по 3 кнопкам фаз (или сдвинь θ_cross к нулю) и посмотри, как живая 256-мерная квантовая сеть рвётся или схлопывается в 1-битное ядро!">
-             Try on Tab 3: Click all 3 phase buttons (or drag θ_cross to 0) and watch the exact live 256-D quantum web tear apart or collapse into a 1-bit purple core!
-        </div>
       </div>
 
       <div class="popsci-card">
-        <h3 data-en="4. Real Electron Fields — How Particles Gain Mass & Pull Each Other Without Touching"
-            data-ru="4. Реальные поля электронов — как частицы обретают массу и притягиваются без контакта">
-            4. Real Electron Fields — How Particles Gain Mass & Pull Each Other Without Touching
+        <h3 data-en="4. Real Electron Fields — Mass & Attraction Without Direct Contact"
+            data-ru="4. Реальные поля электронов — масса и притяжение без касания">
+            4. Real Electron Fields — Mass & Attraction Without Direct Contact
         </h3>
-        <p data-en="How do two separate quantum fields actually interact? On Tab 4, two quantum Dirac electrons (Cyan & Magenta) have ZERO direct force between them — yet both live on top of a dynamical Higgs-like boson field Φ(x,t) (Gold). Like two heavy balls on a trampoline, each electron depresses the field beneath it, creating a shared 'Higgs bag' that pulls them into a bound quantum orbit!"
-           data-ru="Как два разных квантовых поля взаимодействуют друг с другом? На Вкладке 4 между двумя квантовыми электронами Дирака (Голубой и Розовый) НЕТ никакого прямого взаимодействия — но оба живут на живом «хиггсовском» бозонном поле Φ(x,t) (Золотая кривая). Как два шара на батуте, каждый электрон прогибает под собой поле, и общая яма затягивает их в связанную квантовую орбиту!">
-           How do two separate quantum fields actually interact? On Tab 4, two quantum Dirac electrons (Cyan & Magenta) have ZERO direct force between them — yet both live on top of a dynamical Higgs-like boson field Φ(x,t) (Gold). Like two heavy balls on a trampoline, each electron depresses the field beneath it, creating a shared 'Higgs bag' that pulls them into a bound quantum orbit!
+        <p data-en="How do two separate quantum fields interact? On Tab 4, two electrons have zero direct attraction — yet both live on a dynamical Higgs-like field. Like two balls on a trampoline, they bend the field beneath them and fall into a bound orbit! In a 1,638,400-state dual-GPU calculation (Part XXXVI), we proved this even when BOTH fields are 100% quantized — measuring virtual-boson binding, inter-field entanglement, and topological solitons trapping zero-energy electrons."
+           data-ru="Как взаимодействуют два разных квантовых поля? На Вкладке 4 между двумя электронами нет прямого притяжения — но оба живут на живом «хиггсовском» поле. Как два шара на батуте, они прогибают поле под собой и затягиваются в общую орбиту! В 1 638 400-мерном расчёте на двух GPU (Part XXXVI) мы подтвердили это и при 100%-м квантовании ОБОИХ полей — измерив энергию связи, межполевую запутанность и захват электронов солитонами.">
+           How do two separate quantum fields interact? On Tab 4, two electrons have zero direct attraction — yet both live on a dynamical Higgs-like field. Like two balls on a trampoline, they bend the field beneath them and fall into a bound orbit! In a 1,638,400-state dual-GPU calculation (Part XXXVI), we proved this even when BOTH fields are 100% quantized — measuring virtual-boson binding, inter-field entanglement, and topological solitons trapping zero-energy electrons.
         </p>
-        <p data-en="In our 1,638,400-state dual-GPU simulation (Part XXXVI), we verified this even when BOTH fields are 100% quantized — measuring exact virtual-boson binding energy, inter-field entanglement, and topological solitons that trap zero-energy electrons inside their cores (Jackiw–Rebbi effect)."
-           data-ru="В 1 638 400-мерном расчёте на двух GPU (Part XXXVI) мы подтвердили это и когда ОБА поля на 100% квантованы — измерив энергию связи через виртуальные бозоны, квантовую запутанность между полями и топологические солитоны, запирающие электроны внутри своих ядер (эффект Джекива — Ребби).">
-           In our 1,638,400-state dual-GPU simulation (Part XXXVI), we verified this even when BOTH fields are 100% quantized — measuring exact virtual-boson binding energy, inter-field entanglement, and topological solitons that trap zero-energy electrons inside their cores (Jackiw–Rebbi effect).
-        </p>
-        <div class="popsci-try"
-             data-en="Try on Tab 4: Compare Mode 1 (electrons pull together & pass through each other!) vs Mode 2 (frozen field = flat separation) vs Mode 3 (Artifact #30 negative-mass repulsion!)."
-             data-ru="Попробуй на Вкладке 4: сравни Режим 1 (электроны сближаются и пролетают друг сквозь друга!) с Режимом 2 (замороженное поле) и Режимом 3 (Артефакт #30 — отталкивание при отрицательной массе!).">
-             Try on Tab 4: Compare Mode 1 (electrons pull together & pass through each other!) vs Mode 2 (frozen field = flat separation) vs Mode 3 (Artifact #30 negative-mass repulsion!).
-        </div>
       </div>
     </div>
 
@@ -558,12 +750,77 @@
           data-ru="Почему честные ошибки важнее красивых иллюзий (Computer Physics Communications и Lean 4)">
           Why Honest Negative Results Matter (Computer Physics Communications & Lean 4)
       </h3>
-      <p data-en="Modern AI can easily act as a 'Confirmation Machine,' generating plausible code that produces impressive-looking false positives (p < 10⁻⁸). That is why half of our work is a public catalog of 30 real numerical traps — from Weyl-subspace null mismatches and viscous-drag illusions to band-top negative-mass inversion (Artifact #30) — backed by axiom-free mathematical proofs verified by the Lean 4 theorem prover and 100% open MIT-licensed code."
-         data-ru="Современный ИИ легко превращается в «машину поддакивания», пишущую правдоподобный код с ложными открытиями (p < 10⁻⁸). Поэтому половина нашего проекта — это открытый каталог из 30 реальных вычислительных ловушек (от несовпадения размерности нулевых моделей и скрытого торможения трением до отрицательной массы на вершине зоны — Артефакта #30), подкреплённый формальными доказательствами в ядре Lean 4 без единой аксиомы и полностью открытым кодом под лицензией MIT.">
-         Modern AI can easily act as a 'Confirmation Machine,' generating plausible code that produces impressive-looking false positives (p < 10⁻⁸). That is why half of our work is a public catalog of 30 real numerical traps — from Weyl-subspace null mismatches and viscous-drag illusions to band-top negative-mass inversion (Artifact #30) — backed by axiom-free mathematical proofs verified by the Lean 4 theorem prover and 100% open MIT-licensed code.
+      <p data-en="AI easily turns into a 'Confirmation Machine,' generating plausible code with p < 10⁻⁸ false positives. Half of our study is therefore a public benchmark of 30 real numerical traps — backed by axiom-free mathematical proofs verified by the Lean 4 theorem prover and 100% open MIT-licensed code."
+         data-ru="ИИ легко превращается в «машину поддакивания», пишущую код с ложными открытиями (p < 10⁻⁸). Поэтому половина нашего труда — открытый каталог 30 реальных вычислительных ловушек, подкреплённый формальными доказательствами без аксиом в ядре Lean 4 и открытым кодом под лицензией MIT.">
+         AI easily turns into a 'Confirmation Machine,' generating plausible code with p < 10⁻⁸ false positives. Half of our study is therefore a public benchmark of 30 real numerical traps — backed by axiom-free mathematical proofs verified by the Lean 4 theorem prover and 100% open MIT-licensed code.
       </p>
     </div>
-  </section>  
+  </section>
+
+  <!-- ==================== PHYSICIST TECHNICAL REFERENCE (PRO MODE ONLY) ==================== -->
+  <section class="pro-section only-pro">
+    <div class="card">
+      <h2 data-en="Technical Benchmark Summary, Formal Verification (Lean 4) & Direct Artifacts (v21.1.0)"
+          data-ru="Техническая сводка бенчмарков, верификация Lean 4 и прямые артефакты (v21.1.0)">
+          Technical Benchmark Summary, Formal Verification (Lean 4) & Direct Artifacts (v21.1.0)
+      </h2>
+      <table class="pro-table">
+        <thead>
+          <tr>
+            <th data-en="Module / Paper" data-ru="Модуль / Статья">Module / Paper</th>
+            <th data-en="Hamiltonian / Numerical Method" data-ru="Гамильтониан / Численный метод">Hamiltonian / Numerical Method</th>
+            <th data-en="Key Quantitative Benchmarks" data-ru="Ключевые количественные метрики">Key Quantitative Benchmarks</th>
+            <th data-en="Direct Code & Data" data-ru="Прямые ссылки (Код / JSON)">Direct Code & Data</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Part XXXV</strong><br>(Submitted to <em>Physica D</em>)</td>
+            <td>Exact Bogomolny DSG kink (η=0.75, m_eff=2.0, M=11.041, ω_shape=1.27225); canonical Gibbs IC; zero-drag Störmer–Verlet (γ≡0), L=240, t_max=220, 55,000 FP64 Kaggle T4×2 runs.</td>
+            <td>Control v=0.225: 99.2–100%; windows T₁/₂/M≈3×10⁻⁷; SR peaks 67.2% (0.1135) & 32.0% (0.1160); SG η=0: <strong>0/768</strong> across 4 decades; grid dx=0.10 vs 0.05 Fisher p=0.795, 1.000. Artifacts #27–#29.</td>
+            <td>
+              <a href="https://github.com/LebedevIV/monostring-hypothesis/tree/main/scripts/part35" target="_blank">scripts/part35</a> ·
+              <a href="https://github.com/LebedevIV/monostring-hypothesis/tree/main/results/part35" target="_blank">JSON</a> ·
+              <a href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PhysicaD_GoldStandard_Elsevier.pdf" target="_blank">Preprint PDF</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Parts I–XXIX, XXXV</strong><br>(Submitted to <em>CPC</em>)</td>
+            <td>35-experiment adversarial falsification benchmark: 13 rank 4–8 Cartan standard maps, 3D Weyl-paired nulls, FRW DSG EoS, 2D plaquette winding, axiom-free Lean 4 kernel.</td>
+            <td>E₆ memory/diffusion null match: p=1.0000 / 0.9261 (Artifact #21); universal D_KY≈4 dissipative plateau; Lean 4 <code>#print axioms</code> → <code>does not depend on any axioms</code>. 30 artifacts cataloged.</td>
+            <td>
+              <a href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/formal/MonostringTheorems.lean" target="_blank">Lean 4 Proofs</a> ·
+              <a href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/AGENTS.md" target="_blank">AGENTS.md</a> ·
+              <a href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper2_CPC_GoldStandard_Elsevier.pdf" target="_blank">Preprint PDF</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Parts XXXI–XXXIV</strong><br>(Quantum Monism Epilogue)</td>
+            <td>16-qubit binary MERA (dim=65,536, period-4 unit-cell averaging), Page–Wootters Ĥ|Ψ⟩=0, zero-RNG Resonance Sieve, N=12 Kogut–Susskind QED₂ neutral-sector ED (dim=924).</td>
+            <td>3 MERA phases (r_RT=0.9956, r_AdS=0.9810 vs Dimer Trap #25 vs 1-bit GHZ); Sieve → Born r=0.999996 (0.172% vs 26.84% Kac–Rice #26); QED₂ string breaking at R_crit=4 (E_mid→0).</td>
+            <td>
+              <a href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/monostring_epilogue_quantum_monism_en.md" target="_blank">Epilogue EN</a> ·
+              <a href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/monostring_epilogue_quantum_monism_ru.md" target="_blank">RU</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Part XXXVI</strong><br>(Two-Field QFT Bridge)</td>
+            <td>PyTorch FP64 autograd U(1) MERA (N=16); N=64 unitary Dirac–Yukawa real-time dynamics; 1,638,400-D fully quantized matrix-free GPU DVR Lanczos (N=6, d_bos=4 + N=4 d=3..6 audit).</td>
+            <td>U(1) MERA hits F=0.99984 (m=0.70) & r_RT=0.99983 (m=0) vs blind F=4.4×10⁻⁶; virtual-boson E_bind=−0.3866 (22.3% defect, 0.19% Fock audit); S_ent peak 0.550→1.171 (77% bag melt); JR |E₀|=1.8×10⁻⁷; Artifact #30.</td>
+            <td>
+              <a href="https://github.com/LebedevIV/monostring-hypothesis/tree/main/scripts/part36" target="_blank">scripts/part36</a> ·
+              <a href="https://github.com/LebedevIV/monostring-hypothesis/tree/main/results/part36" target="_blank">JSON</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="pro-links">
+        <a class="badge" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/llms.txt" target="_blank">llms.txt (Direct Index)</a>
+        <a class="badge" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/CITATION.cff" target="_blank">CITATION.cff (ORCID)</a>
+        <a class="badge" href="https://orcid.org/0009-0007-8694-0771" target="_blank">ORCID: 0009-0007-8694-0771</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -576,20 +833,79 @@
 
 <script>
 // ============================================================================
-// LANGUAGE & TAB MANAGEMENT
+// LANGUAGE, AUDIENCE LEVEL (3 MODES), URL DEEP-LINKS & TAB MANAGEMENT
 // ============================================================================
-let currentLang = "en";
+let currentLang = "en";       // Strictly "en" or "ru"
+let currentLevel = "advanced"; // Strictly "basic" | "advanced" | "pro"
 let activeTab = "tab-dsg";
+
+const playStateText = {
+  en: { pause: "Pause", play: "Play" },
+  ru: { pause: "Пауза", play: "Старт" }
+};
+
+function updateUrlAndStorage() {
+  try {
+    localStorage.setItem("monostring_lang", currentLang);
+    localStorage.setItem("monostring_level", currentLevel);
+  } catch (_) {}
+  try {
+    if (window.location.protocol.startsWith("http")) {
+      const u = new URL(window.location.href);
+      u.searchParams.set("lang", currentLang);
+      u.searchParams.set("level", currentLevel);
+      history.replaceState(null, "", u.toString());
+    }
+  } catch (_) {}
+}
 
 function applyLanguage() {
   document.querySelectorAll("[data-en]").forEach(el => {
-    el.textContent = el.getAttribute("data-" + currentLang);
+    const txt = el.getAttribute("data-" + currentLang);
+    if (txt !== null) el.textContent = txt;
   });
   document.getElementById("langToggle").textContent = currentLang === "en" ? "🌐 Русский" : "🌐 English";
+  // Sync dynamic play/pause buttons
+  if (window._syncPlayButtons) window._syncPlayButtons();
+  updateUrlAndStorage();
 }
+
+function applyLevel(lvl) {
+  const map = { basic: "basic", explorer: "basic", advanced: "advanced", enthusiast: "advanced", pro: "pro", physicist: "pro" };
+  currentLevel = map[String(lvl).toLowerCase()] || "advanced";
+  document.body.setAttribute("data-level", currentLevel);
+  document.querySelectorAll(".lvl-btn").forEach(b => {
+    b.classList.toggle("active", b.getAttribute("data-lvl") === currentLevel);
+  });
+  updateUrlAndStorage();
+}
+
+// Parse URL params (?lang=ru&level=pro) -> localStorage -> defaults
+(function initPreferences() {
+  let initLang = "en", initLvl = "advanced";
+  try {
+    initLang = localStorage.getItem("monostring_lang") || initLang;
+    initLvl = localStorage.getItem("monostring_level") || initLvl;
+  } catch (_) {}
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    if (sp.has("lang")) {
+      const l = sp.get("lang").toLowerCase();
+      if (l === "ru" || l === "en") initLang = l;
+    }
+    if (sp.has("level")) initLvl = sp.get("level");
+  } catch (_) {}
+  currentLang = (initLang === "ru") ? "ru" : "en";
+  applyLevel(initLvl);
+})();
+
 document.getElementById("langToggle").addEventListener("click", () => {
   currentLang = currentLang === "en" ? "ru" : "en";
   applyLanguage();
+});
+
+document.querySelectorAll(".lvl-btn").forEach(btn => {
+  btn.addEventListener("click", () => applyLevel(btn.getAttribute("data-lvl")));
 });
 
 document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -603,7 +919,7 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
   });
 });
 
-// Helper: Box-Muller Gaussian for DSG Gibbs bath only (NEVER used in Tab 2!)
+// Box-Muller Gaussian for DSG Gibbs phonon bath only (NEVER used in Tab 2!)
 function randnBoxMuller() {
   let u = 0, v = 0;
   while (u === 0) u = Math.random();
@@ -612,7 +928,7 @@ function randnBoxMuller() {
 }
 
 // ============================================================================
-// TAB 1: DOUBLE SINE-GORDON SOLITON PDE SOLVER (EXACT BOGOMOLNY KINK, GAMMA=0)
+// TAB 1: DOUBLE SINE-GORDON SOLITON PDE SOLVER (EXACT BOGOMOLNY, PHYSICAL EXIT)
 // ============================================================================
 const DSG = (() => {
   const N = 400, L = 60.0, dx = L / N, invDx2 = 1.0 / (dx * dx), dt = 0.028;
@@ -631,17 +947,13 @@ const DSG = (() => {
 
   function sliderToT(sv) {
     if (sv <= 0) return 0.0;
-    // Log scale from 1e-6 (sv=1) to 0.05 (sv=100)
-    const exp = -6.0 + (sv / 100.0) * 4.7;
-    return Math.pow(10.0, exp);
+    return Math.pow(10.0, -6.0 + (sv / 100.0) * 4.7);
   }
   function tToSlider(Tv) {
     if (Tv <= 0) return 0;
     return Math.max(1, Math.min(100, Math.round((Math.log10(Tv) + 6.0) / 4.7 * 100)));
   }
-
   function kinkMass(et) {
-    // Bogomolny integral M = 8 * int_0^1 sqrt(1 + 4*et*c^2) dc
     let s = 0, M = 100;
     for (let k = 0; k < M; k++) {
       const c = (k + 0.5) / M;
@@ -649,7 +961,6 @@ const DSG = (() => {
     }
     return 8.0 * s / M;
   }
-
   function computeAcc(pArr, outArr) {
     outArr[0] = 0.0; outArr[N - 1] = 0.0;
     for (let i = 1; i < N - 1; i++) {
@@ -657,6 +968,12 @@ const DSG = (() => {
       const p = pArr[i];
       outArr[i] = lap - Math.sin(p) - 2.0 * eta * Math.sin(2.0 * p);
     }
+  }
+  function setActivePreset(id) {
+    ["dsgPreWin", "dsgPreDecoh", "dsgPreBion", "dsgPreSR", "dsgPreSG"].forEach(k =>
+      document.getElementById(k).classList.remove("active-mode")
+    );
+    if (id) document.getElementById(id).classList.add("active-mode");
   }
 
   function reset() {
@@ -667,8 +984,7 @@ const DSG = (() => {
     const x0 = 5.5;
     for (let i = 0; i < N; i++) {
       const x = -0.5 * L + i * dx;
-      const xi1 = gam * (x + x0);
-      const xi2 = gam * (x - x0);
+      const xi1 = gam * (x + x0), xi2 = gam * (x - x0);
       const s1 = Math.sinh(Math.max(-20, Math.min(20, mEff * xi1)));
       const c1 = Math.cosh(Math.max(-20, Math.min(20, mEff * xi1)));
       const s2 = Math.sinh(Math.max(-20, Math.min(20, mEff * xi2)));
@@ -682,8 +998,6 @@ const DSG = (() => {
       phi[i] = k1 - k2;
       pi[i] = -vIn * gam * (dk1 + dk2);
     }
-
-    // Add pre-thermalized canonical Gibbs phonon modes (zero-drag interior!)
     if (Teff > 0.0) {
       const nModes = 55;
       for (let m = 1; m <= nModes; m++) {
@@ -716,24 +1030,25 @@ const DSG = (() => {
       }
       t += dt;
     }
-	// Physical event detector: reset ONLY after all kinks/bions exit |x| < 25 for dt = 12.0
-		let totalSig = 0.0;
-		for (let i = 1; i < N - 1; i++) {
-		  const x = -0.5 * L + i * dx;
-		  if (Math.abs(x) < 25.0) {
-			const s2 = Math.sin(0.5 * phi[i]);
-			totalSig += s2 * s2 * s2 * s2 * dx;
-		  }
-		}
-		if (t > 20.0 && totalSig < 0.06) {
-		  emptyTime += nSub * dt;
-		  if (emptyTime > 12.0) reset();
-		} else {
-		  emptyTime = 0.0;
-		}	
     traceT.push(t);
     tracePhi0.push(phi[N >> 1]);
     if (traceT.length > 520) { traceT.shift(); tracePhi0.shift(); }
+
+    // Physical event detector: auto-restart ONLY after all kinks exit |x| < 25 continuously for dt=12
+    let totalSig = 0.0;
+    for (let i = 1; i < N - 1; i++) {
+      const x = -0.5 * L + i * dx;
+      if (Math.abs(x) < 25.0) {
+        const s2 = Math.sin(0.5 * phi[i]);
+        totalSig += s2 * s2 * s2 * s2 * dx;
+      }
+    }
+    if (t > 20.0 && totalSig < 0.06) {
+      emptyTime += nSub * dt;
+      if (emptyTime > 12.0) reset();
+    } else {
+      emptyTime = 0.0;
+    }
   }
 
   function draw() {
@@ -743,14 +1058,11 @@ const DSG = (() => {
     ctx.clearRect(0, 0, W, H);
 
     const topH = 310, botY = 330, botH = 122;
-
-    // Grid in top plot
     ctx.strokeStyle = "#18243b"; ctx.lineWidth = 1;
     for (let g = 0; g <= 4; g++) {
       const y = 24 + g * ((topH - 40) / 4);
       ctx.beginPath(); ctx.moveTo(46, y); ctx.lineTo(W - 16, y); ctx.stroke();
     }
-    // Zero line (phi = 0) and 2pi line
     const yZero = 225, yScale = 23.0;
     ctx.strokeStyle = "#2b3f63"; ctx.setLineDash([4, 4]);
     [0, 2 * Math.PI, -2 * Math.PI].forEach(val => {
@@ -765,7 +1077,6 @@ const DSG = (() => {
     ctx.fillText("0", 30, yZero + 4);
     ctx.fillText("-2π", 16, yZero + 2 * Math.PI * yScale + 4);
 
-    // Energy density glow & core integral
     let coreSig = 0.0;
     ctx.beginPath();
     ctx.moveTo(46, topH - 12);
@@ -779,7 +1090,7 @@ const DSG = (() => {
       ctx.lineTo(sx, sy);
       if (Math.abs(x) < 4.5) {
         const s2 = Math.sin(0.5 * phi[i]);
-        coreSig += Math.pow(s2, 4) * dx;
+        coreSig += s2 * s2 * s2 * s2 * dx;
       }
     }
     ctx.lineTo(W - 16, topH - 12);
@@ -787,10 +1098,8 @@ const DSG = (() => {
     const grad = ctx.createLinearGradient(0, topH - 170, 0, topH - 12);
     grad.addColorStop(0, "rgba(245, 158, 11, 0.55)");
     grad.addColorStop(1, "rgba(245, 158, 11, 0.03)");
-    ctx.fillStyle = grad;
-    ctx.fill();
+    ctx.fillStyle = grad; ctx.fill();
 
-    // Field profile phi(x, t)
     ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.4;
     ctx.beginPath();
     for (let i = 0; i < N; i++) {
@@ -800,7 +1109,6 @@ const DSG = (() => {
     }
     ctx.stroke();
 
-    // Bottom trace: phi(0, t)
     ctx.fillStyle = "#0b1120"; ctx.fillRect(46, botY, W - 62, botH);
     ctx.strokeStyle = "#253451"; ctx.strokeRect(46, botY, W - 62, botH);
     const by0 = botY + botH * 0.55;
@@ -808,7 +1116,7 @@ const DSG = (() => {
     ctx.beginPath(); ctx.moveTo(46, by0); ctx.lineTo(W - 16, by0); ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = "#94a3b8"; ctx.font = "11px sans-serif";
-    ctx.fillText("Midpoint φ(0, t) — Multi-bounce / Bion Oscillon Trace", 56, botY + 15);
+    ctx.fillText(currentLang === "ru" ? "Центр φ(0, t) — отскоки и колебания биона" : "Midpoint φ(0, t) — Multi-bounce / Bion Oscillon Trace", 56, botY + 15);
 
     if (tracePhi0.length > 1) {
       ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.9;
@@ -824,9 +1132,19 @@ const DSG = (() => {
     document.getElementById("dsgMetT").textContent = t.toFixed(1);
     document.getElementById("dsgMetCore").textContent = coreSig.toFixed(2);
     const stEl = document.getElementById("dsgMetState");
-    if (t < 35) { stEl.textContent = "Colliding"; stEl.className = "m-v"; }
-    else if (coreSig < 0.25) { stEl.textContent = "ESCAPED!"; stEl.className = "m-v green"; }
-    else { stEl.textContent = "Bound Bion"; stEl.className = "m-v orange"; }
+    if (emptyTime > 1.5) {
+      stEl.textContent = currentLang === "ru" ? "Перезапуск..." : "Restarting...";
+      stEl.className = "m-v green";
+    } else if (t < 35) {
+      stEl.textContent = currentLang === "ru" ? "Удар" : "Colliding";
+      stEl.className = "m-v";
+    } else if (coreSig < 0.25) {
+      stEl.textContent = currentLang === "ru" ? "РАЗЛЕТЕЛИСЬ!" : "ESCAPED!";
+      stEl.className = "m-v green";
+    } else {
+      stEl.textContent = currentLang === "ru" ? "Пара (Бион)" : "Bound Bion";
+      stEl.className = "m-v orange";
+    }
   }
 
   function syncUI() {
@@ -838,22 +1156,20 @@ const DSG = (() => {
     document.getElementById("dsgValT").textContent = Teff === 0 ? "0.00e+0" : Teff.toExponential(1);
   }
 
-  document.getElementById("dsgSliderV").addEventListener("input", e => { vIn = parseFloat(e.target.value); syncUI(); reset(); });
-  document.getElementById("dsgSliderEta").addEventListener("input", e => { eta = parseFloat(e.target.value); syncUI(); reset(); });
-  document.getElementById("dsgSliderT").addEventListener("input", e => { Teff = sliderToT(parseInt(e.target.value)); syncUI(); reset(); });
+  document.getElementById("dsgSliderV").addEventListener("input", e => { vIn = parseFloat(e.target.value); setActivePreset(null); syncUI(); reset(); });
+  document.getElementById("dsgSliderEta").addEventListener("input", e => { eta = parseFloat(e.target.value); setActivePreset(null); syncUI(); reset(); });
+  document.getElementById("dsgSliderT").addEventListener("input", e => { Teff = sliderToT(parseInt(e.target.value)); setActivePreset(null); syncUI(); reset(); });
   document.getElementById("dsgReset").addEventListener("click", reset);
-  document.getElementById("dsgPlayPause").addEventListener("click", e => {
-    running = !running; e.target.textContent = running ? "Pause" : "Play";
-  });
+  document.getElementById("dsgPlayPause").addEventListener("click", () => { running = !running; window._syncPlayButtons(); });
 
-  document.getElementById("dsgPreWin").addEventListener("click", () => { vIn = 0.137; eta = 0.75; Teff = 0.0; syncUI(); reset(); });
-  document.getElementById("dsgPreDecoh").addEventListener("click", () => { vIn = 0.137; eta = 0.75; Teff = 5e-5; syncUI(); reset(); });
-  document.getElementById("dsgPreBion").addEventListener("click", () => { vIn = 0.116; eta = 0.75; Teff = 0.0; syncUI(); reset(); });
-  document.getElementById("dsgPreSR").addEventListener("click", () => { vIn = 0.116; eta = 0.75; Teff = 5e-5; syncUI(); reset(); });
-  document.getElementById("dsgPreSG").addEventListener("click", () => { vIn = 0.137; eta = 0.00; Teff = 0.0; syncUI(); reset(); });
+  document.getElementById("dsgPreWin").addEventListener("click", () => { vIn = 0.137; eta = 0.75; Teff = 0.0; setActivePreset("dsgPreWin"); syncUI(); reset(); });
+  document.getElementById("dsgPreDecoh").addEventListener("click", () => { vIn = 0.137; eta = 0.75; Teff = 5e-5; setActivePreset("dsgPreDecoh"); syncUI(); reset(); });
+  document.getElementById("dsgPreBion").addEventListener("click", () => { vIn = 0.116; eta = 0.75; Teff = 0.0; setActivePreset("dsgPreBion"); syncUI(); reset(); });
+  document.getElementById("dsgPreSR").addEventListener("click", () => { vIn = 0.116; eta = 0.75; Teff = 5e-5; setActivePreset("dsgPreSR"); syncUI(); reset(); });
+  document.getElementById("dsgPreSG").addEventListener("click", () => { vIn = 0.137; eta = 0.00; Teff = 0.0; setActivePreset("dsgPreSG"); syncUI(); reset(); });
 
   syncUI(); reset();
-  return { tick() { if (running) step(7); draw(); } };
+  return { tick() { if (running) step(7); draw(); }, isRunning() { return running; } };
 })();
 
 // ============================================================================
@@ -877,22 +1193,21 @@ const SIEVE = (() => {
   }
   const meanP = sumP / Nx;
   for (let i = 0; i < Nx; i++) {
-    psiSq[i] /= meanP;          // average 1.0
-    bornPDF[i] = psiSq[i] / Nx; // sums to 1.0
+    psiSq[i] /= meanP;
+    bornPDF[i] = psiSq[i] / Nx;
   }
 
   let accBuf = new Float64Array(Nx);
   let counts = new Float64Array(Nx);
   let cooldown = new Int32Array(Nx);
-  let drops = []; // visual falling quanta {xIdx, y, vy}
+  let drops = [];
   let totalN = 0, t = 0.0, running = true;
-  let mode = "cumulative"; // "cumulative" or "naive"
+  let mode = "cumulative";
   let ampB = 0.75, hSieve = 1.20;
 
   function reset() {
     accBuf.fill(0); counts.fill(0); cooldown.fill(0);
     drops = []; totalN = 0; t = 0.0;
-    // Deterministic initial phase offset (0 RNG calls!)
     for (let i = 0; i < Nx; i++) accBuf[i] = ((i * 0.6180339887) % 1.0) * hSieve;
   }
 
@@ -916,7 +1231,6 @@ const SIEVE = (() => {
             if (drops.length < 180) drops.push({ i, y: 176, vy: 2.8 + (i % 5) * 0.25 });
           }
         } else {
-          // Artifact #26: Naive instantaneous amplitude cutoff (Kac-Rice peak clipping!)
           if (cooldown[i] > 0) cooldown[i]--;
           else if (psiSq[i] + 1.45 * B > 2.25 * (hSieve / 1.2)) {
             counts[i] += 1;
@@ -927,7 +1241,6 @@ const SIEVE = (() => {
         }
       }
     }
-    // Update falling visual quanta
     for (let k = drops.length - 1; k >= 0; k--) {
       drops[k].y += drops[k].vy;
       drops[k].vy += 0.18;
@@ -941,12 +1254,15 @@ const SIEVE = (() => {
     const W = cv.width, H = cv.height;
     ctx.clearRect(0, 0, W, H);
 
-    // 1. Top: Continuous shaken wave & sieve mesh
     const yWaveBase = 165;
     ctx.fillStyle = "#94a3b8"; ctx.font = "11px sans-serif";
-    ctx.fillText("Level 0: 100% Continuous Standing Wave |ψ(x)|²(1 + B_det(x,t)) shaking on the Sieve", 24, 20);
+    ctx.fillText(
+      currentLang === "ru"
+        ? "Уровень 0: 100% непрерывная стоячая волна |ψ(x)|²(1 + B_det) на трясущемся решете"
+        : "Level 0: 100% Continuous Standing Wave |ψ(x)|²(1 + B_det(x,t)) shaking on the Sieve",
+      24, 20
+    );
 
-    // Shaken wave fill
     ctx.beginPath();
     ctx.moveTo(24, yWaveBase);
     for (let i = 0; i < Nx; i++) {
@@ -961,32 +1277,28 @@ const SIEVE = (() => {
     }
     ctx.lineTo(W - 24, yWaveBase);
     ctx.closePath();
-    ctx.fillStyle = "rgba(56, 189, 248, 0.22)";
-    ctx.fill();
+    ctx.fillStyle = "rgba(56, 189, 248, 0.22)"; ctx.fill();
     ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.8; ctx.stroke();
 
-    // Sieve mesh line
     ctx.strokeStyle = mode === "cumulative" ? "#22c55e" : "#ef4444";
     ctx.lineWidth = 2.4; ctx.setLineDash([5, 4]);
     ctx.beginPath(); ctx.moveTo(20, 174); ctx.lineTo(W - 20, 174); ctx.stroke();
     ctx.setLineDash([]);
 
-    // 2. Middle: Falling discrete quanta ("крупинки")
     ctx.fillStyle = mode === "cumulative" ? "#4ade80" : "#f87171";
     for (const d of drops) {
       const sx = 24 + (d.i / (Nx - 1)) * (W - 48);
       ctx.beginPath(); ctx.arc(sx, d.y, 2.7, 0, Math.PI * 2); ctx.fill();
     }
 
-    // 3. Bottom: Live Histogram vs Exact Born Rule |ψ(x)|²
     const yHistBase = H - 26, histMaxH = 165;
     ctx.fillStyle = "#0b1120"; ctx.fillRect(24, yHistBase - histMaxH - 12, W - 48, histMaxH + 12);
     ctx.strokeStyle = "#253451"; ctx.strokeRect(24, yHistBase - histMaxH - 12, W - 48, histMaxH + 12);
 
     const maxBorn = Math.max(...bornPDF);
     const barW = (W - 48) / Nx;
-
     let l1Err = 0, sX = 0, sY = 0, sXX = 0, sYY = 0, sXY = 0;
+
     if (totalN > 0) {
       ctx.fillStyle = mode === "cumulative" ? "rgba(34, 197, 94, 0.65)" : "rgba(239, 68, 68, 0.65)";
       for (let i = 0; i < Nx; i++) {
@@ -999,7 +1311,6 @@ const SIEVE = (() => {
       }
     }
 
-    // Exact Born Rule target curve (bright white/gold)
     ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 2.4;
     ctx.beginPath();
     for (let i = 0; i < Nx; i++) {
@@ -1010,12 +1321,17 @@ const SIEVE = (() => {
     ctx.stroke();
 
     ctx.fillStyle = "#e2e8f0"; ctx.font = "11px sans-serif";
-    ctx.fillText("Level 1: Discrete Fallen Quanta Histogram vs Exact Quantum Born Rule P(x) = |ψ(x)|² (White Line)", 34, yHistBase - histMaxH + 4);
+    ctx.fillText(
+      currentLang === "ru"
+        ? "Уровень 1: Гистограмма выпавших крупинок-квантов vs Правило Борна |ψ(x)|² (Белая линия)"
+        : "Level 1: Discrete Fallen Quanta Histogram vs Exact Quantum Born Rule P(x) = |ψ(x)|² (White Line)",
+      34, yHistBase - histMaxH + 4
+    );
 
     const num = Nx * sXY - sX * sY;
     const den = Math.sqrt(Math.max(1e-18, (Nx * sXX - sX * sX) * (Nx * sYY - sY * sY)));
     const rVal = totalN > 10 ? num / den : 0.0;
-    const errPct = 50.0 * l1Err; // Total Variation / L1 %
+    const errPct = 50.0 * l1Err;
 
     document.getElementById("sieveMetN").textContent = totalN.toLocaleString();
     const rEl = document.getElementById("sieveMetR");
@@ -1045,12 +1361,10 @@ const SIEVE = (() => {
     hSieve = parseFloat(e.target.value); document.getElementById("sieveValH").textContent = hSieve.toFixed(2); reset();
   });
   document.getElementById("sieveReset").addEventListener("click", reset);
-  document.getElementById("sievePlayPause").addEventListener("click", e => {
-    running = !running; e.target.textContent = running ? "Pause" : "Play";
-  });
+  document.getElementById("sievePlayPause").addEventListener("click", () => { running = !running; window._syncPlayButtons(); });
 
   reset();
-  return { tick() { if (running) step(); draw(); } };
+  return { tick() { if (running) step(); draw(); }, isRunning() { return running; } };
 })();
 
 // ============================================================================
@@ -1060,7 +1374,6 @@ const MERA = (() => {
   let alpha = 0.50, thIntra = 0.35, thCross = 0.42, animPhase = 0.0;
   let cached = null;
 
-  // Complex Hermitian Jacobi eigensolver (exact eigenvalues of reduced density matrix rho_A)
   function hermitianEigenvalues(re, im, n) {
     const A = new Float64Array(re), B = new Float64Array(im);
     for (let sweep = 0; sweep < 18; sweep++) {
@@ -1075,22 +1388,15 @@ const MERA = (() => {
           const tau = (aqq - app) / (2.0 * mag);
           const t = (tau >= 0 ? 1.0 : -1.0) / (Math.abs(tau) + Math.sqrt(1.0 + tau * tau));
           const c = 1.0 / Math.sqrt(1.0 + t * t), s = t * c;
-          const phR = apqR / mag, phI = apqI / mag; // e^{i phi}
-          // Rotate rows & cols p, q with U = [[c, -s*e^{i phi}], [s*e^{-i phi}, c]]
+          const phR = apqR / mag, phI = apqI / mag;
           for (let r = 0; r < n; r++) {
             if (r === p || r === q) continue;
             const arpR = A[r * n + p], arpI = B[r * n + p];
             const arqR = A[r * n + q], arqI = B[r * n + q];
-            // new_rp = c*rp - s*(phR - i*phI)*rq
-            const sRqR = phR * arqR + phI * arqI;
-            const sRqI = phR * arqI - phI * arqR;
-            const nrpR = c * arpR - s * sRqR;
-            const nrpI = c * arpI - s * sRqI;
-            // new_rq = s*(phR + i*phI)*rp + c*rq
-            const sRpR = phR * arpR - phI * arpI;
-            const sRpI = phR * arpI + phI * arpR;
-            const nrqR = s * sRpR + c * arqR;
-            const nrqI = s * sRpI + c * arqI;
+            const sRqR = phR * arqR + phI * arqI, sRqI = phR * arqI - phI * arqR;
+            const nrpR = c * arpR - s * sRqR, nrpI = c * arpI - s * sRqI;
+            const sRpR = phR * arpR - phI * arpI, sRpI = phR * arpI + phI * arpR;
+            const nrqR = s * sRpR + c * arqR, nrqI = s * sRpI + c * arqI;
             A[r * n + p] = nrpR; B[r * n + p] = nrpI;
             A[p * n + r] = nrpR; B[p * n + r] = -nrpI;
             A[r * n + q] = nrqR; B[r * n + q] = nrqI;
@@ -1109,16 +1415,13 @@ const MERA = (() => {
     return vals;
   }
 
-  function make2QGate(theta, isCross) {
-    // Unitary exp(-i * theta * (XX + YY + 0.5 ZZ)) or with slight XZ mix for cross
-    // Exact closed-form for XX + YY + 0.5 ZZ:
+  function make2QGate(theta) {
     const U_re = new Float64Array(16), U_im = new Float64Array(16);
     const ePosR = Math.cos(-0.5 * theta), ePosI = Math.sin(-0.5 * theta);
     const eNegR = Math.cos(+0.5 * theta), eNegI = Math.sin(+0.5 * theta);
     const c2 = Math.cos(2.0 * theta), s2 = Math.sin(2.0 * theta);
     U_re[0] = ePosR; U_im[0] = ePosI;
     U_re[15] = ePosR; U_im[15] = ePosI;
-    // Middle 2x2: e^{+0.5 i theta} * (cos(2th) I - i sin(2th) X)
     const dR = eNegR * c2, dI = eNegI * c2;
     const oR = eNegI * s2, oI = -eNegR * s2;
     U_re[5] = dR; U_im[5] = dI; U_re[10] = dR; U_im[10] = dI;
@@ -1129,7 +1432,6 @@ const MERA = (() => {
   function apply2Q(re, im, nQ, U_re, U_im, qA, qB) {
     const dim = 1 << nQ;
     const bitA = 1 << (nQ - 1 - qA), bitB = 1 << (nQ - 1 - qB);
-    const mask = ~(bitA | bitB);
     for (let s = 0; s < dim; s++) {
       if ((s & bitA) || (s & bitB)) continue;
       const idx = [s, s | bitB, s | bitA, s | bitA | bitB];
@@ -1148,18 +1450,12 @@ const MERA = (() => {
   }
 
   function blockEntropy(re, im, nQ, keepBits) {
-    const k = keepBits.length;
-    const dimA = 1 << k;
-    const dimTot = 1 << nQ;
-    const rhoR = new Float64Array(dimA * dimA);
-    const rhoI = new Float64Array(dimA * dimA);
+    const k = keepBits.length, dimA = 1 << k, dimTot = 1 << nQ;
+    const rhoR = new Float64Array(dimA * dimA), rhoI = new Float64Array(dimA * dimA);
     const envBits = [];
     for (let q = 0; q < nQ; q++) if (!keepBits.includes(q)) envBits.push(q);
     const dimB = 1 << envBits.length;
-
-    // Build reshaped psi[a, b]
-    const pR = new Float64Array(dimA * dimB);
-    const pI = new Float64Array(dimA * dimB);
+    const pR = new Float64Array(dimA * dimB), pI = new Float64Array(dimA * dimB);
     for (let s = 0; s < dimTot; s++) {
       let a = 0, b = 0;
       for (let i = 0; i < k; i++) a = (a << 1) | ((s >> (nQ - 1 - keepBits[i])) & 1);
@@ -1186,25 +1482,17 @@ const MERA = (() => {
   }
 
   function recompute() {
-    // 1 root qubit -> 3 doublings -> 8 qubits (dim = 256)
     let re = new Float64Array([Math.SQRT1_2, Math.SQRT1_2 * Math.cos(Math.PI / 4)]);
     let im = new Float64Array([0, Math.SQRT1_2 * Math.sin(Math.PI / 4)]);
     const ca = Math.cos(alpha), sa = Math.sin(alpha);
-    const UgI = make2QGate(thIntra, false);
-    const UgC = make2QGate(thCross, true);
-
+    const UgI = make2QGate(thIntra), UgC = make2QGate(thCross);
     let nQ = 1;
     for (let gen = 0; gen < 3; gen++) {
-      // Double every qubit via W(alpha): |0> -> ca|00>+sa|01>, |1> -> ca|11>-sa|10>
-      const oldDim = 1 << nQ;
-      const newN = 2 * nQ;
-      const newDim = 1 << newN;
-      const nRe = new Float64Array(newDim);
-      const nIm = new Float64Array(newDim);
+      const oldDim = 1 << nQ, newN = 2 * nQ, newDim = 1 << newN;
+      const nRe = new Float64Array(newDim), nIm = new Float64Array(newDim);
       for (let s = 0; s < oldDim; s++) {
         const aR = re[s], aI = im[s];
         if (Math.abs(aR) + Math.abs(aI) < 1e-15) continue;
-        // Expand each bit into 2 bits recursively over 2^nQ branches
         let states = [[0, aR, aI]];
         for (let q = 0; q < nQ; q++) {
           const bit = (s >> (nQ - 1 - q)) & 1;
@@ -1229,7 +1517,6 @@ const MERA = (() => {
       }
     }
 
-    // Exact block entropies S(1..4) averaged over period-4 unit cell
     const sBlocks = [];
     for (let ell = 1; ell <= 4; ell++) {
       let sSum = 0;
@@ -1241,7 +1528,6 @@ const MERA = (() => {
       sBlocks.push(sSum / 4.0);
     }
 
-    // Pairwise Mutual Information matrix I(i:j) for all 8 sites
     const s1 = [];
     for (let i = 0; i < 8; i++) s1.push(blockEntropy(re, im, 8, [i]));
     const miMat = Array.from({ length: 8 }, () => new Float64Array(8));
@@ -1253,7 +1539,6 @@ const MERA = (() => {
       }
     }
 
-    // Fit RT correlation & c_eff
     const chords = [1, 2, 3, 4].map(l => Math.log((8 / Math.PI) * Math.sin(Math.PI * l / 8)));
     const mx = chords.reduce((a, b) => a + b) / 4;
     const my = sBlocks.reduce((a, b) => a + b) / 4;
@@ -1263,14 +1548,12 @@ const MERA = (() => {
       dx2 += (chords[i] - mx) ** 2;
       dy2 += (sBlocks[i] - my) ** 2;
     }
-    const slope = dx2 > 0 ? num / dx2 : 0;
-    const cEff = 3.0 * slope;
+    const cEff = 3.0 * (dx2 > 0 ? num / dx2 : 0);
     const rRT = dy2 > 1e-10 ? num / Math.sqrt(dx2 * dy2) : 0.0;
-
     const miEven = 0.25 * (miMat[0][1] + miMat[2][3] + miMat[4][5] + miMat[6][7]);
     const miOdd = 0.25 * (miMat[1][2] + miMat[3][4] + miMat[5][6] + miMat[7][0]);
 
-    cached = { sBlocks, miMat, cEff, rRT, miEven, miOdd, chords };
+    cached = { sBlocks, miMat, cEff, rRT, miEven, miOdd };
     document.getElementById("meraMetRT").textContent = rRT.toFixed(4);
     document.getElementById("meraMetC").textContent = cEff.toFixed(2);
     document.getElementById("meraMetMIe").textContent = miEven.toFixed(3);
@@ -1285,12 +1568,10 @@ const MERA = (() => {
     const W = cv.width, H = cv.height;
     ctx.clearRect(0, 0, W, H);
 
-    // Left: Circular Hyperbolic Entanglement Web & MERA Tree
     const cx = 235, cy = 242;
     const isGHZ = alpha < 0.05 && thIntra < 0.05 && thCross < 0.05;
     const R = isGHZ ? 52 + 12 * Math.sin(animPhase * 2.0) : 162;
 
-    // Draw Poincaré disk glow
     const radGrad = ctx.createRadialGradient(cx, cy, 8, cx, cy, 185);
     radGrad.addColorStop(0, isGHZ ? "rgba(168,85,247,0.38)" : "rgba(56,189,248,0.16)");
     radGrad.addColorStop(1, "rgba(7,11,20,0.0)");
@@ -1300,23 +1581,18 @@ const MERA = (() => {
     ctx.strokeStyle = "#1e2e4a"; ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.arc(cx, cy, 165, 0, Math.PI * 2); ctx.stroke();
 
-    // Node coordinates (dimerization slightly pulls pairs together visually when odd MI << even MI!)
     const dimerPull = (cached.miEven > 0.1 && cached.miOdd < 0.03) ? 0.18 : 0.0;
     const pts = [];
     for (let i = 0; i < 8; i++) {
-      const baseAng = (i * 2 * Math.PI) / 8 - Math.PI / 2;
-      const shift = (i % 2 === 0 ? +dimerPull : -dimerPull);
-      const ang = baseAng + shift;
+      const ang = (i * 2 * Math.PI) / 8 - Math.PI / 2 + (i % 2 === 0 ? +dimerPull : -dimerPull);
       pts.push({ x: cx + R * Math.cos(ang), y: cy + R * Math.sin(ang) });
     }
 
-    // Draw internal binary tree roots (1 -> 2 -> 4 -> 8) subtly
     ctx.strokeStyle = "rgba(148,163,184,0.18)"; ctx.lineWidth = 1.2;
     for (let i = 0; i < 8; i++) {
       ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke();
     }
 
-    // Draw exact live mutual information links I(i:j) as hyperbolic geodesics!
     for (let i = 0; i < 8; i++) {
       for (let j = i + 1; j < 8; j++) {
         const mi = cached.miMat[i][j];
@@ -1329,7 +1605,6 @@ const MERA = (() => {
         ctx.lineWidth = 1.0 + 4.8 * norm;
         ctx.beginPath();
         ctx.moveTo(pts[i].x, pts[i].y);
-        // Curve inward toward bulk center (AdS2 geodesic!)
         const mx = 0.5 * (pts[i].x + pts[j].x) * 0.65 + cx * 0.35;
         const my = 0.5 * (pts[i].y + pts[j].y) * 0.65 + cy * 0.35;
         ctx.quadraticCurveTo(mx, my, pts[j].x, pts[j].y);
@@ -1337,11 +1612,9 @@ const MERA = (() => {
       }
     }
 
-    // Root oscillator center dot
     ctx.fillStyle = isGHZ ? "#c084fc" : "#f59e0b";
     ctx.beginPath(); ctx.arc(cx, cy, isGHZ ? 12 : 7, 0, Math.PI * 2); ctx.fill();
 
-    // Draw 8 boundary qubit nodes
     for (let i = 0; i < 8; i++) {
       const pulse = isGHZ ? 3.5 * Math.sin(animPhase * 2.5) : 1.5 * Math.sin(animPhase + i * 0.8);
       ctx.fillStyle = isGHZ ? "#a855f7" : (i % 2 === 0 ? "#38bdf8" : "#22c55e");
@@ -1352,19 +1625,21 @@ const MERA = (() => {
 
     ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 12px sans-serif";
     const phaseLabel = isGHZ
-      ? "Phase III: 1-Bit GHZ Freeze (Informational Black Hole)"
-      : (cached.miOdd < 0.03 ? "Phase II: Monogamy Dimer Trap (Spacetime Torn!)" : "Phase I: Emergent AdS₂ Holographic Web");
+      ? (currentLang === "ru" ? "Фаза III: 1-битная Чёрная Дыра GHZ" : "Phase III: 1-Bit GHZ Freeze (Informational Black Hole)")
+      : (cached.miOdd < 0.03
+          ? (currentLang === "ru" ? "Фаза II: Ловушка димеров (пространство разорвано!)" : "Phase II: Monogamy Dimer Trap (Spacetime Torn!)")
+          : (currentLang === "ru" ? "Фаза I: Живое голографическое пространство AdS₂" : "Phase I: Emergent AdS₂ Holographic Web"));
     ctx.fillText(phaseLabel, 24, 28);
 
-    // Right: Exact live Ryu-Takayanagi Entropy S(l_A) plot
     const rx = 475, ry = 55, rw = 375, rh = 365;
     ctx.fillStyle = "#0b1120"; ctx.fillRect(rx, ry, rw, rh);
     ctx.strokeStyle = "#253451"; ctx.strokeRect(rx, ry, rw, rh);
-
     ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 12px sans-serif";
-    ctx.fillText("Exact Live Ryu–Takayanagi Entropy S(ℓ_A)", rx + 50, ry - 14);
+    ctx.fillText(
+      currentLang === "ru" ? "Живая энтропия блоков S(ℓ_A) (Рю — Таканаги)" : "Exact Live Ryu–Takayanagi Entropy S(ℓ_A)",
+      rx + 42, ry - 14
+    );
 
-    // Horizontal ln 2 reference line (1-bit GHZ floor)
     const maxS = 2.0;
     const yLn2 = ry + rh - (Math.log(2) / maxS) * rh;
     ctx.strokeStyle = "rgba(168,85,247,0.55)"; ctx.setLineDash([4, 4]);
@@ -1373,7 +1648,6 @@ const MERA = (() => {
     ctx.fillStyle = "#c084fc"; ctx.font = "11px monospace";
     ctx.fillText("ln 2 = 0.693 (1-bit GHZ)", rx + 10, yLn2 - 6);
 
-    // Plot S(l_A) curve
     ctx.strokeStyle = "#22c55e"; ctx.lineWidth = 2.8;
     ctx.beginPath();
     for (let i = 0; i < 4; i++) {
@@ -1404,7 +1678,6 @@ const MERA = (() => {
     document.getElementById("meraValC").textContent = thCross.toFixed(2);
     recompute();
   }
-
   function setPhaseBtn(id) {
     ["meraPhase1", "meraPhase2", "meraPhase3"].forEach(k => document.getElementById(k).classList.remove("active-mode"));
     if (id) document.getElementById(id).classList.add("active-mode");
@@ -1426,28 +1699,24 @@ function drawMERA() { MERA.draw(); }
 // TAB 4: REAL-TIME DIRAC ELECTRON SEA (N=48) + 2 ELECTRONS <-> BOSON FIELD PHI
 // ============================================================================
 const QFT = (() => {
-  const N = 48, nSea = N / 2, nOrb = nSea + 2; // 24 sea orbitals + e_up + e_dn
+  const N = 48, nSea = N / 2, nOrb = nSea + 2;
   const omegaB = 1.0, cB = 1.0, dt = 0.04;
   let gYuk = 0.90, v0 = 0.60, mode = "bound", running = true, t = 0.0;
 
   let Phi = new Float64Array(N);
   let Pi = new Float64Array(N);
-  // Complex orbitals stored as [orb * N + site]
   let psiR = new Float64Array(nOrb * N);
   let psiI = new Float64Array(nOrb * N);
   let sepTrace = [];
 
-  // Real symmetric Jacobi eigensolver for N=48 initialization (~2 ms!)
   function symJacobi(H, n) {
-    const A = new Float64Array(H);
-    const V = new Float64Array(n * n);
+    const A = new Float64Array(H), V = new Float64Array(n * n);
     for (let i = 0; i < n; i++) V[i * n + i] = 1.0;
     for (let sweep = 0; sweep < 22; sweep++) {
       let maxOff = 0;
       for (let p = 0; p < n; p++) {
         for (let q = p + 1; q < n; q++) {
-          const apq = A[p * n + q];
-          const ab = Math.abs(apq);
+          const apq = A[p * n + q], ab = Math.abs(apq);
           if (ab > maxOff) maxOff = ab;
           if (ab < 1e-12) continue;
           const app = A[p * n + p], aqq = A[q * n + q];
@@ -1461,8 +1730,7 @@ const QFT = (() => {
             A[r * n + p] = nrp; A[p * n + r] = nrp;
             A[r * n + q] = nrq; A[q * n + r] = nrq;
           }
-          A[p * n + p] = app - tt * apq;
-          A[q * n + q] = aqq + tt * apq;
+          A[p * n + p] = app - tt * apq; A[q * n + q] = aqq + tt * apq;
           A[p * n + q] = 0; A[q * n + p] = 0;
           for (let r = 0; r < n; r++) {
             const vrp = V[r * n + p], vrq = V[r * n + q];
@@ -1476,8 +1744,7 @@ const QFT = (() => {
     const evals = [];
     for (let i = 0; i < n; i++) evals.push({ val: A[i * n + i], idx: i });
     evals.sort((a, b) => a.val - b.val);
-    const sortedVals = new Float64Array(n);
-    const sortedVecs = new Float64Array(n * n); // [col * n + row]
+    const sortedVals = new Float64Array(n), sortedVecs = new Float64Array(n * n);
     for (let col = 0; col < n; col++) {
       sortedVals[col] = evals[col].val;
       const src = evals[col].idx;
@@ -1487,7 +1754,6 @@ const QFT = (() => {
   }
 
   function findCondensateV0(gVal) {
-    // Golden-section search for spontaneous Higgs condensate v0 minimizing 2*E_sea(v) + 0.5*N*w^2*v^2
     const cos2 = [];
     for (let k = 0; k < N / 2; k++) {
       const p = Math.PI * (2 * k + 1) / N;
@@ -1514,130 +1780,86 @@ const QFT = (() => {
     Pi.fill(0);
 
     if (mode === "jr") {
-      // Topological Kink-Antikink pair crossing zero at x=12 and x=36
-      for (let j = 0; j < N; j++) {
-        Phi[j] = v0 * Math.tanh((j - 12.0) / 2.2) * Math.tanh((36.0 - j) / 2.2);
-      }
+      for (let j = 0; j < N; j++) Phi[j] = v0 * Math.tanh((j - 12.0) / 2.2) * Math.tanh((36.0 - j) / 2.2);
     } else {
       Phi.fill(v0);
     }
 
-    // Build N x N staggered Dirac-Yukawa matrix (anti-periodic BC)
     const H = new Float64Array(N * N);
     for (let j = 0; j < N; j++) {
       H[j * N + j] = gYuk * (j % 2 === 0 ? 1.0 : -1.0) * Phi[j];
-      const jn = (j + 1) % N;
-      const sgn = j === N - 1 ? -1.0 : 1.0;
-      H[j * N + jn] = 0.5 * sgn;
-      H[jn * N + j] = 0.5 * sgn;
+      const jn = (j + 1) % N, sgn = j === N - 1 ? -1.0 : 1.0;
+      H[j * N + jn] = 0.5 * sgn; H[jn * N + j] = 0.5 * sgn;
     }
     const { vecs } = symJacobi(H, N);
     psiR.fill(0); psiI.fill(0);
-
-    // Fill 24 Dirac sea orbitals
     for (let orb = 0; orb < nSea; orb++) {
       for (let j = 0; j < N; j++) psiR[orb * N + j] = vecs[orb * N + j];
     }
 
     if (mode === "jr") {
-      // Place the two exact Jackiw-Rebbi zero modes (orbitals nSea-1 and nSea) in the valence slots!
       for (let j = 0; j < N; j++) {
-        // Symmetric & antisymmetric linear combinations localize on left kink (x=12) and right antikink (x=36)!
         const a = vecs[(nSea - 1) * N + j], b = vecs[nSea * N + j];
         psiR[nSea * N + j] = Math.SQRT1_2 * (a + b);
         psiR[(nSea + 1) * N + j] = Math.SQRT1_2 * (a - b);
       }
     } else {
-      // Construct 2 localized valence electron wavepackets strictly inside positive-energy conduction band
       const xL = 21.0, xR = 27.0, sig = 2.3;
       const rawL = new Float64Array(N), rawR = new Float64Array(N);
       for (let j = 0; j < N; j++) {
         const gL = Math.exp(-0.5 * Math.pow((j - xL) / sig, 2));
         const gR = Math.exp(-0.5 * Math.pow((j - xR) / sig, 2));
-        // True Dirac cone (p=pi/2, m_eff > 0) vs Artifact #30 Band-Top (p=0, m_eff < 0)!
         const mask = (mode === "art30")
           ? (j % 2 === 0 ? 1.0 : 0.35)
           : (j % 2 === 0 ? ((j >> 1) % 2 === 0 ? 1.0 : -1.0) : 0.0);
         rawL[j] = gL * mask; rawR[j] = gR * mask;
       }
-      // Project onto positive-energy conduction band (indices nSea .. N-1)
       const projL = new Float64Array(N), projR = new Float64Array(N);
       for (let col = nSea; col < N; col++) {
         let dotL = 0, dotR = 0;
-        for (let j = 0; j < N; j++) {
-          const v = vecs[col * N + j];
-          dotL += v * rawL[j]; dotR += v * rawR[j];
-        }
-        for (let j = 0; j < N; j++) {
-          const v = vecs[col * N + j];
-          projL[j] += dotL * v; projR[j] += dotR * v;
-        }
+        for (let j = 0; j < N; j++) { const v = vecs[col * N + j]; dotL += v * rawL[j]; dotR += v * rawR[j]; }
+        for (let j = 0; j < N; j++) { const v = vecs[col * N + j]; projL[j] += dotL * v; projR[j] += dotR * v; }
       }
       let nL = 0, nR = 0;
       for (let j = 0; j < N; j++) { nL += projL[j] * projL[j]; nR += projR[j] * projR[j]; }
       nL = Math.sqrt(nL); nR = Math.sqrt(nR);
-      for (let j = 0; j < N; j++) {
-        psiR[nSea * N + j] = projL[j] / nL;
-        psiR[(nSea + 1) * N + j] = projR[j] / nR;
-      }
+      for (let j = 0; j < N; j++) { psiR[nSea * N + j] = projL[j] / nL; psiR[(nSea + 1) * N + j] = projR[j] / nR; }
     }
   }
 
-  // Exact unitary Strang-Trotter half-step U(dt/2) on all 26 orbitals (O(N*nOrb), 0.05 ms!)
   function applyUnitaryHalfStep(tau) {
     const cHalf = Math.cos(0.25 * tau), sHalf = Math.sin(0.25 * tau);
     const cFull = Math.cos(0.50 * tau), sFull = Math.sin(0.50 * tau);
-
-    // Precompute diagonal mass phase exp(-i * g * (-1)^j * Phi_j * tau / 2)
     const phR = new Float64Array(N), phI = new Float64Array(N);
     for (let j = 0; j < N; j++) {
       const ang = -0.5 * tau * gYuk * (j % 2 === 0 ? 1.0 : -1.0) * Phi[j];
       phR[j] = Math.cos(ang); phI[j] = Math.sin(ang);
     }
-
     for (let orb = 0; orb < nOrb; orb++) {
       const base = orb * N;
-      // 1. Half mass phase
       for (let j = 0; j < N; j++) {
         const r = psiR[base + j], im = psiI[base + j];
-        psiR[base + j] = r * phR[j] - im * phI[j];
-        psiI[base + j] = r * phI[j] + im * phR[j];
+        psiR[base + j] = r * phR[j] - im * phI[j]; psiI[base + j] = r * phI[j] + im * phR[j];
       }
-      // 2. Even bonds half-rotation
       for (let j = 0; j < N; j += 2) {
-        const aR = psiR[base + j], aI = psiI[base + j];
-        const bR = psiR[base + j + 1], bI = psiI[base + j + 1];
-        psiR[base + j]     = cHalf * aR + sHalf * bI;
-        psiI[base + j]     = cHalf * aI - sHalf * bR;
-        psiR[base + j + 1] = cHalf * bR + sHalf * aI;
-        psiI[base + j + 1] = cHalf * bI - sHalf * aR;
+        const aR = psiR[base + j], aI = psiI[base + j], bR = psiR[base + j + 1], bI = psiI[base + j + 1];
+        psiR[base + j] = cHalf * aR + sHalf * bI; psiI[base + j] = cHalf * aI - sHalf * bR;
+        psiR[base + j + 1] = cHalf * bR + sHalf * aI; psiI[base + j + 1] = cHalf * bI - sHalf * aR;
       }
-      // 3. Odd bonds full-rotation (with anti-periodic sign -1 on wrap-around bond N-1 -> 0!)
       for (let j = 1; j < N; j += 2) {
-        const jn = (j + 1) % N;
-        const sgn = (j === N - 1) ? -1.0 : 1.0;
-        const sn = sFull * sgn;
-        const aR = psiR[base + j], aI = psiI[base + j];
-        const bR = psiR[base + jn], bI = psiI[base + jn];
-        psiR[base + j]  = cFull * aR + sn * bI;
-        psiI[base + j]  = cFull * aI - sn * bR;
-        psiR[base + jn] = cFull * bR + sn * aI;
-        psiI[base + jn] = cFull * bI - sn * aR;
+        const jn = (j + 1) % N, sn = sFull * (j === N - 1 ? -1.0 : 1.0);
+        const aR = psiR[base + j], aI = psiI[base + j], bR = psiR[base + jn], bI = psiI[base + jn];
+        psiR[base + j] = cFull * aR + sn * bI; psiI[base + j] = cFull * aI - sn * bR;
+        psiR[base + jn] = cFull * bR + sn * aI; psiI[base + jn] = cFull * bI - sn * aR;
       }
-      // 4. Even bonds half-rotation
       for (let j = 0; j < N; j += 2) {
-        const aR = psiR[base + j], aI = psiI[base + j];
-        const bR = psiR[base + j + 1], bI = psiI[base + j + 1];
-        psiR[base + j]     = cHalf * aR + sHalf * bI;
-        psiI[base + j]     = cHalf * aI - sHalf * bR;
-        psiR[base + j + 1] = cHalf * bR + sHalf * aI;
-        psiI[base + j + 1] = cHalf * bI - sHalf * aR;
+        const aR = psiR[base + j], aI = psiI[base + j], bR = psiR[base + j + 1], bI = psiI[base + j + 1];
+        psiR[base + j] = cHalf * aR + sHalf * bI; psiI[base + j] = cHalf * aI - sHalf * bR;
+        psiR[base + j + 1] = cHalf * bR + sHalf * aI; psiI[base + j + 1] = cHalf * bI - sHalf * aR;
       }
-      // 5. Half mass phase
       for (let j = 0; j < N; j++) {
         const r = psiR[base + j], im = psiI[base + j];
-        psiR[base + j] = r * phR[j] - im * phI[j];
-        psiI[base + j] = r * phI[j] + im * phR[j];
+        psiR[base + j] = r * phR[j] - im * phI[j]; psiI[base + j] = r * phI[j] + im * phR[j];
       }
     }
   }
@@ -1645,9 +1867,7 @@ const QFT = (() => {
   function step(nSub) {
     const dynamical = (mode === "bound" || mode === "art30");
     for (let s = 0; s < nSub; s++) {
-      if (dynamical) {
-        for (let j = 0; j < N; j++) Phi[j] += 0.5 * dt * Pi[j];
-      }
+      if (dynamical) for (let j = 0; j < N; j++) Phi[j] += 0.5 * dt * Pi[j];
       applyUnitaryHalfStep(0.5 * dt);
       if (dynamical) {
         for (let j = 0; j < N; j++) {
@@ -1661,20 +1881,14 @@ const QFT = (() => {
           const idxU = nSea * N + j, idxD = (nSea + 1) * N + j;
           const nU = psiR[idxU] * psiR[idxU] + psiI[idxU] * psiI[idxU];
           const nD = psiR[idxD] * psiR[idxD] + psiI[idxD] * psiI[idxD];
-          const nTot = 2.0 * nSeaJ + nU + nD;
           const stag = (j % 2 === 0) ? 1.0 : -1.0;
-          const force = cB * cB * lap - omegaB * omegaB * Phi[j] - gYuk * stag * (nTot - 1.0);
-          Pi[j] += dt * force;
+          Pi[j] += dt * (cB * cB * lap - omegaB * omegaB * Phi[j] - gYuk * stag * (2.0 * nSeaJ + nU + nD - 1.0));
         }
       }
       applyUnitaryHalfStep(0.5 * dt);
-      if (dynamical) {
-        for (let j = 0; j < N; j++) Phi[j] += 0.5 * dt * Pi[j];
-      }
+      if (dynamical) for (let j = 0; j < N; j++) Phi[j] += 0.5 * dt * Pi[j];
       t += dt;
     }
-
-    // Compute mean separation <x_dn> - <x_up>
     let xU = 0, xD = 0;
     for (let j = 0; j < N; j++) {
       const idxU = nSea * N + j, idxD = (nSea + 1) * N + j;
@@ -1691,10 +1905,7 @@ const QFT = (() => {
     const W = cv.width, H = cv.height;
     ctx.clearRect(0, 0, W, H);
 
-    const topH = 315, botY = 334, botH = 118;
-    const xPad = 46, plotW = W - 62;
-
-    // 1. Top: Dynamical Boson Field Phi(x,t) + Two Quantum Electron Densities
+    const topH = 315, botY = 334, botH = 118, xPad = 46, plotW = W - 62;
     const yPhiZero = 195, yPhiScale = 120.0;
     ctx.strokeStyle = "#1c2a44"; ctx.setLineDash([4, 4]);
     ctx.beginPath(); ctx.moveTo(xPad, yPhiZero); ctx.lineTo(W - 16, yPhiZero); ctx.stroke();
@@ -1704,45 +1915,34 @@ const QFT = (() => {
     ctx.fillText("Φ=0", 14, yPhiZero + 4);
     ctx.fillText("v₀", 20, yPhiZero - v0 * yPhiScale + 4);
 
-    // Draw Higgs Bag fill (deviation of Phi from v0)
     let minPhi = 1e9;
     ctx.beginPath();
     ctx.moveTo(xPad, yPhiZero - v0 * yPhiScale);
     for (let j = 0; j < N; j++) {
       if (Phi[j] < minPhi) minPhi = Phi[j];
-      const sx = xPad + (j / (N - 1)) * plotW;
-      const sy = yPhiZero - Phi[j] * yPhiScale;
-      ctx.lineTo(sx, sy);
+      ctx.lineTo(xPad + (j / (N - 1)) * plotW, yPhiZero - Phi[j] * yPhiScale);
     }
     ctx.lineTo(W - 16, yPhiZero - v0 * yPhiScale);
     ctx.closePath();
-    ctx.fillStyle = "rgba(245, 158, 11, 0.22)";
-    ctx.fill();
+    ctx.fillStyle = "rgba(245, 158, 11, 0.22)"; ctx.fill();
 
-    // Boson field curve Phi(x,t) (Gold)
     ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2.5;
     ctx.beginPath();
     for (let j = 0; j < N; j++) {
-      const sx = xPad + (j / (N - 1)) * plotW;
-      const sy = yPhiZero - Phi[j] * yPhiScale;
+      const sx = xPad + (j / (N - 1)) * plotW, sy = yPhiZero - Phi[j] * yPhiScale;
       if (j === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
     }
     ctx.stroke();
 
-    // Draw Electron densities |psi_up(x)|^2 (Cyan) & |psi_dn(x)|^2 (Magenta) on bottom baseline of top panel
     const yElBase = topH - 14, elScale = 900.0;
     function drawElectron(orbIdx, strokeCol, fillCol) {
-      ctx.beginPath();
-      ctx.moveTo(xPad, yElBase);
+      ctx.beginPath(); ctx.moveTo(xPad, yElBase);
       for (let j = 0; j < N; j++) {
         const idx = orbIdx * N + j;
         const p = psiR[idx] * psiR[idx] + psiI[idx] * psiI[idx];
-        const sx = xPad + (j / (N - 1)) * plotW;
-        const sy = yElBase - Math.min(250, p * elScale);
-        ctx.lineTo(sx, sy);
+        ctx.lineTo(xPad + (j / (N - 1)) * plotW, yElBase - Math.min(250, p * elScale));
       }
-      ctx.lineTo(W - 16, yElBase);
-      ctx.closePath();
+      ctx.lineTo(W - 16, yElBase); ctx.closePath();
       ctx.fillStyle = fillCol; ctx.fill();
       ctx.strokeStyle = strokeCol; ctx.lineWidth = 2.0; ctx.stroke();
     }
@@ -1750,9 +1950,13 @@ const QFT = (() => {
     drawElectron(nSea + 1, "#ec4899", "rgba(236, 72, 153, 0.30)");
 
     ctx.fillStyle = "#e2e8f0"; ctx.font = "11px sans-serif";
-    ctx.fillText("Gold = Boson Field Φ(x,t)  |  Cyan = Electron e↑  |  Magenta = Electron e↓", 56, 20);
+    ctx.fillText(
+      currentLang === "ru"
+        ? "Золотой = Бозонное поле Φ(x,t)  |  Голубой = Электрон e↑  |  Розовый = Электрон e↓"
+        : "Gold = Boson Field Φ(x,t)  |  Cyan = Electron e↑  |  Magenta = Electron e↓",
+      56, 20
+    );
 
-    // 2. Bottom trace: Mean Separation <x_dn> - <x_up>
     ctx.fillStyle = "#0b1120"; ctx.fillRect(xPad, botY, plotW, botH);
     ctx.strokeStyle = "#253451"; ctx.strokeRect(xPad, botY, plotW, botH);
     const ySep0 = botY + botH * 0.65, sepScale = 5.0;
@@ -1803,13 +2007,21 @@ const QFT = (() => {
     reset();
   });
   document.getElementById("qftReset").addEventListener("click", reset);
-  document.getElementById("qftPlayPause").addEventListener("click", e => {
-    running = !running; e.target.textContent = running ? "Pause" : "Play";
-  });
+  document.getElementById("qftPlayPause").addEventListener("click", () => { running = !running; window._syncPlayButtons(); });
 
   reset();
-  return { tick() { if (running) step(4); draw(); } };
+  return { tick() { if (running) step(4); draw(); }, isRunning() { return running; } };
 })();
+
+window._syncPlayButtons = function() {
+  const t = playStateText[currentLang];
+  document.getElementById("dsgPlayPause").textContent = DSG.isRunning() ? t.pause : t.play;
+  document.getElementById("sievePlayPause").textContent = SIEVE.isRunning() ? t.pause : t.play;
+  document.getElementById("qftPlayPause").textContent = QFT.isRunning() ? t.pause : t.play;
+};
+
+// Apply initial language cleanly after all modules are initialized
+applyLanguage();
 
 // ============================================================================
 // MASTER 60 FPS ANIMATION LOOP (Only ticks the visible tab!)
