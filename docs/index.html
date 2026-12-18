@@ -130,6 +130,60 @@
     background: rgba(56,189,248,0.08); border-left: 3px solid var(--accent);
     font-size: 0.78rem; color: #cbd5e1;
   }
+  
+.popsci-wrap {
+    margin-top: 26px;
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
+  }
+  .popsci-hero {
+    background: linear-gradient(135deg, rgba(14,165,233,0.10), rgba(168,85,247,0.10));
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .popsci-hero h2 { font-size: 1.12rem; color: #f8fafc; margin-bottom: 8px; }
+  .popsci-hero p { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 8px; }
+  .popsci-hero p:last-child { margin-bottom: 0; }
+  .popsci-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 820px) { .popsci-grid { grid-template-columns: 1fr; } }
+  .popsci-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .popsci-card h3 {
+    font-size: 0.96rem;
+    color: var(--accent);
+    margin-bottom: 7px;
+  }
+  .popsci-card p { font-size: 0.84rem; color: #cbd5e1; margin-bottom: 7px; }
+  .popsci-card p:last-child { margin-bottom: 0; }
+  .popsci-try {
+    font-size: 0.80rem;
+    color: #86efac;
+    background: rgba(34,197,94,0.08);
+    border-left: 3px solid var(--green);
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin-top: 8px;
+  }
+  .popsci-honesty {
+    background: rgba(245,158,11,0.08);
+    border: 1px solid rgba(245,158,11,0.32);
+    border-radius: 12px;
+    padding: 15px 18px;
+    font-size: 0.84rem;
+    color: #e2e8f0;
+  }
+  .popsci-honesty h3 { font-size: 0.95rem; color: var(--orange); margin-bottom: 6px; }  
   footer {
     text-align: center; padding: 16px; color: var(--muted); font-size: 0.78rem;
     border-top: 1px solid var(--border); margin-top: 20px;
@@ -153,7 +207,7 @@
   <div class="header-right">
     <a class="badge" href="https://github.com/LebedevIV/monostring-hypothesis" target="_blank">GitHub Repo (v21.1.0)</a>
     <a class="badge" href="https://doi.org/10.5281/zenodo.25109418" target="_blank">Zenodo DOI</a>
-    <button class="lang-btn" id="langToggle">RU / EN</button>
+    <button class="lang-btn" id="langToggle">🌐 Русский / 🌐 English</button>
   </div>
 </header>
 
@@ -400,6 +454,116 @@
       </div>
     </div>
   </section>
+<!-- ==================== POPULAR SCIENCE GUIDE (EN / RU) ==================== -->
+  <section class="popsci-wrap">
+    <div class="popsci-hero">
+      <h2 data-en="What Is This Project About? (A Plain-Language Guide)"
+          data-ru="О чём это исследование? (Научно-популярный гид простыми словами)">
+          What Is This Project About? (A Plain-Language Guide)
+      </h2>
+      <p data-en="Look around the universe: every electron in your body is identical to every electron in a distant galaxy to the last decimal place. Why? This project began with a bold philosophical question — the Monostring (Sole Oscillator) Hypothesis: could space, time, and particles emerge from a single primordial oscillation splitting and resonating with itself?"
+         data-ru="Во Вселенной около 10⁸⁸ электронов — и каждый из них в точности, до последнего знака, копия другого. Почему? Это исследование началось со смелого философского вопроса — Гипотезы Моноструны: могут ли пространство, время и частицы вырасти из одного-единственного первичного колебания, которое делится и вступает в резонанс само с собой?">
+         Look around the universe: every electron in your body is identical to every electron in a distant galaxy to the last decimal place. Why? This project began with a bold philosophical question — the Monostring (Sole Oscillator) Hypothesis: could space, time, and particles emerge from a single primordial oscillation splitting and resonating with itself?
+      </p>
+      <p data-en="Instead of falling in love with a pretty metaphor or asking AI to agree with us, we turned AI models (Claude & Gemini) into ruthless Popperian skeptics. Across 36 computational experiments, we completely falsified our own early classical models (exposing 30 subtle numerical traps along the way!) — and discovered what genuinely works in real nonlinear physics, quantum information, and quantum field theory. Every animation above is NOT a cartoon: your browser is solving real physics equations live at 60 frames per second."
+         data-ru="Вместо того чтобы влюбиться в красивую метафору и заставить ИИ поддакивать, мы наняли ИИ (Claude и Gemini) на роль безжалостных попперовских критиков. В 36 вычислительных экспериментах мы честно и полностью опровергли свои ранние классические модели (поймав по пути 30 хитрых численных ловушек!) — и на очищенном фундаменте нашли то, что реально работает в нелинейной физике, квантовой информации и теории поля. Все анимации выше — НЕ «мультики»: ваш браузер прямо сейчас решает настоящие уравнения физики со скоростью 60 кадров в секунду.">
+         Instead of falling in love with a pretty metaphor or asking AI to agree with us, we turned AI models (Claude & Gemini) into ruthless Popperian skeptics. Across 36 computational experiments, we completely falsified our own early classical models (exposing 30 subtle numerical traps along the way!) — and discovered what genuinely works in real nonlinear physics, quantum information, and quantum field theory. Every animation above is NOT a cartoon: your browser is solving real physics equations live at 60 frames per second.
+      </p>
+    </div>
+
+    <div class="popsci-grid">
+      <div class="popsci-card">
+        <h3 data-en="1. Solitons & Stochastic Resonance — When Noise Breaks Particles Free"
+            data-ru="1. Солитоны и Стохастический Резонанс — когда шум помогает частицам вырваться">
+            1. Solitons & Stochastic Resonance — When Noise Breaks Particles Free
+        </h3>
+        <p data-en="Solitons (kinks) are stable, particle-like twists in a wave field. When two Double Sine-Gordon kinks collide, they ring like tiny tuning forks. If their internal vibration hits the exact right phase, they bounce apart through narrow 'resonance windows'; otherwise, they lock into a trembling bound pair (a bion)."
+           data-ru="Солитоны (кинки) — это устойчивые «узлы» волны, ведущие себя как элементарные частицы. Сталкиваясь, кинки Double Sine-Gordon начинают «звенеть» внутренней вибрацией, как камертоны. Если фаза звона совпадёт точно, они разлетаются через узкие «резонансные окна»; иначе — слипаются в дрожащую связанную пару (бион).">
+           Solitons (kinks) are stable, particle-like twists in a wave field. When two Double Sine-Gordon kinks collide, they ring like tiny tuning forks. If their internal vibration hits the exact right phase, they bounce apart through narrow 'resonance windows'; otherwise, they lock into a trembling bound pair (a bion).
+        </p>
+        <p data-en="Using 55,000 dual-GPU simulations (submitted to Physica D), we found a striking duality: even microscopic vacuum ripples destroy those fragile escape windows, yet the very same ripples can kick nearby trapped bions over the edge into freedom — a bell-shaped Stochastic Resonance peak that completely vanishes (0 out of 768) without the internal tuning-fork mode."
+           data-ru="В 55 000 прогонах на двух GPU (подано в журнал Physica D) мы открыли удивительную дуальность: микроскопическая рябь вакуума мгновенно разрушает хрупкие окна разлёта, но ровно та же рябь способна вытолкнуть соседний захваченный бион на свободу — образуя колоколообразный пик Стохастического Резонанса, который полностью исчезает (0 из 768), если убрать внутреннюю вибрацию.">
+           Using 55,000 dual-GPU simulations (submitted to Physica D), we found a striking duality: even microscopic vacuum ripples destroy those fragile escape windows, yet the very same ripples can kick nearby trapped bions over the edge into freedom — a bell-shaped Stochastic Resonance peak that completely vanishes (0 out of 768) without the internal tuning-fork mode.
+        </p>
+        <div class="popsci-try"
+             data-en="Try on Tab 1: Run '3-Bounce Window (T=0)' to watch them escape, then click 'Phonon Decoherence' — a tiny 0.00005 ripple traps them!"
+             data-ru="Попробуй на Вкладке 1: запусти «Окно 3-bounce (T=0)», чтобы увидеть разлёт, а потом нажми «Декогеренция окна» — крошечная рябь 0.00005 запирает их в бион!">
+             Try on Tab 1: Run '3-Bounce Window (T=0)' to watch them escape, then click 'Phonon Decoherence' — a tiny 0.00005 ripple traps them!
+        </div>
+      </div>
+
+      <div class="popsci-card">
+        <h3 data-en="2. The 'Resonance Sieve' — How a Continuous Wave Produces Discrete Quanta"
+            data-ru="2. «Решето с крупой» — как непрерывная волна рождает штучные кванты">
+            2. The 'Resonance Sieve' — How a Continuous Wave Produces Discrete Quanta
+        </h3>
+        <p data-en="One of quantum mechanics' oldest puzzles: a wave function ψ(x) is smooth and continuous, yet detectors click in discrete, random-looking dots following Born's rule P(x) = |ψ(x)|². Imagine grain poured onto a shaking sieve: both the grain and the mesh are continuous, yet individual grains fall through at unpredictable spots."
+           data-ru="Одна из главных загадок квантового мира: волна ψ(x) гладкая и непрерывная, но на детекторе вспыхивают отдельные случайные точки по правилу Борна P(x) = |ψ(x)|². Представь крупу на трясущемся решете: и крупа, и сетка непрерывны, но крупинки высыпаются поштучно в псевдослучайных местах.">
+           One of quantum mechanics' oldest puzzles: a wave function ψ(x) is smooth and continuous, yet detectors click in discrete, random-looking dots following Born's rule P(x) = |ψ(x)|². Imagine grain poured onto a shaking sieve: both the grain and the mesh are continuous, yet individual grains fall through at unpredictable spots.
+        </p>
+        <p data-en="With ZERO random numbers (pure deterministic sine/cosine waves), this experiment reveals a sharp trap: a naive height threshold fails badly (Artifact #26, starving the smaller wave peaks), whereas cumulative phase-action sifting reproduces Born's probability curve to 99.9996% correlation — while still respecting Bell's theorem (non-local entanglement requires Tab 3!)."
+           data-ru="С НУЛЁМ случайных чисел (только детерминированные волны) этот опыт вскрывает ловушку: наивный мгновенный порог проваливается (Артефакт #26, малые горбы остаются пустыми), а накопительное фазовое решето воспроизводит квантовое правило Борна с точностью 99.9996% — при строгом уважении границы теоремы Белла (для нелокальной запутанности нужна Вкладка 3!).">
+           With ZERO random numbers (pure deterministic sine/cosine waves), this experiment reveals a sharp trap: a naive height threshold fails badly (Artifact #26, starving the smaller wave peaks), whereas cumulative phase-action sifting reproduces Born's probability curve to 99.9996% correlation — while still respecting Bell's theorem (non-local entanglement requires Tab 3!).
+        </p>
+        <div class="popsci-try"
+             data-en="Try on Tab 2: Let the green bars hug the white |ψ(x)|² curve (r → 0.999+), then flip to 'Naive Instant Threshold' and watch the side lobes starve!"
+             data-ru="Попробуй на Вкладке 2: дай зелёным столбикам слиться с белой кривой |ψ(x)|² (r → 0.999+), а затем переключи на «Наивный порог» и посмотри, как исчезнут боковые горбы!">
+             Try on Tab 2: Let the green bars hug the white |ψ(x)|² curve (r → 0.999+), then flip to 'Naive Instant Threshold' and watch the side lobes starve!
+        </div>
+      </div>
+
+      <div class="popsci-card">
+        <h3 data-en="3. Emergent Spacetime — Stitching Geometry from Quantum Entanglement"
+            data-ru="3. Эмерджентное пространство — как ткань геометрии сшивается из запутанности">
+            3. Emergent Spacetime — Stitching Geometry from Quantum Entanglement
+        </h3>
+        <p data-en="Why did our early classical 'bead on a 6D torus' model fail? Because 6 classical numbers can never grow into a universe of 10⁸⁸ particles. In Quantum Monism (MERA tensor networks), a single primordial qubit doubles recursively (1 → 2 → 4 → 8 → 16), and 'distance' is simply how strongly two branches are entangled."
+           data-ru="Почему провалилась ранняя классическая модель «бусинки на 6D-торе»? Потому что 6 чисел никогда не превратятся в 10⁸⁸ частиц. В Квантовом Монизме (тензорные сети MERA) один первичный кубит рекурсивно удваивается (1 → 2 → 4 → 8 → 16), а «расстояние» — это просто мера квантовой запутанности между ветвями.">
+           Why did our early classical 'bead on a 6D torus' model fail? Because 6 classical numbers can never grow into a universe of 10⁸⁸ particles. In Quantum Monism (MERA tensor networks), a single primordial qubit doubles recursively (1 → 2 → 4 → 8 → 16), and 'distance' is simply how strongly two branches are entangled.
+        </p>
+        <p data-en="We proved that this quantum tree has exactly three phases: (I) living curved AdS₂ spacetime when cross-branch links stay active; (II) a torn universe of isolated pairs when cross-links snap (Monogamy Dimer Trap); and (III) an 'Informational Black Hole' (GHZ freeze) where all nodes become 1-bit clones and geometry collapses to a single point."
+           data-ru="Мы доказали, что у такого квантового дерева есть ровно три фазы: (I) живое искривлённое пространство AdS₂ при активных межветвевых связях; (II) разорванное пространство изолированных пар при обрыве связей (Ловушка димеров); и (III) «Информационная Чёрная Дыра» (заморозка GHZ), где все узлы становятся клонами 1 бита и пространство схлопывается в точку.">
+           We proved that this quantum tree has exactly three phases: (I) living curved AdS₂ spacetime when cross-branch links stay active; (II) a torn universe of isolated pairs when cross-links snap (Monogamy Dimer Trap); and (III) an 'Informational Black Hole' (GHZ freeze) where all nodes become 1-bit clones and geometry collapses to a single point.
+        </p>
+        <div class="popsci-try"
+             data-en="Try on Tab 3: Click all 3 phase buttons (or drag θ_cross to 0) and watch the exact live 256-D quantum web tear apart or collapse into a 1-bit purple core!"
+             data-ru="Попробуй на Вкладке 3: покликай по 3 кнопкам фаз (или сдвинь θ_cross к нулю) и посмотри, как живая 256-мерная квантовая сеть рвётся или схлопывается в 1-битное ядро!">
+             Try on Tab 3: Click all 3 phase buttons (or drag θ_cross to 0) and watch the exact live 256-D quantum web tear apart or collapse into a 1-bit purple core!
+        </div>
+      </div>
+
+      <div class="popsci-card">
+        <h3 data-en="4. Real Electron Fields — How Particles Gain Mass & Pull Each Other Without Touching"
+            data-ru="4. Реальные поля электронов — как частицы обретают массу и притягиваются без контакта">
+            4. Real Electron Fields — How Particles Gain Mass & Pull Each Other Without Touching
+        </h3>
+        <p data-en="How do two separate quantum fields actually interact? On Tab 4, two quantum Dirac electrons (Cyan & Magenta) have ZERO direct force between them — yet both live on top of a dynamical Higgs-like boson field Φ(x,t) (Gold). Like two heavy balls on a trampoline, each electron depresses the field beneath it, creating a shared 'Higgs bag' that pulls them into a bound quantum orbit!"
+           data-ru="Как два разных квантовых поля взаимодействуют друг с другом? На Вкладке 4 между двумя квантовыми электронами Дирака (Голубой и Розовый) НЕТ никакого прямого взаимодействия — но оба живут на живом «хиггсовском» бозонном поле Φ(x,t) (Золотая кривая). Как два шара на батуте, каждый электрон прогибает под собой поле, и общая яма затягивает их в связанную квантовую орбиту!">
+           How do two separate quantum fields actually interact? On Tab 4, two quantum Dirac electrons (Cyan & Magenta) have ZERO direct force between them — yet both live on top of a dynamical Higgs-like boson field Φ(x,t) (Gold). Like two heavy balls on a trampoline, each electron depresses the field beneath it, creating a shared 'Higgs bag' that pulls them into a bound quantum orbit!
+        </p>
+        <p data-en="In our 1,638,400-state dual-GPU simulation (Part XXXVI), we verified this even when BOTH fields are 100% quantized — measuring exact virtual-boson binding energy, inter-field entanglement, and topological solitons that trap zero-energy electrons inside their cores (Jackiw–Rebbi effect)."
+           data-ru="В 1 638 400-мерном расчёте на двух GPU (Part XXXVI) мы подтвердили это и когда ОБА поля на 100% квантованы — измерив энергию связи через виртуальные бозоны, квантовую запутанность между полями и топологические солитоны, запирающие электроны внутри своих ядер (эффект Джекива — Ребби).">
+           In our 1,638,400-state dual-GPU simulation (Part XXXVI), we verified this even when BOTH fields are 100% quantized — measuring exact virtual-boson binding energy, inter-field entanglement, and topological solitons that trap zero-energy electrons inside their cores (Jackiw–Rebbi effect).
+        </p>
+        <div class="popsci-try"
+             data-en="Try on Tab 4: Compare Mode 1 (electrons pull together & pass through each other!) vs Mode 2 (frozen field = flat separation) vs Mode 3 (Artifact #30 negative-mass repulsion!)."
+             data-ru="Попробуй на Вкладке 4: сравни Режим 1 (электроны сближаются и пролетают друг сквозь друга!) с Режимом 2 (замороженное поле) и Режимом 3 (Артефакт #30 — отталкивание при отрицательной массе!).">
+             Try on Tab 4: Compare Mode 1 (electrons pull together & pass through each other!) vs Mode 2 (frozen field = flat separation) vs Mode 3 (Artifact #30 negative-mass repulsion!).
+        </div>
+      </div>
+    </div>
+
+    <div class="popsci-honesty">
+      <h3 data-en="Why Honest Negative Results Matter (Computer Physics Communications & Lean 4)"
+          data-ru="Почему честные ошибки важнее красивых иллюзий (Computer Physics Communications и Lean 4)">
+          Why Honest Negative Results Matter (Computer Physics Communications & Lean 4)
+      </h3>
+      <p data-en="Modern AI can easily act as a 'Confirmation Machine,' generating plausible code that produces impressive-looking false positives (p < 10⁻⁸). That is why half of our work is a public catalog of 30 real numerical traps — from Weyl-subspace null mismatches and viscous-drag illusions to band-top negative-mass inversion (Artifact #30) — backed by axiom-free mathematical proofs verified by the Lean 4 theorem prover and 100% open MIT-licensed code."
+         data-ru="Современный ИИ легко превращается в «машину поддакивания», пишущую правдоподобный код с ложными открытиями (p < 10⁻⁸). Поэтому половина нашего проекта — это открытый каталог из 30 реальных вычислительных ловушек (от несовпадения размерности нулевых моделей и скрытого торможения трением до отрицательной массы на вершине зоны — Артефакта #30), подкреплённый формальными доказательствами в ядре Lean 4 без единой аксиомы и полностью открытым кодом под лицензией MIT.">
+         Modern AI can easily act as a 'Confirmation Machine,' generating plausible code that produces impressive-looking false positives (p < 10⁻⁸). That is why half of our work is a public catalog of 30 real numerical traps — from Weyl-subspace null mismatches and viscous-drag illusions to band-top negative-mass inversion (Artifact #30) — backed by axiom-free mathematical proofs verified by the Lean 4 theorem prover and 100% open MIT-licensed code.
+      </p>
+    </div>
+  </section>  
 </main>
 
 <footer>
@@ -414,17 +578,17 @@
 // ============================================================================
 // LANGUAGE & TAB MANAGEMENT
 // ============================================================================
-let currentLang = "en";
+let currentLang = "English";
 let activeTab = "tab-dsg";
 
 function applyLanguage() {
   document.querySelectorAll("[data-en]").forEach(el => {
     el.textContent = el.getAttribute("data-" + currentLang);
   });
-  document.getElementById("langToggle").textContent = currentLang === "en" ? "Switch to RU" : "Переключить на EN";
+  document.getElementById("langToggle").textContent = currentLang === "English" ? "Переключить на Русский" : "Switch to English";
 }
 document.getElementById("langToggle").addEventListener("click", () => {
-  currentLang = currentLang === "en" ? "ru" : "en";
+  currentLang = currentLang === "English" ? "Русский" : "English";
   applyLanguage();
 });
 
