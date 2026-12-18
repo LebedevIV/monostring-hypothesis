@@ -1,16 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Monostring Hypothesis — Interactive Physics Lab (Parts I–XXXVI)</title>
+<script>
+// Zero-FOUC early theme resolution (runs before first paint!)
+(function() {
+  var pref = "system";
+  try { pref = localStorage.getItem("monostring_theme") || "system"; } catch (_) {}
+  try {
+    var sp = new URLSearchParams(window.location.search);
+    if (sp.has("theme")) {
+      var t = sp.get("theme").toLowerCase();
+      if (t === "light" || t === "dark" || t === "system") pref = t;
+    }
+  } catch (_) {}
+  var sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var resolved = (pref === "system") ? (sysDark ? "dark" : "light") : pref;
+  document.documentElement.setAttribute("data-theme", resolved);
+  window.__INIT_THEME_PREF = pref;
+})();
+</script>
 <style>
-  :root {
+  :root, :root[data-theme="dark"] {
+    color-scheme: dark;
     --bg: #0b101b;
+    --nav-bg: #0e1524;
     --panel: #121a2a;
     --panel2: #182338;
+    --sub-bg: #0c1322;
+    --canvas-bg: #070b14;
     --border: #253451;
+    --canvas-border: #1e2c45;
+    --header-bg: linear-gradient(135deg, #0f172a 0%, #172554 60%, #1e1b4b 100%);
+    --header-sub: #b7c8e4;
+    --pill-bg: #0a1020;
     --text: #e6edf7;
+    --heading: #f8fafc;
+    --body-text: #cbd5e1;
     --muted: #8fa3c2;
     --accent: #38bdf8;
     --green: #22c55e;
@@ -18,7 +46,59 @@
     --red: #ef4444;
     --purple: #a855f7;
     --pink: #ec4899;
+    --eq-bg: #0a1120;
+    --eq-text: #e2d9f3;
+    --eq-border: #2b3f66;
+    --note-bg: rgba(56,189,248,0.09);
+    --note-basic-bg: rgba(34,197,94,0.09);
+    --note-pro-bg: rgba(168,85,247,0.10);
+    --hero-bg: linear-gradient(135deg, rgba(14,165,233,0.10), rgba(168,85,247,0.10));
+    --honesty-bg: rgba(245,158,11,0.08);
+    --honesty-border: rgba(245,158,11,0.34);
+    --th-bg: #162136;
+    --td-bg: #0d1424;
+    --btn-hover: #1e2d48;
+    --warn-text: #fca5a5;
   }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f1f5f9;
+    --nav-bg: #ffffff;
+    --panel: #ffffff;
+    --panel2: #f8fafc;
+    --sub-bg: #f1f5f9;
+    --canvas-bg: #ffffff;
+    --border: #cbd5e1;
+    --canvas-border: #cbd5e1;
+    --header-bg: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 58%, #e0e7ff 100%);
+    --header-sub: #334155;
+    --pill-bg: #e2e8f0;
+    --text: #0f172a;
+    --heading: #0f172a;
+    --body-text: #1e293b;
+    --muted: #475569;
+    --accent: #0284c7;
+    --green: #15803d;
+    --orange: #d97706;
+    --red: #dc2626;
+    --purple: #7c3aed;
+    --pink: #db2777;
+    --eq-bg: #f5f3ff;
+    --eq-text: #3b0764;
+    --eq-border: #c4b5fd;
+    --note-bg: rgba(2,132,199,0.08);
+    --note-basic-bg: rgba(21,128,61,0.08);
+    --note-pro-bg: rgba(124,58,237,0.08);
+    --hero-bg: linear-gradient(135deg, rgba(14,165,233,0.10), rgba(124,58,237,0.08));
+    --honesty-bg: rgba(217,119,6,0.09);
+    --honesty-border: rgba(217,119,6,0.38);
+    --th-bg: #e2e8f0;
+    --td-bg: #ffffff;
+    --btn-hover: #e2e8f0;
+    --warn-text: #b91c1c;
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     background: var(--bg);
@@ -26,6 +106,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     line-height: 1.48;
     min-height: 100vh;
+    transition: background 0.2s ease, color 0.2s ease;
   }
 
   /* Audience-level cognitive layer visibility */
@@ -41,7 +122,7 @@
   body[data-level="pro"] .not-pro { display: none !important; }
 
   header {
-    background: linear-gradient(135deg, #0f172a 0%, #172554 60%, #1e1b4b 100%);
+    background: var(--header-bg);
     border-bottom: 1px solid var(--border);
     padding: 15px 22px;
     display: flex;
@@ -50,13 +131,13 @@
     align-items: center;
     gap: 12px;
   }
-  .title-block h1 { font-size: 1.24rem; font-weight: 700; letter-spacing: 0.2px; }
-  .title-block p { font-size: 0.82rem; color: #b7c8e4; margin-top: 3px; }
-  .header-right { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .title-block h1 { font-size: 1.24rem; font-weight: 700; color: var(--heading); letter-spacing: 0.2px; }
+  .title-block p { font-size: 0.82rem; color: var(--header-sub); margin-top: 3px; }
+  .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
   .level-pill {
     display: inline-flex;
-    background: #0a1020;
+    background: var(--pill-bg);
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 3px;
@@ -77,38 +158,38 @@
   .lvl-btn.active {
     background: linear-gradient(135deg, #0284c7, #2563eb);
     color: #fff;
-    box-shadow: 0 0 10px rgba(56,189,248,0.3);
+    box-shadow: 0 0 10px rgba(2,132,199,0.28);
   }
   .lvl-btn.active[data-lvl="basic"] { background: linear-gradient(135deg, #16a34a, #059669); }
   .lvl-btn.active[data-lvl="pro"] { background: linear-gradient(135deg, #7c3aed, #4f46e5); }
 
   .badge {
     font-size: 0.74rem; font-weight: 600; padding: 5px 10px;
-    border-radius: 999px; background: rgba(56,189,248,0.14);
-    border: 1px solid rgba(56,189,248,0.35); color: var(--accent);
+    border-radius: 999px; background: rgba(2,132,199,0.12);
+    border: 1px solid rgba(2,132,199,0.35); color: var(--accent);
     text-decoration: none;
   }
-  .badge:hover { background: rgba(56,189,248,0.26); }
-  .lang-btn {
-    background: var(--panel2); color: var(--text); border: 1px solid var(--accent);
-    border-radius: 8px; padding: 5px 11px; font-size: 0.78rem; font-weight: 700;
-    cursor: pointer;
+  .badge:hover { background: rgba(2,132,199,0.22); }
+  .ctrl-pill-btn {
+    background: var(--panel); color: var(--text); border: 1px solid var(--accent);
+    border-radius: 8px; padding: 5px 10px; font-size: 0.77rem; font-weight: 700;
+    cursor: pointer; transition: all 0.15s;
   }
-  .lang-btn:hover { background: var(--accent); color: #06101e; }
+  .ctrl-pill-btn:hover { background: var(--accent); color: #fff; }
 
   nav.tabs {
     display: flex; flex-wrap: wrap; gap: 8px;
-    padding: 11px 22px; background: #0e1524; border-bottom: 1px solid var(--border);
+    padding: 11px 22px; background: var(--nav-bg); border-bottom: 1px solid var(--border);
   }
   .tab-btn {
-    background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+    background: var(--panel2); color: var(--muted); border: 1px solid var(--border);
     border-radius: 9px; padding: 9px 14px; font-size: 0.83rem; font-weight: 600;
     cursor: pointer; transition: all 0.16s ease;
   }
   .tab-btn:hover { color: var(--text); border-color: var(--accent); }
   .tab-btn.active {
     background: linear-gradient(135deg, #0284c7, #2563eb);
-    color: #fff; border-color: #60a5fa; box-shadow: 0 0 14px rgba(56,189,248,0.28);
+    color: #fff; border-color: #38bdf8; box-shadow: 0 2px 10px rgba(2,132,199,0.25);
   }
 
   main { max-width: 1320px; margin: 0 auto; padding: 18px 20px 36px; }
@@ -123,32 +204,33 @@
   .card {
     background: var(--panel); border: 1px solid var(--border);
     border-radius: 12px; padding: 14px;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.06);
   }
-  .card h2 { font-size: 1.01rem; margin-bottom: 6px; color: #f1f5f9; }
+  .card h2 { font-size: 1.01rem; margin-bottom: 6px; color: var(--heading); }
   .desc { font-size: 0.83rem; color: var(--muted); margin-bottom: 11px; }
 
   .eq-banner {
-    background: #0a1120;
-    border: 1px solid #2b3f66;
+    background: var(--eq-bg);
+    border: 1px solid var(--eq-border);
     border-left: 3px solid var(--purple);
     border-radius: 7px;
     padding: 7px 11px;
     margin-bottom: 10px;
     font-family: "Cambria Math", "Times New Roman", Georgia, monospace;
     font-size: 0.83rem;
-    color: #e2d9f3;
+    color: var(--eq-text);
     overflow-x: auto;
   }
 
   canvas {
     width: 100%; display: block; border-radius: 8px;
-    background: #070b14; border: 1px solid #1e2c45;
+    background: var(--canvas-bg); border: 1px solid var(--canvas-border);
   }
 
   .controls-group { margin-bottom: 11px; }
   .ctrl-label {
     display: flex; justify-content: space-between; font-size: 0.79rem;
-    margin-bottom: 4px; color: #cbd5e1;
+    margin-bottom: 4px; color: var(--body-text);
   }
   .ctrl-label span.val { color: var(--accent); font-family: monospace; font-weight: 700; }
   input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
@@ -160,19 +242,19 @@
     padding: 7px 10px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
     transition: all 0.14s;
   }
-  .btn:hover { border-color: var(--accent); background: #1e2d48; }
+  .btn:hover { border-color: var(--accent); background: var(--btn-hover); }
   .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
   .btn.primary:hover { background: #0369a1; }
-  .btn.warn { border-color: var(--red); color: #fca5a5; }
-  .btn.warn.active-mode { background: #991b1b; color: #fff; }
-  .btn.ok.active-mode { background: #15803d; border-color: #4ade80; color: #fff; }
+  .btn.warn { border-color: var(--red); color: var(--warn-text); }
+  .btn.warn.active-mode { background: #b91c1c; border-color: #ef4444; color: #fff; }
+  .btn.ok.active-mode { background: #15803d; border-color: #22c55e; color: #fff; }
   .btn.active-mode { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
 
   .metrics-box {
     display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px;
   }
   .metric {
-    background: #0c1322; border: 1px solid #1e2c45; border-radius: 8px; padding: 8px 10px;
+    background: var(--sub-bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
   }
   .metric .m-k { font-size: 0.69rem; color: var(--muted); text-transform: uppercase; }
   .metric .m-v { font-size: 0.94rem; font-weight: 700; font-family: monospace; color: var(--accent); margin-top: 2px; }
@@ -182,22 +264,20 @@
 
   .note-box {
     margin-top: 10px; padding: 9px 11px; border-radius: 8px;
-    background: rgba(56,189,248,0.08); border-left: 3px solid var(--accent);
-    font-size: 0.79rem; color: #cbd5e1;
+    background: var(--note-bg); border-left: 3px solid var(--accent);
+    font-size: 0.79rem; color: var(--body-text);
   }
-  .note-box.basic-tone { background: rgba(34,197,94,0.08); border-left-color: var(--green); }
-  .note-box.pro-tone { background: rgba(168,85,247,0.09); border-left-color: var(--purple); font-size: 0.77rem; }
+  .note-box.basic-tone { background: var(--note-basic-bg); border-left-color: var(--green); }
+  .note-box.pro-tone { background: var(--note-pro-bg); border-left-color: var(--purple); font-size: 0.77rem; }
 
   /* Bottom Popular Science Section (Basic & Advanced) */
-  .popsci-wrap {
-    margin-top: 26px; border-top: 1px solid var(--border); padding-top: 22px;
-  }
+  .popsci-wrap { margin-top: 26px; border-top: 1px solid var(--border); padding-top: 22px; }
   .popsci-hero {
-    background: linear-gradient(135deg, rgba(14,165,233,0.10), rgba(168,85,247,0.10));
-    border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px;
+    background: var(--hero-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px 20px; margin-bottom: 16px;
   }
-  .popsci-hero h2 { font-size: 1.12rem; color: #f8fafc; margin-bottom: 8px; }
-  .popsci-hero p { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 8px; }
+  .popsci-hero h2 { font-size: 1.12rem; color: var(--heading); margin-bottom: 8px; }
+  .popsci-hero p { font-size: 0.88rem; color: var(--body-text); margin-bottom: 8px; }
   .popsci-hero p:last-child { margin-bottom: 0; }
   .popsci-grid {
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px;
@@ -207,30 +287,20 @@
     background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
   }
   .popsci-card h3 { font-size: 0.96rem; color: var(--accent); margin-bottom: 7px; }
-  .popsci-card p { font-size: 0.84rem; color: #cbd5e1; margin-bottom: 7px; }
+  .popsci-card p { font-size: 0.84rem; color: var(--body-text); margin-bottom: 7px; }
   .popsci-card p:last-child { margin-bottom: 0; }
-  .popsci-try {
-    font-size: 0.80rem; color: #86efac; background: rgba(34,197,94,0.08);
-    border-left: 3px solid var(--green); padding: 6px 10px; border-radius: 6px; margin-top: 8px;
-  }
   .popsci-honesty {
-    background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.32);
-    border-radius: 12px; padding: 15px 18px; font-size: 0.84rem; color: #e2e8f0;
+    background: var(--honesty-bg); border: 1px solid var(--honesty-border);
+    border-radius: 12px; padding: 15px 18px; font-size: 0.84rem; color: var(--body-text);
   }
   .popsci-honesty h3 { font-size: 0.95rem; color: var(--orange); margin-bottom: 6px; }
 
   /* Bottom Professional Technical Spec Section (Pro mode ONLY) */
-  .pro-section {
-    margin-top: 24px; border-top: 1px solid var(--border); padding-top: 20px;
-  }
-  .pro-table {
-    width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.79rem;
-  }
-  .pro-table th, .pro-table td {
-    border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top;
-  }
-  .pro-table th { background: #162136; color: #f8fafc; font-weight: 700; }
-  .pro-table td { background: #0d1424; color: #cbd5e1; }
+  .pro-section { margin-top: 24px; border-top: 1px solid var(--border); padding-top: 20px; }
+  .pro-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.79rem; }
+  .pro-table th, .pro-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  .pro-table th { background: var(--th-bg); color: var(--heading); font-weight: 700; }
+  .pro-table td { background: var(--td-bg); color: var(--body-text); }
   .pro-table a { color: var(--accent); text-decoration: none; font-weight: 600; }
   .pro-table a:hover { text-decoration: underline; }
   .pro-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
@@ -272,9 +342,10 @@
       <button class="lvl-btn active" id="lvlAdv" data-lvl="advanced" data-en="🔭 Enthusiast" data-ru="🔭 Продвинутый">🔭 Enthusiast</button>
       <button class="lvl-btn" id="lvlPro" data-lvl="pro" data-en="⚛️ Physicist" data-ru="⚛️ Профессионал">⚛️ Physicist</button>
     </div>
+    <button class="ctrl-pill-btn" id="themeToggle" title="Switch Theme: System / Light / Dark">💻 System</button>
+    <button class="ctrl-pill-btn" id="langToggle">🌐 Русский</button>
     <a class="badge" href="https://github.com/LebedevIV/monostring-hypothesis" target="_blank">GitHub (v21.1.0)</a>
     <a class="badge" href="https://doi.org/10.5281/zenodo.25109418" target="_blank">Zenodo DOI</a>
-    <button class="lang-btn" id="langToggle">🌐 Русский</button>
   </div>
 </header>
 
@@ -332,9 +403,9 @@
            Watch two glowing wave-particles fly toward each other and ring like tuning forks! Orange glow = energy. The bottom chart tracks their bounces at the center. When both escape off-screen, a fresh collision starts automatically.
         </p>
         <p class="desc only-adv"
-           data-en="Live (1+1)D Störmer–Verlet PDE on a pre-thermalized Gibbs phonon bath (γ = 0 interior). Cyan = field φ(x,t); Orange = energy density; Bottom = midpoint φ(0,t) bounce trace. Auto-restarts strictly after kinks physically exit |x| < 25."
-           data-ru="Живой (1+1)D решатель Штёрмера — Верле на каноническом вакууме Гиббса (γ = 0 внутри). Голубой = поле φ(x,t); Оранжевый = плотность энергии; Внизу = след центра φ(0,t). Автоперезапуск строго после физического выхода кинков за |x| < 25.">
-           Live (1+1)D Störmer–Verlet PDE on a pre-thermalized Gibbs phonon bath (γ = 0 interior). Cyan = field φ(x,t); Orange = energy density; Bottom = midpoint φ(0,t) bounce trace. Auto-restarts strictly after kinks physically exit |x| < 25.
+           data-en="Live (1+1)D Störmer–Verlet PDE on a pre-thermalized Gibbs phonon bath (γ = 0 interior). Blue = field φ(x,t); Amber = energy density; Bottom = midpoint φ(0,t) bounce trace. Auto-restarts strictly after kinks physically exit |x| < 25."
+           data-ru="Живой (1+1)D решатель Штёрмера — Верле на каноническом вакууме Гиббса (γ = 0 внутри). Синий = поле φ(x,t); Янтарный = плотность энергии; Внизу = след центра φ(0,t). Автоперезапуск строго после физического выхода кинков за |x| < 25.">
+           Live (1+1)D Störmer–Verlet PDE on a pre-thermalized Gibbs phonon bath (γ = 0 interior). Blue = field φ(x,t); Amber = energy density; Bottom = midpoint φ(0,t) bounce trace. Auto-restarts strictly after kinks physically exit |x| < 25.
         </p>
         <p class="desc only-pro"
            data-en="Exact Bogomolny kink IC eliminates +55% rescaled-SG core-slope ringing (Artifact #27); Gibbs pre-thermalization eliminates cold-vacuum lag (Artifact #28); Hamiltonian γ ≡ 0 eliminates viscous drag shift Δv ≈ −0.01 (Artifact #29). Exit detector: ∫ sin⁴(φ/2) dx < 0.06."
@@ -429,9 +500,9 @@
         </div>
 
         <p class="desc only-basic"
-           data-en="Imagine grain on a shaking sieve: the blue wave on top is 100% smooth and predictable (0 random numbers used!). Yet glowing grains fall through at unpredictable spots — and pile up into the EXACT white quantum curve below!"
-           data-ru="Представь крупу на трясущемся решете: синяя волна сверху на 100% гладкая и предсказуемая (0 случайных чисел!). Но светящиеся крупинки сыплются в непредсказуемых точках — и складываются ТОЧНО в белую квантовую кривую внизу!">
-           Imagine grain on a shaking sieve: the blue wave on top is 100% smooth and predictable (0 random numbers used!). Yet glowing grains fall through at unpredictable spots — and pile up into the EXACT white quantum curve below!
+           data-en="Imagine grain on a shaking sieve: the blue wave on top is 100% smooth and predictable (0 random numbers used!). Yet individual grains fall through at unpredictable spots — and pile up into the EXACT target quantum curve below!"
+           data-ru="Представь крупу на трясущемся решете: синяя волна сверху на 100% гладкая и предсказуемая (0 случайных чисел!). Но отдельные крупинки сыплются в непредсказуемых точках — и складываются ТОЧНО в целевую квантовую кривую внизу!">
+           Imagine grain on a shaking sieve: the blue wave on top is 100% smooth and predictable (0 random numbers used!). Yet individual grains fall through at unpredictable spots — and pile up into the EXACT target quantum curve below!
         </p>
         <p class="desc only-adv"
            data-en="ZERO calls to Math.random()! Top: Continuous standing wave shaken by 10 incommensurate √p_m harmonics. Middle: Discrete quanta dropping from the sieve. Bottom: Live histogram vs exact Born probability |ψ(x)|²."
@@ -478,9 +549,9 @@
         </div>
 
         <div class="note-box basic-tone only-basic"
-             data-en="Notice how green bars grow right onto the white curve with ZERO random numbers! Now click the red button ('Naive Threshold'): only the tallest peak spills through while the two side hills starve to zero!"
-             data-ru="Смотри, как зелёные столбики ложатся точно на белую кривую при НУЛЕ случайных чисел! А теперь нажми красную кнопку («Наивный порог»): сыплется только самый высокий пик, а боковые горбы остаются пустыми!">
-             Notice how green bars grow right onto the white curve with ZERO random numbers! Now click the red button ('Naive Threshold'): only the tallest peak spills through while the two side hills starve to zero!
+             data-en="Notice how green bars grow right onto the target curve with ZERO random numbers! Now click the red button ('Naive Threshold'): only the tallest peak spills through while the two side hills starve to zero!"
+             data-ru="Смотри, как зелёные столбики ложатся точно на целевую кривую при НУЛЕ случайных чисел! А теперь нажми красную кнопку («Наивный порог»): сыплется только самый высокий пик, а боковые горбы остаются пустыми!">
+             Notice how green bars grow right onto the target curve with ZERO random numbers! Now click the red button ('Naive Threshold'): only the tallest peak spills through while the two side hills starve to zero!
         </div>
         <div class="note-box only-adv"
              data-en="Artifact #26 (Kac–Rice Distortion): Instantaneous thresholding clips only tall peaks (~27% error). Cumulative action-discrepancy sifting (Theorem 17) hits r → 0.9999+ — yet Bell CHSH proves a classical Level-0 wave alone cannot exceed |S|=2.0 without Level-1 entanglement bridges."
@@ -615,14 +686,14 @@
         </div>
 
         <p class="desc only-basic"
-           data-en="Cyan & Magenta clouds = two quantum electrons with ZERO direct attraction. Gold line = a second field they both stand on. Watch them bend the gold field downward, roll into the shared dip, pass right through each other, and orbit!"
-           data-ru="Голубое и розовое облака — два электрона, между которыми НЕТ прямого притяжения. Золотая линия — второе поле, на котором они стоят. Смотри, как они прогибают золотую линию, скатываются в общую яму, пролетают насквозь и кружатся в паре!">
-           Cyan & Magenta clouds = two quantum electrons with ZERO direct attraction. Gold line = a second field they both stand on. Watch them bend the gold field downward, roll into the shared dip, pass right through each other, and orbit!
+           data-en="Blue & Pink clouds = two quantum electrons with ZERO direct attraction. Gold line = a second field they both stand on. Watch them bend the gold field downward, roll into the shared dip, pass right through each other, and orbit!"
+           data-ru="Синее и розовое облака — два электрона, между которыми НЕТ прямого притяжения. Золотая линия — второе поле, на котором они стоят. Смотри, как они прогибают золотую линию, скатываются в общую яму, пролетают насквозь и кружатся в паре!">
+           Blue & Pink clouds = two quantum electrons with ZERO direct attraction. Gold line = a second field they both stand on. Watch them bend the gold field downward, roll into the shared dip, pass right through each other, and orbit!
         </p>
         <p class="desc only-adv"
-           data-en="100% unitary Sträng–Trotter evolution of 24 filled Dirac sea orbitals + 2 valence electrons (Cyan = e↑, Magenta = e↓, ZERO direct e–e force!) coupled to dynamical Higgs/Yukawa field Φ(x,t) (Gold). Bottom: live separation ⟨x↓⟩ − ⟨x↑⟩."
-           data-ru="100% унитарная эволюция 24 орбиталей моря Дирака + 2 электронов (Голубой = e↑, Розовый = e↓, НОЛЬ прямого e–e взаимодействия!) на живом поле Φ(x,t) (Золотая кривая). Внизу: живое расстояние ⟨x↓⟩ − ⟨x↑⟩.">
-           100% unitary Sträng–Trotter evolution of 24 filled Dirac sea orbitals + 2 valence electrons (Cyan = e↑, Magenta = e↓, ZERO direct e–e force!) coupled to dynamical Higgs/Yukawa field Φ(x,t) (Gold). Bottom: live separation ⟨x↓⟩ − ⟨x↑⟩.
+           data-en="100% unitary Sträng–Trotter evolution of 24 filled Dirac sea orbitals + 2 valence electrons (Blue = e↑, Pink = e↓, ZERO direct e–e force!) coupled to dynamical Higgs/Yukawa field Φ(x,t) (Gold). Bottom: live separation ⟨x↓⟩ − ⟨x↑⟩."
+           data-ru="100% унитарная эволюция 24 орбиталей моря Дирака + 2 электронов (Синий = e↑, Розовый = e↓, НОЛЬ прямого e–e взаимодействия!) на живом поле Φ(x,t) (Золотая кривая). Внизу: живое расстояние ⟨x↓⟩ − ⟨x↑⟩.">
+           100% unitary Sträng–Trotter evolution of 24 filled Dirac sea orbitals + 2 valence electrons (Blue = e↑, Pink = e↓, ZERO direct e–e force!) coupled to dynamical Higgs/Yukawa field Φ(x,t) (Gold). Bottom: live separation ⟨x↓⟩ − ⟨x↑⟩.
         </p>
         <p class="desc only-pro"
            data-en="2nd-order time-reversible Sträng–Trotter unitary propagator + Verlet back-reaction (ΔE/E₀ = 2.7e-6, Pauli orthogonality 3.8e-14 in Python N=64). Exposes Artifact #30 (staggered band-top p=0 negative effective mass). Verified non-perturbatively in 1,638,400-D fully quantized GPU DVR Lanczos."
@@ -833,60 +904,164 @@
 
 <script>
 // ============================================================================
-// LANGUAGE, AUDIENCE LEVEL (3 MODES), URL DEEP-LINKS & TAB MANAGEMENT
+// THEME (SYSTEM / LIGHT / DARK), AUTO LANGUAGE DETECTION, 3 LEVELS & DEEP LINKS
 // ============================================================================
-let currentLang = "en";       // Strictly "en" or "ru"
-let currentLevel = "advanced"; // Strictly "basic" | "advanced" | "pro"
+let currentLang = "en";
+let currentLevel = "advanced";
+let themePref = window.__INIT_THEME_PREF || "system"; // "system" | "light" | "dark"
 let activeTab = "tab-dsg";
 
-const playStateText = {
-  en: { pause: "Pause", play: "Play" },
-  ru: { pause: "Пауза", play: "Старт" }
+const sysDarkMQ = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+function getResolvedTheme() {
+  if (themePref === "system") return (sysDarkMQ && sysDarkMQ.matches) ? "dark" : "light";
+  return themePref;
+}
+
+function getCanvasPalette() {
+  if (getResolvedTheme() === "light") {
+    return {
+      isLight: true,
+      bg: "#ffffff",
+      subBg: "#f8fafc",
+      border: "#cbd5e1",
+      grid: "#e2e8f0",
+      dash: "#94a3b8",
+      text: "#0f172a",
+      muted: "#475569",
+      field: "#0284c7",
+      fieldFill: "rgba(2, 132, 199, 0.16)",
+      born: "#0f172a",
+      gold: "#d97706",
+      goldGlowTop: "rgba(217, 119, 6, 0.42)",
+      goldGlowBot: "rgba(217, 119, 6, 0.04)",
+      goldFill: "rgba(217, 119, 6, 0.18)",
+      green: "#15803d",
+      greenBar: "rgba(21, 128, 61, 0.58)",
+      red: "#dc2626",
+      redBar: "rgba(220, 38, 38, 0.55)",
+      purple: "#7c3aed",
+      pink: "#db2777",
+      pinkFill: "rgba(219, 39, 119, 0.22)",
+      blueFill: "rgba(2, 132, 199, 0.22)",
+      nodeTxt: "#ffffff",
+      treeRay: "rgba(100, 116, 139, 0.22)",
+      sepCtrl: "#64748b",
+    };
+  }
+  return {
+    isLight: false,
+    bg: "#070b14",
+    subBg: "#0b1120",
+    border: "#253451",
+    grid: "#18243b",
+    dash: "#2b3f63",
+    text: "#e2e8f0",
+    muted: "#94a3b8",
+    field: "#38bdf8",
+    fieldFill: "rgba(56, 189, 248, 0.22)",
+    born: "#f8fafc",
+    gold: "#f59e0b",
+    goldGlowTop: "rgba(245, 158, 11, 0.55)",
+    goldGlowBot: "rgba(245, 158, 11, 0.03)",
+    goldFill: "rgba(245, 158, 11, 0.22)",
+    green: "#22c55e",
+    greenBar: "rgba(34, 197, 94, 0.65)",
+    red: "#ef4444",
+    redBar: "rgba(239, 68, 68, 0.65)",
+    purple: "#c084fc",
+    pink: "#ec4899",
+    pinkFill: "rgba(236, 72, 153, 0.30)",
+    blueFill: "rgba(56, 189, 248, 0.30)",
+    nodeTxt: "#06101e",
+    treeRay: "rgba(148, 163, 184, 0.18)",
+    sepCtrl: "#94a3b8",
+  };
+}
+
+const playStateText = { en: { pause: "Pause", play: "Play" }, ru: { pause: "Пауза", play: "Старт" } };
+const themeBtnText = {
+  en: { system: "💻 System", light: "☀️ Light", dark: "🌙 Dark" },
+  ru: { system: "💻 Авто", light: "☀️ День", dark: "🌙 Ночь" }
 };
 
-function updateUrlAndStorage() {
+function detectBrowserLanguage() {
+  const list = (navigator.languages && navigator.languages.length)
+    ? navigator.languages
+    : [navigator.language || navigator.userLanguage || "en"];
+  for (const raw of list) {
+    const code = String(raw || "").toLowerCase();
+    if (code.startsWith("ru")) return "ru";
+    if (code.startsWith("en")) return "en";
+  }
+  return "en";
+}
+
+function syncUrlAndStorage(writeUrl) {
   try {
     localStorage.setItem("monostring_lang", currentLang);
     localStorage.setItem("monostring_level", currentLevel);
+    localStorage.setItem("monostring_theme", themePref);
   } catch (_) {}
-  try {
-    if (window.location.protocol.startsWith("http")) {
-      const u = new URL(window.location.href);
-      u.searchParams.set("lang", currentLang);
-      u.searchParams.set("level", currentLevel);
-      history.replaceState(null, "", u.toString());
-    }
-  } catch (_) {}
+  if (writeUrl) {
+    try {
+      if (window.location.protocol.startsWith("http")) {
+        const u = new URL(window.location.href);
+        u.searchParams.set("lang", currentLang);
+        u.searchParams.set("level", currentLevel);
+        if (themePref === "system") u.searchParams.delete("theme");
+        else u.searchParams.set("theme", themePref);
+        history.replaceState(null, "", u.toString());
+      }
+    } catch (_) {}
+  }
 }
 
-function applyLanguage() {
+function updateThemeButton() {
+  document.getElementById("themeToggle").textContent = themeBtnText[currentLang][themePref];
+}
+
+function applyTheme(pref, writeUrl) {
+  if (pref === "system" || pref === "light" || pref === "dark") themePref = pref;
+  document.documentElement.setAttribute("data-theme", getResolvedTheme());
+  updateThemeButton();
+  syncUrlAndStorage(writeUrl);
+  if (activeTab === "tab-mera" && window.drawMERA) window.drawMERA();
+}
+
+function applyLanguage(writeUrl) {
+  document.documentElement.lang = currentLang;
   document.querySelectorAll("[data-en]").forEach(el => {
     const txt = el.getAttribute("data-" + currentLang);
     if (txt !== null) el.textContent = txt;
   });
   document.getElementById("langToggle").textContent = currentLang === "en" ? "🌐 Русский" : "🌐 English";
-  // Sync dynamic play/pause buttons
+  updateThemeButton();
   if (window._syncPlayButtons) window._syncPlayButtons();
-  updateUrlAndStorage();
+  syncUrlAndStorage(writeUrl);
 }
 
-function applyLevel(lvl) {
+function applyLevel(lvl, writeUrl) {
   const map = { basic: "basic", explorer: "basic", advanced: "advanced", enthusiast: "advanced", pro: "pro", physicist: "pro" };
   currentLevel = map[String(lvl).toLowerCase()] || "advanced";
   document.body.setAttribute("data-level", currentLevel);
   document.querySelectorAll(".lvl-btn").forEach(b => {
     b.classList.toggle("active", b.getAttribute("data-lvl") === currentLevel);
   });
-  updateUrlAndStorage();
+  syncUrlAndStorage(writeUrl);
 }
 
-// Parse URL params (?lang=ru&level=pro) -> localStorage -> defaults
+// Priority cascade: 1. URL params -> 2. localStorage -> 3. Auto browser language / OS theme -> 4. Fallback
 (function initPreferences() {
-  let initLang = "en", initLvl = "advanced";
+  let savedLang = null, savedLvl = null;
   try {
-    initLang = localStorage.getItem("monostring_lang") || initLang;
-    initLvl = localStorage.getItem("monostring_level") || initLvl;
+    savedLang = localStorage.getItem("monostring_lang");
+    savedLvl = localStorage.getItem("monostring_level");
   } catch (_) {}
+
+  let initLang = (savedLang === "ru" || savedLang === "en") ? savedLang : detectBrowserLanguage();
+  let initLvl = savedLvl || "advanced";
+
   try {
     const sp = new URLSearchParams(window.location.search);
     if (sp.has("lang")) {
@@ -895,17 +1070,30 @@ function applyLevel(lvl) {
     }
     if (sp.has("level")) initLvl = sp.get("level");
   } catch (_) {}
-  currentLang = (initLang === "ru") ? "ru" : "en";
-  applyLevel(initLvl);
+
+  currentLang = initLang;
+  applyLevel(initLvl, false);
+  applyTheme(themePref, false);
 })();
+
+if (sysDarkMQ) {
+  const onSysThemeChange = () => { if (themePref === "system") applyTheme("system", false); };
+  if (sysDarkMQ.addEventListener) sysDarkMQ.addEventListener("change", onSysThemeChange);
+  else if (sysDarkMQ.addListener) sysDarkMQ.addListener(onSysThemeChange);
+}
+
+document.getElementById("themeToggle").addEventListener("click", () => {
+  const next = themePref === "system" ? "light" : (themePref === "light" ? "dark" : "system");
+  applyTheme(next, true);
+});
 
 document.getElementById("langToggle").addEventListener("click", () => {
   currentLang = currentLang === "en" ? "ru" : "en";
-  applyLanguage();
+  applyLanguage(true);
 });
 
 document.querySelectorAll(".lvl-btn").forEach(btn => {
-  btn.addEventListener("click", () => applyLevel(btn.getAttribute("data-lvl")));
+  btn.addEventListener("click", () => applyLevel(btn.getAttribute("data-lvl"), true));
 });
 
 document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -937,28 +1125,18 @@ const DSG = (() => {
   let acc = new Float64Array(N);
   let sponge = new Float64Array(N);
   for (let i = 0; i < N; i++) {
-    const x = -0.5 * L + i * dx;
-    const ax = Math.abs(x);
+    const x = -0.5 * L + i * dx, ax = Math.abs(x);
     sponge[i] = ax > 23.0 ? 0.08 * Math.pow((ax - 23.0) / 7.0, 2) : 0.0;
   }
 
   let vIn = 0.137, eta = 0.75, Teff = 0.0, t = 0.0, emptyTime = 0.0, running = true;
   let traceT = [], tracePhi0 = [];
 
-  function sliderToT(sv) {
-    if (sv <= 0) return 0.0;
-    return Math.pow(10.0, -6.0 + (sv / 100.0) * 4.7);
-  }
-  function tToSlider(Tv) {
-    if (Tv <= 0) return 0;
-    return Math.max(1, Math.min(100, Math.round((Math.log10(Tv) + 6.0) / 4.7 * 100)));
-  }
+  function sliderToT(sv) { return sv <= 0 ? 0.0 : Math.pow(10.0, -6.0 + (sv / 100.0) * 4.7); }
+  function tToSlider(Tv) { return Tv <= 0 ? 0 : Math.max(1, Math.min(100, Math.round((Math.log10(Tv) + 6.0) / 4.7 * 100))); }
   function kinkMass(et) {
     let s = 0, M = 100;
-    for (let k = 0; k < M; k++) {
-      const c = (k + 0.5) / M;
-      s += Math.sqrt(1.0 + 4.0 * et * c * c);
-    }
+    for (let k = 0; k < M; k++) { const c = (k + 0.5) / M; s += Math.sqrt(1.0 + 4.0 * et * c * c); }
     return 8.0 * s / M;
   }
   function computeAcc(pArr, outArr) {
@@ -977,11 +1155,8 @@ const DSG = (() => {
   }
 
   function reset() {
-    t = 0.0; emptyTime = 0.0;
-    traceT = []; tracePhi0 = [];
-    const mEff = Math.sqrt(1.0 + 4.0 * eta);
-    const gam = 1.0 / Math.sqrt(1.0 - vIn * vIn);
-    const x0 = 5.5;
+    t = 0.0; emptyTime = 0.0; traceT = []; tracePhi0 = [];
+    const mEff = Math.sqrt(1.0 + 4.0 * eta), gam = 1.0 / Math.sqrt(1.0 - vIn * vIn), x0 = 5.5;
     for (let i = 0; i < N; i++) {
       const x = -0.5 * L + i * dx;
       const xi1 = gam * (x + x0), xi2 = gam * (x - x0);
@@ -989,27 +1164,19 @@ const DSG = (() => {
       const c1 = Math.cosh(Math.max(-20, Math.min(20, mEff * xi1)));
       const s2 = Math.sinh(Math.max(-20, Math.min(20, mEff * xi2)));
       const c2 = Math.cosh(Math.max(-20, Math.min(20, mEff * xi2)));
-
       const k1 = Math.PI + 2.0 * Math.atan(s1 / mEff);
       const k2 = Math.PI + 2.0 * Math.atan(s2 / mEff);
       const dk1 = (2.0 * mEff * mEff * c1) / (mEff * mEff + s1 * s1);
       const dk2 = (2.0 * mEff * mEff * c2) / (mEff * mEff + s2 * s2);
-
       phi[i] = k1 - k2;
       pi[i] = -vIn * gam * (dk1 + dk2);
     }
     if (Teff > 0.0) {
-      const nModes = 55;
-      for (let m = 1; m <= nModes; m++) {
-        const km = Math.PI * m / L;
-        const wm = Math.sqrt(km * km + mEff * mEff);
+      for (let m = 1; m <= 55; m++) {
+        const km = Math.PI * m / L, wm = Math.sqrt(km * km + mEff * mEff);
         const aPhi = Math.sqrt(2.0 * Teff / (L * wm * wm)) * randnBoxMuller();
         const aPi = Math.sqrt(2.0 * Teff / L) * randnBoxMuller();
-        for (let i = 1; i < N - 1; i++) {
-          const s = Math.sin(km * (i * dx));
-          phi[i] += aPhi * s;
-          pi[i] += aPi * s;
-        }
+        for (let i = 1; i < N - 1; i++) { const s = Math.sin(km * (i * dx)); phi[i] += aPhi * s; pi[i] += aPi * s; }
       }
     }
     phi[0] = 0; phi[N - 1] = 0; pi[0] = 0; pi[N - 1] = 0;
@@ -1019,10 +1186,7 @@ const DSG = (() => {
 
   function step(nSub) {
     for (let s = 0; s < nSub; s++) {
-      for (let i = 1; i < N - 1; i++) {
-        pi[i] += 0.5 * dt * acc[i];
-        phi[i] += dt * pi[i];
-      }
+      for (let i = 1; i < N - 1; i++) { pi[i] += 0.5 * dt * acc[i]; phi[i] += dt * pi[i]; }
       computeAcc(phi, acc);
       for (let i = 1; i < N - 1; i++) {
         pi[i] += 0.5 * dt * acc[i];
@@ -1030,15 +1194,12 @@ const DSG = (() => {
       }
       t += dt;
     }
-    traceT.push(t);
-    tracePhi0.push(phi[N >> 1]);
+    traceT.push(t); tracePhi0.push(phi[N >> 1]);
     if (traceT.length > 520) { traceT.shift(); tracePhi0.shift(); }
 
-    // Physical event detector: auto-restart ONLY after all kinks exit |x| < 25 continuously for dt=12
     let totalSig = 0.0;
     for (let i = 1; i < N - 1; i++) {
-      const x = -0.5 * L + i * dx;
-      if (Math.abs(x) < 25.0) {
+      if (Math.abs(-0.5 * L + i * dx) < 25.0) {
         const s2 = Math.sin(0.5 * phi[i]);
         totalSig += s2 * s2 * s2 * s2 * dx;
       }
@@ -1052,34 +1213,32 @@ const DSG = (() => {
   }
 
   function draw() {
+    const pal = getCanvasPalette();
     const cv = document.getElementById("canvasDSG");
     const ctx = cv.getContext("2d");
     const W = cv.width, H = cv.height;
-    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
 
     const topH = 310, botY = 330, botH = 122;
-    ctx.strokeStyle = "#18243b"; ctx.lineWidth = 1;
+    ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
     for (let g = 0; g <= 4; g++) {
       const y = 24 + g * ((topH - 40) / 4);
       ctx.beginPath(); ctx.moveTo(46, y); ctx.lineTo(W - 16, y); ctx.stroke();
     }
     const yZero = 225, yScale = 23.0;
-    ctx.strokeStyle = "#2b3f63"; ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = pal.dash; ctx.setLineDash([4, 4]);
     [0, 2 * Math.PI, -2 * Math.PI].forEach(val => {
       const y = yZero - val * yScale;
-      if (y > 14 && y < topH) {
-        ctx.beginPath(); ctx.moveTo(46, y); ctx.lineTo(W - 16, y); ctx.stroke();
-      }
+      if (y > 14 && y < topH) { ctx.beginPath(); ctx.moveTo(46, y); ctx.lineTo(W - 16, y); ctx.stroke(); }
     });
     ctx.setLineDash([]);
-    ctx.fillStyle = "#8fa3c2"; ctx.font = "11px monospace";
+    ctx.fillStyle = pal.muted; ctx.font = "11px monospace";
     ctx.fillText("2π", 22, yZero - 2 * Math.PI * yScale + 4);
     ctx.fillText("0", 30, yZero + 4);
     ctx.fillText("-2π", 16, yZero + 2 * Math.PI * yScale + 4);
 
     let coreSig = 0.0;
-    ctx.beginPath();
-    ctx.moveTo(46, topH - 12);
+    ctx.beginPath(); ctx.moveTo(46, topH - 12);
     for (let i = 1; i < N - 1; i++) {
       const x = -0.5 * L + i * dx;
       const dpx = (phi[i + 1] - phi[i - 1]) / (2 * dx);
@@ -1088,19 +1247,14 @@ const DSG = (() => {
       const sx = 46 + (i / (N - 1)) * (W - 62);
       const sy = (topH - 12) - Math.min(180, ed * 18.0);
       ctx.lineTo(sx, sy);
-      if (Math.abs(x) < 4.5) {
-        const s2 = Math.sin(0.5 * phi[i]);
-        coreSig += s2 * s2 * s2 * s2 * dx;
-      }
+      if (Math.abs(x) < 4.5) { const s2 = Math.sin(0.5 * phi[i]); coreSig += s2 * s2 * s2 * s2 * dx; }
     }
-    ctx.lineTo(W - 16, topH - 12);
-    ctx.closePath();
+    ctx.lineTo(W - 16, topH - 12); ctx.closePath();
     const grad = ctx.createLinearGradient(0, topH - 170, 0, topH - 12);
-    grad.addColorStop(0, "rgba(245, 158, 11, 0.55)");
-    grad.addColorStop(1, "rgba(245, 158, 11, 0.03)");
+    grad.addColorStop(0, pal.goldGlowTop); grad.addColorStop(1, pal.goldGlowBot);
     ctx.fillStyle = grad; ctx.fill();
 
-    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.4;
+    ctx.strokeStyle = pal.field; ctx.lineWidth = 2.4;
     ctx.beginPath();
     for (let i = 0; i < N; i++) {
       const sx = 46 + (i / (N - 1)) * (W - 62);
@@ -1109,17 +1263,17 @@ const DSG = (() => {
     }
     ctx.stroke();
 
-    ctx.fillStyle = "#0b1120"; ctx.fillRect(46, botY, W - 62, botH);
-    ctx.strokeStyle = "#253451"; ctx.strokeRect(46, botY, W - 62, botH);
+    ctx.fillStyle = pal.subBg; ctx.fillRect(46, botY, W - 62, botH);
+    ctx.strokeStyle = pal.border; ctx.strokeRect(46, botY, W - 62, botH);
     const by0 = botY + botH * 0.55;
-    ctx.strokeStyle = "#23324d"; ctx.setLineDash([3, 3]);
+    ctx.strokeStyle = pal.dash; ctx.setLineDash([3, 3]);
     ctx.beginPath(); ctx.moveTo(46, by0); ctx.lineTo(W - 16, by0); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = "#94a3b8"; ctx.font = "11px sans-serif";
+    ctx.fillStyle = pal.muted; ctx.font = "11px sans-serif";
     ctx.fillText(currentLang === "ru" ? "Центр φ(0, t) — отскоки и колебания биона" : "Midpoint φ(0, t) — Multi-bounce / Bion Oscillon Trace", 56, botY + 15);
 
     if (tracePhi0.length > 1) {
-      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.9;
+      ctx.strokeStyle = pal.gold; ctx.lineWidth = 1.9;
       ctx.beginPath();
       for (let k = 0; k < tracePhi0.length; k++) {
         const sx = 46 + (k / 520) * (W - 62);
@@ -1133,17 +1287,13 @@ const DSG = (() => {
     document.getElementById("dsgMetCore").textContent = coreSig.toFixed(2);
     const stEl = document.getElementById("dsgMetState");
     if (emptyTime > 1.5) {
-      stEl.textContent = currentLang === "ru" ? "Перезапуск..." : "Restarting...";
-      stEl.className = "m-v green";
+      stEl.textContent = currentLang === "ru" ? "Перезапуск..." : "Restarting..."; stEl.className = "m-v green";
     } else if (t < 35) {
-      stEl.textContent = currentLang === "ru" ? "Удар" : "Colliding";
-      stEl.className = "m-v";
+      stEl.textContent = currentLang === "ru" ? "Удар" : "Colliding"; stEl.className = "m-v";
     } else if (coreSig < 0.25) {
-      stEl.textContent = currentLang === "ru" ? "РАЗЛЕТЕЛИСЬ!" : "ESCAPED!";
-      stEl.className = "m-v green";
+      stEl.textContent = currentLang === "ru" ? "РАЗЛЕТЕЛИСЬ!" : "ESCAPED!"; stEl.className = "m-v green";
     } else {
-      stEl.textContent = currentLang === "ru" ? "Пара (Бион)" : "Bound Bion";
-      stEl.className = "m-v orange";
+      stEl.textContent = currentLang === "ru" ? "Пара (Бион)" : "Bound Bion"; stEl.className = "m-v orange";
     }
   }
 
@@ -1182,32 +1332,21 @@ const SIEVE = (() => {
   const ks = primes.map((p, idx) => Math.PI * (idx + 1.37));
   const phases = primes.map((p, idx) => 0.73 * idx * idx + 0.41);
 
-  const psiSq = new Float64Array(Nx);
-  const bornPDF = new Float64Array(Nx);
+  const psiSq = new Float64Array(Nx), bornPDF = new Float64Array(Nx);
   let sumP = 0;
   for (let i = 0; i < Nx; i++) {
     const x = (i + 0.5) / Nx;
     const psi = 0.52 * Math.sin(2 * Math.PI * x) + 0.68 * Math.sin(3 * Math.PI * x) - 0.46 * Math.sin(5 * Math.PI * x);
-    psiSq[i] = psi * psi;
-    sumP += psiSq[i];
+    psiSq[i] = psi * psi; sumP += psiSq[i];
   }
   const meanP = sumP / Nx;
-  for (let i = 0; i < Nx; i++) {
-    psiSq[i] /= meanP;
-    bornPDF[i] = psiSq[i] / Nx;
-  }
+  for (let i = 0; i < Nx; i++) { psiSq[i] /= meanP; bornPDF[i] = psiSq[i] / Nx; }
 
-  let accBuf = new Float64Array(Nx);
-  let counts = new Float64Array(Nx);
-  let cooldown = new Int32Array(Nx);
-  let drops = [];
-  let totalN = 0, t = 0.0, running = true;
-  let mode = "cumulative";
-  let ampB = 0.75, hSieve = 1.20;
+  let accBuf = new Float64Array(Nx), counts = new Float64Array(Nx), cooldown = new Int32Array(Nx);
+  let drops = [], totalN = 0, t = 0.0, running = true, mode = "cumulative", ampB = 0.75, hSieve = 1.20;
 
   function reset() {
-    accBuf.fill(0); counts.fill(0); cooldown.fill(0);
-    drops = []; totalN = 0; t = 0.0;
+    accBuf.fill(0); counts.fill(0); cooldown.fill(0); drops = []; totalN = 0; t = 0.0;
     for (let i = 0; i < Nx; i++) accBuf[i] = ((i * 0.6180339887) % 1.0) * hSieve;
   }
 
@@ -1220,42 +1359,36 @@ const SIEVE = (() => {
         let B = 0.0;
         for (let m = 0; m < 10; m++) B += Math.cos(ks[m] * x - omegas[m] * t + phases[m]);
         B *= (ampB / Math.sqrt(10.0));
-
         if (mode === "cumulative") {
-          const flux = psiSq[i] * Math.max(0.0, 1.0 + B);
-          accBuf[i] += flux * dt;
+          accBuf[i] += psiSq[i] * Math.max(0.0, 1.0 + B) * dt;
           if (accBuf[i] >= hSieve) {
-            accBuf[i] -= hSieve;
-            counts[i] += 1;
-            totalN += 1;
+            accBuf[i] -= hSieve; counts[i] += 1; totalN += 1;
             if (drops.length < 180) drops.push({ i, y: 176, vy: 2.8 + (i % 5) * 0.25 });
           }
         } else {
           if (cooldown[i] > 0) cooldown[i]--;
           else if (psiSq[i] + 1.45 * B > 2.25 * (hSieve / 1.2)) {
-            counts[i] += 1;
-            totalN += 1;
-            cooldown[i] = 10;
+            counts[i] += 1; totalN += 1; cooldown[i] = 10;
             if (drops.length < 180) drops.push({ i, y: 176, vy: 2.8 + (i % 5) * 0.25 });
           }
         }
       }
     }
     for (let k = drops.length - 1; k >= 0; k--) {
-      drops[k].y += drops[k].vy;
-      drops[k].vy += 0.18;
+      drops[k].y += drops[k].vy; drops[k].vy += 0.18;
       if (drops[k].y > 268) drops.splice(k, 1);
     }
   }
 
   function draw() {
+    const pal = getCanvasPalette();
     const cv = document.getElementById("canvasSieve");
     const ctx = cv.getContext("2d");
     const W = cv.width, H = cv.height;
-    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
 
     const yWaveBase = 165;
-    ctx.fillStyle = "#94a3b8"; ctx.font = "11px sans-serif";
+    ctx.fillStyle = pal.muted; ctx.font = "11px sans-serif";
     ctx.fillText(
       currentLang === "ru"
         ? "Уровень 0: 100% непрерывная стоячая волна |ψ(x)|²(1 + B_det) на трясущемся решете"
@@ -1263,47 +1396,40 @@ const SIEVE = (() => {
       24, 20
     );
 
-    ctx.beginPath();
-    ctx.moveTo(24, yWaveBase);
+    ctx.beginPath(); ctx.moveTo(24, yWaveBase);
     for (let i = 0; i < Nx; i++) {
       const x = (i + 0.5) / Nx;
       let B = 0.0;
       for (let m = 0; m < 10; m++) B += Math.cos(ks[m] * x - omegas[m] * t + phases[m]);
       B *= (ampB / Math.sqrt(10.0));
       const val = Math.max(0, psiSq[i] * (1.0 + B));
-      const sx = 24 + (i / (Nx - 1)) * (W - 48);
-      const sy = yWaveBase - Math.min(132, val * 28.0);
-      ctx.lineTo(sx, sy);
+      ctx.lineTo(24 + (i / (Nx - 1)) * (W - 48), yWaveBase - Math.min(132, val * 28.0));
     }
-    ctx.lineTo(W - 24, yWaveBase);
-    ctx.closePath();
-    ctx.fillStyle = "rgba(56, 189, 248, 0.22)"; ctx.fill();
-    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.lineTo(W - 24, yWaveBase); ctx.closePath();
+    ctx.fillStyle = pal.fieldFill; ctx.fill();
+    ctx.strokeStyle = pal.field; ctx.lineWidth = 1.8; ctx.stroke();
 
-    ctx.strokeStyle = mode === "cumulative" ? "#22c55e" : "#ef4444";
+    ctx.strokeStyle = mode === "cumulative" ? pal.green : pal.red;
     ctx.lineWidth = 2.4; ctx.setLineDash([5, 4]);
     ctx.beginPath(); ctx.moveTo(20, 174); ctx.lineTo(W - 20, 174); ctx.stroke();
     ctx.setLineDash([]);
 
-    ctx.fillStyle = mode === "cumulative" ? "#4ade80" : "#f87171";
+    ctx.fillStyle = mode === "cumulative" ? pal.green : pal.red;
     for (const d of drops) {
-      const sx = 24 + (d.i / (Nx - 1)) * (W - 48);
-      ctx.beginPath(); ctx.arc(sx, d.y, 2.7, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(24 + (d.i / (Nx - 1)) * (W - 48), d.y, 2.7, 0, Math.PI * 2); ctx.fill();
     }
 
     const yHistBase = H - 26, histMaxH = 165;
-    ctx.fillStyle = "#0b1120"; ctx.fillRect(24, yHistBase - histMaxH - 12, W - 48, histMaxH + 12);
-    ctx.strokeStyle = "#253451"; ctx.strokeRect(24, yHistBase - histMaxH - 12, W - 48, histMaxH + 12);
+    ctx.fillStyle = pal.subBg; ctx.fillRect(24, yHistBase - histMaxH - 12, W - 48, histMaxH + 12);
+    ctx.strokeStyle = pal.border; ctx.strokeRect(24, yHistBase - histMaxH - 12, W - 48, histMaxH + 12);
 
-    const maxBorn = Math.max(...bornPDF);
-    const barW = (W - 48) / Nx;
+    const maxBorn = Math.max(...bornPDF), barW = (W - 48) / Nx;
     let l1Err = 0, sX = 0, sY = 0, sXX = 0, sYY = 0, sXY = 0;
 
     if (totalN > 0) {
-      ctx.fillStyle = mode === "cumulative" ? "rgba(34, 197, 94, 0.65)" : "rgba(239, 68, 68, 0.65)";
+      ctx.fillStyle = mode === "cumulative" ? pal.greenBar : pal.redBar;
       for (let i = 0; i < Nx; i++) {
-        const pEmp = counts[i] / totalN;
-        const pEx = bornPDF[i];
+        const pEmp = counts[i] / totalN, pEx = bornPDF[i];
         l1Err += Math.abs(pEmp - pEx);
         sX += pEx; sY += pEmp; sXX += pEx * pEx; sYY += pEmp * pEmp; sXY += pEx * pEmp;
         const bh = Math.min(histMaxH, (pEmp / (maxBorn * 1.15)) * histMaxH);
@@ -1311,20 +1437,19 @@ const SIEVE = (() => {
       }
     }
 
-    ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 2.4;
+    ctx.strokeStyle = pal.born; ctx.lineWidth = 2.5;
     ctx.beginPath();
     for (let i = 0; i < Nx; i++) {
-      const sx = 24 + (i + 0.5) * barW;
-      const sy = yHistBase - (bornPDF[i] / (maxBorn * 1.15)) * histMaxH;
+      const sx = 24 + (i + 0.5) * barW, sy = yHistBase - (bornPDF[i] / (maxBorn * 1.15)) * histMaxH;
       if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
     }
     ctx.stroke();
 
-    ctx.fillStyle = "#e2e8f0"; ctx.font = "11px sans-serif";
+    ctx.fillStyle = pal.text; ctx.font = "11px sans-serif";
     ctx.fillText(
       currentLang === "ru"
-        ? "Уровень 1: Гистограмма выпавших крупинок-квантов vs Правило Борна |ψ(x)|² (Белая линия)"
-        : "Level 1: Discrete Fallen Quanta Histogram vs Exact Quantum Born Rule P(x) = |ψ(x)|² (White Line)",
+        ? "Уровень 1: Гистограмма выпавших квантов vs Целевая кривая правила Борна |ψ(x)|²"
+        : "Level 1: Discrete Fallen Quanta Histogram vs Exact Quantum Born Rule P(x) = |ψ(x)|²",
       34, yHistBase - histMaxH + 4
     );
 
@@ -1335,24 +1460,18 @@ const SIEVE = (() => {
 
     document.getElementById("sieveMetN").textContent = totalN.toLocaleString();
     const rEl = document.getElementById("sieveMetR");
-    rEl.textContent = rVal.toFixed(5);
-    rEl.className = rVal > 0.98 ? "m-v green" : "m-v red";
+    rEl.textContent = rVal.toFixed(5); rEl.className = rVal > 0.98 ? "m-v green" : "m-v red";
     const eEl = document.getElementById("sieveMetErr");
-    eEl.textContent = errPct.toFixed(2) + "%";
-    eEl.className = errPct < 5.0 ? "m-v green" : "m-v red";
+    eEl.textContent = errPct.toFixed(2) + "%"; eEl.className = errPct < 5.0 ? "m-v green" : "m-v red";
   }
 
   document.getElementById("sieveModeCum").addEventListener("click", e => {
-    mode = "cumulative";
-    e.target.classList.add("active-mode");
-    document.getElementById("sieveModeNaive").classList.remove("active-mode");
-    reset();
+    mode = "cumulative"; e.target.classList.add("active-mode");
+    document.getElementById("sieveModeNaive").classList.remove("active-mode"); reset();
   });
   document.getElementById("sieveModeNaive").addEventListener("click", e => {
-    mode = "naive";
-    e.target.classList.add("active-mode");
-    document.getElementById("sieveModeCum").classList.remove("active-mode");
-    reset();
+    mode = "naive"; e.target.classList.add("active-mode");
+    document.getElementById("sieveModeCum").classList.remove("active-mode"); reset();
   });
   document.getElementById("sieveSliderB").addEventListener("input", e => {
     ampB = parseFloat(e.target.value); document.getElementById("sieveValB").textContent = ampB.toFixed(2);
@@ -1371,8 +1490,7 @@ const SIEVE = (() => {
 // TAB 3: EXACT LIVE 8-QUBIT MERA FRACTAL (dim H = 256) & 3 VARIATIONAL PHASES
 // ============================================================================
 const MERA = (() => {
-  let alpha = 0.50, thIntra = 0.35, thCross = 0.42, animPhase = 0.0;
-  let cached = null;
+  let alpha = 0.50, thIntra = 0.35, thCross = 0.42, animPhase = 0.0, cached = null;
 
   function hermitianEigenvalues(re, im, n) {
     const A = new Float64Array(re), B = new Float64Array(im);
@@ -1380,39 +1498,29 @@ const MERA = (() => {
       let maxOff = 0;
       for (let p = 0; p < n; p++) {
         for (let q = p + 1; q < n; q++) {
-          const apqR = A[p * n + q], apqI = B[p * n + q];
-          const mag = Math.hypot(apqR, apqI);
+          const apqR = A[p * n + q], apqI = B[p * n + q], mag = Math.hypot(apqR, apqI);
           if (mag > maxOff) maxOff = mag;
           if (mag < 1e-13) continue;
-          const app = A[p * n + p], aqq = A[q * n + q];
-          const tau = (aqq - app) / (2.0 * mag);
+          const app = A[p * n + p], aqq = A[q * n + q], tau = (aqq - app) / (2.0 * mag);
           const t = (tau >= 0 ? 1.0 : -1.0) / (Math.abs(tau) + Math.sqrt(1.0 + tau * tau));
-          const c = 1.0 / Math.sqrt(1.0 + t * t), s = t * c;
-          const phR = apqR / mag, phI = apqI / mag;
+          const c = 1.0 / Math.sqrt(1.0 + t * t), s = t * c, phR = apqR / mag, phI = apqI / mag;
           for (let r = 0; r < n; r++) {
             if (r === p || r === q) continue;
-            const arpR = A[r * n + p], arpI = B[r * n + p];
-            const arqR = A[r * n + q], arqI = B[r * n + q];
+            const arpR = A[r * n + p], arpI = B[r * n + p], arqR = A[r * n + q], arqI = B[r * n + q];
             const sRqR = phR * arqR + phI * arqI, sRqI = phR * arqI - phI * arqR;
             const nrpR = c * arpR - s * sRqR, nrpI = c * arpI - s * sRqI;
             const sRpR = phR * arpR - phI * arpI, sRpI = phR * arpI + phI * arpR;
             const nrqR = s * sRpR + c * arqR, nrqI = s * sRpI + c * arqI;
-            A[r * n + p] = nrpR; B[r * n + p] = nrpI;
-            A[p * n + r] = nrpR; B[p * n + r] = -nrpI;
-            A[r * n + q] = nrqR; B[r * n + q] = nrqI;
-            A[q * n + r] = nrqR; B[q * n + r] = -nrqI;
+            A[r * n + p] = nrpR; B[r * n + p] = nrpI; A[p * n + r] = nrpR; B[p * n + r] = -nrpI;
+            A[r * n + q] = nrqR; B[r * n + q] = nrqI; A[q * n + r] = nrqR; B[q * n + r] = -nrqI;
           }
-          A[p * n + p] = app - t * mag;
-          A[q * n + q] = aqq + t * mag;
-          A[p * n + q] = 0; B[p * n + q] = 0;
-          A[q * n + p] = 0; B[q * n + p] = 0;
+          A[p * n + p] = app - t * mag; A[q * n + q] = aqq + t * mag;
+          A[p * n + q] = 0; B[p * n + q] = 0; A[q * n + p] = 0; B[q * n + p] = 0;
         }
       }
       if (maxOff < 1e-12) break;
     }
-    const vals = [];
-    for (let i = 0; i < n; i++) vals.push(A[i * n + i]);
-    return vals;
+    const vals = []; for (let i = 0; i < n; i++) vals.push(A[i * n + i]); return vals;
   }
 
   function make2QGate(theta) {
@@ -1420,18 +1528,15 @@ const MERA = (() => {
     const ePosR = Math.cos(-0.5 * theta), ePosI = Math.sin(-0.5 * theta);
     const eNegR = Math.cos(+0.5 * theta), eNegI = Math.sin(+0.5 * theta);
     const c2 = Math.cos(2.0 * theta), s2 = Math.sin(2.0 * theta);
-    U_re[0] = ePosR; U_im[0] = ePosI;
-    U_re[15] = ePosR; U_im[15] = ePosI;
-    const dR = eNegR * c2, dI = eNegI * c2;
-    const oR = eNegI * s2, oI = -eNegR * s2;
+    U_re[0] = ePosR; U_im[0] = ePosI; U_re[15] = ePosR; U_im[15] = ePosI;
+    const dR = eNegR * c2, dI = eNegI * c2, oR = eNegI * s2, oI = -eNegR * s2;
     U_re[5] = dR; U_im[5] = dI; U_re[10] = dR; U_im[10] = dI;
     U_re[6] = oR; U_im[6] = oI; U_re[9] = oR; U_im[9] = oI;
     return { U_re, U_im };
   }
 
   function apply2Q(re, im, nQ, U_re, U_im, qA, qB) {
-    const dim = 1 << nQ;
-    const bitA = 1 << (nQ - 1 - qA), bitB = 1 << (nQ - 1 - qB);
+    const dim = 1 << nQ, bitA = 1 << (nQ - 1 - qA), bitB = 1 << (nQ - 1 - qB);
     for (let s = 0; s < dim; s++) {
       if ((s & bitA) || (s & bitB)) continue;
       const idx = [s, s | bitB, s | bitA, s | bitA | bitB];
@@ -1441,8 +1546,7 @@ const MERA = (() => {
         let sR = 0, sI = 0;
         for (let c = 0; c < 4; c++) {
           const uR = U_re[r * 4 + c], uI = U_im[r * 4 + c];
-          sR += uR * vR[c] - uI * vI[c];
-          sI += uR * vI[c] + uI * vR[c];
+          sR += uR * vR[c] - uI * vI[c]; sI += uR * vI[c] + uI * vR[c];
         }
         re[idx[r]] = sR; im[idx[r]] = sI;
       }
@@ -1452,10 +1556,8 @@ const MERA = (() => {
   function blockEntropy(re, im, nQ, keepBits) {
     const k = keepBits.length, dimA = 1 << k, dimTot = 1 << nQ;
     const rhoR = new Float64Array(dimA * dimA), rhoI = new Float64Array(dimA * dimA);
-    const envBits = [];
-    for (let q = 0; q < nQ; q++) if (!keepBits.includes(q)) envBits.push(q);
-    const dimB = 1 << envBits.length;
-    const pR = new Float64Array(dimA * dimB), pI = new Float64Array(dimA * dimB);
+    const envBits = []; for (let q = 0; q < nQ; q++) if (!keepBits.includes(q)) envBits.push(q);
+    const dimB = 1 << envBits.length, pR = new Float64Array(dimA * dimB), pI = new Float64Array(dimA * dimB);
     for (let s = 0; s < dimTot; s++) {
       let a = 0, b = 0;
       for (let i = 0; i < k; i++) a = (a << 1) | ((s >> (nQ - 1 - keepBits[i])) & 1);
@@ -1466,26 +1568,22 @@ const MERA = (() => {
       for (let a2 = a1; a2 < dimA; a2++) {
         let sR = 0, sI = 0;
         for (let b = 0; b < dimB; b++) {
-          const r1 = pR[a1 * dimB + b], i1 = pI[a1 * dimB + b];
-          const r2 = pR[a2 * dimB + b], i2 = pI[a2 * dimB + b];
-          sR += r1 * r2 + i1 * i2;
-          sI += i1 * r2 - r1 * i2;
+          const r1 = pR[a1 * dimB + b], i1 = pI[a1 * dimB + b], r2 = pR[a2 * dimB + b], i2 = pI[a2 * dimB + b];
+          sR += r1 * r2 + i1 * i2; sI += i1 * r2 - r1 * i2;
         }
         rhoR[a1 * dimA + a2] = sR; rhoI[a1 * dimA + a2] = sI;
         rhoR[a2 * dimA + a1] = sR; rhoI[a2 * dimA + a1] = -sI;
       }
     }
-    const evals = hermitianEigenvalues(rhoR, rhoI, dimA);
     let S = 0;
-    for (const v of evals) if (v > 1e-13) S -= v * Math.log(v);
+    for (const v of hermitianEigenvalues(rhoR, rhoI, dimA)) if (v > 1e-13) S -= v * Math.log(v);
     return S;
   }
 
   function recompute() {
     let re = new Float64Array([Math.SQRT1_2, Math.SQRT1_2 * Math.cos(Math.PI / 4)]);
     let im = new Float64Array([0, Math.SQRT1_2 * Math.sin(Math.PI / 4)]);
-    const ca = Math.cos(alpha), sa = Math.sin(alpha);
-    const UgI = make2QGate(thIntra), UgC = make2QGate(thCross);
+    const ca = Math.cos(alpha), sa = Math.sin(alpha), UgI = make2QGate(thIntra), UgC = make2QGate(thCross);
     let nQ = 1;
     for (let gen = 0; gen < 3; gen++) {
       const oldDim = 1 << nQ, newN = 2 * nQ, newDim = 1 << newN;
@@ -1495,8 +1593,7 @@ const MERA = (() => {
         if (Math.abs(aR) + Math.abs(aI) < 1e-15) continue;
         let states = [[0, aR, aI]];
         for (let q = 0; q < nQ; q++) {
-          const bit = (s >> (nQ - 1 - q)) & 1;
-          const next = [];
+          const bit = (s >> (nQ - 1 - q)) & 1, next = [];
           for (const [accS, cR, cI] of states) {
             if (bit === 0) {
               next.push([(accS << 2) | 0, cR * ca, cI * ca]);
@@ -1512,44 +1609,33 @@ const MERA = (() => {
       }
       re = nRe; im = nIm; nQ = newN;
       for (let k = 0; k < nQ; k += 2) apply2Q(re, im, nQ, UgI.U_re, UgI.U_im, k, k + 1);
-      if (nQ >= 4) {
-        for (let k = 1; k < nQ; k += 2) apply2Q(re, im, nQ, UgC.U_re, UgC.U_im, k, (k + 1) % nQ);
-      }
+      if (nQ >= 4) for (let k = 1; k < nQ; k += 2) apply2Q(re, im, nQ, UgC.U_re, UgC.U_im, k, (k + 1) % nQ);
     }
 
     const sBlocks = [];
     for (let ell = 1; ell <= 4; ell++) {
       let sSum = 0;
       for (let i0 = 0; i0 < 4; i0++) {
-        const keep = [];
-        for (let k = 0; k < ell; k++) keep.push((i0 + k) % 8);
+        const keep = []; for (let k = 0; k < ell; k++) keep.push((i0 + k) % 8);
         sSum += blockEntropy(re, im, 8, keep);
       }
       sBlocks.push(sSum / 4.0);
     }
 
-    const s1 = [];
-    for (let i = 0; i < 8; i++) s1.push(blockEntropy(re, im, 8, [i]));
+    const s1 = []; for (let i = 0; i < 8; i++) s1.push(blockEntropy(re, im, 8, [i]));
     const miMat = Array.from({ length: 8 }, () => new Float64Array(8));
     for (let i = 0; i < 8; i++) {
       for (let j = i + 1; j < 8; j++) {
-        const s2 = blockEntropy(re, im, 8, [i, j]);
-        const mi = Math.max(0.0, s1[i] + s1[j] - s2);
+        const mi = Math.max(0.0, s1[i] + s1[j] - blockEntropy(re, im, 8, [i, j]));
         miMat[i][j] = mi; miMat[j][i] = mi;
       }
     }
 
     const chords = [1, 2, 3, 4].map(l => Math.log((8 / Math.PI) * Math.sin(Math.PI * l / 8)));
-    const mx = chords.reduce((a, b) => a + b) / 4;
-    const my = sBlocks.reduce((a, b) => a + b) / 4;
+    const mx = chords.reduce((a, b) => a + b) / 4, my = sBlocks.reduce((a, b) => a + b) / 4;
     let num = 0, dx2 = 0, dy2 = 0;
-    for (let i = 0; i < 4; i++) {
-      num += (chords[i] - mx) * (sBlocks[i] - my);
-      dx2 += (chords[i] - mx) ** 2;
-      dy2 += (sBlocks[i] - my) ** 2;
-    }
-    const cEff = 3.0 * (dx2 > 0 ? num / dx2 : 0);
-    const rRT = dy2 > 1e-10 ? num / Math.sqrt(dx2 * dy2) : 0.0;
+    for (let i = 0; i < 4; i++) { num += (chords[i] - mx) * (sBlocks[i] - my); dx2 += (chords[i] - mx) ** 2; dy2 += (sBlocks[i] - my) ** 2; }
+    const cEff = 3.0 * (dx2 > 0 ? num / dx2 : 0), rRT = dy2 > 1e-10 ? num / Math.sqrt(dx2 * dy2) : 0.0;
     const miEven = 0.25 * (miMat[0][1] + miMat[2][3] + miMat[4][5] + miMat[6][7]);
     const miOdd = 0.25 * (miMat[1][2] + miMat[3][4] + miMat[5][6] + miMat[7][0]);
 
@@ -1563,22 +1649,23 @@ const MERA = (() => {
   function draw() {
     if (!cached) recompute();
     animPhase += 0.04;
+    const pal = getCanvasPalette();
     const cv = document.getElementById("canvasMERA");
     const ctx = cv.getContext("2d");
     const W = cv.width, H = cv.height;
-    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
 
     const cx = 235, cy = 242;
     const isGHZ = alpha < 0.05 && thIntra < 0.05 && thCross < 0.05;
     const R = isGHZ ? 52 + 12 * Math.sin(animPhase * 2.0) : 162;
 
     const radGrad = ctx.createRadialGradient(cx, cy, 8, cx, cy, 185);
-    radGrad.addColorStop(0, isGHZ ? "rgba(168,85,247,0.38)" : "rgba(56,189,248,0.16)");
-    radGrad.addColorStop(1, "rgba(7,11,20,0.0)");
-    ctx.fillStyle = radGrad;
-    ctx.beginPath(); ctx.arc(cx, cy, 185, 0, Math.PI * 2); ctx.fill();
+    radGrad.addColorStop(0, isGHZ ? (pal.isLight ? "rgba(124,58,237,0.22)" : "rgba(168,85,247,0.38)")
+                                  : (pal.isLight ? "rgba(2,132,199,0.12)" : "rgba(56,189,248,0.16)"));
+    radGrad.addColorStop(1, "rgba(0,0,0,0.0)");
+    ctx.fillStyle = radGrad; ctx.beginPath(); ctx.arc(cx, cy, 185, 0, Math.PI * 2); ctx.fill();
 
-    ctx.strokeStyle = "#1e2e4a"; ctx.lineWidth = 1.2;
+    ctx.strokeStyle = pal.border; ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.arc(cx, cy, 165, 0, Math.PI * 2); ctx.stroke();
 
     const dimerPull = (cached.miEven > 0.1 && cached.miOdd < 0.03) ? 0.18 : 0.0;
@@ -1588,10 +1675,8 @@ const MERA = (() => {
       pts.push({ x: cx + R * Math.cos(ang), y: cy + R * Math.sin(ang) });
     }
 
-    ctx.strokeStyle = "rgba(148,163,184,0.18)"; ctx.lineWidth = 1.2;
-    for (let i = 0; i < 8; i++) {
-      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke();
-    }
+    ctx.strokeStyle = pal.treeRay; ctx.lineWidth = 1.2;
+    for (let i = 0; i < 8; i++) { ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke(); }
 
     for (let i = 0; i < 8; i++) {
       for (let j = i + 1; j < 8; j++) {
@@ -1599,31 +1684,28 @@ const MERA = (() => {
         if (mi < 0.008) continue;
         const norm = Math.min(1.0, mi / 0.70);
         const isOddBond = ((j - i === 1 && i % 2 === 1) || (i === 0 && j === 7));
-        ctx.strokeStyle = isGHZ
-          ? `rgba(192,132,252,${0.25 + 0.6 * norm})`
-          : (isOddBond ? `rgba(34,197,94,${0.25 + 0.75 * norm})` : `rgba(56,189,248,${0.22 + 0.75 * norm})`);
+        if (isGHZ) ctx.strokeStyle = pal.isLight ? `rgba(124,58,237,${0.3+0.55*norm})` : `rgba(192,132,252,${0.25+0.6*norm})`;
+        else if (isOddBond) ctx.strokeStyle = pal.isLight ? `rgba(21,128,61,${0.3+0.68*norm})` : `rgba(34,197,94,${0.25+0.75*norm})`;
+        else ctx.strokeStyle = pal.isLight ? `rgba(2,132,199,${0.28+0.68*norm})` : `rgba(56,189,248,${0.22+0.75*norm})`;
         ctx.lineWidth = 1.0 + 4.8 * norm;
-        ctx.beginPath();
-        ctx.moveTo(pts[i].x, pts[i].y);
-        const mx = 0.5 * (pts[i].x + pts[j].x) * 0.65 + cx * 0.35;
-        const my = 0.5 * (pts[i].y + pts[j].y) * 0.65 + cy * 0.35;
-        ctx.quadraticCurveTo(mx, my, pts[j].x, pts[j].y);
+        ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y);
+        ctx.quadraticCurveTo(0.5 * (pts[i].x + pts[j].x) * 0.65 + cx * 0.35, 0.5 * (pts[i].y + pts[j].y) * 0.65 + cy * 0.35, pts[j].x, pts[j].y);
         ctx.stroke();
       }
     }
 
-    ctx.fillStyle = isGHZ ? "#c084fc" : "#f59e0b";
+    ctx.fillStyle = isGHZ ? pal.purple : pal.gold;
     ctx.beginPath(); ctx.arc(cx, cy, isGHZ ? 12 : 7, 0, Math.PI * 2); ctx.fill();
 
     for (let i = 0; i < 8; i++) {
       const pulse = isGHZ ? 3.5 * Math.sin(animPhase * 2.5) : 1.5 * Math.sin(animPhase + i * 0.8);
-      ctx.fillStyle = isGHZ ? "#a855f7" : (i % 2 === 0 ? "#38bdf8" : "#22c55e");
+      ctx.fillStyle = isGHZ ? pal.purple : (i % 2 === 0 ? pal.field : pal.green);
       ctx.beginPath(); ctx.arc(pts[i].x, pts[i].y, 9 + pulse, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#06101e"; ctx.font = "bold 10px monospace";
+      ctx.fillStyle = pal.nodeTxt; ctx.font = "bold 10px monospace";
       ctx.fillText(String(i), pts[i].x - 3, pts[i].y + 3.5);
     }
 
-    ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 12px sans-serif";
+    ctx.fillStyle = pal.text; ctx.font = "bold 12px sans-serif";
     const phaseLabel = isGHZ
       ? (currentLang === "ru" ? "Фаза III: 1-битная Чёрная Дыра GHZ" : "Phase III: 1-Bit GHZ Freeze (Informational Black Hole)")
       : (cached.miOdd < 0.03
@@ -1632,50 +1714,39 @@ const MERA = (() => {
     ctx.fillText(phaseLabel, 24, 28);
 
     const rx = 475, ry = 55, rw = 375, rh = 365;
-    ctx.fillStyle = "#0b1120"; ctx.fillRect(rx, ry, rw, rh);
-    ctx.strokeStyle = "#253451"; ctx.strokeRect(rx, ry, rw, rh);
-    ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 12px sans-serif";
-    ctx.fillText(
-      currentLang === "ru" ? "Живая энтропия блоков S(ℓ_A) (Рю — Таканаги)" : "Exact Live Ryu–Takayanagi Entropy S(ℓ_A)",
-      rx + 42, ry - 14
-    );
+    ctx.fillStyle = pal.subBg; ctx.fillRect(rx, ry, rw, rh);
+    ctx.strokeStyle = pal.border; ctx.strokeRect(rx, ry, rw, rh);
+    ctx.fillStyle = pal.text; ctx.font = "bold 12px sans-serif";
+    ctx.fillText(currentLang === "ru" ? "Живая энтропия блоков S(ℓ_A) (Рю — Таканаги)" : "Exact Live Ryu–Takayanagi Entropy S(ℓ_A)", rx + 42, ry - 14);
 
-    const maxS = 2.0;
-    const yLn2 = ry + rh - (Math.log(2) / maxS) * rh;
-    ctx.strokeStyle = "rgba(168,85,247,0.55)"; ctx.setLineDash([4, 4]);
+    const maxS = 2.0, yLn2 = ry + rh - (Math.log(2) / maxS) * rh;
+    ctx.strokeStyle = pal.purple; ctx.globalAlpha = 0.65; ctx.setLineDash([4, 4]);
     ctx.beginPath(); ctx.moveTo(rx, yLn2); ctx.lineTo(rx + rw, yLn2); ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = "#c084fc"; ctx.font = "11px monospace";
+    ctx.setLineDash([]); ctx.globalAlpha = 1.0;
+    ctx.fillStyle = pal.purple; ctx.font = "11px monospace";
     ctx.fillText("ln 2 = 0.693 (1-bit GHZ)", rx + 10, yLn2 - 6);
 
-    ctx.strokeStyle = "#22c55e"; ctx.lineWidth = 2.8;
+    ctx.strokeStyle = pal.green; ctx.lineWidth = 2.8;
     ctx.beginPath();
     for (let i = 0; i < 4; i++) {
-      const px = rx + 40 + i * ((rw - 80) / 3);
-      const py = ry + rh - (Math.min(maxS, cached.sBlocks[i]) / maxS) * rh;
+      const px = rx + 40 + i * ((rw - 80) / 3), py = ry + rh - (Math.min(maxS, cached.sBlocks[i]) / maxS) * rh;
       if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
     }
     ctx.stroke();
 
     for (let i = 0; i < 4; i++) {
-      const px = rx + 40 + i * ((rw - 80) / 3);
-      const py = ry + rh - (Math.min(maxS, cached.sBlocks[i]) / maxS) * rh;
-      ctx.fillStyle = "#4ade80";
-      ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#f8fafc"; ctx.font = "11px monospace";
+      const px = rx + 40 + i * ((rw - 80) / 3), py = ry + rh - (Math.min(maxS, cached.sBlocks[i]) / maxS) * rh;
+      ctx.fillStyle = pal.green; ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = pal.text; ctx.font = "bold 11px monospace";
       ctx.fillText(cached.sBlocks[i].toFixed(3), px - 16, py - 11);
-      ctx.fillStyle = "#94a3b8";
-      ctx.fillText("ℓ=" + (i + 1), px - 10, ry + rh + 18);
+      ctx.fillStyle = pal.muted; ctx.fillText("ℓ=" + (i + 1), px - 10, ry + rh + 18);
     }
   }
 
   function syncUI() {
-    document.getElementById("meraSliderA").value = alpha;
-    document.getElementById("meraValA").textContent = alpha.toFixed(2);
-    document.getElementById("meraSliderI").value = thIntra;
-    document.getElementById("meraValI").textContent = thIntra.toFixed(2);
-    document.getElementById("meraSliderC").value = thCross;
-    document.getElementById("meraValC").textContent = thCross.toFixed(2);
+    document.getElementById("meraSliderA").value = alpha; document.getElementById("meraValA").textContent = alpha.toFixed(2);
+    document.getElementById("meraSliderI").value = thIntra; document.getElementById("meraValI").textContent = thIntra.toFixed(2);
+    document.getElementById("meraSliderC").value = thCross; document.getElementById("meraValC").textContent = thCross.toFixed(2);
     recompute();
   }
   function setPhaseBtn(id) {
@@ -1693,21 +1764,16 @@ const MERA = (() => {
   syncUI();
   return { tick() { draw(); }, draw };
 })();
-function drawMERA() { MERA.draw(); }
+window.drawMERA = function() { MERA.draw(); };
 
 // ============================================================================
 // TAB 4: REAL-TIME DIRAC ELECTRON SEA (N=48) + 2 ELECTRONS <-> BOSON FIELD PHI
 // ============================================================================
 const QFT = (() => {
-  const N = 48, nSea = N / 2, nOrb = nSea + 2;
-  const omegaB = 1.0, cB = 1.0, dt = 0.04;
+  const N = 48, nSea = N / 2, nOrb = nSea + 2, omegaB = 1.0, cB = 1.0, dt = 0.04;
   let gYuk = 0.90, v0 = 0.60, mode = "bound", running = true, t = 0.0;
-
-  let Phi = new Float64Array(N);
-  let Pi = new Float64Array(N);
-  let psiR = new Float64Array(nOrb * N);
-  let psiI = new Float64Array(nOrb * N);
-  let sepTrace = [];
+  let Phi = new Float64Array(N), Pi = new Float64Array(N);
+  let psiR = new Float64Array(nOrb * N), psiI = new Float64Array(nOrb * N), sepTrace = [];
 
   function symJacobi(H, n) {
     const A = new Float64Array(H), V = new Float64Array(n * n);
@@ -1719,35 +1785,29 @@ const QFT = (() => {
           const apq = A[p * n + q], ab = Math.abs(apq);
           if (ab > maxOff) maxOff = ab;
           if (ab < 1e-12) continue;
-          const app = A[p * n + p], aqq = A[q * n + q];
-          const tau = (aqq - app) / (2.0 * apq);
+          const app = A[p * n + p], aqq = A[q * n + q], tau = (aqq - app) / (2.0 * apq);
           const tt = (tau >= 0 ? 1.0 : -1.0) / (Math.abs(tau) + Math.sqrt(1.0 + tau * tau));
           const c = 1.0 / Math.sqrt(1.0 + tt * tt), s = tt * c;
           for (let r = 0; r < n; r++) {
             if (r === p || r === q) continue;
             const arp = A[r * n + p], arq = A[r * n + q];
             const nrp = c * arp - s * arq, nrq = s * arp + c * arq;
-            A[r * n + p] = nrp; A[p * n + r] = nrp;
-            A[r * n + q] = nrq; A[q * n + r] = nrq;
+            A[r * n + p] = nrp; A[p * n + r] = nrp; A[r * n + q] = nrq; A[q * n + r] = nrq;
           }
-          A[p * n + p] = app - tt * apq; A[q * n + q] = aqq + tt * apq;
-          A[p * n + q] = 0; A[q * n + p] = 0;
+          A[p * n + p] = app - tt * apq; A[q * n + q] = aqq + tt * apq; A[p * n + q] = 0; A[q * n + p] = 0;
           for (let r = 0; r < n; r++) {
             const vrp = V[r * n + p], vrq = V[r * n + q];
-            V[r * n + p] = c * vrp - s * vrq;
-            V[r * n + q] = s * vrp + c * vrq;
+            V[r * n + p] = c * vrp - s * vrq; V[r * n + q] = s * vrp + c * vrq;
           }
         }
       }
       if (maxOff < 1e-11) break;
     }
-    const evals = [];
-    for (let i = 0; i < n; i++) evals.push({ val: A[i * n + i], idx: i });
+    const evals = []; for (let i = 0; i < n; i++) evals.push({ val: A[i * n + i], idx: i });
     evals.sort((a, b) => a.val - b.val);
     const sortedVals = new Float64Array(n), sortedVecs = new Float64Array(n * n);
     for (let col = 0; col < n; col++) {
-      sortedVals[col] = evals[col].val;
-      const src = evals[col].idx;
+      sortedVals[col] = evals[col].val; const src = evals[col].idx;
       for (let row = 0; row < n; row++) sortedVecs[col * n + row] = V[row * n + src];
     }
     return { vals: sortedVals, vecs: sortedVecs };
@@ -1755,13 +1815,9 @@ const QFT = (() => {
 
   function findCondensateV0(gVal) {
     const cos2 = [];
-    for (let k = 0; k < N / 2; k++) {
-      const p = Math.PI * (2 * k + 1) / N;
-      cos2.push(Math.cos(p) * Math.cos(p));
-    }
+    for (let k = 0; k < N / 2; k++) { const p = Math.PI * (2 * k + 1) / N; cos2.push(Math.cos(p) * Math.cos(p)); }
     function energy(v) {
-      const m2 = (gVal * v) * (gVal * v);
-      let s = 0;
+      const m2 = (gVal * v) * (gVal * v); let s = 0;
       for (let k = 0; k < cos2.length; k++) s -= 2.0 * Math.sqrt(m2 + cos2[k]);
       return s + 0.5 * N * omegaB * omegaB * v * v;
     }
@@ -1774,16 +1830,11 @@ const QFT = (() => {
   }
 
   function reset() {
-    t = 0.0; sepTrace = [];
-    v0 = findCondensateV0(gYuk);
+    t = 0.0; sepTrace = []; v0 = findCondensateV0(gYuk);
     document.getElementById("qftMetV0").textContent = v0.toFixed(3);
     Pi.fill(0);
-
-    if (mode === "jr") {
-      for (let j = 0; j < N; j++) Phi[j] = v0 * Math.tanh((j - 12.0) / 2.2) * Math.tanh((36.0 - j) / 2.2);
-    } else {
-      Phi.fill(v0);
-    }
+    if (mode === "jr") for (let j = 0; j < N; j++) Phi[j] = v0 * Math.tanh((j - 12.0) / 2.2) * Math.tanh((36.0 - j) / 2.2);
+    else Phi.fill(v0);
 
     const H = new Float64Array(N * N);
     for (let j = 0; j < N; j++) {
@@ -1793,9 +1844,7 @@ const QFT = (() => {
     }
     const { vecs } = symJacobi(H, N);
     psiR.fill(0); psiI.fill(0);
-    for (let orb = 0; orb < nSea; orb++) {
-      for (let j = 0; j < N; j++) psiR[orb * N + j] = vecs[orb * N + j];
-    }
+    for (let orb = 0; orb < nSea; orb++) for (let j = 0; j < N; j++) psiR[orb * N + j] = vecs[orb * N + j];
 
     if (mode === "jr") {
       for (let j = 0; j < N; j++) {
@@ -1804,14 +1853,10 @@ const QFT = (() => {
         psiR[(nSea + 1) * N + j] = Math.SQRT1_2 * (a - b);
       }
     } else {
-      const xL = 21.0, xR = 27.0, sig = 2.3;
-      const rawL = new Float64Array(N), rawR = new Float64Array(N);
+      const xL = 21.0, xR = 27.0, sig = 2.3, rawL = new Float64Array(N), rawR = new Float64Array(N);
       for (let j = 0; j < N; j++) {
-        const gL = Math.exp(-0.5 * Math.pow((j - xL) / sig, 2));
-        const gR = Math.exp(-0.5 * Math.pow((j - xR) / sig, 2));
-        const mask = (mode === "art30")
-          ? (j % 2 === 0 ? 1.0 : 0.35)
-          : (j % 2 === 0 ? ((j >> 1) % 2 === 0 ? 1.0 : -1.0) : 0.0);
+        const gL = Math.exp(-0.5 * Math.pow((j - xL) / sig, 2)), gR = Math.exp(-0.5 * Math.pow((j - xR) / sig, 2));
+        const mask = (mode === "art30") ? (j % 2 === 0 ? 1.0 : 0.35) : (j % 2 === 0 ? ((j >> 1) % 2 === 0 ? 1.0 : -1.0) : 0.0);
         rawL[j] = gL * mask; rawR[j] = gR * mask;
       }
       const projL = new Float64Array(N), projR = new Float64Array(N);
@@ -1820,16 +1865,14 @@ const QFT = (() => {
         for (let j = 0; j < N; j++) { const v = vecs[col * N + j]; dotL += v * rawL[j]; dotR += v * rawR[j]; }
         for (let j = 0; j < N; j++) { const v = vecs[col * N + j]; projL[j] += dotL * v; projR[j] += dotR * v; }
       }
-      let nL = 0, nR = 0;
-      for (let j = 0; j < N; j++) { nL += projL[j] * projL[j]; nR += projR[j] * projR[j]; }
+      let nL = 0, nR = 0; for (let j = 0; j < N; j++) { nL += projL[j] * projL[j]; nR += projR[j] * projR[j]; }
       nL = Math.sqrt(nL); nR = Math.sqrt(nR);
       for (let j = 0; j < N; j++) { psiR[nSea * N + j] = projL[j] / nL; psiR[(nSea + 1) * N + j] = projR[j] / nR; }
     }
   }
 
   function applyUnitaryHalfStep(tau) {
-    const cHalf = Math.cos(0.25 * tau), sHalf = Math.sin(0.25 * tau);
-    const cFull = Math.cos(0.50 * tau), sFull = Math.sin(0.50 * tau);
+    const cHalf = Math.cos(0.25 * tau), sHalf = Math.sin(0.25 * tau), cFull = Math.cos(0.50 * tau), sFull = Math.sin(0.50 * tau);
     const phR = new Float64Array(N), phI = new Float64Array(N);
     for (let j = 0; j < N; j++) {
       const ang = -0.5 * tau * gYuk * (j % 2 === 0 ? 1.0 : -1.0) * Phi[j];
@@ -1871,18 +1914,13 @@ const QFT = (() => {
       applyUnitaryHalfStep(0.5 * dt);
       if (dynamical) {
         for (let j = 0; j < N; j++) {
-          const jm = (j - 1 + N) % N, jp = (j + 1) % N;
-          const lap = Phi[jp] - 2.0 * Phi[j] + Phi[jm];
+          const lap = Phi[(j + 1) % N] - 2.0 * Phi[j] + Phi[(j - 1 + N) % N];
           let nSeaJ = 0.0;
-          for (let orb = 0; orb < nSea; orb++) {
-            const idx = orb * N + j;
-            nSeaJ += psiR[idx] * psiR[idx] + psiI[idx] * psiI[idx];
-          }
+          for (let orb = 0; orb < nSea; orb++) { const idx = orb * N + j; nSeaJ += psiR[idx] * psiR[idx] + psiI[idx] * psiI[idx]; }
           const idxU = nSea * N + j, idxD = (nSea + 1) * N + j;
           const nU = psiR[idxU] * psiR[idxU] + psiI[idxU] * psiI[idxU];
           const nD = psiR[idxD] * psiR[idxD] + psiI[idxD] * psiI[idxD];
-          const stag = (j % 2 === 0) ? 1.0 : -1.0;
-          Pi[j] += dt * (cB * cB * lap - omegaB * omegaB * Phi[j] - gYuk * stag * (2.0 * nSeaJ + nU + nD - 1.0));
+          Pi[j] += dt * (cB * cB * lap - omegaB * omegaB * Phi[j] - gYuk * (j % 2 === 0 ? 1.0 : -1.0) * (2.0 * nSeaJ + nU + nD - 1.0));
         }
       }
       applyUnitaryHalfStep(0.5 * dt);
@@ -1895,38 +1933,36 @@ const QFT = (() => {
       xU += j * (psiR[idxU] * psiR[idxU] + psiI[idxU] * psiI[idxU]);
       xD += j * (psiR[idxD] * psiR[idxD] + psiI[idxD] * psiI[idxD]);
     }
-    sepTrace.push(xD - xU);
-    if (sepTrace.length > 480) sepTrace.shift();
+    sepTrace.push(xD - xU); if (sepTrace.length > 480) sepTrace.shift();
   }
 
   function draw() {
+    const pal = getCanvasPalette();
     const cv = document.getElementById("canvasQFT");
     const ctx = cv.getContext("2d");
     const W = cv.width, H = cv.height;
-    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
 
     const topH = 315, botY = 334, botH = 118, xPad = 46, plotW = W - 62;
     const yPhiZero = 195, yPhiScale = 120.0;
-    ctx.strokeStyle = "#1c2a44"; ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = pal.dash; ctx.setLineDash([4, 4]);
     ctx.beginPath(); ctx.moveTo(xPad, yPhiZero); ctx.lineTo(W - 16, yPhiZero); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(xPad, yPhiZero - v0 * yPhiScale); ctx.lineTo(W - 16, yPhiZero - v0 * yPhiScale); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = "#8fa3c2"; ctx.font = "11px monospace";
+    ctx.fillStyle = pal.muted; ctx.font = "11px monospace";
     ctx.fillText("Φ=0", 14, yPhiZero + 4);
     ctx.fillText("v₀", 20, yPhiZero - v0 * yPhiScale + 4);
 
     let minPhi = 1e9;
-    ctx.beginPath();
-    ctx.moveTo(xPad, yPhiZero - v0 * yPhiScale);
+    ctx.beginPath(); ctx.moveTo(xPad, yPhiZero - v0 * yPhiScale);
     for (let j = 0; j < N; j++) {
       if (Phi[j] < minPhi) minPhi = Phi[j];
       ctx.lineTo(xPad + (j / (N - 1)) * plotW, yPhiZero - Phi[j] * yPhiScale);
     }
-    ctx.lineTo(W - 16, yPhiZero - v0 * yPhiScale);
-    ctx.closePath();
-    ctx.fillStyle = "rgba(245, 158, 11, 0.22)"; ctx.fill();
+    ctx.lineTo(W - 16, yPhiZero - v0 * yPhiScale); ctx.closePath();
+    ctx.fillStyle = pal.goldFill; ctx.fill();
 
-    ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2.5;
+    ctx.strokeStyle = pal.gold; ctx.lineWidth = 2.5;
     ctx.beginPath();
     for (let j = 0; j < N; j++) {
       const sx = xPad + (j / (N - 1)) * plotW, sy = yPhiZero - Phi[j] * yPhiScale;
@@ -1938,38 +1974,37 @@ const QFT = (() => {
     function drawElectron(orbIdx, strokeCol, fillCol) {
       ctx.beginPath(); ctx.moveTo(xPad, yElBase);
       for (let j = 0; j < N; j++) {
-        const idx = orbIdx * N + j;
-        const p = psiR[idx] * psiR[idx] + psiI[idx] * psiI[idx];
+        const idx = orbIdx * N + j, p = psiR[idx] * psiR[idx] + psiI[idx] * psiI[idx];
         ctx.lineTo(xPad + (j / (N - 1)) * plotW, yElBase - Math.min(250, p * elScale));
       }
       ctx.lineTo(W - 16, yElBase); ctx.closePath();
       ctx.fillStyle = fillCol; ctx.fill();
       ctx.strokeStyle = strokeCol; ctx.lineWidth = 2.0; ctx.stroke();
     }
-    drawElectron(nSea, "#38bdf8", "rgba(56, 189, 248, 0.30)");
-    drawElectron(nSea + 1, "#ec4899", "rgba(236, 72, 153, 0.30)");
+    drawElectron(nSea, pal.field, pal.blueFill);
+    drawElectron(nSea + 1, pal.pink, pal.pinkFill);
 
-    ctx.fillStyle = "#e2e8f0"; ctx.font = "11px sans-serif";
+    ctx.fillStyle = pal.text; ctx.font = "11px sans-serif";
     ctx.fillText(
       currentLang === "ru"
-        ? "Золотой = Бозонное поле Φ(x,t)  |  Голубой = Электрон e↑  |  Розовый = Электрон e↓"
-        : "Gold = Boson Field Φ(x,t)  |  Cyan = Electron e↑  |  Magenta = Electron e↓",
+        ? "Золотой = Бозонное поле Φ(x,t)  |  Синий = Электрон e↑  |  Розовый = Электрон e↓"
+        : "Gold = Boson Field Φ(x,t)  |  Blue = Electron e↑  |  Pink = Electron e↓",
       56, 20
     );
 
-    ctx.fillStyle = "#0b1120"; ctx.fillRect(xPad, botY, plotW, botH);
-    ctx.strokeStyle = "#253451"; ctx.strokeRect(xPad, botY, plotW, botH);
+    ctx.fillStyle = pal.subBg; ctx.fillRect(xPad, botY, plotW, botH);
+    ctx.strokeStyle = pal.border; ctx.strokeRect(xPad, botY, plotW, botH);
     const ySep0 = botY + botH * 0.65, sepScale = 5.0;
-    ctx.strokeStyle = "#253858"; ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = pal.dash; ctx.setLineDash([4, 4]);
     ctx.beginPath(); ctx.moveTo(xPad, ySep0 - 6.0 * sepScale); ctx.lineTo(W - 16, ySep0 - 6.0 * sepScale); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(xPad, ySep0); ctx.lineTo(W - 16, ySep0); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = "#94a3b8"; ctx.font = "10.5px monospace";
+    ctx.fillStyle = pal.muted; ctx.font = "10.5px monospace";
     ctx.fillText("Sep=6", 8, ySep0 - 6.0 * sepScale + 4);
     ctx.fillText("Sep=0", 8, ySep0 + 4);
 
     if (sepTrace.length > 1) {
-      ctx.strokeStyle = mode === "art30" ? "#ef4444" : (mode === "frozen" ? "#94a3b8" : "#22c55e");
+      ctx.strokeStyle = mode === "art30" ? pal.red : (mode === "frozen" ? pal.sepCtrl : pal.green);
       ctx.lineWidth = 2.2;
       ctx.beginPath();
       for (let k = 0; k < sepTrace.length; k++) {
@@ -2002,9 +2037,7 @@ const QFT = (() => {
   document.getElementById("qftModeArt30").addEventListener("click", () => setMode("art30", "qftModeArt30"));
   document.getElementById("qftModeJR").addEventListener("click", () => setMode("jr", "qftModeJR"));
   document.getElementById("qftSliderG").addEventListener("input", e => {
-    gYuk = parseFloat(e.target.value);
-    document.getElementById("qftValG").textContent = gYuk.toFixed(2);
-    reset();
+    gYuk = parseFloat(e.target.value); document.getElementById("qftValG").textContent = gYuk.toFixed(2); reset();
   });
   document.getElementById("qftReset").addEventListener("click", reset);
   document.getElementById("qftPlayPause").addEventListener("click", () => { running = !running; window._syncPlayButtons(); });
@@ -2020,8 +2053,8 @@ window._syncPlayButtons = function() {
   document.getElementById("qftPlayPause").textContent = QFT.isRunning() ? t.pause : t.play;
 };
 
-// Apply initial language cleanly after all modules are initialized
-applyLanguage();
+// Apply detected/restored language without dirtying clean root URL on initial load
+applyLanguage(false);
 
 // ============================================================================
 // MASTER 60 FPS ANIMATION LOOP (Only ticks the visible tab!)
