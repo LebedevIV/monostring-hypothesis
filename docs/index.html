@@ -207,7 +207,7 @@
   <div class="header-right">
     <a class="badge" href="https://github.com/LebedevIV/monostring-hypothesis" target="_blank">GitHub Repo (v21.1.0)</a>
     <a class="badge" href="https://doi.org/10.5281/zenodo.25109418" target="_blank">Zenodo DOI</a>
-    <button class="lang-btn" id="langToggle">🌐 Русский / 🌐 English</button>
+    <button class="lang-btn" id="langToggle">🌐 Русский</button>
   </div>
 </header>
 
@@ -578,17 +578,17 @@
 // ============================================================================
 // LANGUAGE & TAB MANAGEMENT
 // ============================================================================
-let currentLang = "English";
+let currentLang = "en";
 let activeTab = "tab-dsg";
 
 function applyLanguage() {
   document.querySelectorAll("[data-en]").forEach(el => {
     el.textContent = el.getAttribute("data-" + currentLang);
   });
-  document.getElementById("langToggle").textContent = currentLang === "English" ? "Переключить на Русский" : "Switch to English";
+  document.getElementById("langToggle").textContent = currentLang === "en" ? "🌐 Русский" : "🌐 English";
 }
 document.getElementById("langToggle").addEventListener("click", () => {
-  currentLang = currentLang === "English" ? "Русский" : "English";
+  currentLang = currentLang === "en" ? "ru" : "en";
   applyLanguage();
 });
 
@@ -626,7 +626,7 @@ const DSG = (() => {
     sponge[i] = ax > 23.0 ? 0.08 * Math.pow((ax - 23.0) / 7.0, 2) : 0.0;
   }
 
-  let vIn = 0.137, eta = 0.75, Teff = 0.0, t = 0.0, running = true;
+  let vIn = 0.137, eta = 0.75, Teff = 0.0, t = 0.0, emptyTime = 0.0, running = true;
   let traceT = [], tracePhi0 = [];
 
   function sliderToT(sv) {
@@ -660,7 +660,7 @@ const DSG = (() => {
   }
 
   function reset() {
-    t = 0.0;
+    t = 0.0; emptyTime = 0.0;
     traceT = []; tracePhi0 = [];
     const mEff = Math.sqrt(1.0 + 4.0 * eta);
     const gam = 1.0 / Math.sqrt(1.0 - vIn * vIn);
@@ -716,6 +716,21 @@ const DSG = (() => {
       }
       t += dt;
     }
+	// Physical event detector: reset ONLY after all kinks/bions exit |x| < 25 for dt = 12.0
+		let totalSig = 0.0;
+		for (let i = 1; i < N - 1; i++) {
+		  const x = -0.5 * L + i * dx;
+		  if (Math.abs(x) < 25.0) {
+			const s2 = Math.sin(0.5 * phi[i]);
+			totalSig += s2 * s2 * s2 * s2 * dx;
+		  }
+		}
+		if (t > 20.0 && totalSig < 0.06) {
+		  emptyTime += nSub * dt;
+		  if (emptyTime > 12.0) reset();
+		} else {
+		  emptyTime = 0.0;
+		}	
     traceT.push(t);
     tracePhi0.push(phi[N >> 1]);
     if (traceT.length > 520) { traceT.shift(); tracePhi0.shift(); }
