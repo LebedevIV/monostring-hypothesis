@@ -1,5 +1,11 @@
 # Changelog
 
+## [21.2.0] - 2026-12-19 — Part XXXVII: Real (2+1)D Lattice QED₃ (1,953,125-D Dual-GPU) & Agent-Ready 3D WebMCP Lab
+
+### Added (Co-authored with Google Gemini)
+- **Part XXXVII (`scripts/part37/`, Section 2.7 of Epilogue — Theorem 20 & Artifact #31):** Exact dual magnetic-loop $(2+1)$D Kogut–Susskind $\text{QED}_3$ enforcing 2D Gauss's law identically at every vertex ($<10^{-13}$). Matrix-free Kaggle Dual-T4 GPU Lanczos/Krylov up to $\dim\mathcal{H} = 5^9 = 1,953,125$ (CPU/GPU verified to 6 digits) proved: (1) melting of a rigid 1D string ($99.96\%$ at $g=2.40$) into curved 2D Faraday–Maxwell dipole field lines (**$61.88\%$ transverse side flux**, $-54.8\%$ potential softening at $g=0.75$, and sub-linear 2D Coulomb $V(R)$ at $g=0.60$); (2) **Artifact #31** (Spin-1 $\Lambda=1$ truncation saturation at $46\%$ causes $+57\%$ fake photon gap inflation and spurious weak-coupling re-confinement `43.4% -> 15.7%`); (3) **390,625-D real-time transverse Maxwell photon propagation** across all 8 plaquettes (`max_disp=2.753`, $\Delta E=3.7\times 10^{-14}$, out-of-phase $\hat{E}\leftrightarrow\hat{B}$ exchange) vs. $1.4\times 10^{-17}$ exact zero at $\hat{B}\equiv 0$, with $64,000\times$–$5\times 10^9\times$ plaquette entanglement growth.
+- **Interactive 3D Physics Lab & W3C WebMCP Agent Infrastructure (`docs/`):** Deployed live GitHub Pages lab (`https://lebedeviv.github.io/monostring-hypothesis/`) featuring 5 real-time 60 FPS simulations (including rotatable 3D Showcase for Parts XXIX, XXXII, XXXVI), 3 audience cognitive modes, auto RU/EN, System/Light/Dark themes, W3C WebMCP (`document.modelContext`, 8 semantic tools), `window.MonostringLabAPI`, `docs/llms.txt` v2, and `agentskills.io` v0.2.0 discovery with verified SHA-256.
+
 ## [21.1.0] - 2026-12-18 — Part XXXVI: Reverse Bridge from Real Dirac Electron QFT & 1,638,400-D Fully Quantized Two-Field Interaction
 
 ### Added (Co-authored with Google Gemini)

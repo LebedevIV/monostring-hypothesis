@@ -26,6 +26,7 @@ metadata:
 
 ## 4. Matplotlib `mathtext` & A4 PDF Monograph Typesetting (`PdfPages`)
 - **Forbidden `mathtext` Symbols:** Matplotlib's built-in `mathtext` parser does NOT support `\implies` (`ParseFatalException`). Always use **`\Rightarrow`** or **`\to`**.
+- **Matplotlib `mathtext`:** Never use `\implies`, `\square`, or `\Box` (`ParseFatalException` in built-in `mathtext`). Use `\Rightarrow` / `\to` for arrows and `p_0, p_r` for plaquette indices.
 - **Prime Superscript Rendering:** In Matplotlib `mathtext`, `$q'\\bar{q}'$` renders prime symbols awkwardly over bars; always use `$q_{\\mathrm{vac}}\\bar{q}_{\\mathrm{vac}}$`.
 - **ASCII-Only Monospace Blocks:** Windows monospace fonts in `PdfPages` lack glyphs for Unicode logic symbols (`∧`, `⟨`, `⟩`). Inside monospace code boxes (e.g., Lean 4 listings), always use pure ASCII syntax (`/\` and `And.intro rfl rfl`).
 - **Zero-Overlap PDF Layout Rules (`build_zenodo_monograph_pdf.py`):**

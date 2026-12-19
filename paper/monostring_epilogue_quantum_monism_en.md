@@ -128,6 +128,25 @@ To test quantitatively whether real quantum fields agree with our Quantum Monism
 ![Part XXXVI Stage 1 Real QFT Bridge](../figures/part36/part36_qft_electron_boson_bridge_figure.png)
 
 ![Part XXXVI Stage 2 1.64M-D Fully Quantized Two-Field QFT](../figures/part36/part36_stage2_quantum_twofield_figure.png)
+
+### 2.7 Experiment Part XXXVII: Entering $(2+1)$D $\text{QED}_3$ — Dynamical Magnetic Field $\hat{B}$, Transverse Maxwell Photons & 2D Faraday Dipole Spreading in 1,953,125-D (Theorem 20 & Artifact #31)
+
+Because $(1+1)$D gauge theories (Parts XXXIV, XXXVI) possess $d-2 \le 0$ transverse photon polarizations, genuine magnetic fields and propagating light require $d \ge 2$. In **Part XXXVII**, we implemented exact $(2+1)$D Kogut–Susskind lattice $\text{QED}_3$ on 2D plaquette geometries via the dual magnetic-loop basis $m_p \in \{-\Lambda, \dots, +\Lambda\}$, enforcing exact 2D Gauss's law $\nabla\cdot\hat{\mathbf{E}} = Q$ identically at every vertex ($<10^{-13}$) across local `float64` and **Kaggle Dual-T4 GPU** matrix-free Lanczos/Krylov solvers up to $\dim\mathcal{H} = 5^9 = \mathbf{1,953,125}$ (cross-verified CPU vs. GPU to 6 digits, residuals $10^{-11}\text{--}10^{-15}$):
+
+1. **2D Faraday–Maxwell Dipole Field-Line Spreading (1,953,125-D, True 2D $3\times 3$ Grid, 24 links, $\Lambda=2$):**
+   * Strong coupling ($g = 2.40$): **`99.96%`** of electric flux stays locked in a rigid 1D string (`0.04%` side spread, $V_{\text{2D}}/V_{\text{rigid}} = 0.9997$).
+   * Weak coupling ($g = 0.75, P_{\text{bound}} = 2.84\%, \langle\hat{B}\rangle = 0.715$): magnetic plaquette fluctuations melt the string—**`61.88%` of total flux spreads transversely across all 2D side rows** (`0.265` bottom + `0.223` upper + `0.130` top vs. `0.381` center, exact 2D Gauss sum `1.000000`), softening dipole energy by **`54.8%`** ($V_{\text{2D}}/V_{\text{rigid}} = 0.4523$).
+   * Exact 1.95M-D static potential $V(R=1,2,3)$ transitions from strict linear confinement at $g = 2.00$ (`ratio = [0.999, 0.999, 0.999]`) to **sub-linear 2D Coulomb softening** at $g = 0.60$ (`ratio = [0.603, 0.514, 0.479]`).
+2. **Artifact #31 (Electric-Flux Truncation Re-Confinement & Spurious Gap Inflation at $\Lambda=1$):**
+   On $L_p=6$ at $g=0.55$, Spin-1 truncation ($\Lambda=1$) saturates ($P(|m|=1)=43.8\%$) and inflates the photon gap by **`+57.0%`** (`2.414` vs. `1.538` at $\Lambda=2$). On the 2D $3\times 3$ dipole, $\Lambda=1$ saturation (`46.2%`) forces transverse spreading to collapse backward from `43.4%` to **`15.7%`** at $g=0.50$, mimicking a spurious weak-coupling re-confinement transition—eliminated at $\Lambda=2$ (`1,953,125-D`, where side spreading rises to `61.9%`).
+3. **390,625-D Real-Time Transverse Maxwell Photon Propagation ($L_p=8, \Lambda=2, \Delta E = 3.7\times 10^{-14}$):**
+   * No-magnetic null control ($\hat{B} \equiv 0$, 1D limit): exact zero displacement (**`1.39e-17` plaq**, $I(p_0:p_r) \equiv 0$).
+   * Confined strong-coupling control ($g=2.00$): trapped by heavy mass gap (`0.00135` plaq).
+   * Weak Maxwell phase ($g=0.60, \Lambda=2$): a localized magnetic pulse $\hat{B}_0|\Omega\rangle$ propagates ballistically across all 8 plaquettes (`max_disp = 2.753` plaq, `2,040×` faster than $g=2.00$) with out-of-phase Maxwell $\hat{E}^2 \leftrightarrow \hat{B}$ energy exchange, while plaquette mutual information $I(p_0:p_r)$ surges **`64,000×`** at $r=1$ (`0.0423`) and **`5×10⁹×`** at $r=3$ (`0.00017`).
+
+![Part XXXVII Stage 1 QED3 Cutoff Audit & Photons](../figures/part37/part37_qed3_2d_photons_figure.png)
+
+![Part XXXVII Stage 2 1.95M-D 2D QED3 Dipole & Photons](../figures/part37/part37_stage2_qed3_2M_gpu_figure.png)
 ---
 
 ## 3. Conclusion

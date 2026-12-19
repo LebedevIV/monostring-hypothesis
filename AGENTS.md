@@ -1,7 +1,7 @@
 # AGENTS.md — AI Co-Author Context Passport & Repository Operating Manual
 
 **Repository:** `https://github.com/LebedevIV/monostring-hypothesis`
-**Release Version:** `v21.1.0` (36 Experiments | 19 Theorems | 30 Main-Catalogue Artifacts)
+**Release Version:** `v21.2.0` (37 Experiments | 20 Theorems | 31 Main-Catalogue Artifacts)
 **Zenodo DOIs:** Paper/Release `10.5281/zenodo.25109418` | Concept/Code Archive `10.5281/zenodo.18890266`
 **Lead Author:** Igor V. Lebedev (`Independent Researcher`, ORCID: `0009-0007-8694-0771`)
 **AI Co-Authors:** Google Gemini (`v0`, `Parts XXV–XXXV` & Lean 4), Anthropic Claude (`Parts I–XXIV`)
@@ -27,7 +27,7 @@ Computational scripts in `scripts/` are executed locally on Igor's workstation o
   - Inside `@njit` functions, **NEVER** call `np.mean()` on a Python `list` (`TypingError` in Numba). Use scalar accumulators (`sum_val / count`) or pre-allocated `np.empty(...)` arrays.
   - Inside `@njit(parallel=True)` with `prange`, avoid `np.random.seed()` race conditions—use per-thread register XorShift64* + Box–Muller generators.
 - **Matplotlib `mathtext` & Layout Rules:**
-  - **NEVER** use `\implies` inside Matplotlib labels/annotations (`ParseFatalException`). Always use **`\Rightarrow`** or **`\to`**.
+  - **NEVER** use `\implies`, `\square`, or `\Box` inside Matplotlib labels/annotations (`ParseFatalException`). Always use **`\Rightarrow`** / **`\to`** (for arrows) and plain indices like **`p_0, p_r`** (for plaquettes).
   - Always use raw strings `r"..."` or double backslashes `\\mathrm{...}` to prevent Python 3.14 `SyntaxWarning`.
   - Use `$q_{\\mathrm{vac}}\\bar{q}_{\\mathrm{vac}}$` instead of prime `$q'\\bar{q}'$` in Matplotlib `mathtext`.
   - Save publication PNGs at `dpi=220, pil_kwargs={"optimize": True}` (~450–600 KB) alongside vector `.pdf` files.
@@ -88,3 +88,4 @@ Before writing new simulation scripts or manuscripts, consult the modular skill 
 - [`.agents/skills/soliton-pde-collective-coords/SKILL.md`](.agents/skills/soliton-pde-collective-coords/SKILL.md) — Exact Bogomolny kinks, zero-drag Gibbs baths, apogee-safe detectors, plaquette winding, and 2-DOF collective coordinates.
 - [`.agents/skills/quantum-mera-lattice-qft/SKILL.md`](.agents/skills/quantum-mera-lattice-qft/SKILL.md) — Pure-state tensor contractions, period-4 MERA unit-cell averaging, Page–Wootters states, and $\text{QED}_2$ neutral-sector diagonalization.
 - [`.agents/skills/repo-ops-pdf-and-tooling/SKILL.md`](.agents/skills/repo-ops-pdf-and-tooling/SKILL.md) — Live Zenodo/GitHub fetching (bypassing cache), `CITATION.cff` rules, Python 3.14/Numba constraints, zero-overlap PDF typesetting, and Lean 4 diagnostics.
+- [`.agents/skills/monostring-web-lab/SKILL.md`](.agents/skills/monostring-web-lab/SKILL.md) — Operating the live Interactive Physics Lab (`docs/index.html`) via W3C WebMCP (`document.modelContext`), `window.MonostringLabAPI`, and `agentskills.io` v0.2.0 discovery with graceful direct-tool fallback.

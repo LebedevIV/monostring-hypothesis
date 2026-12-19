@@ -2,11 +2,20 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25109418.svg)](https://doi.org/10.5281/zenodo.25109418)
 [![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18890266.svg)](https://doi.org/10.5281/zenodo.18890266)
+
+# The Monostring Hypothesis: A Computational Falsification Study & Quantum Monism Synthesis
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25109418.svg)](https://doi.org/10.5281/zenodo.25109418)
+[![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18890266.svg)](https://doi.org/10.5281/zenodo.18890266)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Live Interactive Lab](https://img.shields.io/badge/Live_Interactive_Lab-Run_in_Browser_(60_FPS)-0284c7?style=flat&logo=githubpages&logoColor=white)](https://lebedeviv.github.io/monostring-hypothesis/)
 
-**36 computational experiments across 9 mathematical frameworks → 100% Falsification of Classical Torus Models, Discovery of Wobble-Assisted Stochastic Bion Fission in Double Sine-Gordon Systems, and Formulation of the Quantum Monism Epilogue (MERA / Page–Wootters / Resonance Sieve / QED₂ Quark Confinement & String Breaking)**
+> [!TIP]
+> **Live Interactive Physics Lab (runs in your browser at 60 FPS):** Try real-time `Float64` simulations of our Double Sine-Gordon soliton collisions & Stochastic Resonance, the deterministic Resonance Sieve ($\to$ Born's rule), the 3 variational phases of 8-qubit MERA spacetime, and interacting Dirac electrons $\leftrightarrow$ boson field directly at **[lebedeviv.github.io/monostring-hypothesis](https://lebedeviv.github.io/monostring-hypothesis/)** (EN / RU).
 
-**Authors:** Igor V. Lebedev, Google Gemini (AI Research Co-Author: `v0` & `Parts XXV–XXXIV`), Anthropic Claude (AI Research Co-Author: `Parts I–XXIV`)
+**37 computational experiments across 9 mathematical frameworks → 100% Falsification of Classical Torus Models, Discovery of Wobble-Assisted Stochastic Bion Fission in Double Sine-Gordon Systems, and Formulation of the Quantum Monism Epilogue (MERA / Page–Wootters / Resonance Sieve / QED₂ Quark Confinement & String Breaking)**
+
+**Authors:** Igor V. Lebedev, Google Gemini (AI Research Co-Author: `v0` & `Parts XXV–XXXVII`), Anthropic Claude (AI Research Co-Author: `Parts I–XXIV`)
 
 ---
 
@@ -66,12 +75,13 @@ Instead of stopping at suggestive numerical coincidences (such as $D_{\text{KY}}
 | **XXXIII** | **The "Resonance Sieve" Bridge: Continuous Wave $\to$ Discrete Born Rule $\|\psi(x)\|^2$** | 1) With **zero** random number generators, a naive instantaneous threshold sieve fails Born's rule ($26.84\%$ error, Kac–Rice peak clipping; Artifact #26).<br>2) Cumulative action-discrepancy sifting ($\dot{\mathcal{A}} = \|\psi(x)\|^2(1+B_{\text{det}})$, firing at $\mathcal{A} \ge h_{\text{sieve}}$) emits $19,627$ pseudo-random discrete quanta ($\text{CV}=0.149$) matching $P_{\text{Born}}(x) = \|\psi(x)\|^2$ with **$r = 0.999996$** ($0.172\%$ error; Theorem 17).<br>3) Bell CHSH test proves Level-0 sieve alone is bounded by $\|S_{\text{CHSH}}\| = 2.000$, requiring Level-1 MERA bridges ($U_{\text{cross}}$) to reach $2\sqrt{2} = 2.8284$ | ✅ Theorem 17 / Continuous-to-Discrete Bridge (Epilogue Part 3) |
 | **XXXIV** | **Bridging to Real QFT: Dirac Quarks, Confinement & Quantum String Breaking ($\text{QED}_2$)** | Exact diagonalization of $N=12$ qubits ($\dim\mathcal{H}_{\text{phys}}=924$) mapped via Jordan–Wigner to Kogut–Susskind Dirac quarks + $U(1)$ gauge flux:<br>1) Heavy quarks ($m_q=15$): unbreakable linear confinement string $V(R) = \sigma R$ ($r=1.000$);<br>2) Dynamical light quarks ($m_q=0.18$): **Quantum String Breaking** at $R_{\text{crit}}=4$—a $q_{\text{vac}}\bar{q}_{\text{vac}}$ pair pops from vacuum ($\Delta N = 1.58$), screening central string flux to zero ($E_{\text{mid}}: 0.63 \to 0.02 \to 0.00$) and fissioning 1 flux string into 2 mesons;<br>3) Real-time unitary evolution $e^{-i\hat{H}t}$ generates a Schwinger quark-pair cascade ($N_{q\bar{q}}: 0 \to 3.82$ pairs) | ✅ Theorem 18 / Exact QFT Bridge (Epilogue Part 4) |
 | **XXXVI** | **Real Dirac Electron QFT $\leftrightarrow$ Quantum Monism & 1.64M-D Fully Quantized Two-Field Interaction ($\hat{\psi}\leftrightarrow\hat{\Phi}$)** | 1) Blind Part XXXII MERA fails on the real $N=16$ Dirac sea ($F=4.4\times 10^{-6}, \text{Var}(Q)=15.1$), whereas $U(1)$ pair-doubling 1-root MERA (GPU `autograd`, 56 params) hits $E=98.0\%, r_{\text{RT}}=0.99983$ ($m_e=0$) and **$E=99.996\%, F=0.99984$** ($m_e=0.70$).<br>2) $N=64$ Dirac–Yukawa QFT: spontaneous mass generation from $m_0=0$ ($g_c\approx 0.60$), real-time Higgs-bag bound pair oscillations (`Sep: 6.0 -> -2.88 -> 6.0`, $\Delta E/E_0=2.7\times 10^{-6}$) exposing band-top negative-mass inversion (**Artifact #30**), and Jackiw–Rebbi soliton zero modes ($|E_0|=1.8\times 10^{-7}, 99.3\%$ in kink cores).<br>3) **1,638,400-D fully quantized 2-field QFT** ($N=6, d_{\text{bos}}=4$, Kaggle Dual-T4): exact virtual-boson binding $E_{\text{bind}} = 0 \to -0.3866$ ($22.3\%$ mass defect, Fock convergence $0.19\%$ on $N=4$), critical peak in vacuum inter-field entanglement $S_{\text{ent}}(\hat{\psi}:\hat{\Phi}) = 0.550$ ($g=0.90$), $77\%$ condensate melt in 2e bag ($S_{\text{ent}}=1.171$), and on-site bunching $C(0)=+0.076$ vs $C(2)=-0.015$ | ✅ Theorem 19 / Artifact #30 (Two-Field QFT Bridge) |
+| **XXXVII** | **Real $(2+1)$D Lattice $\text{QED}_3$: Dynamical Magnetic Field $\hat{B}$, Transverse Photons & 2D Dipole Field Lines (`1,953,125-D` GPU)** | Exact 2D Gauss-law dual-loop $\text{QED}_3$ (local `float64` + Kaggle Dual-T4 GPU up to $\dim=5^9=\mathbf{1,953,125}$, CPU/GPU verified to 6 digits):<br>1) **2D Faraday Dipole ($3\times 3, \Lambda=2$):** Rigid 1D string at $g=2.40$ (`99.96%` center) melts at $g=0.75$ into **`61.88%` 2D transverse side flux** ($V/V_{\text{rigid}}=0.4523, P_{\text{bound}}=2.84\%$), softening $V(R=1..3)$ from linear (`0.999`) to sub-linear 2D Coulomb (`0.603 -> 0.479`).<br>2) **Artifact #31:** Spin-1 $\Lambda=1$ truncation saturates ($46\%$) at weak $g$, causing $+57\%$ fake gap inflation & spurious dipole re-confinement (`43.4% -> 15.7%`).<br>3) **390,625-D Transverse Maxwell Photons ($L_p=8, \Lambda=2$):** Light cone sweeps all 8 plaquettes (`max_disp=2.753`, $\Delta E=3.7\times 10^{-14}$, out-of-phase $\hat{E}\leftrightarrow\hat{B}$) vs. `0.001` confined ($g=2.0$) & **`1.4e-17` exact zero** at $\hat{B}=0$; plaquette MI $I(p_0:p_r)$ surges $64,000\times$ ($r=1$) to $5\times 10^9\times$ ($r=3$) | ✅ Theorem 20 / Artifact #31 ($(2+1)$D $\text{QED}_3$ Bridge) |
 
 ---
 
-## Key Figures from Parts XXX–XXXIV
+## Key Figures from Parts XXX–XXXVII
 
-### 1. Standalone Soliton Physics: Phase Decoherence of CPS Windows & Wobble-Assisted Bion Fission (Part XXX)
+### 1. Standalone Soliton Physics: Exploratory Phase Decoherence & 2-DOF Theory (Part XXX)
 ![Part XXX Double Sine-Gordon Bion Fission Figure](figures/part30/part30_dsg_bion_fission_figure.png)
 
 ### 2. Quantum Monism Epilogue: Isometric Fractal Branching (MERA) & Page–Wootters Time (Part XXXI)
@@ -86,11 +96,23 @@ Instead of stopping at suggestive numerical coincidences (such as $D_{\text{KY}}
 ### 5. Bridging to Real QFT: Emergent Dirac Quarks, Linear Confinement & Quantum String Breaking (Part XXXIV)
 ![Part XXXIV Schwinger Quark Confinement Figure](figures/part34/part34_schwinger_quark_confinement_figure.png)
 
-### 7. Real Dirac Electron QFT ↔ Quantum Monism, Yukawa Bound Pair & Jackiw–Rebbi Solitons (Part XXXVI, Stage 1)
+### 6. 55,000-Trajectory Dual-GPU Audit: Zero-Drag DSG Phase Map & Window Decoherence (Part XXXV — *Physica D* Fig. 1)
+![Part XXXV Gold Standard Phase Map](figures/part35/fig1_physica_d_gold_phase_map.png)
+
+### 7. Non-Monotonic Stochastic Resonance Bell Peaks vs. `0/768` Integrable SG Control (Part XXXV — *Physica D* Fig. 2)
+![Part XXXV Gold Standard Stochastic Resonance](figures/part35/fig2_physica_d_gold_stochastic_resonance.png)
+
+### 8. Real Dirac Electron QFT ↔ Quantum Monism, Yukawa Bound Pair & Jackiw–Rebbi Solitons (Part XXXVI, Stage 1)
 ![Part XXXVI Stage 1 Real QFT Bridge](figures/part36/part36_qft_electron_boson_bridge_figure.png)
 
-### 8. GPU Autograd MERA Ceiling & 1,638,400-D Fully Quantized Two-Field QFT (Part XXXVI, Stage 2)
+### 9. GPU Autograd MERA Ceiling & 1,638,400-D Fully Quantized Two-Field QFT (Part XXXVI, Stage 2)
 ![Part XXXVI Stage 2 Fully Quantized Two-Field QFT](figures/part36/part36_stage2_quantum_twofield_figure.png)
+
+### 10. Real $(2+1)$D Lattice $\text{QED}_3$: Cutoff Audit (Artifact #31), Photons & 2D Dipole Spreading (Part XXXVII, Stage 1)
+![Part XXXVII Stage 1 QED3](figures/part37/part37_qed3_2d_photons_figure.png)
+
+### 11. 1,953,125-D $(2+1)$D Faraday Dipole Field Lines & 390,625-D Transverse Maxwell Photons (Part XXXVII, Stage 2)
+![Part XXXVII Stage 2 1.95M-D QED3](figures/part37/part37_stage2_qed3_2M_gpu_figure.png)
 
 ---
 
@@ -98,12 +120,12 @@ Instead of stopping at suggestive numerical coincidences (such as $D_{\text{KY}}
 
 | Category | Count | Details |
 |---|---|---|
-| **Total computational parts** | **36** | Across 9 mathematical frameworks (2025–2026) |
+| **Total computational parts** | **37** | Across 9 mathematical frameworks (2025–2026) |
 | **Classical Monostring hypotheses falsified** | **27 / 27** | 100% of classical torus ($E_6/E_8$), emergent-gravity, inflationary, QFT-slope, and Dark Energy claims |
 | **Standalone nonlinear soliton physics results** | **3 parts** | Parts XXIV, XXVIII, XXX: Wobble-Assisted Stochastic Bion Fission & 2-DOF Collective-Coordinate Theory (+ Part XXIX 2D topological vortex fission) |
 | **Quantum Monism Epilogue & QFT synthesis** | **4 parts** | Parts XXXI–XXXIV: Isometric Hilbert-space doubling (MERA), Page–Wootters time, Three-Phase Self-Assembly, Deterministic Action Sieve ($\to |\psi|^2$), and $\text{QED}_2$ Quark Confinement / String Breaking |
-| **Rigorous theorems proven** | **19** | Analytical proofs explaining all false-positive signals, variational phase boundaries, ergodic Born-rule convergence, and Coleman–Jordan–Wigner QFT duality |
-| **Methodological artifacts documented** | **26 (30 total)** | 26 main-catalogue artifacts (+ 4 Parts XXXI–XXXIV, XXXVIs): reproducible catalogue of pitfalls in computational theoretical physics |
+| **Rigorous theorems proven** | **20** | Analytical proofs explaining all false-positive signals, variational phase boundaries, ergodic Born-rule convergence, and Coleman–Jordan–Wigner QFT duality |
+| **Methodological artifacts documented** | **26 (31 total)** | 26 main-catalogue artifacts (+ 4 Parts XXXI–XXXIV, XXXVIs): reproducible catalogue of pitfalls in computational theoretical physics |
 | **Live cosmological predictions remaining** | **0** | Part XXII ($w(z) \neq -1$) falsified at the microscopic level by Part XXVI ($w \to 0$) |
 
 ---
