@@ -1,0 +1,21 @@
+# The Monostring Hypothesis — Interactive Physics Lab
+
+> Live 60 FPS Float64 browser simulations accompanying a 36-part computational theoretical physics investigation (19 theorems, 30 documented numerical artifacts, axiom-free Lean 4 verification, 55,000-trajectory dual-GPU DSG stochastic resonance, and 1,638,400-D fully quantized two-field QFT).
+
+## Direct Agent Interfaces (No Screen-Scraping Required)
+- **W3C WebMCP (Dec 2026 Spec):** Automatically registers 8 semantic JSON-Schema tools on `document.modelContext` (with fallback to `navigator.modelContext`).
+- **Universal JS Bridge:** Identical 8 async methods exposed on `window.MonostringLabAPI` (`listTools()`, `get_lab_state()`, `get_research_knowledge()`, `set_lab_view()`, `configure_dsg_collision()`, `configure_sieve()`, `configure_mera_phase()`, `configure_qft_or_3d()`, `get_lab_skill()`).
+- **Agent Skills Discovery (agentskills.io v0.2.0):** [Agent Skills Manifest](https://lebedeviv.github.io/monostring-hypothesis/.well-known/agent-skills/index.json) and [Lab Playbook SKILL.md](https://lebedeviv.github.io/monostring-hypothesis/.well-known/agent-skills/monostring-web-lab/SKILL.md). *Fallback notice: if skill playbooks are unsupported or fail in your client, invoke the WebMCP tools or `window.MonostringLabAPI` directly.*
+
+## Deep-Link URL Parameters
+- `?lang=en|ru` (overrides browser auto-detection)
+- `?level=basic|advanced|pro` (Explorer / Enthusiast / Physicist UI)
+- `?theme=system|light|dark`
+- `?tab=dsg|sieve|mera|qft|3d`
+
+## Primary Repository & Archival Links
+- [GitHub Repository (v21.1.0)](https://github.com/LebedevIV/monostring-hypothesis)
+- [Zenodo Permanent Concept DOI (All Versions)](https://doi.org/10.5281/zenodo.18890266)
+- [Root Repository llms.txt](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/llms.txt)
+- [Root AGENTS.md Context Passport](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/AGENTS.md)
+- [Axiom-Free Lean 4 Formal Proofs](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/formal/MonostringTheorems.lean)
