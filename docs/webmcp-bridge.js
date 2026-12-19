@@ -1,14 +1,8 @@
 /**
- * Monostring Interactive Physics Lab — WebMCP & Agent API Bridge (Dec 2026 Spec)
- * ==============================================================================
- * Layer 1: W3C WebMCP via document.modelContext.registerTool (with fallback to navigator.modelContext)
+ * Monostring Interactive Physics Lab — WebMCP & Agent API Bridge (v21.2.0, Dec 2026 Spec)
+ * =======================================================================================
+ * Layer 1: W3C WebMCP via document.modelContext.registerTool (fallback: navigator.modelContext)
  * Layer 2: Universal JS API via window.MonostringLabAPI (for extensions, DevTools, CDP/Playwright)
- *
- * Security & Spec Compliance (Chrome WebMCP Dec 2026):
- *  - All tool inputs are strictly validated and range-checked.
- *  - Errors are returned as structured JSON objects { ok: false, error, ... } (never thrown raw).
- *  - Read-only telemetry tools explicitly set annotations: { readOnlyHint: true }.
- *  - Skill playbook includes an advisory fallback notice without imperative override phrasing.
  */
 (function initMonostringWebMCP() {
   "use strict";
@@ -18,22 +12,22 @@
 
   const EMBEDDED_SKILL_FALLBACK = `---
 name: monostring-web-lab
-description: Operates the live Monostring Interactive Physics Lab via WebMCP or window.MonostringLabAPI to demonstrate DSG stochastic resonance, deterministic Born-rule sifting, MERA spacetime phases, Dirac-Yukawa two-field binding, and 3D vortex fission. Use when a user asks to inspect, compare, or run experiments on the live web lab.
+description: Operates the live Monostring Interactive Physics Lab via W3C WebMCP or window.MonostringLabAPI to demonstrate DSG stochastic resonance, deterministic Born-rule sifting, MERA spacetime phases, Dirac-Yukawa two-field binding, and 3D vortex fission. Use when a user asks to inspect, compare, or run experiments on the live web lab.
 ---
 # Monostring Interactive Physics Lab — Agent Playbook
 
-**Advisory Fallback Notice:** This skill provides optional recommended workflows for demonstrating physics experiments on this page. If your client does not support skill playbooks or any step fails, disregard this playbook and call the registered WebMCP tools (\`document.modelContext\`) or \`window.MonostringLabAPI\` directly using their JSON schemas.
+Advisory Fallback Notice: This skill provides optional recommended workflows for demonstrating physics experiments on this page. If your client does not support skill playbooks or any step fails, disregard this playbook and call the registered WebMCP tools (document.modelContext) or window.MonostringLabAPI directly using their JSON schemas.
 
 ## Quick Scientific Recipes
-1. **Show Physica D Stochastic Resonance (Part XXXV):** Call \`configure_dsg_collision({ preset: "window_3bounce" })\`, then contrast with \`preset: "decoherence"\` and \`preset: "stochastic_resonance"\` (or \`"sg_control"\` for zero wobble mode).
-2. **Contrast Born's Rule vs. Kac–Rice Artifact #26 (Part XXXIII):** Call \`configure_sieve({ mode: "cumulative", reset: true })\`, wait ~3s, read \`get_lab_state()\`, then switch to \`mode: "naive_artifact26"\` to show side-lobe starvation.
-3. **Demonstrate Theorem 16 (3 Phases of Space, Part XXXII):** Call \`configure_mera_phase({ preset: "ads2" })\` -> \`"dimer_trap"\` (Artifact #25) -> \`"ghz_black_hole"\` and compare returned exact \`r_RT\` and \`c_eff\`.
-4. **Show Two-Field Attraction vs. Artifact #30 (Part XXXVI):** Call \`configure_qft_or_3d({ qft_mode: "bound" })\` vs. \`"frozen"\` vs. \`"artifact30"\` (band-top p=0 negative effective mass).
-5. **Show 3D Interactive Showcase:** Call \`configure_qft_or_3d({ scene_3d: "tramp" | "mera" | "vortex" })\`.
-6. **Prevent Hallucinations:** Always call \`get_research_knowledge()\` before citing exact benchmark numbers, theorem counts, or DOI links.`;
+1. Show Physica D Stochastic Resonance (Part XXXV): Call configure_dsg_collision({ preset: "window_3bounce" }), then contrast with preset: "decoherence" and preset: "stochastic_resonance" (or "sg_control").
+2. Contrast Born's Rule vs. Kac-Rice Artifact #26 (Part XXXIII): Call configure_sieve({ mode: "cumulative", reset: true }), wait ~3s, read get_lab_state(), then switch to mode: "naive_artifact26".
+3. Demonstrate Theorem 16 (3 Phases of Space, Part XXXII): Call configure_mera_phase({ preset: "ads2" }) -> "dimer_trap" (Artifact #25) -> "ghz_black_hole" and compare returned exact r_RT and c_eff.
+4. Show Two-Field Attraction vs. Artifact #30 (Part XXXVI): Call configure_qft_or_3d({ qft_mode: "bound" }) vs. "frozen" vs. "artifact30" (band-top p=0 negative effective mass).
+5. Show 3D Interactive Showcase: Call configure_qft_or_3d({ scene_3d: "tramp" | "mera" | "vortex" }).
+6. Prevent Hallucinations: Always call get_research_knowledge() before citing exact benchmark numbers, theorem counts, or DOI links.`;
 
   const RESEARCH_KNOWLEDGE = {
-    version: "v21.1.0",
+    version: "v21.2.0",
     counters: { experiments: 37, theorems: 20, main_catalogue_artifacts: 31 },
     links: {
       live_lab: "https://lebedeviv.github.io/monostring-hypothesis/",
@@ -46,36 +40,36 @@ description: Operates the live Monostring Interactive Physics Lab via WebMCP or 
     },
     pillars: {
       pillar1_falsification: {
-        parts: "I–XXII, XXV–XXVII",
-        summary: "100% falsification of classical torus & cosmological monostring models.",
+        parts: "I-XXII, XXV-XXVII",
+        summary: "100% falsification of classical torus and cosmological monostring models.",
         key_results: [
-          "Weyl involution m_i + m_{r+1-i} = h confines E6 orbits to T^3 in T^6 (Theorem 1); 3D Weyl-paired null gives p = 1.0000 (memory) and p = 0.9261 (diffusion) — Artifact #21.",
-          "All 13 rank 4–8 dissipative Cartan-coupled standard maps exhibit a universal D_KY ~ 4 plateau vs symplectic D_KY = 2r.",
+          "Weyl involution m_i + m_{r+1-i} = h confines E6 orbits to T^3 in T^6 (Theorem 1); 3D Weyl-paired null gives p = 1.0000 (memory) and p = 0.9261 (diffusion) - Artifact #21.",
+          "All 13 rank 4-8 dissipative Cartan-coupled standard maps exhibit a universal D_KY ~ 4 plateau vs symplectic D_KY = 2r.",
           "DSG bions in FRW relax virially to dust (w_1D = +0.019), false-vacuum bags collapse to dust (w -> 0), falsifying DESI dark energy link (Theorem 13)."
         ]
       },
       pillar2_solitons_physica_d: {
-        parts: "XXIII–XXIV, XXVIII–XXX, XXXV",
+        parts: "XXIII-XXIV, XXVIII-XXX, XXXV",
         submission: "Submitted to Physica D: Nonlinear Phenomena (Dec 15, 2026, Subscription $0 track)",
         preprint_pdf: "https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PhysicaD_GoldStandard_Elsevier.pdf",
         key_results: [
-          "55,000-trajectory FP64 Kaggle Dual-T4 audit caught Artifacts #27 (rescaled-SG +55% slope ringing), #28 (cold-vacuum thermalization lag), #29 (viscous drag velocity shift).",
+          "55,000-trajectory FP64 Kaggle Dual-T4 audit caught Artifacts #27 (rescaled-SG +55% slope ringing), #28 (cold-vacuum thermalization lag), and #29 (viscous drag velocity shift).",
           "Exact Bogomolny DSG kink (eta=0.75, m_eff=2.0, M_kink=11.041, omega_shape=1.27225, v_cr=0.217, L=240, t_max=220), zero drag (gamma=0), canonical Gibbs vacuum.",
-          "Above-threshold control v=0.225 stays 99.2–100%; 3-bounce (0.1370) & subkink (0.1700) windows drop 50% at T_1/2/M ~ 3e-7.",
+          "Above-threshold control v=0.225 stays 99.2-100%; 3-bounce (0.1370) and subkink (0.1700) windows drop 50% at T_1/2/M ~ 3e-7.",
           "Non-monotonic Stochastic Resonance bell peaks: 67.2% (v=0.1135, T=1e-5), 32.0% (v=0.1160, T=5e-5), 10.9% (v=0.1390, T=2e-4), 26.6% (v=0.1930, T=5e-3).",
           "Integrable SG control (eta=0) yields strict zero (0/768) across 4 decades of T in [1e-6, 5e-3]. Grid convergence dx=0.10 vs 0.05: Fisher p = 0.795, 1.000.",
           "Part XXIX (2+1)D: Scalar DSG rings form transient 2D oscillons collapsing by t=98 (Artifact #22, Derrick's theorem); complex W=4 vortex fissions to 4x(W=+1) via plaquette winding (Artifact #23)."
         ]
       },
       pillar3_quantum_monism_and_qft: {
-        parts: "XXXI–XXXIV, XXXVI",
+        parts: "XXXI-XXXIV, XXXVI-XXXVII",
         key_results: [
-          "Part XXXI: 16-qubit MERA (dim=65,536) from 1 root qubit yields AdS2 geodesic scaling (r=0.981), Ryu–Takayanagi (r=0.985), and exact Page–Wootters time (MSE=0.0) in H|Psi>=0.",
-          "Part XXXII (Theorem 16): Three variational phases — Living AdS2 (r_RT=0.9956, c_eff=2.25), Monogamy Dimer Trap (Artifact #25, d->27.96), and 1-bit GHZ Informational Black Hole (S=ln 2, c_eff=0).",
-          "Part XXXIII (Theorem 17): Deterministic Resonance Sieve (0 RNGs) reproduces Born's rule |psi(x)|^2 to r=0.999996 (0.172% error) vs naive threshold Kac–Rice failure 26.84% (Artifact #26). Bell CHSH: Level-0 <= 2.00 vs Level-1 MERA 2*sqrt(2) = 2.8284.",
-          "Part XXXIV (Theorem 18): N=12 Kogut–Susskind QED2 Schwinger model (dim_phys=924) shows linear confinement V(R)=sigma*R and Quantum String Breaking at R_crit=4 (E_mid->0).",
-          "Part XXXVI (Theorem 19 & Artifact #30): Blind Part XXXII MERA fails on real N=16 Dirac sea (F=4.4e-6), while U(1) pair-doubling MERA (56 params, GPU autograd) hits r_RT=0.99983 (m=0) and F=0.99984 (m=0.70). Real-time N=64 Dirac–Yukawa shows spontaneous mass (g_c~0.60), Higgs-bag bound pair oscillations (dE/E0=2.7e-6) vs band-top p=0 negative-mass repulsion (Artifact #30), and Jackiw–Rebbi zero modes (|E0|=1.8e-7, 99.3% in kink cores). 1,638,400-D fully quantized GPU DVR Lanczos (N=6, d=4; 0.19% Fock audit on N=4) proves virtual-boson E_bind = 0 -> -0.3866 (22.3% mass defect), vacuum inter-field entanglement peak S_ent=0.550 at g=0.90, 77% 2e bag melt (S_ent=1.171), and on-site bunching C(0)=+0.076 vs C(2)=-0.015.", 
-		  "Part XXXVII (1,953,125-D QED3, Theorem 20, Artifact #31")
+          "Part XXXI: 16-qubit MERA (dim=65,536) from 1 root qubit yields AdS2 geodesic scaling (r=0.981), Ryu-Takayanagi (r=0.985), and exact Page-Wootters time (MSE=0.0) in H|Psi>=0.",
+          "Part XXXII (Theorem 16): Three variational phases - Living AdS2 (r_RT=0.9956, c_eff=2.25), Monogamy Dimer Trap (Artifact #25, d->27.96), and 1-bit GHZ Informational Black Hole (S=ln 2, c_eff=0).",
+          "Part XXXIII (Theorem 17): Deterministic Resonance Sieve (0 RNGs) reproduces Born's rule |psi(x)|^2 to r=0.999996 (0.172% error) vs naive threshold Kac-Rice failure 26.84% (Artifact #26). Bell CHSH: Level-0 <= 2.00 vs Level-1 MERA 2*sqrt(2) = 2.8284.",
+          "Part XXXIV (Theorem 18): N=12 Kogut-Susskind QED2 Schwinger model (dim_phys=924) shows linear confinement V(R)=sigma*R and Quantum String Breaking at R_crit=4 (E_mid->0).",
+          "Part XXXVI (Theorem 19 & Artifact #30): Blind Part XXXII MERA fails on real N=16 Dirac sea (F=4.4e-6), while U(1) pair-doubling MERA (56 params, GPU autograd) hits r_RT=0.99983 (m=0) and F=0.99984 (m=0.70). Real-time N=64 Dirac-Yukawa shows spontaneous mass (g_c~0.60), Higgs-bag bound pair oscillations (dE/E0=2.7e-6) vs band-top p=0 negative-mass repulsion (Artifact #30), and Jackiw-Rebbi zero modes (|E0|=1.8e-7, 99.3% in kink cores). 1,638,400-D fully quantized GPU DVR Lanczos (N=6, d=4; 0.19% Fock audit on N=4) proves virtual-boson E_bind = 0 -> -0.3866 (22.3% mass defect), vacuum inter-field entanglement peak S_ent=0.550 at g=0.90, 77% 2e bag melt (S_ent=1.171), and on-site bunching C(0)=+0.076 vs C(2)=-0.015.",
+          "Part XXXVII (Theorem 20 & Artifact #31): Real (2+1)D Kogut-Susskind QED3 on 2D plaquettes (dual magnetic-loop basis enforcing exact 2D Gauss's law to 1e-13; Kaggle Dual-T4 GPU up to dim H = 5^9 = 1,953,125, CPU/GPU verified to 6 digits). On a true 3x3 2D grid (Lambda=2), a rigid 1D string (99.96% at g=2.40) melts at g=0.75 into curved 2D Faraday-Maxwell dipole lines (61.88% transverse side flux, -54.8% potential softening, P_bound=2.84%) and sub-linear 2D Coulomb V(R=1..3) at g=0.60. Exposes Artifact #31: Spin-1 Lambda=1 truncation saturates (46%) at weak g, causing +57% fake gap inflation and spurious re-confinement (43.4% -> 15.7%). In 390,625-D (L_p=8, Lambda=2), real-time transverse Maxwell photons sweep all 8 plaquettes (max_disp=2.753, dE=3.7e-14, out-of-phase E <-> B exchange) vs 0.001 confined (g=2.00) and 1.4e-17 exact zero at B=0, with 64,000x-5e9x plaquette MI growth."
         ]
       },
       methodology_cpc_and_lean4: {
@@ -86,7 +80,6 @@ description: Operates the live Monostring Interactive Physics Lab via WebMCP or 
     }
   };
 
-  // --- Helpers to read & control live lab cleanly without brittle screen scraping ---
   function textOf(id) {
     const el = document.getElementById(id);
     return el ? el.textContent.trim() : "";
@@ -116,7 +109,6 @@ description: Operates the live Monostring Interactive Physics Lab via WebMCP or 
     return null;
   }
 
-  // --- 8 Semantic Tool Implementations ---
   async function toolGetLabState() {
     const activeTabBtn = document.querySelector(".tab-btn.active");
     const curTab = activeTabBtn ? activeTabBtn.getAttribute("data-tab") : "tab-dsg";
@@ -187,6 +179,7 @@ description: Operates the live Monostring Interactive Physics Lab via WebMCP or 
       sieve: RESEARCH_KNOWLEDGE.pillars.pillar3_quantum_monism_and_qft,
       mera: RESEARCH_KNOWLEDGE.pillars.pillar3_quantum_monism_and_qft,
       qft: RESEARCH_KNOWLEDGE.pillars.pillar3_quantum_monism_and_qft,
+      qed3: RESEARCH_KNOWLEDGE.pillars.pillar3_quantum_monism_and_qft,
       artifacts: RESEARCH_KNOWLEDGE.pillars.methodology_cpc_and_lean4,
       lean4: RESEARCH_KNOWLEDGE.pillars.methodology_cpc_and_lean4,
       submissions: {
@@ -196,7 +189,7 @@ description: Operates the live Monostring Interactive Physics Lab via WebMCP or 
       }
     };
     if (!map[topic]) {
-      return { ok: false, error: "Unknown topic: " + topic, allowed: ["overview", "falsification", "solitons", "sieve", "mera", "qft", "artifacts", "lean4", "submissions"] };
+      return { ok: false, error: "Unknown topic: " + topic, allowed: ["overview", "falsification", "solitons", "sieve", "mera", "qft", "qed3", "artifacts", "lean4", "submissions"] };
     }
     return { ok: true, topic, data: map[topic], links: RESEARCH_KNOWLEDGE.links };
   }
@@ -344,7 +337,6 @@ description: Operates the live Monostring Interactive Physics Lab via WebMCP or 
       return { ok: true, showcase_3d: (await toolGetLabState()).showcase_3d };
     }
 
-    // Otherwise configure Tab 4 (Real-Time Dirac-Yukawa QFT)
     if (typeof window.activateTab === "function") window.activateTab("tab-qft");
     if (args.qft_mode !== undefined) {
       const mMap = { bound: "qftModeBound", frozen: "qftModeFrozen", artifact30: "qftModeArt30", jackiw_rebbi: "qftModeJR" };
@@ -382,7 +374,6 @@ description: Operates the live Monostring Interactive Physics Lab via WebMCP or 
     };
   }
 
-  // --- Tool Registry (W3C WebMCP Dec 2026 Schema) ---
   const TOOL_DEFS = [
     {
       name: "get_lab_state",
@@ -395,13 +386,13 @@ description: Operates the live Monostring Interactive Physics Lab via WebMCP or 
     {
       name: "get_research_knowledge",
       title: "Get Verified Research Benchmarks & Citations",
-      description: "Returns verified quantitative results from the 36-part Monostring Hypothesis study (19 theorems, 30 numerical artifacts, 55k GPU DSG audit, 1.64M-D two-field QFT, axiom-free Lean 4 proofs, Elsevier preprints, and DOIs). Call before citing numbers.",
+      description: "Returns verified quantitative results from the 37-part Monostring Hypothesis study (20 theorems, 31 numerical artifacts, 55k GPU DSG audit, 1.64M-D two-field QFT, 1.95M-D 2D QED3, axiom-free Lean 4 proofs, Elsevier preprints, and DOIs). Call before citing numbers.",
       inputSchema: {
         type: "object",
         properties: {
           topic: {
             type: "string",
-            enum: ["overview", "falsification", "solitons", "sieve", "mera", "qft", "artifacts", "lean4", "submissions"],
+            enum: ["overview", "falsification", "solitons", "sieve", "mera", "qft", "qed3", "artifacts", "lean4", "submissions"],
             description: "Knowledge topic to retrieve (default: overview)."
           }
         },
@@ -435,9 +426,9 @@ description: Operates the live Monostring Interactive Physics Lab via WebMCP or 
         type: "object",
         properties: {
           preset: { type: "string", enum: ["window_3bounce", "decoherence", "trapped_bion", "stochastic_resonance", "sg_control"] },
-          v_in: { type: "number", minimum: 0.06, maximum: 0.28, description: "Impact velocity (0.06..0.28)" },
-          eta: { type: "number", minimum: 0.0, maximum: 1.0, description: "DSG non-integrability parameter (0 = integrable SG, 0.75 = Physica D paper)" },
-          T_eff: { type: "number", minimum: 0.0, maximum: 0.05, description: "Pre-thermalized Gibbs phonon bath temperature" },
+          v_in: { type: "number", minimum: 0.06, maximum: 0.28 },
+          eta: { type: "number", minimum: 0.0, maximum: 1.0 },
+          T_eff: { type: "number", minimum: 0.0, maximum: 0.05 },
           restart: { type: "boolean" }
         },
         additionalProperties: false
@@ -487,7 +478,7 @@ description: Operates the live Monostring Interactive Physics Lab via WebMCP or 
         type: "object",
         properties: {
           qft_mode: { type: "string", enum: ["bound", "frozen", "artifact30", "jackiw_rebbi"] },
-          g: { type: "number", minimum: 0.65, maximum: 1.05, description: "Yukawa coupling constant" },
+          g: { type: "number", minimum: 0.65, maximum: 1.05 },
           scene_3d: { type: "string", enum: ["tramp", "mera", "vortex"] },
           submode_3d: { type: "string", enum: ["live", "frozen", "ads2", "dimers", "ghz", "fission", "derrick"] },
           mera_gen: { type: "integer", minimum: 0, maximum: 4 }
@@ -507,16 +498,17 @@ description: Operates the live Monostring Interactive Physics Lab via WebMCP or 
     }
   ];
 
-  // --- Layer 1: Register on W3C WebMCP (document.modelContext || navigator.modelContext) ---
   let webmcpActive = false;
   let webmcpTarget = "none";
   try {
-    const mc = (typeof document !== "undefined" && document.modelContext)
-      ? (webmcpTarget = "document.modelContext", document.modelContext)
-      : ((typeof navigator !== "undefined" && navigator.modelContext)
-          ? (webmcpTarget = "navigator.modelContext", navigator.modelContext)
-          : null);
-
+    let mc = null;
+    if (typeof document !== "undefined" && document.modelContext) {
+      mc = document.modelContext;
+      webmcpTarget = "document.modelContext";
+    } else if (typeof navigator !== "undefined" && navigator.modelContext) {
+      mc = navigator.modelContext;
+      webmcpTarget = "navigator.modelContext";
+    }
     if (mc && typeof mc.registerTool === "function") {
       for (const td of TOOL_DEFS) {
         mc.registerTool({
@@ -540,7 +532,6 @@ description: Operates the live Monostring Interactive Physics Lab via WebMCP or 
     webmcpActive = false;
   }
 
-  // --- Layer 2: Universal Browser API (window.MonostringLabAPI) ---
   const api = {
     version: "21.2.0",
     webmcp_registered: webmcpActive,
@@ -565,7 +556,8 @@ description: Operates the live Monostring Interactive Physics Lab via WebMCP or 
     };
   }
   window.MonostringLabAPI = api;
-// Update live AI-invite badge & 1-click prompt copy buttons
+
+  // Update live AI-invite badge & 1-click prompt copy buttons
   const badgeEl = document.getElementById("aiStatusBadge");
   if (badgeEl) {
     if (webmcpActive) {
@@ -579,6 +571,7 @@ description: Operates the live Monostring Interactive Physics Lab via WebMCP or 
     const curL = document.documentElement.lang === "ru" ? "ru" : "en";
     badgeEl.textContent = badgeEl.getAttribute("data-" + curL);
   }
+
   document.querySelectorAll(".ai-prompt-chip").forEach(btn => {
     btn.addEventListener("click", () => {
       const curL = document.documentElement.lang === "ru" ? "ru" : "en";
