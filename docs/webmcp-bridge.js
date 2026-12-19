@@ -586,4 +586,38 @@ Advisory Fallback Notice: This skill provides optional recommended workflows for
       }, 1500);
     });
   });
+// Live visible DOM telemetry strip (readable even by read-only AI sidebars like Comet!)
+  async function refreshVisibleTelemetry() {
+    const el = document.getElementById("liveAiTelemetry");
+    if (!el) return;
+    const st = await toolGetLabState();
+    el.textContent =
+      `LIVE TELEMETRY (v21.2.0 | 37 parts, 20 theorems, 31 artifacts): ` +
+      `ActiveTab=${st.view.tab} | ` +
+      `DSG[v=${st.dsg.v_in}, eta=${st.dsg.eta}, T=${st.dsg.T_eff}, t=${st.dsg.t}, status=${st.dsg.status}] | ` +
+      `Sieve[mode=${st.sieve.mode}, RNG=0, N=${st.sieve.quanta_emitted}, r=${st.sieve.pearson_r}, err=${st.sieve.l1_error_pct} | ref: cum r=0.999996/0.172% vs naive err=26.84%] | ` +
+      `MERA[r_RT=${st.mera.r_RT}, c_eff=${st.mera.c_eff}, MI_even=${st.mera.mi_even}, MI_odd=${st.mera.mi_odd}] | ` +
+      `QFT[mode=${st.qft.mode}, t=${st.qft.t}, sep=${st.qft.separation}, minPhi=${st.qft.min_Phi}] | ` +
+      `3D[scene=${st.showcase_3d.scene}, ${st.showcase_3d.metric1_label}=${st.showcase_3d.metric1_value}]`;
+  }
+  refreshVisibleTelemetry();
+  setInterval(refreshVisibleTelemetry, 1000);
+
+  const copyJsonBtn = document.getElementById("copyLiveJsonBtn");
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener("click", async () => {
+      const st = await toolGetLabState();
+      const payload = "Analyze this live telemetry from the Monostring Interactive Physics Lab (https://lebedeviv.github.io/monostring-hypothesis/):\n```json\n"
+        + JSON.stringify(st, null, 2) + "\n```";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(payload).catch(() => {});
+      }
+      const curL = document.documentElement.lang === "ru" ? "ru" : "en";
+      copyJsonBtn.textContent = curL === "ru" ? "? JSON скопирован! Вставь в ИИ-чат" : "? JSON Copied! Paste into AI chat";
+      setTimeout(() => {
+        const nowL = document.documentElement.lang === "ru" ? "ru" : "en";
+        copyJsonBtn.textContent = copyJsonBtn.getAttribute("data-" + nowL);
+      }, 1800);
+    });
+  }  
 })();
