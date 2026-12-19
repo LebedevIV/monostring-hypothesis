@@ -4,6 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Monostring Hypothesis — Interactive Physics Lab (Parts I–XXXVI)</title>
+<link rel="describedby" type="text/markdown" href="llms.txt">
+<link rel="agent-skills" type="application/json" href=".well-known/agent-skills/index.json">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "The Monostring Hypothesis — Interactive Physics Lab",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web Browser",
+  "softwareVersion": "21.1.0",
+  "url": "https://lebedeviv.github.io/monostring-hypothesis/",
+  "codeRepository": "https://github.com/LebedevIV/monostring-hypothesis",
+  "sameAs": "https://doi.org/10.5281/zenodo.18890266",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": {
+    "@type": "Person",
+    "name": "Igor V. Lebedev",
+    "identifier": "https://orcid.org/0009-0007-8694-0771"
+  },
+  "description": "Real-time Float64 browser physics lab accompanying a 36-part computational physics investigation (19 theorems, 30 documented numerical artifacts, axiom-free Lean 4 verification, 55k GPU DSG stochastic resonance & 1.64M-D two-field QFT). Exposes W3C WebMCP tools via document.modelContext and window.MonostringLabAPI."
+}
+</script>
 <script>
 // Zero-FOUC early theme resolution (runs before first paint!)
 (function() {
@@ -277,6 +299,70 @@
   .pro-table a:hover { text-decoration: underline; }
   .pro-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
+.ai-invite {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 10px;
+    padding: 8px 13px;
+    margin-bottom: 14px;
+    font-size: 0.81rem;
+    color: var(--body-text);
+  }
+  .ai-invite summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--heading);
+  }
+  .ai-invite summary::-webkit-details-marker { display: none; }
+  .ai-status-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-family: monospace;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(124,58,237,0.13);
+    border: 1px solid rgba(124,58,237,0.38);
+    color: var(--purple);
+  }
+  .ai-status-pill.live {
+    background: rgba(34,197,94,0.14);
+    border-color: rgba(34,197,94,0.45);
+    color: var(--green);
+  }
+  .ai-invite-body {
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid var(--border);
+  }
+  .ai-prompt-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 8px 0;
+  }
+  .ai-prompt-chip {
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px dashed var(--accent);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.76rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.14s;
+  }
+  .ai-prompt-chip:hover { background: var(--btn-hover); border-style: solid; }
+  .ai-meta-links { font-size: 0.75rem; color: var(--muted); }
+  .ai-meta-links a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .ai-meta-links a:hover { text-decoration: underline; }
+
   footer {
     text-align: center; padding: 16px; color: var(--muted); font-size: 0.78rem;
     border-top: 1px solid var(--border); margin-top: 20px;
@@ -350,6 +436,48 @@
 </nav>
 
 <main>
+<details class="ai-invite">
+    <summary>
+      <span data-en="🤖 Have an AI sidebar in your browser? Ask it to explain or control this lab directly! (Click for example prompts)"
+            data-ru="🤖 Используешь боковой ИИ-чат в браузере? Попроси его прямо управлять этой лабораторией и объяснять опыты! (Нажми для примеров)">
+            🤖 Have an AI sidebar in your browser? Ask it to explain or control this lab directly! (Click for example prompts)
+      </span>
+      <span class="ai-status-pill" id="aiStatusBadge"
+            data-en="🤖 WebMCP + JS API Ready (8 tools)"
+            data-ru="🤖 WebMCP + JS API готовы (8 инстр.)">
+            🤖 WebMCP + JS API Ready (8 tools)
+      </span>
+    </summary>
+    <div class="ai-invite-body">
+      <p data-en="This page exposes native W3C WebMCP tools (document.modelContext), window.MonostringLabAPI, llms.txt, and an agent skill playbook — so compatible AI assistants can switch simulations, run experiments, and read exact live physics telemetry without screenshots. Click any prompt below to copy it into your AI chat:"
+         data-ru="Страница поддерживает нативный прямой контакт с ИИ-агентами (W3C WebMCP через document.modelContext, window.MonostringLabAPI, llms.txt и скилл-плейбук) — совместимый ИИ-чат может сам запускать опыты и считывать точные живые показания датчиков без скриншотов. Кликни по любому вопросу ниже, чтобы скопировать его в ИИ-чат:">
+         This page exposes native W3C WebMCP tools (document.modelContext), window.MonostringLabAPI, llms.txt, and an agent skill playbook — so compatible AI assistants can switch simulations, run experiments, and read exact live physics telemetry without screenshots. Click any prompt below to copy it into your AI chat:
+      </p>
+      <div class="ai-prompt-row">
+        <button class="ai-prompt-chip" type="button"
+                data-en="Run the Resonance Sieve vs. Kac–Rice failure (Artifact #26) on this page and compare the live Pearson r."
+                data-ru="Запусти на этой странице «Решето с крупой» против наивного порога (Артефакт #26) и сравни живую точность r.">
+                Run the Resonance Sieve vs. Kac–Rice failure (Artifact #26) on this page and compare the live Pearson r.
+        </button>
+        <button class="ai-prompt-chip" type="button"
+                data-en="Switch to Tab 4, compare two-electron Yukawa attraction against Artifact #30, and explain why negative mass reverses the force."
+                data-ru="Переключись на Вкладку 4, сравни притяжение двух электронов с Артефактом #30 и объясни простыми словами, почему они разлетаются.">
+                Switch to Tab 4, compare two-electron Yukawa attraction against Artifact #30, and explain why negative mass reverses the force.
+        </button>
+        <button class="ai-prompt-chip" type="button"
+                data-en="Open the 3D Showcase on topological vortex fission (W=4 → 4×1) and summarize the verified GPU & Lean 4 results of this study."
+                data-ru="Открой в 3D-витрине деление топологического вихря (W=4 → 4 воронки) и кратко перескажи главные проверенные итоги исследования.">
+                Open the 3D Showcase on topological vortex fission (W=4 → 4×1) and summarize the verified GPU & Lean 4 results of this study.
+        </button>
+      </div>
+      <div class="ai-meta-links">
+        <span data-en="Direct machine-readable specs:" data-ru="Прямые спецификации для ИИ-агентов:">Direct machine-readable specs:</span>
+        <a href="llms.txt" target="_blank">llms.txt</a> ·
+        <a href=".well-known/agent-skills/index.json" target="_blank">agent-skills/index.json</a> ·
+        <a href=".well-known/agent-skills/monostring-web-lab/SKILL.md" target="_blank">SKILL.md</a>
+      </div>
+    </div>
+  </details>
   <!-- ==================== TAB 1: DSG SOLITONS ==================== -->
   <section id="tab-dsg" class="sim-section active">
     <div class="grid-layout">
@@ -2068,5 +2196,6 @@ function mainLoop() {
 }
 requestAnimationFrame(mainLoop);
 </script>
+<script src="webmcp-bridge.js"></script>
 </body>
 </html>
