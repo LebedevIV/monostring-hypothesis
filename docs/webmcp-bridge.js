@@ -1,5 +1,5 @@
 /**
- * Monostring Interactive Physics Lab � WebMCP & Agent API Bridge (v21.2.0, Dec 2026 Spec)
+ * Monostring Interactive Physics Lab — WebMCP & Agent API Bridge (v21.2.0, Dec 2026 Spec)
  * =======================================================================================
  * Layer 1: W3C WebMCP via document.modelContext.registerTool (fallback: navigator.modelContext)
  * Layer 2: Universal JS API via window.MonostringLabAPI (for extensions, DevTools, CDP/Playwright)
@@ -14,7 +14,7 @@
 name: monostring-web-lab
 description: Operates the live Monostring Interactive Physics Lab via W3C WebMCP or window.MonostringLabAPI to demonstrate DSG stochastic resonance, deterministic Born-rule sifting, MERA spacetime phases, Dirac-Yukawa two-field binding, and 3D vortex fission. Use when a user asks to inspect, compare, or run experiments on the live web lab.
 ---
-# Monostring Interactive Physics Lab � Agent Playbook
+# Monostring Interactive Physics Lab — Agent Playbook
 
 Advisory Fallback Notice: This skill provides optional recommended workflows for demonstrating physics experiments on this page. If your client does not support skill playbooks or any step fails, disregard this playbook and call the registered WebMCP tools (document.modelContext) or window.MonostringLabAPI directly using their JSON schemas.
 
@@ -85,7 +85,7 @@ Advisory Fallback Notice: This skill provides optional recommended workflows for
     return el ? el.textContent.trim() : "";
   }
   function numOf(id) {
-    const v = parseFloat(textOf(id).replace(/,/g, ""));
+    const v = parseFloat(textOf(id).replace(/[\s\u00a0\u202f,]/g, ""));
     return Number.isFinite(v) ? v : null;
   }
   function setSlider(id, val) {
@@ -562,11 +562,11 @@ Advisory Fallback Notice: This skill provides optional recommended workflows for
   if (badgeEl) {
     if (webmcpActive) {
       badgeEl.classList.add("live");
-      badgeEl.setAttribute("data-en", " WebMCP Active (8 tools)");
-      badgeEl.setAttribute("data-ru", " WebMCP  (8 .)");
+      badgeEl.setAttribute("data-en", "🟢 WebMCP Active (8 tools)");
+      badgeEl.setAttribute("data-ru", "🟢 WebMCP активен (8 инстр.)");
     } else {
-      badgeEl.setAttribute("data-en", " WebMCP + JS API Ready (8 tools)");
-      badgeEl.setAttribute("data-ru", " WebMCP + JS API  (8 .)");
+      badgeEl.setAttribute("data-en", "🤖 AI-Ready (WebMCP + Live DOM)");
+      badgeEl.setAttribute("data-ru", "🤖 Готово для ИИ (WebMCP + DOM)");
     }
     const curL = document.documentElement.lang === "ru" ? "ru" : "en";
     badgeEl.textContent = badgeEl.getAttribute("data-" + curL);
@@ -579,14 +579,15 @@ Advisory Fallback Notice: This skill provides optional recommended workflows for
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(promptTxt).catch(() => {});
       }
-      btn.textContent = curL === "ru" ? "   -!" : " Copied for AI sidebar!";
+      btn.textContent = curL === "ru" ? "✓ Скопировано для ИИ-чата!" : "✓ Copied for AI sidebar!";
       setTimeout(() => {
         const nowL = document.documentElement.lang === "ru" ? "ru" : "en";
         btn.textContent = btn.getAttribute("data-" + nowL) || promptTxt;
       }, 1500);
     });
   });
-// Live visible DOM telemetry strip (readable even by read-only AI sidebars like Comet!)
+
+  // Live visible DOM telemetry strip (readable even by read-only AI sidebars!)
   async function refreshVisibleTelemetry() {
     const el = document.getElementById("liveAiTelemetry");
     if (!el) return;
@@ -607,17 +608,20 @@ Advisory Fallback Notice: This skill provides optional recommended workflows for
   if (copyJsonBtn) {
     copyJsonBtn.addEventListener("click", async () => {
       const st = await toolGetLabState();
-      const payload = "Analyze this live telemetry from the Monostring Interactive Physics Lab (https://lebedeviv.github.io/monostring-hypothesis/):\n```json\n"
-        + JSON.stringify(st, null, 2) + "\n```";
+      const payload = "Analyze this live telemetry from the Monostring Interactive Physics Lab (https://lebedeviv.github.io/monostring-hypothesis/):
+```json
+"
+        + JSON.stringify(st, null, 2) + "
+```";
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(payload).catch(() => {});
       }
       const curL = document.documentElement.lang === "ru" ? "ru" : "en";
-      copyJsonBtn.textContent = curL === "ru" ? "? JSON ����������! ������ � ��-���" : "? JSON Copied! Paste into AI chat";
+      copyJsonBtn.textContent = curL === "ru" ? "✓ JSON скопирован! Вставь в ИИ-чат" : "✓ JSON Copied! Paste into AI chat";
       setTimeout(() => {
         const nowL = document.documentElement.lang === "ru" ? "ru" : "en";
         copyJsonBtn.textContent = copyJsonBtn.getAttribute("data-" + nowL);
       }, 1800);
     });
-  }  
+  }
 })();
