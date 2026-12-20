@@ -1,11 +1,11 @@
 # The Monostring Hypothesis: A Computational Falsification Study & Quantum Monism Synthesis
 
-> A 34-part computational theoretical physics campaign (18 proven theorems, 26 documented numerical artifacts) that completely falsifies classical torus models of the Monostring (Single Protoelement) Hypothesis, isolates Wobble-Assisted Stochastic Bion Fission in Double Sine-Gordon systems, and formulates a Quantum Monism synthesis via MERA tensor networks, Page-Wootters relational time, a deterministic Born-rule Action Sieve, and the QED2 Schwinger quark confinement model.
+> A 38-part computational theoretical physics campaign (21 proven theorems, 33 documented numerical artifacts) that completely falsifies classical torus models of the Monostring (Single Protoelement) Hypothesis, isolates Wobble-Assisted Stochastic Bion Fission in Double Sine-Gordon systems, and formulates a Quantum Monism synthesis via MERA tensor networks, Page-Wootters relational time, a deterministic Born-rule Action Sieve, and the QED2 Schwinger quark confinement model.
 
 ## Core Context for AI Agents
-- [AGENTS.md](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/AGENTS.md): Complete AI co-author passport, hardware rules (Core i5 + Numba float64), 34-part architecture, and red-list of 26 numerical artifacts.
+- [AGENTS.md](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/AGENTS.md): Complete AI co-author passport, hardware rules (Core i5 + Numba float64), 38-part architecture, and red-list of 26 numerical artifacts.
 - [README.md](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/README.md): Master summary table of all 34 experiments, 18 theorems, and scorecard.
-- [CITATION.cff](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/CITATION.cff): Bibliographic metadata and Zenodo DOIs (10.5281/zenodo.25109418 and 10.5281/zenodo.18890266).
+- [CITATION.cff](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/CITATION.cff): Bibliographic metadata and Zenodo DOIs (10.5281/zenodo.18890266 and 10.5281/zenodo.18890266).
 
 ## Primary Manuscripts (paper/)
 - [Standalone Soliton Paper (Part XXX)](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/paper/monostring_part30_dsg_stochastic_bion_fission.md): Phase Decoherence of Campbell-Peyrard Windows and Wobble-Assisted Stochastic Bion Fission in Double Sine-Gordon (1+1D Langevin PDE + 2-DOF Collective-Coordinate ODE).
@@ -41,3 +41,10 @@
 - [Skill: Repo Ops, PDF Typesetting & Tooling](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/.agents/skills/repo-ops-pdf-and-tooling/SKILL.md): Operational protocol for live Zenodo fetching, CITATION.cff, Python 3.14/Numba, zero-overlap PDF monograph compilation, and Lean 4 axiom checks.
 - [Skill: Interactive Web Physics Lab (WebMCP)](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/.agents/skills/monostring-web-lab/SKILL.md): Playbook for controlling the live 60 FPS browser physics lab via W3C WebMCP (`document.modelContext`) or `window.MonostringLabAPI` (with direct-API fallback).
 - [Live Web Lab llms.txt & Agent Skills Manifest](https://lebedeviv.github.io/monostring-hypothesis/llms.txt): Live HTTPS interactive lab (2D + 3D) with W3C WebMCP tools and `.well-known/agent-skills/index.json`.
+
+## Part XXXVIII (Two-DOF Thermal Broadening in phi^4 & DSG — Physical Review E Preprint, v21.3.0)
+- [PRE Preprint PDF (9-page REVTeX 4.2)](https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PRE_Phi4_DSG_Thermal_Broadening.pdf): Two-DOF thermal broadening (sigma_2DOF = sqrt(T/M) = sqrt(2)*sigma_CM), zero-phonon causal ablation, UV-finiteness, narrowband phonon spectroscopy, DSG 4-channel branching, and Artifacts #32-#33.
+- [PRE LaTeX Source](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/paper/preprints/paper1_phi4_dsg_thermal_pre.tex)
+- [Part XXXVIII Kaggle Dual-T4 GPU Script (~35k FP64 runs)](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/scripts/part38/kaggle_t4x2_phi4_dsg_clean_v3.py)
+- [Part XXXVIII Causal Shape-Mode Ablation Script (Numba)](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/scripts/part38/verify_sqrt2_shape_mode_phi4.py)
+- [Part XXXVIII Raw JSON Dataset](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/results/part38/kaggle_t4x2_phi4_dsg_clean_v3.json)

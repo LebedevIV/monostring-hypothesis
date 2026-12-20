@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f172a' stroke='%2338bdf8' stroke-width='4'/%3E%3Cpath d='M10 34 Q21 10 32 32 T54 30' fill='none' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Monostring Hypothesis — Interactive Physics Lab (Parts I–XXXVI)</title>
+<title>The Monostring Hypothesis — Interactive Physics Lab (Parts I–XXXVIIII)</title>
 <link rel="describedby" type="text/markdown" href="https://lebedeviv.github.io/monostring-hypothesis/llms.txt">
 <link rel="agent-skills" type="application/json" href="https://lebedeviv.github.io/monostring-hypothesis/.well-known/agent-skills/index.json">
 <script type="application/ld+json">
@@ -14,7 +14,7 @@
   "name": "The Monostring Hypothesis — Interactive Physics Lab",
   "applicationCategory": "EducationalApplication",
   "operatingSystem": "Web Browser",
-  "softwareVersion": "21.1.0",
+  "softwareVersion": "21.3.0",
   "url": "https://lebedeviv.github.io/monostring-hypothesis/",
   "codeRepository": "https://github.com/LebedevIV/monostring-hypothesis",
   "sameAs": "https://doi.org/10.5281/zenodo.18890266",
@@ -24,7 +24,7 @@
     "name": "Igor V. Lebedev",
     "identifier": "https://orcid.org/0009-0007-8694-0771"
   },
-  "description": "Real-time Float64 browser physics lab accompanying a 36-part computational physics investigation (19 theorems, 30 documented numerical artifacts, axiom-free Lean 4 verification, 55k GPU DSG stochastic resonance & 1.64M-D two-field QFT). Exposes W3C WebMCP tools via document.modelContext and window.MonostringLabAPI."
+  "description": "Real-time Float64 browser physics lab accompanying a 38-part computational physics investigation (19 theorems, 30 documented numerical artifacts, axiom-free Lean 4 verification, 55k GPU DSG stochastic resonance & 1.64M-D two-field QFT). Exposes W3C WebMCP tools via document.modelContext and window.MonostringLabAPI."
 }
 </script>
 <script>
@@ -385,14 +385,14 @@
        Explore 2D & rotatable 3D waves, quanta, emergent space, and particles live in your browser — no formulas required!
     </p>
     <p class="only-adv"
-       data-en="Real-time Float64 numerical solvers & 3D showcase at 60 FPS | 37 Experiments · 20 Theorems · 31 Artifacts · Lean 4"
-       data-ru="Настоящие решатели Float64 и 3D-витрина на 60 FPS | 37 экспериментов · 20 теорем · 31 артефактов · Lean 4">
-       Real-time Float64 numerical solvers & 3D showcase at 60 FPS | 37 Experiments · 20 Theorems · 31 Artifacts · Lean 4
+       data-en="Real-time Float64 numerical solvers & 3D showcase at 60 FPS | 38 Experiments · 21 Theorems · 33 Artifacts · Lean 4"
+       data-ru="Настоящие решатели Float64 и 3D-витрина на 60 FPS | 38 экспериментов · 21 теорема · 33 артефакта · Lean 4">
+       Real-time Float64 numerical solvers & 3D showcase at 60 FPS | 38 Experiments · 21 Theorems · 33 Artifacts · Lean 4
     </p>
     <p class="only-pro"
-       data-en="Live FP64 PDE/Unitary/Jacobi/3D Solvers | Companion to Physica D & CPC Submissions (v21.2.0, 55k GPU + 1.64M-D Lanczos)"
-       data-ru="Живые FP64-решатели (PDE / Sträng–Trotter / Якоби / 3D) | Приложение к подачам в Physica D и CPC (v21.2.0)">
-       Live FP64 PDE/Unitary/Jacobi/3D Solvers | Companion to Physica D & CPC Submissions (v21.1.0, 55k GPU + 1.64M-D Lanczos)
+       data-en="Live FP64 PDE/Unitary/Jacobi/3D Solvers | Companion to Physica D & CPC Submissions (v21.3.0, 55k GPU + 1.64M-D Lanczos)"
+       data-ru="Живые FP64-решатели (PDE / Sträng–Trotter / Якоби / 3D) | Приложение к подачам в Physica D и CPC (v21.3.0)">
+       Live FP64 PDE/Unitary/Jacobi/3D Solvers | Companion to Physica D & CPC Submissions (v21.3.0, 55k GPU + 1.64M-D Lanczos)
     </p>
   </div>
   <div class="header-right">
@@ -403,7 +403,7 @@
     </div>
     <button class="ctrl-pill-btn" id="themeToggle" title="Switch Theme: System / Light / Dark">💻 System</button>
     <button class="ctrl-pill-btn" id="langToggle">🌐 Русский</button>
-    <a class="badge" href="https://github.com/LebedevIV/monostring-hypothesis" target="_blank">GitHub (v21.1.0)</a>
+    <a class="badge" href="https://github.com/LebedevIV/monostring-hypothesis" target="_blank">GitHub (v21.3.0)</a>
     <a class="badge" href="https://doi.org/10.5281/zenodo.18890266" target="_blank">Zenodo DOI (All Versions)</a>
   </div>
 </header>
@@ -455,7 +455,7 @@
          In WebMCP-enabled browsers (Chrome/Edge), AI agents can call 8 native tools via document.modelContext directly. In read-only or click-based AI sidebars (e.g. Perplexity Comet), the AI reads the live telemetry line below or can click visible tab buttons if browser control is enabled:
       </p>
 	  <div id="liveAiTelemetry" style="font-family:monospace;font-size:0.74rem;padding:6px 9px;margin:7px 0;border-radius:6px;background:var(--sub-bg);border:1px solid var(--border);color:var(--accent);word-break:break-word;">
-        Reference Benchmarks (v21.2.0 | 37 parts, 20 theorems, 31 artifacts): Part XXXIII Cumulative Sieve r=0.999996 (0.172% err, 0 RNG) vs Naive Threshold Artifact #26 (26.84% err, Kac–Rice lobe starvation) | Part XXXV 55k GPU DSG SR peak 67.2% vs SG 0/768 | Part XXXVI 1.64M-D E_bind=-0.3866 | Part XXXVII 1.95M-D 2D Dipole 61.88% side flux &amp; 390k-D Maxwell photons.
+        Reference Benchmarks (v21.3.0 | 38 parts, 21 theorems, 33 artifacts): Part XXXIII Cumulative Sieve r=0.999996 (0.172% err, 0 RNG) vs Naive Threshold Artifact #26 (26.84% err, Kac–Rice lobe starvation) | Part XXXV 55k GPU DSG SR peak 67.2% vs SG 0/768 | Part XXXVI 1.64M-D E_bind=-0.3866 | Part XXXVII 1.95M-D 2D Dipole 61.88% side flux &amp; 390k-D Maxwell photons.
       </div>
       <div class="ai-prompt-row">
         <button class="ai-prompt-chip" type="button"
@@ -781,7 +781,7 @@
   <!-- ==================== PHYSICIST TECHNICAL REFERENCE (PRO MODE ONLY) ==================== -->
   <section class="pro-section only-pro">
     <div class="card">
-      <h2 data-en="Technical Benchmark Summary, Formal Verification (Lean 4) & Direct Artifacts (v21.1.0)" data-ru="Техническая сводка бенчмарков, верификация Lean 4 и прямые артефакты (v21.1.0)">Technical Benchmark Summary, Formal Verification (Lean 4) & Direct Artifacts (v21.1.0)</h2>
+      <h2 data-en="Technical Benchmark Summary, Formal Verification (Lean 4) & Direct Artifacts (v21.3.0)" data-ru="Техническая сводка бенчмарков, верификация Lean 4 и прямые артефакты (v21.3.0)">Technical Benchmark Summary, Formal Verification (Lean 4) & Direct Artifacts (v21.3.0)</h2>
       <table class="pro-table">
         <thead>
           <tr>
@@ -821,7 +821,13 @@
 		   <td>Exact dual magnetic-loop (2+1)D Kogut–Susskind QED₃ (2D Gauss's law exact to 10⁻¹³); Kaggle Dual-T4 matrix-free GPU Lanczos &amp; Krylov up to dim H = 5⁹ = <strong>1,953,125</strong>.</td>
 		   <td>3×3 2D dipole melts into <strong>61.88%</strong> transverse Faraday side flux at g=0.75 (−54.8% V softening; sub-linear V(R) at g=0.60); 390,625-D Maxwell photon sweeps all 8 plaquettes (Δx=2.75, ΔE=3.7×10⁻¹⁴, 64,000× MI) vs 1.4×10⁻¹⁷ at B̂=0; exposes <strong>Artifact #31</strong> (Λ=1 truncation gap +57% &amp; fake re-confinement).</td>
 		   <td><a href="https://github.com/LebedevIV/monostring-hypothesis/tree/main/scripts/part37" target="_blank">scripts/part37</a> · <a href="https://github.com/LebedevIV/monostring-hypothesis/tree/main/results/part37" target="_blank">JSON</a></td>
-		 </tr>		  
+		 </tr>
+          <tr>
+            <td><strong>Part XXXVIII</strong><br>(Target: <em>Phys. Rev. E</em>, 9-page REVTeX)</td>
+            <td>Phase-immune bath-subtracted energy &amp; plateau classifiers on ~35,000 zero-drag (&gamma;&equiv;0) FP64 Kaggle T4&times;2 runs (&phi;&sup4; + DSG &eta;=0.75) + 1,536 zero-phonon causal ablation runs.</td>
+            <td><strong>2-DOF law</strong> &sigma;<sub>2DOF</sub>=&radic;(T/M)=&radic;2&sigma;<sub>CM</sub> (R<sub>true</sub>=1.26&ndash;1.57, RMSE 0.086&rarr;0.032); causal ablation proves 2 P&ouml;schl&ndash;Teller shape modes close 21.6% (p=2.2&times;10<sup>&minus;5</sup>) 1-DOF gap to 0.7%&ndash;3.4% (p=0.50&ndash;0.91); UV-finite (k<sub>cut</sub>=1.5&ndash;31.4); UV band 0.0% at 13.8&times; energy; grid/horizon p=0.72&ndash;1.00; resolves <strong>Artifacts #32&ndash;#33</strong>.</td>
+            <td><a href="https://github.com/LebedevIV/monostring-hypothesis/tree/main/scripts/part38" target="_blank">scripts/part38</a> &middot; <a href="https://github.com/LebedevIV/monostring-hypothesis/tree/main/results/part38" target="_blank">JSON</a> &middot; <a href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PRE_Phi4_DSG_Thermal_Broadening.pdf" target="_blank">PRE PDF</a></td>
+          </tr>		  
         </tbody>
       </table>
       <div class="pro-links">

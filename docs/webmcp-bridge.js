@@ -27,8 +27,8 @@ Advisory Fallback Notice: This skill provides optional recommended workflows for
 6. Prevent Hallucinations: Always call get_research_knowledge() before citing exact benchmark numbers, theorem counts, or DOI links.`;
 
   const RESEARCH_KNOWLEDGE = {
-    version: "v21.2.0",
-    counters: { experiments: 37, theorems: 20, main_catalogue_artifacts: 31 },
+    version: "v21.3.0",
+    counters: { experiments: 38, theorems: 21, main_catalogue_artifacts: 33 },
     links: {
       live_lab: "https://lebedeviv.github.io/monostring-hypothesis/",
       github_repo: "https://github.com/LebedevIV/monostring-hypothesis",
@@ -50,15 +50,16 @@ Advisory Fallback Notice: This skill provides optional recommended workflows for
       },
       pillar2_solitons_physica_d: {
         parts: "XXIII-XXIV, XXVIII-XXX, XXXV",
-        submission: "Submitted to Physica D: Nonlinear Phenomena (Dec 15, 2026, Subscription $0 track)",
-        preprint_pdf: "https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PhysicaD_GoldStandard_Elsevier.pdf",
+        submission: "Part XXXV Physica D draft retired after desk reject (Dec 20, 2026) & discovery of Artifacts #32-#33; rebuilt as Part XXXVIII 9-page REVTeX 4.2 manuscript targeting Physical Review E",
+        preprint_pdf: "https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PRE_Phi4_DSG_Thermal_Broadening.pdf",
         key_results: [
           "55,000-trajectory FP64 Kaggle Dual-T4 audit caught Artifacts #27 (rescaled-SG +55% slope ringing), #28 (cold-vacuum thermalization lag), and #29 (viscous drag velocity shift).",
           "Exact Bogomolny DSG kink (eta=0.75, m_eff=2.0, M_kink=11.041, omega_shape=1.27225, v_cr=0.217, L=240, t_max=220), zero drag (gamma=0), canonical Gibbs vacuum.",
           "Above-threshold control v=0.225 stays 99.2-100%; 3-bounce (0.1370) and subkink (0.1700) windows drop 50% at T_1/2/M ~ 3e-7.",
           "Non-monotonic Stochastic Resonance bell peaks: 67.2% (v=0.1135, T=1e-5), 32.0% (v=0.1160, T=5e-5), 10.9% (v=0.1390, T=2e-4), 26.6% (v=0.1930, T=5e-3).",
           "Integrable SG control (eta=0) yields strict zero (0/768) across 4 decades of T in [1e-6, 5e-3]. Grid convergence dx=0.10 vs 0.05: Fisher p = 0.795, 1.000.",
-          "Part XXIX (2+1)D: Scalar DSG rings form transient 2D oscillons collapsing by t=98 (Artifact #22, Derrick's theorem); complex W=4 vortex fissions to 4x(W=+1) via plaquette winding (Artifact #23)."
+          "Part XXIX (2+1)D: Scalar DSG rings form transient 2D oscillons collapsing by t=98 (Artifact #22, Derrick's theorem); complex W=4 vortex fissions to 4x(W=+1) via plaquette winding (Artifact #23).",
+          "Part XXXVIII (Theorem 21 & Artifacts #32-#33): ~35,000 phase-immune zero-drag FP64 GPU runs + 1,536 zero-phonon causal ablations establish the exact 2-DOF broadening law in phi^4: sigma_2DOF = sqrt(T/M_kink) = sqrt(2)*sigma_CM (R_true=1.26-1.57, cutting 1-DOF RMSE 0.086->0.032 at T=5e-5; T_1/2 ~ 0.550*M*(dv)^2). Thermalizing only the 2 Poschl-Teller shape modes with zero continuum phonons closes the 21.6% (p=2.2e-5) 1-DOF gap to within 0.7%-3.4% of the full 2,600-mode bath (p=0.50-0.91). UV-finite across k_cut=1.5-31.4 (20.8x energy); UV band yields 0.0% even at 13.8x energy; grid/horizon Fisher p=0.72-1.00. DSG (eta=0.75) 4-channel branching cleanly separates K+AK, Bion, 2-OSC, and 3-OSC while retiring the sin^4 phase-aliasing Artifact #33."
         ]
       },
       pillar3_quantum_monism_and_qft: {
@@ -386,7 +387,7 @@ Advisory Fallback Notice: This skill provides optional recommended workflows for
     {
       name: "get_research_knowledge",
       title: "Get Verified Research Benchmarks & Citations",
-      description: "Returns verified quantitative results from the 37-part Monostring Hypothesis study (20 theorems, 31 numerical artifacts, 55k GPU DSG audit, 1.64M-D two-field QFT, 1.95M-D 2D QED3, axiom-free Lean 4 proofs, Elsevier preprints, and DOIs). Call before citing numbers.",
+      description: "Returns verified quantitative results from the 38-part Monostring Hypothesis study (21 theorems, 33 numerical artifacts, 55k GPU DSG audit, 1.64M-D two-field QFT, 1.95M-D 2D QED3, axiom-free Lean 4 proofs, Elsevier preprints, and DOIs). Call before citing numbers.",
       inputSchema: {
         type: "object",
         properties: {
@@ -533,7 +534,7 @@ Advisory Fallback Notice: This skill provides optional recommended workflows for
   }
 
   const api = {
-    version: "21.2.0",
+    version: "21.3.0",
     webmcp_registered: webmcpActive,
     webmcp_target: webmcpTarget,
     listTools() {
@@ -593,7 +594,7 @@ Advisory Fallback Notice: This skill provides optional recommended workflows for
     if (!el) return;
     const st = await toolGetLabState();
     el.textContent =
-      `LIVE TELEMETRY (v21.2.0 | 37 parts, 20 theorems, 31 artifacts): ` +
+      `LIVE TELEMETRY (v21.3.0 | 38 parts, 21 theorems, 33 artifacts): ` +
       `ActiveTab=${st.view.tab} | ` +
       `DSG[v=${st.dsg.v_in}, eta=${st.dsg.eta}, T=${st.dsg.T_eff}, t=${st.dsg.t}, status=${st.dsg.status}] | ` +
       `Sieve[mode=${st.sieve.mode}, RNG=0, N=${st.sieve.quanta_emitted}, r=${st.sieve.pearson_r}, err=${st.sieve.l1_error_pct} | ref: cum r=0.999996/0.172% vs naive err=26.84%] | ` +

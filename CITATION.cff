@@ -1,29 +1,29 @@
 cff-version: 1.2.0
-message: "If you use this software, falsification methodology, or catalogue of numerical artifacts, please cite it as below."
+message: "If you use this software, falsification methodology, soliton datasets, or catalogue of numerical artifacts, please cite it as below."
 type: software
-title: "The Monostring Hypothesis: A Computational Falsification Study & Quantum Monism Synthesis (Parts I–XXXVII)"
-version: "21.2.0"
+title: "The Monostring Hypothesis: A Computational Falsification Study, Two-DOF Thermal Soliton Scattering & Quantum Monism Synthesis (Parts I–XXXVIII)"
+version: "21.3.0"
 doi: "10.5281/zenodo.18890266"
-date-released: 2026-12-19
+date-released: 2026-12-20
 url: "https://github.com/LebedevIV/monostring-hypothesis"
 repository-code: "https://github.com/LebedevIV/monostring-hypothesis"
 license: MIT
 keywords:
   - emergent spacetime
   - Monostring Hypothesis
-  - Sole Oscillator Hypothesis
   - computational falsification
   - Lie algebras
-  - E6
+  - phi4 model
   - Double Sine-Gordon
-  - Campbell-Peyrard resonance windows
-  - stochastic bion fission
+  - kink-antikink scattering
+  - resonance windows
+  - thermal phonon bath
   - MERA tensor networks
-  - Page-Wootters mechanism
   - Born rule
+  - lattice QED3
+  - Lean 4
+  - WebMCP
   - AI-assisted research
-  - Yukawa interaction
-  - Jackiw-Rebbi solitons
 authors:
   - family-names: "Lebedev"
     given-names: "Igor V."
@@ -31,17 +31,17 @@ authors:
     affiliation: "Independent Researcher"
   - family-names: "Gemini"
     given-names: "Google"
-    affiliation: "AI Research Co-Author (v0 Prototype & Parts XXV–XXXIII Suite)"
+    affiliation: "AI Research Co-Author (v0 Prototype, Parts XXV–XXXVIII & Lean 4)"
   - family-names: "Claude"
     given-names: "Anthropic"
-    affiliation: "AI Research Co-Author (Parts I–XXXVI Adversarial Falsification Suite)"
+    affiliation: "AI Research Co-Author (Parts I–XXIV Adversarial Falsification Suite)"
 preferred-citation:
   type: report
-  title: "The Monostring Hypothesis: A Computational Falsification Study & Quantum Monism Synthesis (Parts I–XXXVII)"
-  doi: "10.5281/zenodo.25109418"
+  title: "The Monostring Hypothesis: A Computational Falsification Study, Two-DOF Thermal Soliton Scattering & Quantum Monism Synthesis (Parts I–XXXVIII)"
+  doi: "10.5281/zenodo.18890266"
   year: 2026
   month: 12
-  url: "https://doi.org/10.5281/zenodo.25109418"
+  url: "https://doi.org/10.5281/zenodo.18890266"
   authors:
     - family-names: "Lebedev"
       given-names: "Igor V."

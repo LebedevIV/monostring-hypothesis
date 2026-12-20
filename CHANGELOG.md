@@ -1,5 +1,11 @@
 # Changelog
 
+## [21.3.0] - 2026-12-20 — Part XXXVIII: Two-DOF Thermal Broadening in φ⁴ & DSG, Artifacts #32–#33 & PRE Preprint
+
+### Added & Corrected (Co-authored with Google Gemini)
+- **Honest Forensic Audit of Part XXXV (Artifacts #32–#33):** Following the *Physica D* desk rejection (`PHYSD-D-26-03430`, Dec 20, 2026), exposed unmatched SG breather binding energy (**Artifact #32**: shallow $\omega_b=0.02$ SG breathers dissociate at `14.1%–32.8%`; aged DSG bions lose their low-$T$ peak) and breathing-oscillon phase aliasing of single-time $\int\sin^4(\phi/2)\,dx$ detectors on escaping Gani et al. (2018) DSG oscillons (**Artifact #33**), retiring the superseded Part XXXV draft.
+- **Part XXXVIII (`scripts/part38/`, `results/part38/`, `figures/part38/`, `paper/preprints/Paper1_PRE_Phi4_DSG_Thermal_Broadening.pdf` — Theorem 21):** Complete phase-immune ~35,000-trajectory dual-GPU study + 1,536-run zero-phonon causal ablation proving the 2-DOF equipartition broadening law $\sigma_{\mathrm{2DOF}}=\sqrt{T/M_{\mathrm{kink}}}=\sqrt{2}\,\sigma_{v_{\mathrm{imp}}}^{\mathrm{eq}}$ in $\phi^4$ ($\mathcal{R}_{\mathrm{true}}=1.26\text{--}1.57$, cutting 1-DOF RMSE `0.086 -> 0.032` at $T=5\times 10^{-5}$; causal ablation $p=2.20\times 10^{-5}$ vs. 1-DOF CM jitter and $p=0.50\text{--}0.91$ match to full 2,600-mode bath), UV-finiteness ($k_{\mathrm{cut}}=1.5\text{--}31.4$), monotonic IR-to-UV phonon selectivity (`0.0%` in UV despite `13.8×` energy), grid/horizon convergence ($p=0.72\text{--}1.00$), and 4-channel DSG ($\eta=0.75$) thermal branching.
+
 ## [21.2.0] - 2026-12-19 — Part XXXVII: Real (2+1)D Lattice QED₃ (1,953,125-D Dual-GPU) & Agent-Ready 3D WebMCP Lab
 
 ### Added (Co-authored with Google Gemini)
