@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Monostring Hypothesis — Interactive Physics Lab (Parts I–XXXVI)</title>
-<link rel="describedby" type="text/markdown" href="llms.txt">
-<link rel="agent-skills" type="application/json" href=".well-known/agent-skills/index.json">
+<link rel="describedby" type="text/markdown" href="https://lebedeviv.github.io/monostring-hypothesis/llms.txt">
+<link rel="agent-skills" type="application/json" href="https://lebedeviv.github.io/monostring-hypothesis/.well-known/agent-skills/index.json">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -438,43 +438,46 @@
 <main>
 <details class="ai-invite">
     <summary>
-      <span data-en="🤖 Have an AI sidebar in your browser? Ask it to explain or control this lab directly! (Click for example prompts)"
-            data-ru="🤖 Используешь боковой ИИ-чат в браузере? Попроси его прямо управлять этой лабораторией и объяснять опыты! (Нажми для примеров)">
-            🤖 Have an AI sidebar in your browser? Ask it to explain or control this lab directly! (Click for example prompts)
+      <span data-en="🤖 Using a browser AI sidebar? Copy a prompt or live telemetry for instant analysis! (Click to expand)"
+            data-ru="🤖 Используешь боковой ИИ-чат в браузере? Скопируй вопрос или живые показания датчиков для анализа! (Нажми)">
+            🤖 Using a browser AI sidebar? Copy a prompt or live telemetry for instant analysis! (Click to expand)
       </span>
       <span class="ai-status-pill" id="aiStatusBadge"
-            data-en="🤖 WebMCP + JS API Ready (8 tools)"
-            data-ru="🤖 WebMCP + JS API готовы (8 инстр.)">
-            🤖 WebMCP + JS API Ready (8 tools)
+            data-en="🤖 AI-Ready (WebMCP + Live DOM)"
+            data-ru="🤖 Готово для ИИ (WebMCP + DOM)">
+            🤖 AI-Ready (WebMCP + Live DOM)
       </span>
     </summary>
     <div class="ai-invite-body">
-      <p data-en="This page exposes native W3C WebMCP tools (document.modelContext), window.MonostringLabAPI, llms.txt, and an agent skill playbook — so compatible AI assistants can switch simulations, run experiments, and read exact live physics telemetry without screenshots. Click any prompt below to copy it into your AI chat:"
-         data-ru="Страница поддерживает нативный прямой контакт с ИИ-агентами (W3C WebMCP через document.modelContext, window.MonostringLabAPI, llms.txt и скилл-плейбук) — совместимый ИИ-чат может сам запускать опыты и считывать точные живые показания датчиков без скриншотов. Кликни по любому вопросу ниже, чтобы скопировать его в ИИ-чат:">
-         This page exposes native W3C WebMCP tools (document.modelContext), window.MonostringLabAPI, llms.txt, and an agent skill playbook — so compatible AI assistants can switch simulations, run experiments, and read exact live physics telemetry without screenshots. Click any prompt below to copy it into your AI chat:
+      <p data-en="In WebMCP-enabled browsers (Chrome/Edge), AI agents can call 8 native tools via document.modelContext directly. In read-only or click-based AI sidebars (e.g. Perplexity Comet), the AI reads the live telemetry line below or can click visible tab buttons if browser control is enabled:"
+         data-ru="В браузерах с W3C WebMCP (Chrome/Edge) ИИ-агент напрямую вызывает 8 нативных инструментов через document.modelContext. В боковых ИИ-чатах без WebMCP (например, Perplexity Comet) ассистент читает живую строку телеметрии ниже или кликает по видимым кнопкам вкладок (если включён агентский режим):">
+         In WebMCP-enabled browsers (Chrome/Edge), AI agents can call 8 native tools via document.modelContext directly. In read-only or click-based AI sidebars (e.g. Perplexity Comet), the AI reads the live telemetry line below or can click visible tab buttons if browser control is enabled:
       </p>
+      <div id="liveAiTelemetry" style="font-family:monospace;font-size:0.74rem;padding:6px 9px;margin:7px 0;border-radius:6px;background:var(--sub-bg);border:1px solid var(--border);color:var(--accent);word-break:break-word;">
+        Live Telemetry: initializing...
+      </div>
       <div class="ai-prompt-row">
         <button class="ai-prompt-chip" type="button"
-                data-en="Run the Resonance Sieve vs. Kac–Rice failure (Artifact #26) on this page and compare the live Pearson r."
-                data-ru="Запусти на этой странице «Решето с крупой» против наивного порога (Артефакт #26) и сравни живую точность r.">
-                Run the Resonance Sieve vs. Kac–Rice failure (Artifact #26) on this page and compare the live Pearson r.
+                data-en="📋 Explain the live telemetry on this page and compare the Resonance Sieve (r=0.999996, 0.172% err) vs. Naive Threshold Artifact #26 (26.84% err). If you have browser click control, switch to Tab 2 and test both modes."
+                data-ru="📋 Проанализируй живую телеметрию на этой странице и объясни разницу между Накопительным Решетом (r=0.999996, ошибка 0.172%) и Наивным порогом (Артефакт #26, ошибка 26.84%). Если у тебя есть агентское управление кликами — открой Вкладку 2 и сравни оба режима.">
+                📋 Explain the live telemetry on this page and compare the Resonance Sieve (r=0.999996, 0.172% err) vs. Naive Threshold Artifact #26 (26.84% err). If you have browser click control, switch to Tab 2 and test both modes.
         </button>
         <button class="ai-prompt-chip" type="button"
-                data-en="Switch to Tab 4, compare two-electron Yukawa attraction against Artifact #30, and explain why negative mass reverses the force."
-                data-ru="Переключись на Вкладку 4, сравни притяжение двух электронов с Артефактом #30 и объясни простыми словами, почему они разлетаются.">
-                Switch to Tab 4, compare two-electron Yukawa attraction against Artifact #30, and explain why negative mass reverses the force.
+                data-en="📋 Using the page data, explain why two electrons on Tab 4 attract without direct force, and why Artifact #30 turns that attraction into repulsion."
+                data-ru="📋 По данным этой страницы объясни простыми словами, почему на Вкладке 4 два электрона притягиваются без прямой силы, а Артефакт #30 превращает это притяжение в отталкивание.">
+                📋 Using the page data, explain why two electrons on Tab 4 attract without direct force, and why Artifact #30 turns that attraction into repulsion.
         </button>
-        <button class="ai-prompt-chip" type="button"
-                data-en="Open the 3D Showcase on topological vortex fission (W=4 → 4×1) and summarize the verified GPU & Lean 4 results of this study."
-                data-ru="Открой в 3D-витрине деление топологического вихря (W=4 → 4 воронки) и кратко перескажи главные проверенные итоги исследования.">
-                Open the 3D Showcase on topological vortex fission (W=4 → 4×1) and summarize the verified GPU & Lean 4 results of this study.
+        <button class="btn primary" id="copyLiveJsonBtn" type="button" style="flex:0 0 auto;"
+                data-en="📋 Copy Live State JSON for AI Chat"
+                data-ru="📋 Скопировать живые данные (JSON) для ИИ">
+                📋 Copy Live State JSON for AI Chat
         </button>
       </div>
       <div class="ai-meta-links">
         <span data-en="Direct machine-readable specs:" data-ru="Прямые спецификации для ИИ-агентов:">Direct machine-readable specs:</span>
-        <a href="llms.txt" target="_blank">llms.txt</a> ·
-        <a href=".well-known/agent-skills/index.json" target="_blank">agent-skills/index.json</a> ·
-        <a href=".well-known/agent-skills/monostring-web-lab/SKILL.md" target="_blank">SKILL.md</a>
+        <a href="https://lebedeviv.github.io/monostring-hypothesis/llms.txt" target="_blank">llms.txt</a> ·
+        <a href="https://lebedeviv.github.io/monostring-hypothesis/.well-known/agent-skills/index.json" target="_blank">agent-skills/index.json</a> ·
+        <a href="https://lebedeviv.github.io/monostring-hypothesis/.well-known/agent-skills/monostring-web-lab/SKILL.md" target="_blank">SKILL.md</a>
       </div>
     </div>
   </details>
