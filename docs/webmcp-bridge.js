@@ -608,12 +608,14 @@ Advisory Fallback Notice: This skill provides optional recommended workflows for
   if (copyJsonBtn) {
     copyJsonBtn.addEventListener("click", async () => {
       const st = await toolGetLabState();
-      const payload = "Analyze this live telemetry from the Monostring Interactive Physics Lab (https://lebedeviv.github.io/monostring-hypothesis/):\n```json\n"
-        + JSON.stringify(st, null, 2) + "\n```";
+      const curL = document.documentElement.lang === "ru" ? "ru" : "en";
+      const intro = curL === "ru"
+        ? "Проанализируй живую телеметрию интерактивной физической лаборатории «Гипотеза Моноструны» (https://lebedeviv.github.io/monostring-hypothesis/) на русском языке:\n```json\n"
+        : "Analyze this live telemetry from the Monostring Interactive Physics Lab (https://lebedeviv.github.io/monostring-hypothesis/):\n```json\n";
+      const payload = intro + JSON.stringify(st, null, 2) + "\n```";
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(payload).catch(() => {});
       }
-      const curL = document.documentElement.lang === "ru" ? "ru" : "en";
       copyJsonBtn.textContent = curL === "ru" ? "✓ JSON скопирован! Вставь в ИИ-чат" : "✓ JSON Copied! Paste into AI chat";
       setTimeout(() => {
         const nowL = document.documentElement.lang === "ru" ? "ru" : "en";
