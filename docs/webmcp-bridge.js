@@ -608,11 +608,8 @@ Advisory Fallback Notice: This skill provides optional recommended workflows for
   if (copyJsonBtn) {
     copyJsonBtn.addEventListener("click", async () => {
       const st = await toolGetLabState();
-      const payload = "Analyze this live telemetry from the Monostring Interactive Physics Lab (https://lebedeviv.github.io/monostring-hypothesis/):
-```json
-"
-        + JSON.stringify(st, null, 2) + "
-```";
+      const payload = "Analyze this live telemetry from the Monostring Interactive Physics Lab (https://lebedeviv.github.io/monostring-hypothesis/):\n```json\n"
+        + JSON.stringify(st, null, 2) + "\n```";
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(payload).catch(() => {});
       }
