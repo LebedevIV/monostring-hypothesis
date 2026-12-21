@@ -2,11 +2,6 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18890266.svg)](https://doi.org/10.5281/zenodo.18890266)
 [![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18890266.svg)](https://doi.org/10.5281/zenodo.18890266)
-
-# The Monostring Hypothesis: A Computational Falsification Study & Quantum Monism Synthesis
-
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18890266.svg)](https://doi.org/10.5281/zenodo.18890266)
-[![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18890266.svg)](https://doi.org/10.5281/zenodo.18890266)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Live Interactive Lab](https://img.shields.io/badge/Live_Interactive_Lab-Run_in_Browser_(60_FPS)-0284c7?style=flat&logo=githubpages&logoColor=white)](https://lebedeviv.github.io/monostring-hypothesis/)
 
@@ -15,7 +10,7 @@
 
 **38 computational experiments across 9 mathematical frameworks → 100% Falsification of Classical Torus Models, Discovery of Wobble-Assisted Stochastic Bion Fission in Double Sine-Gordon Systems, and Formulation of the Quantum Monism Epilogue (MERA / Page–Wootters / Resonance Sieve / QED₂ Quark Confinement & String Breaking)**
 
-**Authors:** Igor V. Lebedev, Google Gemini (AI Research Co-Author: `v0` & `Parts XXV–XXXVII`), Anthropic Claude (AI Research Co-Author: `Parts I–XXIV`)
+**Authors:** Igor V. Lebedev, Google Gemini (AI Research Co-Author: `v0` & `Parts XXV–XXXVIII`), Anthropic Claude (AI Research Co-Author: `Parts I–XXIV`)
 
 ---
 
