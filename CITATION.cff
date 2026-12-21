@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, falsification methodology, soliton datasets, or catalogue of numerical artifacts, please cite it as below."
 type: software
 title: "The Monostring Hypothesis: A Computational Falsification Study, Two-DOF Thermal Soliton Scattering & Quantum Monism Synthesis (Parts I–XXXVIII)"
-version: "21.3.0"
+version: "21.3.1"
 doi: "10.5281/zenodo.18890266"
 date-released: 2026-12-20
 url: "https://github.com/LebedevIV/monostring-hypothesis"
