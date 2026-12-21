@@ -42,6 +42,7 @@
 - [Skill: Interactive Web Physics Lab (WebMCP)](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/.agents/skills/monostring-web-lab/SKILL.md): Playbook for controlling the live 60 FPS browser physics lab via W3C WebMCP (`document.modelContext`) or `window.MonostringLabAPI` (with direct-API fallback).
 - [Live Web Lab llms.txt & Agent Skills Manifest](https://lebedeviv.github.io/monostring-hypothesis/llms.txt): Live HTTPS interactive lab (2D + 3D) with W3C WebMCP tools and `.well-known/agent-skills/index.json`.
 
+- [Skill: Journal Submission Protocol (APS & Elsevier 2026)](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/.agents/skills/journal-submission-aps-elsevier/SKILL.md): Complete 2026 checklist for REVTeX 4.2 / elsarticle formatting, AI disclosures, URL-free body rules, PhySH, and Editorial Manager packaging.
 ## Part XXXVIII (Two-DOF Thermal Broadening in phi^4 & DSG — Physical Review E Preprint, v21.3.0)
 - [PRE Preprint PDF (9-page REVTeX 4.2)](https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PRE_Phi4_DSG_Thermal_Broadening.pdf): Two-DOF thermal broadening (sigma_2DOF = sqrt(T/M) = sqrt(2)*sigma_CM), zero-phonon causal ablation, UV-finiteness, narrowband phonon spectroscopy, DSG 4-channel branching, and Artifacts #32-#33.
 - [PRE LaTeX Source](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/paper/preprints/paper1_phi4_dsg_thermal_pre.tex)

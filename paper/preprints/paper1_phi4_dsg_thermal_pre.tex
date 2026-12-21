@@ -22,7 +22,7 @@
 \thanks{ORCID: 0009-0007-8694-0771}
 \affiliation{Independent Researcher}
 
-\date{December 20, 2026}
+\date{December 21, 2026}
 
 \begin{abstract}
 Resonant energy exchange between translational motion and localized internal shape modes produces fractal multi-bounce escape windows in non-integrable $(1+1)$-dimensional kink--antikink ($K\bar{K}$) scattering. Using reflection-free, zero-drag double-precision GPU simulations ($\sim 3.5\times 10^{4}$ trajectories) of the $\phi^4$ and Double Sine-Gordon (DSG, $\eta=0.75$) equations on a canonical pre-thermalized Gibbs phonon bath ($\gamma\equiv 0$, verified equipartition $0.994$--$1.002$), we establish three quantitative results. First, in $\phi^4$---using a phase-immune detector combining topological plateau verification with bath-subtracted asymptotic energy---thermal window erosion and non-monotonic escape enhancement in adjacent capture bands are systematically broader than pure center-of-mass translational velocity jitter $\sigma_{v_{\mathrm{imp}}}^{\mathrm{eq}}=\sqrt{T/(2M_{\mathrm{kink}})}$ by a factor $\mathcal{R}_{\mathrm{true}}=\sigma_{\mathrm{eff}}/\sigma_{v_{\mathrm{imp}}}^{\mathrm{eq}}\approx 1.46$--$1.57\approx\sqrt{2}$ across $T_{\mathrm{eff}}\in[5\times 10^{-7},5\times 10^{-5}]$. Direct causal ablation with zero continuum phonons proves that thermalizing the two localized P\"oschl--Teller internal shape modes ($\langle E_s\rangle=T_{\mathrm{eff}}$) closes the $13\%$--$22\%$ discrepancy ($p<10^{-4}$) to within $0.7\%$--$3.4\%$ of the full $2{,}600$-mode Gibbs bath, confirming the two-degree-of-freedom quadrature law $\sigma_{\mathrm{2DOF}}=\sqrt{T/M_{\mathrm{kink}}}$ and quadratic window half-life scaling $T_{1/2}\approx 0.550\,M_{\mathrm{kink}}(\Delta v_w)^2$. Second, thermal broadening is strictly UV-finite across a $20.8\times$ span in bath energy density ($k_{\mathrm{cut}}=1.5$--$31.4$); narrowband spectroscopy shows monotonic IR-to-UV decay, with high-UV modes ($\omega\in[5.50,5.75]$) giving $0.0\%$ escape enhancement even at $13.8\times$ larger energy density. Third, in DSG ($\eta=0.75$), a four-channel energy classifier quantifies genuine thermal branching among $K\bar{K}$, bion, two-oscillon, and three-oscillon channels, and identifies five subtle numerical pitfalls---most critically breathing-oscillon phase aliasing in single-time $\sin^4(\phi/2)$ detectors.
@@ -39,7 +39,7 @@ Head-on collisions of topological kinks and antikinks ($K\bar{K}$) in non-integr
 
 The Double Sine-Gordon (DSG) equation adds an additional structural layer~\cite{Campbell1986,Gani2018,Gani2019,Campos2021}. Beyond an internal wobble mode below threshold, for non-integrability $\eta>1/4$ a metastable local minimum forms at $\phi=\pi$, splitting each $2\pi$ kink into a pair of bound subkinks. Consequently, sub-critical DSG collisions yield not only $K\bar{K}$ bounce windows and trapped bions, but also widespread fission into two or three escaping non-topological oscillons~\cite{Gani2018,Gani2019}.
 
-Previous studies have addressed deterministic $T=0$ scattering, stochastic transport of single driven kinks~\cite{Quintero2001}, window suppression by spatial defects~\cite{Simas2016}, and dissipative energy loss into a secondary quantum scalar bath at $T=0$~\cite{Mukhopadhyay2023}. Coupling colliding solitons directly to a \emph{conservative} finite-temperature phonon bath raises three open quantitative questions:
+Previous studies have addressed deterministic $T=0$ scattering, ac-driven resonances of kinks with internal modes~\cite{Quintero2001}, window suppression by competing internal modes~\cite{Simas2016}, and dissipative energy loss into a secondary quantum scalar bath at $T=0$~\cite{Mukhopadhyay2023}. Coupling colliding solitons directly to a \emph{conservative} finite-temperature phonon bath raises three open quantitative questions:
 \begin{enumerate}
   \item What exact statistical law governs both the thermal suppression of narrow $K\bar{K}$ resonance windows and the concomitant non-monotonic escape enhancement inside adjacent $T=0$ capture regions? Specifically, is broadening set purely by center-of-mass (CM) translational velocity equipartition $\sigma_{v_{\mathrm{imp}}}^{\mathrm{eq}}=\sqrt{T/(2M_{\mathrm{kink}})}$, or does thermal excitation of the localized internal shape mode contribute measurably?
   \item In a classical $(1+1)$D field bath, equipartition assigns energy $T_{\mathrm{eff}}$ to every lattice mode, raising a potential Rayleigh--Jeans ultraviolet (UV) divergence as $\Delta x\to 0$. Are thermal window broadening and escape enhancement UV-finite, and which phonon frequencies actually drive them?
@@ -96,7 +96,7 @@ At $t=0$, canonical vacuum fluctuations $(\delta\phi_b,\delta\pi_b)$ are initial
   \sigma_{\mathrm{Re},\mathrm{Im}}(\tilde{\phi}_m) = \sqrt{\frac{c_m N T_m}{2\Delta x\,\omega_m^2}}, \qquad
   \sigma_{\mathrm{Re},\mathrm{Im}}(\tilde{\pi}_m) = \sqrt{\frac{c_m N T_m}{2\Delta x}},
 \end{equation}
-with $c_0=c_{N/2}=2$ (real modes) and $c_m=1$ otherwise. Direct 64-realization audits verify exact equipartition: $\Delta x\langle\delta\pi_b^2\rangle/T_{\mathrm{eff}}=0.9935$ and $\Delta x\langle(\nabla\delta\phi_b)^2+m_{\mathrm{eff}}^2\delta\phi_b^2\rangle/T_{\mathrm{eff}}=1.0025$. Mode masks ($k_m\le k_{\mathrm{cut}}$ or $\omega_m\in[\omega_1,\omega_2]$) enable exact UV-cutoff and narrowband spectroscopy tests at fixed energy density $\mathcal{E}_{\mathrm{bath}}=(\sum d_m T_m)/L$ or fixed field variance $\langle\delta\phi_b^2\rangle$.
+with $c_0=c_{N/2}=2$ (real modes) and $c_m=1$ otherwise. Direct 64-realization audits verify exact equipartition: $\Delta x\langle\delta\pi_b^2\rangle/T_{\mathrm{eff}}=0.9935$ and $\Delta x\langle(\nabla\delta\phi_b)^2+m_{\mathrm{eff}}^2\delta\phi_b^2\rangle/T_{\mathrm{eff}}=1.0025$. Mode masks ($k_m\le k_{\mathrm{cut}}$ or $\omega_m\in[\omega_1,\omega_2]$) enable exact UV-cutoff and narrowband spectroscopy tests at fixed energy density $\mathcal{E}_{\mathrm{bath}}=(\sum d_m T_m)/L$ or fixed field variance $\langle\delta\phi_b^2\rangle$. Simulation, statistical analysis, and vector-plotting scripts in Python, Numba, and PyTorch were developed with AI-assisted coding and independently executed and verified by the author (see AI Use Disclosure).
 
 \subsection{Phase-Immune Energy and Plateau Classifiers}
 
@@ -174,7 +174,7 @@ Figure~\ref{fig:2dmap}(a) shows the dense 2D $\phi^4$ phase diagram ($45\times 6
   P_{\mathrm{conv}}(v,T) = \int P_0(v')\,\frac{1}{\sqrt{2\pi\sigma^2}}\exp\!\left[-\frac{(v-v')^2}{2\sigma^2}\right]dv',
   \label{eq:conv}
 \end{equation}
-evaluated with the 2-DOF spread $\sigma=\sigma_{\mathrm{eff}}^{\mathrm{2DOF}}=\sqrt{T_{\mathrm{eff}}/M_{\mathrm{kink}}}$ [Fig.~\ref{fig:2dmap}(b)]. Table~\ref{tab:conv} and Figs.~\ref{fig:probes}(a)--\ref{fig:probes}(c) quantitatively compare Eq.~\eqref{eq:conv} against the $N_{\mathrm{MC}}=128$ probe data across seven temperatures.
+evaluated with the 2-DOF spread $\sigma=\sigma_{\mathrm{eff}}^{\mathrm{2DOF}}=\sqrt{T_{\mathrm{eff}}/M_{\mathrm{kink}}}$ [Fig.~\ref{fig:2dmap}(b)]. Table~\ref{tab:conv} and Figs.~\ref{fig:probes}(a)--\ref{fig:probes}(c) quantitatively compare Eq.~\eqref{eq:conv} against the $N_{\mathrm{MC}}=128$ probe data across $T_{\mathrm{eff}}\in[5\times 10^{-7},5\times 10^{-4}]$ (Table~\ref{tab:conv}; the lowest temperature $T_{\mathrm{eff}}=10^{-7}$ is also included in Figs.~\ref{fig:probes}(a)--\ref{fig:probes}(b)).
 
 \begin{figure*}[t]
   \centering
@@ -227,7 +227,7 @@ As summarized in Table~\ref{tab:ablation} and Fig.~\ref{fig:probes}(d), Ensemble
   \caption{Causal ablation in $\phi^4$ comparing Ensemble~A (pure CM velocity jitter, $N_{\mathrm{MC}}=192$), Ensemble~B (A $+$ thermalized P\"oschl--Teller shape modes, zero continuum phonons, $N_{\mathrm{MC}}=192$), and Ensemble~C (full 2,600-mode GPU Gibbs bath, $N_{\mathrm{MC}}=128$).}
   \label{tab:ablation}
   \begin{ruledtabular}
-  \begin{tabular}{cccccc}
+  \begin{tabular}{ccccc}
 	$T_{\mathrm{eff}}$ & Probe ($v_{\mathrm{in}}$) & A (CM) & B ($+$Shape) & C (Bath) \\
     \hline
     $1.0\times 10^{-5}$ & Win~1 ($0.1969$)  & $97.9\%$ & $93.2\%$ & $84.4\%$ \\
@@ -313,13 +313,13 @@ The author thanks the open-source Python, Numba, and PyTorch communities and pub
 \end{acknowledgments}
 
 \section*{Data Availability}
-All simulation scripts, raw JSON datasets ($\sim 3.5\times 10^{4}$ trajectories plus causal ablation scripts), and figure-generation code are openly available under the MIT License at Zenodo (\url{https://doi.org/10.5281/zenodo.18890266}) and GitHub (\url{https://github.com/LebedevIV/monostring-hypothesis}).
+The simulation scripts, raw JSON datasets ($\sim 3.5\times 10^{4}$ GPU trajectories plus causal ablation runs), and figure-generation code that support the findings of this article are openly available under the MIT License~\cite{LebedevData2026}.
 
 \section*{Conflicts of Interest}
-The author declares no competing financial or personal interests.
+The author declares no conflict of interest.
 
 \section*{AI Use Disclosure}
-During the preparation of this work, the author used Google Gemini (Google DeepMind) for Python/Numba/PyTorch code implementation, analytical derivation checks, artifact diagnosis, figure scripting, and manuscript drafting and editing. After using this tool, the author independently executed, audited, and verified all numerical simulations, statistical tests, and claims, and takes full responsibility for the content of the publication.
+Google Gemini (Google DeepMind, December 2026 release) was used to assist with Python/Numba/PyTorch code implementation, analytical derivation checks, artifact diagnosis, Python/Matplotlib visualization code, and manuscript drafting and editing. No image-generative or image-manipulation AI was used; all numerical datasets and vector figures were produced deterministically from raw simulation outputs. The author directed all tool usage, independently executed and verified every simulation, statistical test, and derivation, and takes full responsibility for the content of the manuscript.
 
 \begin{thebibliography}{99}
 
@@ -381,17 +381,17 @@ V. A. Gani, A. Moradi Marjaneh, and D. Saadatmand,
 \bibitem{Campos2021}
 J. G. F. Campos and A. Mohammadi,
 ``Wobbling double sine-Gordon kinks,''
-\emph{J. High Energy Phys.} \textbf{09}, 067 (2021).
+\emph{J. High Energy Phys.} 09 (2021) 067.
 
 \bibitem{Quintero2001}
 N. R. Quintero, A. S\'anchez, and F. G. Mertens,
-``Anomalies in the dynamics of driven sine-Gordon kinks,''
+``Anomalies of ac driven solitary waves with internal modes: Nonparametric resonances induced by parametric forces,''
 \emph{Phys. Rev. E} \textbf{64}, 046601 (2001).
 
 \bibitem{Simas2016}
 F. C. Simas, A. R. Gomes, K. Z. Nobrega, and J. C. R. E. Oliveira,
 ``Suppression of two-bounce windows in kink--antikink collisions,''
-\emph{J. High Energy Phys.} \textbf{09}, 104 (2016).
+\emph{J. High Energy Phys.} 09 (2016) 104.
 
 \bibitem{Mukhopadhyay2023}
 M. Mukhopadhyay and T. Vachaspati,
@@ -402,6 +402,13 @@ M. Mukhopadhyay and T. Vachaspati,
 B. Leimkuhler and C. Matthews,
 ``Rational construction of stochastic numerical methods for molecular sampling,''
 \emph{Appl. Math. Res. Express} \textbf{2013}, 34 (2013).
+
+
+\bibitem{LebedevData2026}
+I. V. Lebedev,
+``The Monostring Hypothesis: Computational Falsification Study and Two-DOF Thermal Soliton Scattering Archive (v21.3.0),''
+Zenodo (2026), \url{https://doi.org/10.5281/zenodo.18890266};
+code repository at \url{https://github.com/LebedevIV/monostring-hypothesis}.
 
 \end{thebibliography}
 
