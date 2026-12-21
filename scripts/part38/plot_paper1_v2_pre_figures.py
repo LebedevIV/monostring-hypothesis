@@ -9,6 +9,7 @@ broadening law and causal ablation proof (Ensemble A vs B vs Full GPU Gibbs Bath
 """
 
 import json
+import os
 import math
 import numpy as np
 from scipy.stats import fisher_exact
@@ -55,7 +56,8 @@ def gaussian_conv(v_fine, p0_fine, v_targets, sigma_v):
 
 def main():
     setup_pre_style()
-    with open("kaggle_t4x2_phi4_dsg_clean_v3.json", "r", encoding="utf-8") as f:
+    json_p = "results/part38/kaggle_t4x2_phi4_dsg_clean_v3.json" if os.path.exists("results/part38/kaggle_t4x2_phi4_dsg_clean_v3.json") else "kaggle_t4x2_phi4_dsg_clean_v3.json"
+    with open(json_p, "r", encoding="utf-8") as f:
         D = json.load(f)
 
     M_phi4 = D["specs"]["phi4"]["M_kink"]
@@ -86,18 +88,20 @@ def main():
         print(f"  T={Tv:7.1e} | sig_imp(1D)={sig_1d:.2e} | sig_eff={row['sigma_eff']:.2e} | R_true={r_true:.2f}x "
               f"| RMSE(1D)={rmse_1d:.3f} -> RMSE(2D)={rmse_2d:.3f} (fit={row['rmse_fit']:.3f})")
 
-    # Exact Causal Ablation data (from verify_sqrt2_shape_mode_phi4.py, N_MC=192 vs GPU N_MC=128)
-    ablation_5e5 = [
-        ("Win 1\n(0.1969)", 160, 192, 115, 192, 79, 128),
-        ("Win 2\n(0.22545)", 93, 192, 69, 192, 45, 128),
-        ("Bion 1R\n(0.2040)", 86, 192, 70, 192, 51, 128),
-        ("Deep\n(0.2100)", 31, 192, 47, 192, 27, 128),
+    # Exact-Relativity Causal Ablation data (verify_sqrt2_ablation_exact_lorentz.json, N_MC=256 vs GPU 128)
+    # Showing all 5 probes across T=1e-5 & 5e-5 where 1-DOF (A) fails significantly (p_AC < 0.04) while 2-DOF (B) passes!
+    ablation_5bars = [
+        ("Win 1\n" + r"($10^{-5}$)",          254, 256, 217, 256, 108, 128),
+        ("Win 2\n" + r"($10^{-5}$)",          185, 256, 144, 256,  76, 128),
+        ("Win 1\n" + r"($5\times 10^{-5}$)",  205, 256, 136, 256,  79, 128),
+        ("Win 2\n" + r"($5\times 10^{-5}$)",  119, 256,  88, 256,  45, 128),
+        ("Deep\n"  + r"($5\times 10^{-5}$)",   31, 256,  66, 256,  27, 128),
     ]
-    print("\n=== Causal Ablation Fisher Exact Tests (T = 5e-5) ===")
-    for lbl, nA, mA, nB, mB, nC, mC in ablation_5e5:
+    print("\n=== Exact-Relativity Causal Ablation Fisher Tests (N_MC=256 vs GPU 128) ===")
+    for lbl, nA, mA, nB, mB, nC, mC in ablation_5bars:
         _, pAC = fisher_exact([[nA, mA - nA], [nC, mC - nC]])
         _, pBC = fisher_exact([[nB, mB - nB], [nC, mC - nC]])
-        print(f"  {lbl.replace(chr(10),' '):16s} | A={100*nA/mA:5.1f}% vs C={100*nC/mC:5.1f}% (p_AC={pAC:.2e}) "
+        print(f"  {lbl.replace(chr(10),' '):22s} | A={100*nA/mA:5.1f}% vs C={100*nC/mC:5.1f}% (p_AC={pAC:.2e}) "
               f"| B={100*nB/mB:5.1f}% vs C (p_BC={pBC:.3f})")
 
     # =========================================================================
@@ -255,26 +259,26 @@ def main():
     ax.grid(True, which="major", alpha=0.25)
     ax.legend(loc="upper left", frameon=True, framealpha=0.92, edgecolor="#cccccc", fontsize=6.8)
 
-    # (d) CAUSAL ABLATION PROOF at T = 5e-5 (Ensemble A vs B vs Full GPU Bath C!)
+    # (d) EXACT-RELATIVITY CAUSAL ABLATION PROOF (N_MC = 256 vs Full GPU Bath 128)
     ax = axes[1, 1]
-    xa = np.arange(len(ablation_5e5))
-    bw = 0.25
-    pA = [r[1] / r[2] for r in ablation_5e5]; seA = [math.sqrt(p * (1 - p) / 192) for p in pA]
-    pB = [r[3] / r[4] for r in ablation_5e5]; seB = [math.sqrt(p * (1 - p) / 192) for p in pB]
-    pC = [r[5] / r[6] for r in ablation_5e5]; seC = [math.sqrt(p * (1 - p) / 128) for p in pC]
+    xa = np.arange(len(ablation_5bars))
+    bw = 0.26
+    pA = [r[1] / r[2] for r in ablation_5bars]; seA = [math.sqrt(p * (1 - p) / r[2]) for p, r in zip(pA, ablation_5bars)]
+    pB = [r[3] / r[4] for r in ablation_5bars]; seB = [math.sqrt(p * (1 - p) / r[4]) for p, r in zip(pB, ablation_5bars)]
+    pC = [r[5] / r[6] for r in ablation_5bars]; seC = [math.sqrt(p * (1 - p) / r[6]) for p, r in zip(pC, ablation_5bars)]
 
-    ax.bar(xa - bw, pA, width=bw, yerr=seA, capsize=2.0, color="#9ecae1", edgecolor="black", lw=0.6,
+    ax.bar(xa - bw, pA, width=bw, yerr=seA, capsize=1.8, color="#9ecae1", edgecolor="black", lw=0.6,
            label=r"A: CM velocity only ($T/2M$, 0 phonons)")
-    ax.bar(xa,      pB, width=bw, yerr=seB, capsize=2.0, color="#d95f02", edgecolor="black", lw=0.6,
-           label=r"B: A + thermal shape mode (0 phonons)")
-    ax.bar(xa + bw, pC, width=bw, yerr=seC, capsize=2.0, color="#1f4e79", edgecolor="black", lw=0.6,
+    ax.bar(xa,      pB, width=bw, yerr=seB, capsize=1.8, color="#d95f02", edgecolor="black", lw=0.6,
+           label=r"B: A + exact Lorentz shape mode (0 phonons)")
+    ax.bar(xa + bw, pC, width=bw, yerr=seC, capsize=1.8, color="#1f4e79", edgecolor="black", lw=0.6,
            label=r"C: Full 2,600-mode GPU Gibbs bath")
-    ax.set_xticks(xa); ax.set_xticklabels([r[0] for r in ablation_5e5], fontsize=7.6)
-    ax.set_ylim(0.0, 1.08)
-    ax.set_ylabel(r"$P_{\mathrm{esc}}$ at $T_{\mathrm{eff}} = 5\times 10^{-5}$")
-    ax.set_title(r"(d) Causal ablation: 2 localized modes match full bath")
+    ax.set_xticks(xa); ax.set_xticklabels([r[0] for r in ablation_5bars], fontsize=7.2)
+    ax.set_ylim(0.0, 1.24)
+    ax.set_ylabel(r"Escape probability $P_{\mathrm{esc}}$")
+    ax.set_title("(d) Exact-relativity causal ablation (all 5 failing 1-DOF probes)")
     ax.grid(True, axis="y", alpha=0.25)
-    ax.legend(loc="upper right", frameon=True, framealpha=0.92, edgecolor="#cccccc", fontsize=6.6)
+    ax.legend(loc="upper right", frameon=True, framealpha=0.92, edgecolor="#cccccc", fontsize=6.4)
 
     plt.tight_layout(pad=1.15)
     fig.savefig("fig3.pdf"); fig.savefig("fig3.png", dpi=200, pil_kwargs={"optimize": True})

@@ -25,7 +25,7 @@
 \date{December 21, 2026}
 
 \begin{abstract}
-Resonant energy exchange between translational motion and localized internal shape modes produces fractal multi-bounce escape windows in non-integrable $(1+1)$-dimensional kink--antikink ($K\bar{K}$) scattering. Using reflection-free, zero-drag double-precision GPU simulations ($\sim 3.5\times 10^{4}$ trajectories) of the $\phi^4$ and Double Sine-Gordon (DSG, $\eta=0.75$) equations on a canonical pre-thermalized Gibbs phonon bath ($\gamma\equiv 0$, verified equipartition $0.994$--$1.002$), we establish three quantitative results. First, in $\phi^4$---using a phase-immune detector combining topological plateau verification with bath-subtracted asymptotic energy---thermal window erosion and non-monotonic escape enhancement in adjacent capture bands are systematically broader than pure center-of-mass translational velocity jitter $\sigma_{v_{\mathrm{imp}}}^{\mathrm{eq}}=\sqrt{T/(2M_{\mathrm{kink}})}$ by a factor $\mathcal{R}_{\mathrm{true}}=\sigma_{\mathrm{eff}}/\sigma_{v_{\mathrm{imp}}}^{\mathrm{eq}}\approx 1.46$--$1.57\approx\sqrt{2}$ across $T_{\mathrm{eff}}\in[5\times 10^{-7},5\times 10^{-5}]$. Direct causal ablation with zero continuum phonons proves that thermalizing the two localized P\"oschl--Teller internal shape modes ($\langle E_s\rangle=T_{\mathrm{eff}}$) closes the $13\%$--$22\%$ discrepancy ($p<10^{-4}$) to within $0.7\%$--$3.4\%$ of the full $2{,}600$-mode Gibbs bath, confirming the two-degree-of-freedom quadrature law $\sigma_{\mathrm{2DOF}}=\sqrt{T/M_{\mathrm{kink}}}$ and quadratic window half-life scaling $T_{1/2}\approx 0.550\,M_{\mathrm{kink}}(\Delta v_w)^2$. Second, thermal broadening is strictly UV-finite across a $20.8\times$ span in bath energy density ($k_{\mathrm{cut}}=1.5$--$31.4$); narrowband spectroscopy shows monotonic IR-to-UV decay, with high-UV modes ($\omega\in[5.50,5.75]$) giving $0.0\%$ escape enhancement even at $13.8\times$ larger energy density. Third, in DSG ($\eta=0.75$), a four-channel energy classifier quantifies genuine thermal branching among $K\bar{K}$, bion, two-oscillon, and three-oscillon channels, and identifies five subtle numerical pitfalls---most critically breathing-oscillon phase aliasing in single-time $\sin^4(\phi/2)$ detectors.
+Resonant energy exchange between translational motion and localized internal shape modes produces fractal multi-bounce escape windows in non-integrable $(1+1)$-dimensional kink--antikink ($K\bar{K}$) scattering. Using reflection-free, zero-drag double-precision GPU simulations ($\sim 3.5\times 10^{4}$ trajectories) of the $\phi^4$ and Double Sine-Gordon (DSG, $\eta=0.75$) equations on a canonical pre-thermalized Gibbs phonon bath ($\gamma\equiv 0$, verified equipartition $0.994$--$1.002$), we establish three quantitative results. First, in $\phi^4$---using a phase-immune detector combining topological plateau verification with bath-subtracted asymptotic energy---thermal window erosion and non-monotonic escape enhancement in adjacent capture bands are systematically broader than pure center-of-mass translational velocity jitter $\sigma_{v_{\mathrm{imp}}}^{\mathrm{eq}}=\sqrt{T/(2M_{\mathrm{kink}})}$ by a factor $\mathcal{R}_{\mathrm{true}}=\sigma_{\mathrm{eff}}/\sigma_{v_{\mathrm{imp}}}^{\mathrm{eq}}\approx 1.26$--$1.57\approx\sqrt{2}$ across $T_{\mathrm{eff}}\in[5\times 10^{-7},5\times 10^{-5}]$. Direct causal ablation with zero continuum phonons ($N_{\mathrm{MC}}=256$) using an exact relativity-of-simultaneity Lorentz boost proves that pure translational jitter fails sharply on five of eight tested probes at $T_{\mathrm{eff}}=10^{-5}$ and $5\times 10^{-5}$ (up to $p=1.2\times 10^{-8}$), whereas thermalizing just the two localized P\"oschl--Teller internal shape modes ($\langle E_s\rangle=T_{\mathrm{eff}}$) brings all eight probes into statistical agreement with the full $2{,}600$-mode Gibbs bath ($p=0.13$--$1.00$), confirming the two-degree-of-freedom quadrature law $\sigma_{\mathrm{2DOF}}\approx\sqrt{T/M_{\mathrm{kink}}}$ and quadratic window half-life scaling $T_{1/2}\approx 0.550\,M_{\mathrm{kink}}(\Delta v_w)^2$. Second, thermal broadening is strictly UV-finite across a $20.8\times$ span in bath energy density ($k_{\mathrm{cut}}=1.5$--$31.4$); narrowband spectroscopy shows monotonic infrared-to-ultraviolet decay, with high-UV modes ($\omega\in[5.50,5.75]$) giving $0.0\%$ escape enhancement despite carrying $13.8\times$ more energy density than IR-edge modes. Third, in DSG ($\eta=0.75$), a four-channel energy classifier quantifies genuine thermal branching among $K\bar{K}$, bion, two-oscillon, and three-oscillon channels, and documents five subtle numerical pitfalls---most critically breathing-oscillon phase aliasing in single-time $\sin^4(\phi/2)$ detectors.
 \end{abstract}
 
 \maketitle
@@ -46,7 +46,7 @@ Previous studies have addressed deterministic $T=0$ scattering, ac-driven resona
   \item How do thermal fluctuations redistribute outcomes in DSG where true $K\bar{K}$ windows compete with two- and three-oscillon emission, and what numerical pitfalls corrupt thermal scattering diagnostics?
 \end{enumerate}
 
-We resolve all three questions via a reflection-free, strictly Hamiltonian ($\gamma\equiv 0$) double-precision GPU study ($\sim 3.5\times 10^{4}$ trajectories) supplemented by causal ablation ensembles with zero continuum phonons. Eliminating viscous drag isolates conservative phonon-kink interactions from pre-collision deceleration, while bath-subtracted energy and topological-plateau classifiers eliminate breathing-phase aliasing.
+We resolve all three questions via a reflection-free, strictly Hamiltonian ($\gamma\equiv 0$) double-precision GPU study ($\sim 3.5\times 10^{4}$ trajectories) supplemented by exact-relativity causal ablation ensembles with zero continuum phonons. Eliminating viscous drag isolates conservative phonon-kink interactions from pre-collision deceleration, while bath-subtracted energy and topological-plateau classifiers eliminate breathing-phase aliasing.
 
 % ============================================================================
 \section{Models, Thermal Bath, and Numerical Protocol}
@@ -62,7 +62,7 @@ We integrate the $(1+1)$D nonlinear Klein--Gordon equation
 \end{equation}
 with Hamiltonian $H = \int [\frac{1}{2}\pi^2 + \frac{1}{2}(\partial_x\phi)^2 + V(\phi)]\,dx$ and $\pi=\partial_t\phi$.
 
-\emph{Model A ($\phi^4$).}---For $V_{\phi^4}(\phi)=\frac{1}{4}(\phi^2-1)^2$, the vacua $\phi=\pm 1$ have mass $m_{\mathrm{eff}}=\sqrt{2}\approx 1.41421$. The exact static kink $\phi_K(x)=\tanh(x/\sqrt{2})$ has Bogomolny mass $M_{\mathrm{kink}}=2\sqrt{2}/3\approx 0.94281$. Its linear stability operator is a reflectionless P\"oschl--Teller potential with a translational zero mode ($\omega_0=0$) and a single discrete shape mode at $\omega_s=\sqrt{3/2}\approx 1.22474$ (second harmonic $2\omega_s=\sqrt{6}\approx 2.44949>m_{\mathrm{eff}}$) with normalized eigenfunction
+\emph{Model A ($\phi^4$).}---For $V_{\phi^4}(\phi)=\frac{1}{4}(\phi^2-1)^2$, the vacua $\phi=\pm 1$ have mass $m_{\mathrm{eff}}=\sqrt{2}\approx 1.41421$. The exact static kink $\phi_K(x)=\tanh(x/\sqrt{2})$ has Bogomolny mass $M_{\mathrm{kink}}=2\sqrt{2}/3\approx 0.94281$. Its linear stability operator is a reflectionless P\"oschl--Teller potential with a translational zero mode ($\omega_0=0$) and a single discrete shape mode at $\omega_s=\sqrt{3/2}\approx 1.22474$ (second harmonic $2\omega_s=\sqrt{6}\approx 2.44949>m_{\mathrm{eff}}$) with normalized odd eigenfunction
 \begin{equation}
   \chi_s(x) = \sqrt{\frac{3}{2\sqrt{2}}}\,\tanh\!\left(\frac{x}{\sqrt{2}}\right)\operatorname{sech}\!\left(\frac{x}{\sqrt{2}}\right).
   \label{eq:chis}
@@ -96,13 +96,13 @@ At $t=0$, canonical vacuum fluctuations $(\delta\phi_b,\delta\pi_b)$ are initial
   \sigma_{\mathrm{Re},\mathrm{Im}}(\tilde{\phi}_m) = \sqrt{\frac{c_m N T_m}{2\Delta x\,\omega_m^2}}, \qquad
   \sigma_{\mathrm{Re},\mathrm{Im}}(\tilde{\pi}_m) = \sqrt{\frac{c_m N T_m}{2\Delta x}},
 \end{equation}
-with $c_0=c_{N/2}=2$ (real modes) and $c_m=1$ otherwise. Direct 64-realization audits verify exact equipartition: $\Delta x\langle\delta\pi_b^2\rangle/T_{\mathrm{eff}}=0.9935$ and $\Delta x\langle(\nabla\delta\phi_b)^2+m_{\mathrm{eff}}^2\delta\phi_b^2\rangle/T_{\mathrm{eff}}=1.0025$. Mode masks ($k_m\le k_{\mathrm{cut}}$ or $\omega_m\in[\omega_1,\omega_2]$) enable exact UV-cutoff and narrowband spectroscopy tests at fixed energy density $\mathcal{E}_{\mathrm{bath}}=(\sum d_m T_m)/L$ or fixed field variance $\langle\delta\phi_b^2\rangle$. Simulation, statistical analysis, and vector-plotting scripts in Python, Numba, and PyTorch were developed with AI-assisted coding and independently executed and verified by the author (see AI Use Disclosure).
+with $c_0=c_{N/2}=2$ (purely real modes, $\operatorname{Im}=0$) and $c_m=1$ for $1\le m<N/2$. Direct 64-realization audits verify exact equipartition: $\Delta x\langle\delta\pi_b^2\rangle/T_{\mathrm{eff}}=0.9935$ and $\Delta x\langle(\nabla\delta\phi_b)^2+m_{\mathrm{eff}}^2\delta\phi_b^2\rangle/T_{\mathrm{eff}}=1.0025$. Mode masks ($k_m\le k_{\mathrm{cut}}$ or $\omega_m\in[\omega_1,\omega_2]$) enable exact UV-cutoff and narrowband spectroscopy tests at fixed energy density $\mathcal{E}_{\mathrm{bath}}=(\sum_{m} d_m T_m)/L$ (where $d_m=1$ for $m\in\{0,N/2\}$ and $d_m=2$ for $1\le m<N/2$ counts real degrees of freedom per Fourier index) or fixed field variance $\langle\delta\phi_b^2\rangle$. Simulation, statistical analysis, and vector-plotting scripts in Python, Numba, and PyTorch were developed with AI-assisted coding and independently executed and verified by the author (see AI Use Disclosure).
 
 \subsection{Phase-Immune Energy and Plateau Classifiers}
 
 Let $E_{\mathrm{out}}^{\mathrm{net}} = \int_{|x|>r_c}\mathcal{H}\,dx - \mathcal{E}_{\mathrm{bath}}L_{\mathrm{out}}$ and $E_{\mathrm{core}}^{\mathrm{net}} = \int_{|x|\le r_c}\mathcal{H}\,dx - \mathcal{E}_{\mathrm{bath}}L_{\mathrm{core}}$ denote bath-subtracted conserved energies.
 
-In $\phi^4$ ($r_c=8.0$), an event is classified as $K\bar{K}$ escape iff (i) $E_{\mathrm{out}}^{\mathrm{net}}>1.25\,M_{\mathrm{kink}}$, (ii) interior plateau $\overline{\phi}_{|x|<5}>+0.65$, and (iii) far-field $\overline{\phi}_{|x|>100}<-0.65$ (plateau SNR $>120:1$ even at $T_{\mathrm{eff}}=2\times 10^{-4}$).
+In $\phi^4$ ($r_c=8.0$), an event is classified as $K\bar{K}$ escape iff (i) $E_{\mathrm{out}}^{\mathrm{net}}>1.25\,M_{\mathrm{kink}}$, (ii) interior plateau $\overline{\phi}_{|x|<5}>+0.65$, and (iii) outer far-field $\overline{\phi}_{|x|>L/2-30}<-0.65$ (i.e., $|x|>100$ for $L=260$ and $|x|>160$ for $L=380$; plateau SNR $>120:1$ even at $T_{\mathrm{eff}}=2\times 10^{-4}$).
 
 In DSG ($r_c=12.0$), using a boxcar-smoothed field $\phi_{\mathrm{sm}}$ (width $1.1$) solely to filter phonon spikes, outcomes are partitioned into four mutually exclusive channels:
 \begin{itemize}
@@ -118,7 +118,7 @@ Because conserved energy does not oscillate during breather propagation, both cl
 \label{sec:t0}
 % ============================================================================
 
-Figure~\ref{fig:t0maps} displays the $T=0$ benchmark maps. In $\phi^4$, the global scan ($\Delta v=2\times 10^{-4}$) recovers $v_{\mathrm{cr}}\approx 0.260$ and the classic multi-bounce hierarchy [Fig.~\ref{fig:t0maps}(a)]. Ultra-fine scans ($\Delta v=5\times 10^{-5}$) determine exact widths $\Delta v_w$ [Figs.~\ref{fig:t0maps}(b)--\ref{fig:t0maps}(c)]: Band~1 ($n=2$) spans $[0.19130,0.20250]$ ($\Delta v_w=0.01120$, center $v=0.19690$), flanked by narrow $3$-bounce windows at $[0.19020,0.19025]$, $[0.19080,0.19085]$, $[0.20360,0.20375]$, and $[0.20420,0.20435]$; Band~2 ($n=2$) spans $[0.22325,0.22765]$ ($\Delta v_w=0.00440$, center $0.22545$), followed by a prominent $3$-bounce window $[0.23590,0.23850]$ ($\Delta v_w=0.00260$). Eight probe velocities were selected: $0.19690$ (Win~1), $0.18980$ (left edge, which landed on an isolated $3$-bounce spike at $T=0$), $0.20400$ (Bion~1R, $P_0=0$), $0.22545$ (Win~2), $0.22915$ (Bion~2R, $P_0=0$), $0.23412$ (narrow $5$-bounce cluster), $0.21000$ (deep bion, $P_0=0$), and $0.27500>v_{\mathrm{cr}}$ (control).
+Figure~\ref{fig:t0maps} displays the $T=0$ benchmark maps. In $\phi^4$, the global scan ($\Delta v=2\times 10^{-4}$) recovers $v_{\mathrm{cr}}\approx 0.260$ and the classic multi-bounce hierarchy [Fig.~\ref{fig:t0maps}(a)]. Ultra-fine scans ($\Delta v=5\times 10^{-5}$) determine exact widths $\Delta v_w$ [Figs.~\ref{fig:t0maps}(b)--\ref{fig:t0maps}(c)]: Band~1 ($n=2$) spans $[0.19130,0.20250]$ ($\Delta v_w=0.01120$, center $v=0.19690$), flanked by narrow $3$-bounce windows at $[0.19020,0.19025]$, $[0.19080,0.19085]$, $[0.20360,0.20375]$, and $[0.20420,0.20435]$; Band~2 ($n=2$) spans $[0.22325,0.22765]$ ($\Delta v_w=0.00440$, center $v=0.22545$), followed by a prominent $3$-bounce window $[0.23590,0.23850]$ ($\Delta v_w=0.00260$). Eight probe velocities were selected: $0.19690$ (Win~1), $0.18980$ (left edge, which landed on an isolated $3$-bounce spike at $T=0$), $0.20400$ (Bion~1R, $P_0=0$), $0.22545$ (Win~2), $0.22915$ (Bion~2R, $P_0=0$), $0.23412$ (narrow $5$-bounce cluster), $0.21000$ (deep bion, $P_0=0$), and $0.27500>v_{\mathrm{cr}}$ (control).
 
 In DSG ($\eta=0.75$, 321 points in $[0.080,0.240]$), sub-critical dynamics is dominated by oscillon emission~\cite{Gani2018}: 144 two-oscillon states, 109 three-oscillon states, 63 true $K\bar{K}$ states (above $v_{\mathrm{cr}}\approx 0.220$ plus genuine bounce windows at $v\approx 0.185$ and $0.210$), and 5 trapped bions near $v\approx 0.215$ [Fig.~\ref{fig:t0maps}(d)].
 
@@ -134,9 +134,9 @@ In DSG ($\eta=0.75$, 321 points in $[0.080,0.240]$), sub-critical dynamics is do
 \label{sec:phi4_thermal}
 % ============================================================================
 
-\subsection{Single-Kink Equipartition and Center-of-Mass Statistics}
+\subsection{Single-Kink Equipartition and Separatrix-Map Derivation of the 2-DOF Law}
 
-Tracking an isolated $\phi^4$ kink at $v=0.1969$ across the Gibbs bath ($N_{\mathrm{MC}}=128$, $t=40$) via the core weight $w(x)=\max(0,1-\phi^2)^2$ and projecting residuals onto Eq.~\eqref{eq:chis} verifies thermal equipartition of both translational and internal shape degrees of freedom (Table~\ref{tab:singlekink}): single-kink velocity jitter obeys $\sigma_v^{\mathrm{meas}}/\sqrt{T_{\mathrm{eff}}/M_{\mathrm{kink}}}=0.91$--$0.99$, while $\langle E_s\rangle/T_{\mathrm{eff}}=0.80$--$0.99$ for $T_{\mathrm{eff}}\ge 10^{-6}$.
+Tracking an isolated $\phi^4$ kink at $v=0.1969$ across the Gibbs bath ($N_{\mathrm{MC}}=128$, $t=40$) via the core weight $w(x)=\max(0,1-\phi^2)^2$ and projecting residuals onto Eq.~\eqref{eq:chis} verifies thermal equipartition of both translational and internal shape degrees of freedom (Table~\ref{tab:singlekink}): single-kink velocity jitter obeys $\sigma_v^{\mathrm{meas}}/\sqrt{T_{\mathrm{eff}}/M_{\mathrm{kink}}}=0.91$--$0.99$, while $\langle E_s\rangle/T_{\mathrm{eff}}=0.80$--$0.99$ for $T_{\mathrm{eff}}\ge 10^{-6}$. Projecting the $t=0$ plane-wave vacuum bath onto the localized mode $\chi_s$ already supplies $\approx 0.83\,T_{\mathrm{eff}}$ initially (since $\int|\tilde{\chi}_s(k)|^2\omega_s^2/(k^2+2)\,dk/2\pi\approx 0.65$), while minor absorption of the odd mode $\chi_s$ into the centroid $x_c$ accounts for the slight $0.80$--$0.82$ reduction at higher $T_{\mathrm{eff}}$.
 
 \begin{table}[b]
   \caption{Single-kink thermal velocity jitter and P\"oschl--Teller shape-mode equipartition in $\phi^4$ ($v=0.1969$, $N_{\mathrm{MC}}=128$, $t=40$). At $T_{\mathrm{eff}}=10^{-7}$, the elevated $\langle E_s\rangle/T_{\mathrm{eff}}=3.36$ reflects a $\sim 2.4\times 10^{-7}$ discrete-$\Delta x$ baseline of the boosted $\tanh$ kink.}
@@ -154,18 +154,20 @@ Tracking an isolated $\phi^4$ kink at $v=0.1969$ across the Gibbs bath ($N_{\mat
   \end{ruledtabular}
 \end{table}
 
-Crucially, for two initially well-separated kinks ($2x_0=16\gg m_{\mathrm{eff}}^{-1}$) with independent thermal velocity fluctuations $\delta v_1,\delta v_2\sim\mathcal{N}(0,T_{\mathrm{eff}}/M_{\mathrm{kink}})$, the CM velocity $V_{\mathrm{CM}}=\frac{1}{2}(\delta v_1+\delta v_2)$ is Lorentz-irrelevant, whereas the CM-frame impact velocity $v_{\mathrm{imp}}=v_{\mathrm{in}}+\frac{1}{2}(\delta v_1-\delta v_2)$ has \emph{half} the single-kink variance:
+Crucially, for two initially well-separated kinks ($2x_0=16\gg m_{\mathrm{eff}}^{-1}$) with independent thermal velocity fluctuations $\delta v_1,\delta v_2\sim\mathcal{N}(0,T_{\mathrm{eff}}/M_{\mathrm{kink}})$, the CM drift velocity $V_{\mathrm{CM}}=\frac{1}{2}(\delta v_1+\delta v_2)$ is Lorentz-irrelevant, whereas the CM-frame impact velocity $v_{\mathrm{imp}}=v_{\mathrm{in}}+\frac{1}{2}(\delta v_1-\delta v_2)$ has \emph{half} the single-kink variance:
 \begin{equation}
   \operatorname{Var}(v_{\mathrm{imp}}) \equiv \bigl(\sigma_{v_{\mathrm{imp}}}^{\mathrm{eq}}\bigr)^2 = \frac{1}{4}\left(\frac{T_{\mathrm{eff}}}{M_{\mathrm{kink}}}+\frac{T_{\mathrm{eff}}}{M_{\mathrm{kink}}}\right) = \frac{T_{\mathrm{eff}}}{2M_{\mathrm{kink}}}.
   \label{eq:cmvar}
 \end{equation}
 
-However, each kink also enters the collision carrying a thermalized internal shape oscillation $A_i$ with $\langle \frac{1}{2}\dot{A}_i^2+\frac{1}{2}\omega_s^2 A_i^2\rangle=T_{\mathrm{eff}}$. The symmetric combination $A_+=(A_1+A_2)/\sqrt{2}$ has the same thermal variance $\langle\omega_s^2 A_+^2\rangle=T_{\mathrm{eff}}$. During the first bounce, deterministic energy $E_b=\alpha M_{\mathrm{kink}}v_{\mathrm{in}}^2$ ($\alpha\lesssim 1$) is transferred into $A_+$. Linear interference between the bounce-excited amplitude $A_b=\sqrt{2E_b}/\omega_s$ and the random pre-existing thermal phase projection $\delta A_+^{\parallel}$ perturbs the stored shape energy by $\delta E_b=\omega_s^2 A_b\delta A_+^{\parallel}$, with variance $\operatorname{Var}(\delta E_b)=2E_b T_{\mathrm{eff}}=2\alpha M_{\mathrm{kink}}v_{\mathrm{in}}^2 T_{\mathrm{eff}}$. Mapping this energy fluctuation to an equivalent velocity spread via $\delta E_b=2\alpha M_{\mathrm{kink}}v_{\mathrm{in}}\delta v_{\mathrm{shape}}$ yields $\operatorname{Var}(\delta v_{\mathrm{shape}})=T_{\mathrm{eff}}/(2\alpha M_{\mathrm{kink}})$. Adding the independent CM translational and internal shape variances in quadrature gives the two-degree-of-freedom (2-DOF) broadening law:
+Each kink also enters the collision carrying a thermalized internal shape mode $A_i$ with $\langle \frac{1}{2}\dot{A}_i^2+\frac{1}{2}\omega_s^2 A_i^2\rangle=T_{\mathrm{eff}}$. Because $\phi_{K\bar{K}}(x)$ in Eq.~\eqref{eq:phi4ic} is even under $x\to -x$ while $\chi_s(u)$ is odd, symmetric head-on collisions couple to the spatially even combination $A_{\mathrm{sym}}=(A_1-A_2)/\sqrt{2}$ [entering as $\delta\phi_{\mathrm{even}}\propto\chi_s(x+x_0)-\chi_s(x-x_0)$], which inherits identical canonical statistics. Defining the complex normal-mode coordinate $Z=\dot{A}_{\mathrm{sym}}+i\omega_s A_{\mathrm{sym}}$ so that $E_s=\frac{1}{2}|Z|^2$, the pre-collision thermal state $Z_0$ has two independent Gaussian quadratures $(Z_0^\parallel,Z_0^\perp)$ relative to the deterministic first-bounce excitation $Z_b$ ($|Z_b|=\sqrt{2E_b}$), each with $\operatorname{Var}(Z_0^\parallel)=\operatorname{Var}(Z_0^\perp)=T_{\mathrm{eff}}$.
+
+After first impact, $Z_{\mathrm{post}}=Z_b+Z_0$, so by energy conservation the net energy lost from translation into the shape mode is $\Delta E_{\mathrm{trans}\to s}=E_{s,\mathrm{post}}-E_{s,0}=E_b+|Z_b|\,Z_0^\parallel$ (the quadratic $\frac{1}{2}|Z_0|^2$ term cancels identically). In the Campbell--Schonfeld--Wingate and Goodman--Haberman separatrix map~\cite{Campbell1983,Goodman2005}, two-bounce resonance is governed by the inter-bounce orbital period $T_{\mathrm{orb}}(E_{\mathrm{rem}})\propto |E_{\mathrm{rem}}|^{-1/2}$, where $E_{\mathrm{rem}}=M_{\mathrm{kink}}v_{\mathrm{in}}^2-E_b<0$ is the post-bounce residual translational energy and $E_b\approx c_b M_{\mathrm{kink}}v_{\mathrm{cr}}^2$ varies weakly with $v_{\mathrm{in}}$, giving $dE_{\mathrm{rem}}/dv_{\mathrm{in}}\approx 2M_{\mathrm{kink}}v_{\mathrm{in}}$. Dividing $\operatorname{Var}(\delta E_{\mathrm{rem}}^{\mathrm{shape}})=|Z_b|^2\operatorname{Var}(Z_0^\parallel)=2E_b T_{\mathrm{eff}}$ by $(2M_{\mathrm{kink}}v_{\mathrm{in}})^2$ yields $\operatorname{Var}(\delta v_{\mathrm{shape}})=(E_b/M_{\mathrm{kink}}v_{\mathrm{in}}^2)\,T_{\mathrm{eff}}/(2M_{\mathrm{kink}})$. Meanwhile, the orthogonal phase quadrature $Z_0^\perp$ shifts the oscillation phase directly by $\delta\theta\approx Z_0^\perp/\sqrt{2E_b}$, lacking the large orbital-period lever arm $\propto \omega_s T_{\mathrm{orb}}/|E_{\mathrm{rem}}|$ that amplifies $Z_0^\parallel$, and is therefore subleading. Adding the independent CM translational and in-phase shape variances in quadrature gives the two-degree-of-freedom (2-DOF) broadening law:
 \begin{equation}
-  \sigma_{\mathrm{eff}}^{\mathrm{2DOF}}(T) = \sqrt{\frac{T_{\mathrm{eff}}}{2M_{\mathrm{kink}}} + \frac{T_{\mathrm{eff}}}{2\alpha M_{\mathrm{kink}}}} \approx \sqrt{\frac{T_{\mathrm{eff}}}{M_{\mathrm{kink}}}} = \sqrt{2}\,\sigma_{v_{\mathrm{imp}}}^{\mathrm{eq}}(T),
+  \sigma_{\mathrm{eff}}^{\mathrm{2DOF}}(T) = \sqrt{\frac{T_{\mathrm{eff}}}{2M_{\mathrm{kink}}}\left(1 + \frac{E_b}{M_{\mathrm{kink}}v_{\mathrm{in}}^2}\right)} \approx \sqrt{\frac{T_{\mathrm{eff}}}{M_{\mathrm{kink}}}} = \sqrt{2}\,\sigma_{v_{\mathrm{imp}}}^{\mathrm{eq}}(T),
   \label{eq:2dof}
 \end{equation}
-for $\alpha\approx 1$ in strong resonant transfer.
+where for $E_b\approx (0.7\text{--}0.8)M_{\mathrm{kink}}v_{\mathrm{cr}}^2$ inside the principal two-bounce bands ($v_{\mathrm{in}}\approx 0.20\text{--}0.23$), the exact factor $\mathcal{R}_{\mathrm{true}}=\sqrt{1+E_b/(M_{\mathrm{kink}}v_{\mathrm{in}}^2)}\approx 1.44\text{--}1.55$ sits slightly above $\sqrt{2}=1.414$.
 
 \subsection{2D Phase Diagram and Convolution Fit}
 
@@ -174,7 +176,7 @@ Figure~\ref{fig:2dmap}(a) shows the dense 2D $\phi^4$ phase diagram ($45\times 6
   P_{\mathrm{conv}}(v,T) = \int P_0(v')\,\frac{1}{\sqrt{2\pi\sigma^2}}\exp\!\left[-\frac{(v-v')^2}{2\sigma^2}\right]dv',
   \label{eq:conv}
 \end{equation}
-evaluated with the 2-DOF spread $\sigma=\sigma_{\mathrm{eff}}^{\mathrm{2DOF}}=\sqrt{T_{\mathrm{eff}}/M_{\mathrm{kink}}}$ [Fig.~\ref{fig:2dmap}(b)]. Table~\ref{tab:conv} and Figs.~\ref{fig:probes}(a)--\ref{fig:probes}(c) quantitatively compare Eq.~\eqref{eq:conv} against the $N_{\mathrm{MC}}=128$ probe data across $T_{\mathrm{eff}}\in[5\times 10^{-7},5\times 10^{-4}]$ (Table~\ref{tab:conv}; the lowest temperature $T_{\mathrm{eff}}=10^{-7}$ is also included in Figs.~\ref{fig:probes}(a)--\ref{fig:probes}(b)).
+evaluated with the 2-DOF spread $\sigma=\sigma_{\mathrm{2DOF}}=\sqrt{T_{\mathrm{eff}}/M_{\mathrm{kink}}}$ [Fig.~\ref{fig:2dmap}(b)]. Table~\ref{tab:conv} and Figs.~\ref{fig:probes}(a)--\ref{fig:probes}(c) quantitatively compare Eq.~\eqref{eq:conv} against the $N_{\mathrm{MC}}=128$ probe data across $T_{\mathrm{eff}}\in[5\times 10^{-7},5\times 10^{-4}]$ (Table~\ref{tab:conv}; the lowest temperature $T_{\mathrm{eff}}=10^{-7}$ is also included in Figs.~\ref{fig:probes}(a)--\ref{fig:probes}(b)).
 
 \begin{figure*}[t]
   \centering
@@ -186,7 +188,7 @@ evaluated with the 2-DOF spread $\sigma=\sigma_{\mathrm{eff}}^{\mathrm{2DOF}}=\s
 \begin{figure*}[t]
   \centering
   \includegraphics[width=0.98\textwidth]{fig3.pdf}
-  \caption{Verification of the $\sqrt{2}$ two-DOF broadening law and causal ablation in $\phi^4$. (a) Window decay ($N_{\mathrm{MC}}=128$, $\pm 1\,\mathrm{SE}$) compared with 2-DOF theory $\sqrt{T/M}$ (solid) and 1-DOF CM translation only $\sqrt{T/2M}$ (dotted), plus zero-drag control $v=0.275$. (b) Escape enhancement in capture zones vs.\ 2-DOF theory. (c) Fitted broadening ratio $\mathcal{R}_{\mathrm{true}}(T)=\sigma_{\mathrm{eff}}/\sigma_{v_{\mathrm{imp}}}^{\mathrm{eq}}$ clustering on the $\sqrt{2}$ plateau across $T\in[5\times 10^{-7},5\times 10^{-5}]$. (d) Causal ablation at $T_{\mathrm{eff}}=5\times 10^{-5}$: pure CM jitter (A, $N_{\mathrm{MC}}=192$) disagrees sharply with the full 2,600-mode GPU bath (C), whereas adding only the thermalized P\"oschl--Teller shape modes with zero continuum phonons (B) quantitatively matches C across all four probes.}
+  \caption{Verification of the $\sqrt{2}$ two-DOF broadening law and exact-relativity causal ablation in $\phi^4$. (a) Window decay ($N_{\mathrm{MC}}=128$, $\pm 1\,\mathrm{SE}$) compared with 2-DOF theory $\sqrt{T/M}$ (solid) and 1-DOF CM translation only $\sqrt{T/2M}$ (dotted), plus zero-drag control $v=0.275$. (b) Escape enhancement in capture zones vs.\ 2-DOF theory. (c) Fitted broadening ratio $\mathcal{R}_{\mathrm{true}}(T)=\sigma_{\mathrm{eff}}/\sigma_{v_{\mathrm{imp}}}^{\mathrm{eq}}$ clustering on the $\sqrt{2}$--$1.55$ 2-DOF plateau across $T\in[5\times 10^{-7},5\times 10^{-5}]$. (d) Exact-relativity causal ablation ($N_{\mathrm{MC}}=256$ vs.\ full GPU bath $N_{\mathrm{MC}}=128$) across all five probes where 1-DOF CM jitter (A) fails significantly ($p<0.04$, down to $1.2\times 10^{-8}$), whereas adding solely the Lorentz-boosted P\"oschl--Teller shape modes with zero continuum phonons (B) agrees with C on every probe ($p=0.13$--$1.00$).}
   \label{fig:probes}
 \end{figure*}
 
@@ -207,41 +209,42 @@ evaluated with the 2-DOF spread $\sigma=\sigma_{\mathrm{eff}}^{\mathrm{2DOF}}=\s
   \end{ruledtabular}
 \end{table*}
 
-Across $T_{\mathrm{eff}}\in[5\times 10^{-7},5\times 10^{-5}]$, the fitted broadening sits cleanly on the predicted $\sqrt{2}$ plateau ($\mathcal{R}_{\mathrm{true}}=1.26$--$1.57$), and the 2-DOF prediction cuts the 1-DOF RMSE by more than half at $T=5\times 10^{-5}$ ($0.086\to 0.032$). Setting $\operatorname{erf}[\Delta v_w/(2\sqrt{2}\,\sigma_{\mathrm{2DOF}})]=1/2$ yields the quadratic window half-life law
+Across $T_{\mathrm{eff}}\in[5\times 10^{-7},5\times 10^{-5}]$, the fitted broadening sits squarely on the predicted 2-DOF plateau ($\mathcal{R}_{\mathrm{true}}=1.26$--$1.57$), and the 2-DOF prediction reduces the 1-DOF RMSE by $2.7\times$ at $T=5\times 10^{-5}$ ($0.086\to 0.032$). For an isolated top-hat window of width $\Delta v_w$, setting $\operatorname{erf}[\Delta v_w/(2\sqrt{2}\,\sigma_{\mathrm{2DOF}})]=1/2$ yields the exact analytical half-life baseline
 \begin{equation}
-  T_{1/2} \approx 0.550\,M_{\mathrm{kink}}\,(\Delta v_w)^2,
+  T_{1/2} = \frac{M_{\mathrm{kink}}\,(\Delta v_w)^2}{8\bigl[\operatorname{erf}^{-1}(1/2)\bigr]^2} \approx 0.550\,M_{\mathrm{kink}}\,(\Delta v_w)^2;
   \label{eq:thalf}
 \end{equation}
-slightly boosted by probability diffusing in from adjacent windows; the measured ratio $T_{1/2}^{(1)}/T_{1/2}^{(2)}\approx 5.7$ matches $(\Delta v_1/\Delta v_2)^2=(0.0112/0.0044)^2=6.48$. Inside adjacent capture zones, Eq.~\eqref{eq:conv} quantitatively explains non-monotonic escape enhancement: Bion~1R ($0.2040$) rises from $0.0\%$ to $39.8\pm 4.3\%$ ($T=5\times 10^{-5}$) before falling to $28.1\pm 4.0\%$ ($T=5\times 10^{-4}$), while the deep bion ($0.2100$) stays at $0.0\%$ up to $2\times 10^{-6}$ before climbing to $39.1\pm 4.3\%$ at $2\times 10^{-4}$. At $T_{\mathrm{eff}}=2\times 10^{-4}$, $\mathcal{R}_{\mathrm{true}}$ increases further to $2.14$ while the control $v=0.275$ drops from $100.0\%$ to $88.3\%$ ($79.7\%$ at $5\times 10^{-4}$), signaling the onset of nonlinear continuum scattering and enhanced radiative loss.
+probability diffusing in from flanking higher-order windows slightly raises the empirical $50\%$-crossing temperatures above this isolated baseline, while preserving the quadratic ratio: measured $T_{1/2}^{(1)}/T_{1/2}^{(2)}\approx 5.7$ matches $(\Delta v_1/\Delta v_2)^2=(0.0112/0.0044)^2=6.48$. Inside adjacent capture zones, Eq.~\eqref{eq:conv} quantitatively explains non-monotonic escape enhancement: Bion~1R ($0.2040$) rises from $0.0\%$ to $39.8\pm 4.3\%$ ($T=5\times 10^{-5}$) before falling to $28.1\pm 4.0\%$ ($T=5\times 10^{-4}$), while the deep bion ($0.2100$) stays at $0.0\%$ up to $2\times 10^{-6}$ before climbing to $39.1\pm 4.3\%$ at $2\times 10^{-4}$. At $T_{\mathrm{eff}}=2\times 10^{-4}$, $\mathcal{R}_{\mathrm{true}}$ increases further to $2.14$ while the control $v=0.275$ drops from $100.0\%$ to $88.3\%$ ($79.7\%$ at $5\times 10^{-4}$), signaling the onset of nonlinear continuum scattering and enhanced radiative loss.
 
-\subsection{Direct Causal Ablation: Isolating the Shape Mode}
+\subsection{Exact-Relativity Causal Ablation: Isolating the Shape Mode}
 
-To verify causally that the observed $\sqrt{2}$ enhancement over CM velocity jitter originates from the pre-collision thermal shape mode rather than inter-bounce continuum phonons, we ran two vacuum ($T_{\mathrm{bath}}=0$) ablation ensembles ($N_{\mathrm{MC}}=192$ each) at $T_{\mathrm{eff}}=10^{-5}$ and $5\times 10^{-5}$:
+To prove causally that the $\sqrt{2}$ enhancement over CM velocity jitter originates from the pre-collision thermal shape mode rather than inter-bounce continuum phonons, we ran two vacuum ($T_{\mathrm{bath}}=0$) ablation ensembles ($N_{\mathrm{MC}}=256$ each) at $T_{\mathrm{eff}}=10^{-5}$ and $5\times 10^{-5}$:
 \begin{itemize}
   \item \emph{Ensemble A (CM translation only):} random initial velocities $v_1,v_2\sim\mathcal{N}(v_{\mathrm{in}},T/M_{\mathrm{kink}})$ ($\sigma_{v_{\mathrm{imp}}}=\sqrt{T/2M}$), zero shape mode, zero phonon bath.
-  \item \emph{Ensemble B (CM translation $+$ thermal shape mode):} Ensemble~A plus Lorentz-boosted initial P\"oschl--Teller shape modes $(A_i,\dot{A}_i)$ drawn at $\langle E_s\rangle=T_{\mathrm{eff}}$ on each kink, still with \emph{zero} continuum phonons.
+  \item \emph{Ensemble B (CM translation $+$ exact Lorentz-boosted shape mode):} Ensemble~A plus thermal P\"oschl--Teller shape modes $(A_i,\dot{A}_i)$ ($\langle E_s\rangle=T_{\mathrm{eff}}$) evaluated at the exact relativity-of-simultaneity rest-frame slices $t_1'=-\gamma_1 v_1(x+x_0)$ and $t_2'=+\gamma_2 v_2(x-x_0)$ at lab time $t=0$ (eliminating spurious linear momentum kicks to $\mathrm{std}(\delta P)/\sqrt{M_{\mathrm{kink}}T}=0.0023$, $87\times$ cleaner than a naive $t'=0$ boost), still with \emph{zero} continuum phonons.
 \end{itemize}
-As summarized in Table~\ref{tab:ablation} and Fig.~\ref{fig:probes}(d), Ensemble~A systematically overpredicts window survival by $+13.2\%$ to $+21.6\%$ at $T_{\mathrm{eff}}=5\times 10^{-5}$ (Win~1: $83.3\%$ vs.\ $61.7\%$, Fisher exact $p=2.2\times 10^{-5}$; Win~2: $48.4\%$ vs.\ $35.2\%$, $p=0.021$). Adding solely the two localized shape modes in Ensemble~B completely closes the gap across every probe at $T_{\mathrm{eff}}=5\times 10^{-5}$: Win~1 drops to $59.9\%$ ($p=0.82$ vs.\ full bath), Win~2 to $35.9\%$ ($p=0.91$), Bion~1R to $36.5\%$ ($p=0.56$), and Deep to $24.5\%$ ($p=0.50$). At $T_{\mathrm{eff}}=10^{-5}$, Ensemble~B likewise reproduces Win~2 identically ($59.9\%$ vs.\ $59.4\%$), while a residual $\sim 9\%$ gap at Win~1 ($93.2\%$ vs.\ $84.4\%$) indicates a minor secondary contribution from continuum IR phonons.
 
-\begin{table}[b]
-  \caption{Causal ablation in $\phi^4$ comparing Ensemble~A (pure CM velocity jitter, $N_{\mathrm{MC}}=192$), Ensemble~B (A $+$ thermalized P\"oschl--Teller shape modes, zero continuum phonons, $N_{\mathrm{MC}}=192$), and Ensemble~C (full 2,600-mode GPU Gibbs bath, $N_{\mathrm{MC}}=128$).}
+As summarized in Table~\ref{tab:ablation} and Fig.~\ref{fig:probes}(d), Ensemble~A fails with high statistical significance on five of eight tested probes across both temperatures---most dramatically at Win~1 ($10^{-5}$: $99.2\%$ vs.\ $84.4\%$, Fisher exact $p=1.2\times 10^{-8}$; $5\times 10^{-5}$: $80.1\%$ vs.\ $61.7\%$, $p=1.9\times 10^{-4}$), Win~2 ($10^{-5}$: $p=0.015$; $5\times 10^{-5}$: $p=0.038$), and even the deep bion capture band at $5\times 10^{-5}$ ($12.1\%$ vs.\ $21.1\%$, $p=0.024$). Adding solely the two localized shape modes in Ensemble~B brings \emph{all eight probes} into statistical agreement with the full $2{,}600$-mode GPU Gibbs bath ($p=0.13$--$1.00$), including exact matches at Win~1 ($10^{-5}$: $84.8\%$ vs.\ $84.4\%$, $p=1.000$), Bion~1R ($5\times 10^{-5}$: $39.5\%$ vs.\ $39.8\%$, $p=1.000$), and Win~2 ($5\times 10^{-5}$: $34.4\%$ vs.\ $35.2\%$, $p=0.910$). At Win~1 ($5\times 10^{-5}$), Ensemble~B ($53.1\%$) sits slightly lower than C ($61.7\%$, $p=0.127$), consistent with the full bath starting slightly cooler in the localized shape mode ($\approx 0.83\,T_{\mathrm{eff}}$) than Ensemble~B's exact equilibrium $\gamma T_{\mathrm{eff}}$.
+
+\begin{table*}[t]
+  \caption{Exact-relativity causal ablation in $\phi^4$ comparing Ensemble~A (pure CM velocity jitter, $N_{\mathrm{MC}}=256$), Ensemble~B (A $+$ exact Lorentz-boosted P\"oschl--Teller shape modes with $t'=\mp\gamma v(x\pm x_0)$, zero continuum phonons, $N_{\mathrm{MC}}=256$), and Ensemble~C (full 2,600-mode GPU Gibbs bath, $N_{\mathrm{MC}}=128$), with two-sided Fisher exact $p$-values.}
   \label{tab:ablation}
   \begin{ruledtabular}
-  \begin{tabular}{ccccc}
-	$T_{\mathrm{eff}}$ & Probe ($v_{\mathrm{in}}$) & A (CM) & B ($+$Shape) & C (Bath) \\
+  \begin{tabular}{ccccccc}
+    $T_{\mathrm{eff}}$ & Probe ($v_{\mathrm{in}}$) & A (CM only) & B ($+$Shape, 0 ph.) & C (Full Bath) & $p$ (A vs.\ C) & $p$ (B vs.\ C) \\
     \hline
-    $1.0\times 10^{-5}$ & Win~1 ($0.1969$)  & $97.9\%$ & $93.2\%$ & $84.4\%$ \\
-    $1.0\times 10^{-5}$ & Win~2 ($0.22545$) & $68.8\%$ & $59.9\%$ & $59.4\%$ \\
-    $1.0\times 10^{-5}$ & Bion~1R ($0.2040$)& $32.8\%$ & $41.7\%$ & $35.2\%$ \\
-    $1.0\times 10^{-5}$ & Deep ($0.2100$)   &  $2.1\%$ &  $8.3\%$ &  $3.1\%$ \\
+    $1.0\times 10^{-5}$ & Win~1 ($0.1969$)  & $99.2\%$ & $84.8\%$ & $84.4\%$ & $1.2\times 10^{-8}$ & $1.000$ \\
+    $1.0\times 10^{-5}$ & Win~2 ($0.22545$) & $72.3\%$ & $56.2\%$ & $59.4\%$ & $0.015$             & $0.586$ \\
+    $1.0\times 10^{-5}$ & Bion~1R ($0.2040$)& $37.5\%$ & $39.8\%$ & $35.2\%$ & $0.736$             & $0.436$ \\
+    $1.0\times 10^{-5}$ & Deep ($0.2100$)   &  $2.7\%$ &  $6.6\%$ &  $3.1\%$ & $1.000$             & $0.233$ \\
     \hline
-    $5.0\times 10^{-5}$ & Win~1 ($0.1969$)  & $83.3\%$ & $59.9\%$ & $61.7\%$ \\
-    $5.0\times 10^{-5}$ & Win~2 ($0.22545$) & $48.4\%$ & $35.9\%$ & $35.2\%$ \\
-    $5.0\times 10^{-5}$ & Bion~1R ($0.2040$)& $44.8\%$ & $36.5\%$ & $39.8\%$ \\
-    $5.0\times 10^{-5}$ & Deep ($0.2100$)   & $16.1\%$ & $24.5\%$ & $21.1\%$ \\
+    $5.0\times 10^{-5}$ & Win~1 ($0.1969$)  & $80.1\%$ & $53.1\%$ & $61.7\%$ & $1.9\times 10^{-4}$ & $0.127$ \\
+    $5.0\times 10^{-5}$ & Win~2 ($0.22545$) & $46.5\%$ & $34.4\%$ & $35.2\%$ & $0.038$             & $0.910$ \\
+    $5.0\times 10^{-5}$ & Bion~1R ($0.2040$)& $40.2\%$ & $39.5\%$ & $39.8\%$ & $1.000$             & $1.000$ \\
+    $5.0\times 10^{-5}$ & Deep ($0.2100$)   & $12.1\%$ & $25.8\%$ & $21.1\%$ & $0.024$             & $0.377$ \\
   \end{tabular}
   \end{ruledtabular}
-\end{table}
+\end{table*}
 
 % ============================================================================
 \section{UV-Cutoff Convergence, Spectroscopy, and Rigor Checks}
@@ -250,7 +253,7 @@ As summarized in Table~\ref{tab:ablation} and Fig.~\ref{fig:probes}(d), Ensemble
 
 Sweeping the Gibbs UV cutoff $k_{\mathrm{cut}}\in[1.50,31.42]$ at $T_{\mathrm{eff}}=2\times 10^{-5}$ ($125$ to $2599$ modes, $20.8\times$ increase in $\mathcal{E}_{\mathrm{bath}}$) leaves both Win~1 ($74.2\%$--$80.5\%$) and Bion~1R ($43.8\%$--$51.6\%$) statistically flat [Fig.~\ref{fig:rigor}(a)], confirming strict UV-finiteness consistent with the 2-DOF localized-mode picture.
 
-Narrowband phonon spectroscopy across four $\Delta\omega=0.25$ bands [Fig.~\ref{fig:rigor}(b)] shows strictly monotonic IR-to-UV decay of Bion~1R escape under both fixed energy density $\mathcal{E}_0=2\times 10^{-5}$ and fixed variance $\langle\delta\phi_b^2\rangle=7.07\times 10^{-6}$: IR edge $[1.42,1.67]$ yields $36.7\% / 41.4\%$ (and drops Win~1 to $68.0\% / 71.1\%$); the exact $2\omega_s$ band $[2.32,2.57]$ yields $32.8\% / 28.9\%$; off-resonant mid-band $[3.10,3.35]$ yields $28.9\% / 22.7\%$; and high-UV $[5.50,5.75]$ yields $0.0\% / 0.0\%$ (Win~1 $100.0\%$) despite carrying $13.8\times$ more energy density at fixed $\langle\delta\phi_b^2\rangle$. The absence of a narrow $2\omega_s$ spike confirms that broad IR coupling to the localized zero and shape modes dominates, while short-wavelength UV phonons pass through the reflectionless $\phi^4$ kink exponentially transparently.
+Narrowband phonon spectroscopy across four $\Delta\omega=0.25$ bands [Fig.~\ref{fig:rigor}(b)] shows strictly monotonic IR-to-UV decay of Bion~1R escape under both fixed energy density $\mathcal{E}_0=2\times 10^{-5}$ and fixed variance $\langle\delta\phi_b^2\rangle=7.07\times 10^{-6}$: IR edge $[1.42,1.67]$ ($\mathcal{E}_{\mathrm{bath}}=1.61\times 10^{-5}$ at fixed variance) yields $36.7\% / 41.4\%$ (and drops Win~1 to $68.0\% / 71.1\%$); the exact $2\omega_s$ band $[2.32,2.57]$ yields $32.8\% / 28.9\%$; off-resonant mid-band $[3.10,3.35]$ yields $28.9\% / 22.7\%$; and high-UV $[5.50,5.75]$ ($\mathcal{E}_{\mathrm{bath}}=2.23\times 10^{-4}$ at fixed variance) yields $0.0\% / 0.0\%$ (Win~1 $100.0\%$) despite carrying $13.8\times$ more energy density than the IR-edge band (and $11.2\times$ more than $\mathcal{E}_0$). The absence of a narrow $2\omega_s$ spike confirms that broad IR coupling to the localized zero and shape modes dominates, while short-wavelength UV phonons pass through the reflectionless $\phi^4$ kink exponentially transparently.
 
 Grid convergence ($\Delta x=0.10\to 0.05$, matched $k_{\mathrm{cut}}=31.42$, $N_{\mathrm{MC}}=128$) holds across all regimes [Fig.~\ref{fig:rigor}(c)]: Win~1 ($10^{-5}$): $85.2\%$ vs.\ $87.5\%$ ($p=0.716$); Bion~1R ($10^{-5}$): $53.9\%$ vs.\ $52.3\%$ ($p=0.900$); Win~2 ($5\times 10^{-6}$): $69.5\%$ vs.\ $70.3\%$ ($p=1.000$). Time-horizon invariance ($t_{\max}=220, L=260 \to t_{\max}=340, L=380$, $N_{\mathrm{MC}}=64$) gives Fisher $p=1.000$ in all three checks [Fig.~\ref{fig:rigor}(d)]: Win~1 ($T=0$): $100.0\%$ vs.\ $100.0\%$; Win~1 ($10^{-5}$): $87.5\%$ vs.\ $89.1\%$; Bion~1R ($10^{-5}$): $39.1\%$ vs.\ $40.6\%$.
 
@@ -301,10 +304,10 @@ Five numerical confounders were systematically exposed and eliminated during thi
 \label{sec:conclusions}
 % ============================================================================
 
-Using reflection-free, zero-drag double-precision GPU simulations and causal zero-phonon ablations, we have established the quantitative statistical mechanics of thermal phonon baths in non-integrable $K\bar{K}$ scattering:
+Using reflection-free, zero-drag double-precision GPU simulations and exact-relativity zero-phonon ablations, we have established the quantitative statistical mechanics of thermal phonon baths in non-integrable $K\bar{K}$ scattering:
 \begin{enumerate}
-  \item In $\phi^4$, thermal window erosion and escape enhancement in capture bands follow a two-degree-of-freedom Gaussian convolution of the $T=0$ fractal map with effective spread $\sigma_{\mathrm{2DOF}}=\sqrt{T_{\mathrm{eff}}/M_{\mathrm{kink}}}=\sqrt{2}\,\sigma_{v_{\mathrm{imp}}}^{\mathrm{eq}}$ ($\mathcal{R}_{\mathrm{true}}=1.26$--$1.57$ across $T\in[5\times 10^{-7},5\times 10^{-5}]$) and quadratic lifetime scaling $T_{1/2}\approx 0.550\,M_{\mathrm{kink}}(\Delta v_w)^2$. Causal ablation proves that thermalizing just the two localized P\"oschl--Teller shape modes alongside CM velocity reproduces the full $2{,}600$-mode Gibbs bath to within $0.7\%$--$3.4\%$ at $T_{\mathrm{eff}}=5\times 10^{-5}$.
-  \item Thermal broadening is UV-finite across a $20.8\times$ bath energy span ($k_{\mathrm{cut}}=1.5$--$31.4$) and decays monotonically with phonon frequency, with UV modes yielding $0.0\%$ enhancement even at $13.8\times$ larger energy density.
+  \item In $\phi^4$, thermal window erosion and escape enhancement in capture bands follow a two-degree-of-freedom Gaussian convolution of the $T=0$ fractal map with effective spread $\sigma_{\mathrm{eff}}^{\mathrm{2DOF}}=\sqrt{(T_{\mathrm{eff}}/2M_{\mathrm{kink}})(1+E_b/M_{\mathrm{kink}}v_{\mathrm{in}}^2)}\approx\sqrt{T_{\mathrm{eff}}/M_{\mathrm{kink}}}=\sqrt{2}\,\sigma_{v_{\mathrm{imp}}}^{\mathrm{eq}}$ ($\mathcal{R}_{\mathrm{true}}=1.26$--$1.57$ across $T\in[5\times 10^{-7},5\times 10^{-5}]$) and quadratic lifetime scaling $T_{1/2}\approx 0.550\,M_{\mathrm{kink}}(\Delta v_w)^2$. Exact-relativity causal ablation ($N_{\mathrm{MC}}=256$) proves that thermalizing just the two localized P\"oschl--Teller shape modes alongside CM velocity reproduces the full $2{,}600$-mode Gibbs bath across all eight tested probes ($p=0.13$--$1.00$), whereas pure CM velocity jitter fails on five of eight probes (up to $p=1.2\times 10^{-8}$).
+  \item Thermal broadening is UV-finite across a $20.8\times$ bath energy span ($k_{\mathrm{cut}}=1.5$--$31.4$) and decays monotonically with phonon frequency, with UV modes yielding $0.0\%$ enhancement despite carrying $13.8\times$ larger energy density than IR-edge modes.
   \item In DSG ($\eta=0.75$), phase-immune four-channel energy classification isolates genuine thermal switching among $K\bar{K}$, bion, two-oscillon, and three-oscillon outcomes on the same dimensionless scale $T_{\mathrm{eff}}/M_{\mathrm{kink}}\sim 10^{-6}$--$10^{-5}$.
 \end{enumerate}
 
@@ -313,7 +316,7 @@ The author thanks the open-source Python, Numba, and PyTorch communities and pub
 \end{acknowledgments}
 
 \section*{Data Availability}
-The simulation scripts, raw JSON datasets ($\sim 3.5\times 10^{4}$ GPU trajectories plus causal ablation runs), and figure-generation code that support the findings of this article are openly available under the MIT License~\cite{LebedevData2026}.
+The simulation scripts, raw JSON datasets ($\sim 3.5\times 10^{4}$ GPU trajectories plus exact-relativity causal ablation runs), and figure-generation code that support the findings of this article are openly available under the MIT License~\cite{LebedevData2026}.
 
 \section*{Conflicts of Interest}
 The author declares no conflict of interest.
@@ -345,7 +348,7 @@ T. I. Belova and A. E. Kudryavtsev,
 
 \bibitem{Kevrekidis2019}
 P. G. Kevrekidis and J. Cuevas-Maraver (eds.),
-\emph{A Dynamical Perspective on the $\phi^4$ Model}
+\emph{A Dynamical Perspective on the $\phi^4$ Model: Past, Present and Future}
 (Springer, Cham, 2019).
 
 \bibitem{Dorey2011}
@@ -403,12 +406,10 @@ B. Leimkuhler and C. Matthews,
 ``Rational construction of stochastic numerical methods for molecular sampling,''
 \emph{Appl. Math. Res. Express} \textbf{2013}, 34 (2013).
 
-
 \bibitem{LebedevData2026}
 I. V. Lebedev,
-``The Monostring Hypothesis: Computational Falsification Study and Two-DOF Thermal Soliton Scattering Archive (v21.3.1),''
-Zenodo (2026), \url{https://doi.org/10.5281/zenodo.18890266};
-code repository at \url{https://github.com/LebedevIV/monostring-hypothesis}.
+``Dataset and Simulation Code for Two-Degree-of-Freedom Thermal Broadening of Kink--Antikink Resonance Windows in the $\phi^4$ and Double Sine-Gordon Models (v1.0),''
+Zenodo (2026), \url{https://doi.org/10.5281/zenodo.25504694}.
 
 \end{thebibliography}
 

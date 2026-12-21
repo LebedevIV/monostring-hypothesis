@@ -213,3 +213,4 @@ publications_local/
 build_elsevier_submissions.py
 build_paper2_methodology_pdf.py
 pre_paper1_dsg_referee_figure.*
+publications/

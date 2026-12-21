@@ -242,12 +242,12 @@ def classify_phi4_escape(phi, pi, dx, e_bath_dens=0.0, r_cut=8.0):
     Requires BOTH:
       (1) Net conserved outer energy E_out - E_bath_out > 1.25 * M_kink (|x| > r_cut)
       (2) Clean interior +1 vacuum plateau mean(phi[|x| < 5.0]) > +0.65
-      (3) Clean outer -1 vacuum at |x| > 60.0 (mean < -0.65)
+      (3) Clean outer -1 vacuum at |x| > L/2 - 30.0 (|x| > 100 for L=260; mean < -0.65)
     """
     B, N = phi.shape
     L = N * dx
     x = torch.linspace(-0.5 * L, 0.5 * L - dx, N, dtype=torch.float64, device=phi.device)
-    dpx = (torch.roll(phi, -1, dims=1) - torch.roll(phi, 1, dims=1)) / (2.0 * dx)
+    dpx = (torch.roll(phi, -1, dims=1) - phi) / dx
     V = 0.25 * (phi * phi - 1.0) ** 2
     ed = 0.5 * pi * pi + 0.5 * dpx * dpx + V
 
@@ -272,7 +272,7 @@ def classify_dsg_4channel(phi, pi, dx, eta=ETA_DSG, e_bath_dens=0.0, r_cut=12.0)
     B, N = phi.shape
     L = N * dx
     x = torch.linspace(-0.5 * L, 0.5 * L - dx, N, dtype=torch.float64, device=phi.device)
-    dpx = (torch.roll(phi, -1, dims=1) - torch.roll(phi, 1, dims=1)) / (2.0 * dx)
+    dpx = (torch.roll(phi, -1, dims=1) - phi) / dx
     V = (1.0 - torch.cos(phi)) + eta * (1.0 - torch.cos(2.0 * phi))
     ed = 0.5 * pi * pi + 0.5 * dpx * dpx + V
 
@@ -568,21 +568,25 @@ def main():
     print("\n  Gaussian Convolution Law P_conv(v, T) vs Exact Zero-Drag GPU Data:")
     for Tv in T_t3[1:]:
         p_obs = np.array([next(r["p_esc"] for r in t3_data if r["name"] == k and r["T_eff"] == Tv) for k in sub_names])
-        sig_eq = math.sqrt(Tv / M_PHI4)
+        sig_1d = math.sqrt(Tv / (2.0 * M_PHI4))  # True CM impact velocity spread (1-DOF)
+        sig_2d = math.sqrt(Tv / M_PHI4)          # Two-DOF (CM + shape mode) spread = sqrt(2)*sig_1d
         def mse(sig):
             return float(np.mean((gaussian_conv(v_fine, p0_fine, sub_vs, sig) - p_obs) ** 2))
         opt = minimize_scalar(mse, bounds=(1e-5, 0.040), method="bounded")
         sig_eff = float(opt.x)
-        p_eq = gaussian_conv(v_fine, p0_fine, sub_vs, sig_eq)
+        p_1d = gaussian_conv(v_fine, p0_fine, sub_vs, sig_1d)
+        p_2d = gaussian_conv(v_fine, p0_fine, sub_vs, sig_2d)
         p_fit = gaussian_conv(v_fine, p0_fine, sub_vs, sig_eff)
-        rmse_eq = float(math.sqrt(np.mean((p_eq - p_obs) ** 2)))
+        rmse_1d = float(math.sqrt(np.mean((p_1d - p_obs) ** 2)))
+        rmse_2d = float(math.sqrt(np.mean((p_2d - p_obs) ** 2)))
         rmse_fit = float(math.sqrt(opt.fun))
+        r_true = sig_eff / sig_1d
         conv_fits.append({
-            "T_eff": Tv, "sigma_eq": sig_eq, "sigma_eff": sig_eff,
-            "amplification_R": sig_eff / sig_eq, "rmse_eq": rmse_eq, "rmse_fit": rmse_fit,
-            "v": sub_vs, "p_obs": p_obs.tolist(), "p_eq": p_eq.tolist(), "p_fit": p_fit.tolist()
+            "T_eff": Tv, "sigma_cm_1dof": sig_1d, "sigma_2dof": sig_2d, "sigma_eff": sig_eff,
+            "R_true_over_cm": r_true, "rmse_1d": rmse_1d, "rmse_2d": rmse_2d, "rmse_fit": rmse_fit,
+            "v": sub_vs, "p_obs": p_obs.tolist(), "p_1d": p_1d.tolist(), "p_2d": p_2d.tolist(), "p_fit": p_fit.tolist()
         })
-        print(f"    T={Tv:7.1e} | sig_eq={sig_eq:.2e} | sig_eff={sig_eff:.2e} | R={sig_eff/sig_eq:.2f}x | RMSE(eq)={rmse_eq:.3f} -> RMSE(fit)={rmse_fit:.3f}")
+        print(f"    T={Tv:7.1e} | sig_CM={sig_1d:.2e} | sig_eff={sig_eff:.2e} | R_true={r_true:.2f}x | RMSE(1D)={rmse_1d:.3f} -> RMSE(2D)={rmse_2d:.3f} (fit={rmse_fit:.3f})")
 
     results["test3_phi4_zero_drag_and_convolution"] = {"probes_data": t3_data, "convolution_fits": conv_fits}
     save()
