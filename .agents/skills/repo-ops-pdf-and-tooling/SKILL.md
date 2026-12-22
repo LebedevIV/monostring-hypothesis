@@ -38,3 +38,11 @@ metadata:
 ## 5. Lean 4 Diagnostics (`#print axioms`)
 - In Lean 4 (`formal/MonostringTheorems.lean`), the command `#print axioms <theorem_name>` produces a blue informational underline and outputs `'MonostringFormal.<theorem>' does not depend on any axioms`.
 - Do NOT mistake this blue Info diagnostic for a syntax error: it is the Lean 4 kernel's highest certification that the proof is $100\%$ constructive and free of `Classical.choice` or `sorryAx`.
+
+## 6. Windows Encoding, Locale, Git Privacy & Matplotlib Extended Ban List (v21.4)
+- **Private vs. Public Folders:** Keep `publications/` (properly spelled!) strictly inside `.gitignore` for private editorial correspondence, `COMPHY-*.pdf` review files, cover letters, and standalone Zenodo upload staging. Keep `paper/preprints/` PUBLIC (100% permitted by both APS and Elsevier sharing policies for author preprints prior to ScienceDirect/APS final typesetting).
+- **Windows CP1251 & Russian Locale Defenses:**
+  - Always read text files with UTF-8 -> `cp1251` fallback and write strictly `encoding="utf-8", newline="\n"` (Windows Notepad silently saves em-dash `—` as byte `0x97` CP1251!).
+  - In browser JS parsing numbers formatted by `toLocaleString()`, ALWAYS strip Unicode spaces AND commas via `.replace(/[\s\u00a0\u202f,]/g, "")`—Russian Windows formats `19420` as `"19\u00a0420"`, which naive `parseFloat` truncates to `19`!
+  - Always run root repo scripts strictly from the repository root (otherwise relative `docs/` or `results/` creates nested duplicates inside `scripts/`).
+- **Extended Matplotlib `mathtext` & Python 3.14 Ban List:** Never use `\implies`, `\square`, or `\Box` (`ParseFatalException` -> use `\Rightarrow` / `\to` and `p_0, p_r`); never put `\times` inside a non-raw Python string (`\t` becomes a tab -> `5imes`!); never put LaTeX `vs.\ ` inside raw Matplotlib strings (renders literal backslash `\`).

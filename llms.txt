@@ -49,3 +49,5 @@
 - [Part XXXVIII Kaggle Dual-T4 GPU Script (~35k FP64 runs)](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/scripts/part38/kaggle_t4x2_phi4_dsg_clean_v3.py)
 - [Part XXXVIII Causal Shape-Mode Ablation Script (Numba)](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/scripts/part38/verify_sqrt2_shape_mode_phi4.py)
 - [Part XXXVIII Raw JSON Dataset](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/results/part38/kaggle_t4x2_phi4_dsg_clean_v3.json)
+- [Standalone PRE Zenodo Dataset (Part XXXVIII, v1.0)](https://doi.org/10.5281/zenodo.25504694): Clean standalone archive for Physical Review E submission (TEMPID es2026dec21_1195).
+- [Master Catalogue of 33 Numerical Artifacts](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/paper/ARTIFACTS_CATALOG.md)

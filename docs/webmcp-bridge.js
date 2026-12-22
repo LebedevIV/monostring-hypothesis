@@ -50,7 +50,7 @@ Advisory Fallback Notice: This skill provides optional recommended workflows for
       },
       pillar2_solitons_physica_d: {
         parts: "XXIII-XXIV, XXVIII-XXX, XXXV",
-        submission: "Part XXXV Physica D draft retired after desk reject (Dec 20, 2026) & discovery of Artifacts #32-#33; rebuilt as Part XXXVIII 9-page REVTeX 4.2 manuscript targeting Physical Review E",
+        submission: "Part XXXV Physica D draft retired after desk reject (Dec 20, 2026) & discovery of Artifacts #32-#33; rebuilt as Part XXXVIII 10-page REVTeX 4.2 manuscript SUBMITTED to Physical Review E (Dec 22, 2026, TEMPID es2026dec21_1195, standalone Zenodo DOI 10.5281/zenodo.25504694)",
         preprint_pdf: "https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PRE_Phi4_DSG_Thermal_Broadening.pdf",
         key_results: [
           "55,000-trajectory FP64 Kaggle Dual-T4 audit caught Artifacts #27 (rescaled-SG +55% slope ringing), #28 (cold-vacuum thermalization lag), and #29 (viscous drag velocity shift).",
@@ -74,7 +74,7 @@ Advisory Fallback Notice: This skill provides optional recommended workflows for
         ]
       },
       methodology_cpc_and_lean4: {
-        submission: "Submitted to Computer Physics Communications (Dec 16, 2026, Principal Editor Martin Weigel, 0% figure overlap with Physica D)",
+        submission: "Submitted to Computer Physics Communications (COMPHY-S-26-02198, Dec 16, 2026, Principal Editor Martin Weigel, 0% figure overlap with Physica D)",
         preprint_pdf: "https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper2_CPC_GoldStandard_Elsevier.pdf",
         lean4: "formal/MonostringTheorems.lean verified in standard Lean 4 kernel: #print axioms -> 'does not depend on any axioms'."
       }
