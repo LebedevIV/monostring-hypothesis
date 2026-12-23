@@ -15,7 +15,7 @@
   "name": "The Monostring Hypothesis — Interactive Physics Lab",
   "applicationCategory": "EducationalApplication",
   "operatingSystem": "Web Browser",
-  "softwareVersion": "21.3.0",
+  "softwareVersion": "21.4.0",
   "url": "https://lebedeviv.github.io/monostring-hypothesis/",
   "codeRepository": "https://github.com/LebedevIV/monostring-hypothesis",
   "sameAs": "https://doi.org/10.5281/zenodo.18890266",
@@ -25,7 +25,7 @@
     "name": "Igor V. Lebedev",
     "identifier": "https://orcid.org/0009-0007-8694-0771"
   },
-  "description": "Real-time Float64 browser physics lab accompanying a 38-part computational physics investigation (19 theorems, 30 documented numerical artifacts, axiom-free Lean 4 verification, 55k GPU DSG stochastic resonance & 1.64M-D two-field QFT). Exposes W3C WebMCP tools via document.modelContext and window.MonostringLabAPI."
+  "description": "Real-time Float64 browser physics lab accompanying a 38-part computational physics investigation (19 theorems, 30 documented numerical artifacts, axiom-free Lean 4 verification, 55k GPU DSG stochastic resonance & 1.64M-D two-field QFT). Exposes 8 validated semantic tools via W3C WebMCP (document.modelContext + AbortSignal), window.MonostringLabAPI (call/getSchema/subscribe), hardened same-window postMessage (monostring.agent.v1), agent-tools.json, and llms.txt."
 }
 </script>
 <script>
@@ -391,9 +391,9 @@
        Real-time Float64 numerical solvers & 3D showcase at 60 FPS | 38 Experiments · 21 Theorems · 33 Artifacts · Lean 4
     </p>
     <p class="only-pro"
-       data-en="Live FP64 PDE/Unitary/Jacobi/3D Solvers | Companion to Physica D & CPC Submissions (v21.3.0, 55k GPU + 1.64M-D Lanczos)"
-       data-ru="Живые FP64-решатели (PDE / Sträng–Trotter / Якоби / 3D) | Приложение к подачам в Physica D и CPC (v21.3.0)">
-       Live FP64 PDE/Unitary/Jacobi/3D Solvers | Companion to Physica D & CPC Submissions (v21.3.0, 55k GPU + 1.64M-D Lanczos)
+       data-en="Live FP64 PDE/Unitary/Jacobi/3D Solvers | Companion to Physica D & CPC Submissions (v21.4.0, 55k GPU + 1.64M-D Lanczos)"
+       data-ru="Живые FP64-решатели (PDE / Sträng–Trotter / Якоби / 3D) | Приложение к подачам в Physica D и CPC (v21.4.0)">
+       Live FP64 PDE/Unitary/Jacobi/3D Solvers | Companion to Physica D & CPC Submissions (v21.4.0, 55k GPU + 1.64M-D Lanczos)
     </p>
   </div>
   <div class="header-right">
@@ -404,7 +404,7 @@
     </div>
     <button class="ctrl-pill-btn" id="themeToggle" title="Switch Theme: System / Light / Dark">💻 System</button>
     <button class="ctrl-pill-btn" id="langToggle">🌐 Русский</button>
-    <a class="badge" href="https://github.com/LebedevIV/monostring-hypothesis" target="_blank">GitHub (v21.3.0)</a>
+    <a class="badge" href="https://github.com/LebedevIV/monostring-hypothesis" target="_blank">GitHub (v21.4.0)</a>
     <a class="badge" href="https://doi.org/10.5281/zenodo.18890266" target="_blank">Zenodo DOI (All Versions)</a>
   </div>
 </header>
@@ -456,7 +456,7 @@
          In WebMCP-enabled browsers (Chrome/Edge), AI agents can call 8 native tools via document.modelContext directly. In read-only or click-based AI sidebars (e.g. Perplexity Comet), the AI reads the live telemetry line below or can click visible tab buttons if browser control is enabled:
       </p>
 	  <div id="liveAiTelemetry" style="font-family:monospace;font-size:0.74rem;padding:6px 9px;margin:7px 0;border-radius:6px;background:var(--sub-bg);border:1px solid var(--border);color:var(--accent);word-break:break-word;">
-        Reference Benchmarks (v21.3.0 | 38 parts, 21 theorems, 33 artifacts): Part XXXIII Cumulative Sieve r=0.999996 (0.172% err, 0 RNG) vs Naive Threshold Artifact #26 (26.84% err, Kac–Rice lobe starvation) | Part XXXV 55k GPU DSG SR peak 67.2% vs SG 0/768 | Part XXXVI 1.64M-D E_bind=-0.3866 | Part XXXVII 1.95M-D 2D Dipole 61.88% side flux &amp; 390k-D Maxwell photons.
+        Reference Benchmarks (v21.4.0 | 38 parts, 21 theorems, 33 artifacts): Part XXXIII Cumulative Sieve r=0.999996 (0.172% err, 0 RNG) vs Naive Threshold Artifact #26 (26.84% err, Kac–Rice lobe starvation) | Part XXXV 55k GPU DSG SR peak 67.2% vs SG 0/768 | Part XXXVI 1.64M-D E_bind=-0.3866 | Part XXXVII 1.95M-D 2D Dipole 61.88% side flux &amp; 390k-D Maxwell photons.
       </div>
       <div class="ai-prompt-row">
         <button class="ai-prompt-chip" type="button"
@@ -783,7 +783,7 @@
   <!-- ==================== PHYSICIST TECHNICAL REFERENCE (PRO MODE ONLY) ==================== -->
   <section class="pro-section only-pro">
     <div class="card">
-      <h2 data-en="Technical Benchmark Summary, Formal Verification (Lean 4) & Direct Artifacts (v21.3.0)" data-ru="Техническая сводка бенчмарков, верификация Lean 4 и прямые артефакты (v21.3.0)">Technical Benchmark Summary, Formal Verification (Lean 4) & Direct Artifacts (v21.3.0)</h2>
+      <h2 data-en="Technical Benchmark Summary, Formal Verification (Lean 4) & Direct Artifacts (v21.4.0)" data-ru="Техническая сводка бенчмарков, верификация Lean 4 и прямые артефакты (v21.4.0)">Technical Benchmark Summary, Formal Verification (Lean 4) & Direct Artifacts (v21.4.0)</h2>
       <table class="pro-table">
         <thead>
           <tr>

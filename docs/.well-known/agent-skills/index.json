@@ -4,9 +4,9 @@
     {
       "name": "monostring-web-lab",
       "type": "skill-md",
-      "description": "Operates the live Monostring Interactive Physics Lab via W3C WebMCP (document.modelContext) or window.MonostringLabAPI to retrieve telemetry and run live physics experiments. Use when interacting with the live web lab from a browser AI sidebar or coding agent.",
+      "description": "Operates the live Monostring Interactive Physics Lab via W3C WebMCP (document.modelContext + AbortSignal), window.MonostringLabAPI (call/getSchema/subscribe), or hardened same-window postMessage (monostring.agent.v1). Use when interacting with the live web lab from a browser AI sidebar, extension, or agent.",
       "url": "https://lebedeviv.github.io/monostring-hypothesis/.well-known/agent-skills/monostring-web-lab/SKILL.md",
-      "digest": "sha256:860fac931116c3b00fc3559fbd7e0b1b926a85925e44ec248250f1b81292370e"
+      "digest": "sha256:d01fe1197b01b959f1fd1a0205b489c6d006c8b8c195a5b64186cf59a2f7600d"
     }
   ]
 }
