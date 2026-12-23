@@ -291,52 +291,57 @@
   }
   footer a { color: var(--accent); text-decoration: none; }
 </style>
+<link rel="stylesheet" href="site-shell.css">
 </head>
 <body data-level="advanced" data-cut="full" data-layout="cinema">
 
-<header>
-  <div class="title-block">
-    <h1 data-en="🎬 Genesis Storyboard: From One Oscillation to Real Quantum Fields"
-        data-ru="🎬 Хроника Генезиса: От одного колебания к реальным квантовым полям">
-        🎬 Genesis Storyboard: From One Oscillation to Real Quantum Fields
-    </h1>
-    <p data-en="Interactive 8-Act Documentary Blueprint · Scroll or click ▶ Play Film · Drag 3D scenes to orbit"
-       data-ru="Интерактивная 8-актная раскадровка научного фильма · Листай или жми ▶ Режим фильма · Вращай 3D мышью">
-       Interactive 8-Act Documentary Blueprint · Scroll or click ▶ Play Film · Drag 3D scenes to orbit
-    </p>
+<header class="site-header">
+  <div class="sh-left">
+    <a class="sh-brand" href="index.html">
+      <span class="sh-dot"></span>
+      <span class="sh-brand-title" data-en="Monostring" data-ru="Моноструна">Monostring</span>
+      <span class="sh-sep">·</span>
+      <span class="sh-page-name" data-en="Genesis Film" data-ru="Хроника Генезиса">Genesis Film</span>
+    </a>
+    <nav class="sh-page-switch" aria-label="Primary Sections">
+      <a class="sh-pg-link" href="index.html" data-page="lab" data-en="🧪 Lab" data-ru="🧪 Лаборатория">🧪 Lab</a>
+      <a class="sh-pg-link active" href="genesis.html" data-page="genesis" data-en="🎬 Genesis" data-ru="🎬 Генезис">🎬 Genesis</a>
+    </nav>
   </div>
+  <div class="sh-right">
+    <div class="sh-level-pill" role="group" aria-label="Audience Level">
+      <button class="lvl-btn" id="lvlBasic" data-lvl="basic" data-en="🌱 Explorer" data-ru="🌱 Популярный">🌱 Explorer</button>
+      <button class="lvl-btn active" id="lvlAdv" data-lvl="advanced" data-en="🔭 Enthusiast" data-ru="🔭 Продвинутый">🔭 Enthusiast</button>
+      <button class="lvl-btn" id="lvlPro" data-lvl="pro" data-en="⚛️ Physicist" data-ru="⚛️ Профессионал">⚛️ Physicist</button>
+    </div>
+    <button class="sh-icon-btn" id="themeToggle" title="Switch Theme">💻 System</button>
+    <button class="sh-icon-btn" id="langToggle" title="Switch Language">🌐 Русский</button>
+    <button class="sh-icon-btn sh-menu-btn" id="siteDrawerToggle" aria-expanded="false" aria-controls="siteDrawer"
+            data-en="☰ Menu" data-ru="☰ Меню">☰ Menu</button>
+  </div>
+</header>
 
-  <div class="toolbar">
-    <a class="nav-link-btn" href="index.html" id="backLabBtn"
-       data-en="🧪 Interactive Lab" data-ru="🧪 Лаборатория">🧪 Interactive Lab</a>
-
+<nav class="genesis-subbar" aria-label="Genesis Storyboard Controls">
+  <div class="genesis-subbar-left">
     <div class="pill-group" role="group" aria-label="Story Cut Filter">
       <button class="pill-btn active" data-cut="full" id="cutFull"
               data-en="🔍 Full Journey" data-ru="🔍 Полный путь">🔍 Full Journey</button>
       <button class="pill-btn" data-cut="crystal" id="cutCrystal"
               data-en="💎 Crystal Cut" data-ru="💎 Кристалл">💎 Crystal Cut</button>
     </div>
-
-    <div class="pill-group" role="group" aria-label="Audience Level">
-      <button class="pill-btn" data-lvl="basic" id="lvlBasic"
-              data-en="🌱 Explorer" data-ru="🌱 Популярный">🌱 Explorer</button>
-      <button class="pill-btn active" data-lvl="advanced" id="lvlAdv"
-              data-en="🔭 Enthusiast" data-ru="🔭 Продвинутый">🔭 Enthusiast</button>
-      <button class="pill-btn" data-lvl="pro" id="lvlPro"
-              data-en="⚛️ Physicist" data-ru="⚛️ Профессионал">⚛️ Physicist</button>
-    </div>
-
     <div class="pill-group" role="group" aria-label="Layout">
       <button class="pill-btn active" data-lay="cinema" id="layCinema"
               data-en="🎬 Stage" data-ru="🎬 Сцена">🎬 Stage</button>
       <button class="pill-btn" data-lay="article" id="layArticle"
               data-en="📄 Stream" data-ru="📄 Лента">📄 Stream</button>
     </div>
-
-    <button class="ctrl-btn" id="themeToggle">💻 System</button>
-    <button class="ctrl-btn" id="langToggle">🌐 Русский</button>
   </div>
-</header>
+  <span class="genesis-subbar-note"
+        data-en="8-Act Documentary Blueprint · Scroll or click ▶ Play Film · Drag 3D scenes to orbit"
+        data-ru="8-актная раскадровка научного фильма · Листай или жми ▶ Режим фильма · Вращай 3D мышью">
+        8-Act Documentary Blueprint · Scroll or click ▶ Play Film · Drag 3D scenes to orbit
+  </span>
+</nav>
 
 <div class="crystal-banner"
      data-en="💎 Crystal Cut active: falsified classical dead-ends (Act 1) and numerical-artifact digressions are hidden for a clean visual flow from hypothesis (🟣) through mathematical models (🟡) to verified lattice QFT &amp; soliton physics (🟢). Epistemic badges and honest open boundaries (Act 7) remain visible — this is NOT a claim of a finished Theory of Everything."
@@ -1525,5 +1530,6 @@ function mainLoop(now) {
   requestAnimationFrame(mainLoop);
 })();
 </script>
+<script src="site-shell.js"></script>
 </body>
 </html>
