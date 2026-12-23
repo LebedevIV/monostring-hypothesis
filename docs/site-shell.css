@@ -1,31 +1,30 @@
 /* ==========================================================================
-   Monostring Site Shell v2 — Unified Sticky Chrome, Docked Resizable Sidebar
+   Monostring Site Shell v3 — Sticky Full-Width Chrome + Left Contact-Resize Panel
    ========================================================================== */
 :root {
   --sticky-h: 88px;
-  --drawer-w: 290px;
+  --drawer-w: 265px;
 }
 
 body {
-  transition: background 0.2s ease, color 0.2s ease, padding-right 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+  transition: background 0.2s ease, color 0.2s ease;
 }
-body.sd-resizing { transition: none !important; user-select: none; }
+body.sd-resizing { user-select: none; }
 
-@media (min-width: 1080px) {
-  body.sd-open { padding-right: var(--drawer-w); }
-}
-
-/* Unified 2-row sticky top chrome (zero overlap at any viewport width!) */
+/* Unified 2-row sticky top chrome — ALWAYS 100% viewport width, NEVER shifted! */
 .site-sticky-chrome {
   position: sticky;
   top: 0;
   z-index: 65;
+  width: 100%;
   box-shadow: 0 3px 16px rgba(0, 0, 0, 0.16);
 }
 
 header.site-header {
   position: static !important;
-  min-height: 46px;
+  min-height: 48px;
   padding: 6px 16px !important;
   background: var(--header-bg) !important;
   border-bottom: 1px solid var(--border) !important;
@@ -33,14 +32,14 @@ header.site-header {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 6px 10px;
+  gap: 6px 12px;
   box-shadow: none !important;
 }
 
 .sh-left {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   flex-wrap: wrap;
   min-width: 0;
 }
@@ -52,7 +51,7 @@ header.site-header {
   text-decoration: none;
   color: var(--heading);
   font-weight: 700;
-  font-size: 0.94rem;
+  font-size: 0.96rem;
   letter-spacing: 0.15px;
   white-space: nowrap;
 }
@@ -76,9 +75,9 @@ header.site-header {
 .sh-pg-link {
   text-decoration: none;
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  padding: 3px 10px;
+  padding: 4px 10px;
   border-radius: 6px;
   transition: all 0.14s;
   white-space: nowrap;
@@ -90,17 +89,19 @@ header.site-header {
   box-shadow: 0 1px 8px rgba(2, 132, 199, 0.28);
 }
 
-/* Subtitle placed strictly to the RIGHT of the switcher pills -> ZERO jump! */
+/* ~1.5x enlarged page title positioned strictly to the RIGHT of the fixed switcher pills */
 .sh-context-label {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--accent);
+  gap: 7px;
+  font-size: 1.24rem;
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--heading);
+  letter-spacing: 0.15px;
   white-space: nowrap;
 }
-.sh-sep { color: var(--muted); font-weight: 400; }
+.sh-sep { color: var(--accent); font-weight: 700; }
 
 .sh-right {
   display: flex;
@@ -122,7 +123,7 @@ header.site-header {
   color: var(--muted);
   border: none;
   border-radius: 6px;
-  padding: 3px 9px;
+  padding: 4px 9px;
   font-size: 0.73rem;
   font-weight: 600;
   cursor: pointer;
@@ -192,21 +193,34 @@ header.site-header {
   color: var(--muted);
 }
 
-/* Genesis sticky 3D cinema column tracks exact sticky chrome height automatically! */
+/* Smooth width/margin transition on main content ONLY when panel touches it */
+main, .stage-shell, .crystal-banner {
+  transition: margin-left 0.18s ease, margin-right 0.18s ease;
+}
+body.sd-resizing main,
+body.sd-resizing .stage-shell,
+body.sd-resizing .crystal-banner {
+  transition: none !important;
+}
+
+/* Genesis sticky 3D cinema column tracks exact sticky chrome height automatically */
 .cinema-col { top: calc(var(--sticky-h) + 12px) !important; }
 body[data-layout="article"] .cinema-col { top: calc(var(--sticky-h) + 6px) !important; }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   header.site-header { padding: 6px 10px !important; }
+  .sh-context-label { font-size: 1.02rem; }
+}
+@media (max-width: 720px) {
   .sh-context-label { display: none; }
 }
 
-/* ==================== DOCKED RESIZABLE RIGHT SIDEBAR PANEL ==================== */
+/* ==================== LEFT COLLAPSIBLE RESIZABLE PANEL ==================== */
 .sd-backdrop {
   position: fixed;
   inset: 0;
   top: var(--sticky-h);
-  background: rgba(2, 6, 23, 0.45);
+  background: rgba(2, 6, 23, 0.42);
   z-index: 54;
   opacity: 0;
   pointer-events: none;
@@ -219,15 +233,16 @@ body[data-layout="article"] .cinema-col { top: calc(var(--sticky-h) + 6px) !impo
 .sd-drawer {
   position: fixed;
   top: var(--sticky-h);
-  right: 0;
+  left: 0;
+  right: auto;
   height: calc(100vh - var(--sticky-h));
   width: var(--drawer-w);
-  max-width: 90vw;
+  max-width: 88vw;
   background: var(--panel);
-  border-left: 1px solid var(--border);
-  box-shadow: -4px 0 22px rgba(0, 0, 0, 0.20);
+  border-right: 1px solid var(--border);
+  box-shadow: 4px 0 22px rgba(0, 0, 0, 0.20);
   z-index: 58;
-  transform: translateX(100%);
+  transform: translateX(-100%);
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
   flex-direction: column;
@@ -236,23 +251,23 @@ body[data-layout="article"] .cinema-col { top: calc(var(--sticky-h) + 6px) !impo
 body.sd-open .sd-drawer { transform: translateX(0); }
 body.sd-resizing .sd-drawer { transition: none !important; }
 
-/* Draggable left resize grip */
+/* Draggable RIGHT resize handle on the LEFT panel */
 .sd-resizer {
   position: absolute;
-  left: 0;
+  right: 0;
   top: 0;
   bottom: 0;
-  width: 6px;
+  width: 7px;
   cursor: ew-resize;
-  z-index: 5;
+  z-index: 6;
   transition: background 0.15s;
 }
 .sd-resizer:hover, body.sd-resizing .sd-resizer {
-  background: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.50);
 }
 
 .sd-head {
-  padding: 10px 14px;
+  padding: 9px 14px;
   border-bottom: 1px solid var(--border);
   background: var(--panel2);
   display: flex;
@@ -260,7 +275,7 @@ body.sd-resizing .sd-drawer { transition: none !important; }
   align-items: center;
   gap: 8px;
 }
-.sd-head-title { font-size: 0.85rem; font-weight: 700; color: var(--heading); }
+.sd-head-title { font-size: 0.84rem; font-weight: 700; color: var(--heading); }
 .sd-collapse {
   background: transparent;
   color: var(--muted);
@@ -274,7 +289,7 @@ body.sd-resizing .sd-drawer { transition: none !important; }
 .sd-collapse:hover { color: var(--accent); border-color: var(--accent); }
 
 .sd-body {
-  padding: 11px 13px 24px 16px;
+  padding: 11px 16px 24px 12px;
   overflow-y: auto;
   flex: 1;
   display: flex;
@@ -315,7 +330,7 @@ body.sd-resizing .sd-drawer { transition: none !important; }
 .sd-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .sd-row-2 .sd-link { justify-content: center; background: var(--panel2); border-color: var(--border); font-weight: 600; }
 
-/* ==================== SMART FLOATING TOP / BOTTOM PILL ==================== */
+/* ==================== SMART FLOATING TOP / BOTTOM PILL (BOTTOM RIGHT) ==================== */
 .scroll-fab {
   position: fixed;
   right: 16px;
@@ -330,12 +345,8 @@ body.sd-resizing .sd-drawer { transition: none !important; }
   padding: 4px;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
   opacity: 0.90;
-  transition: opacity 0.16s, right 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.16s;
 }
-@media (min-width: 1080px) {
-  body.sd-open .scroll-fab { right: calc(var(--drawer-w) + 14px); }
-}
-body.sd-resizing .scroll-fab { transition: none !important; }
 .scroll-fab:hover { opacity: 1.0; }
 
 .sfab-btn {

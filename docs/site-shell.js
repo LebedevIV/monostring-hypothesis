@@ -1,13 +1,13 @@
 /**
- * Monostring Unified Site Shell v2 (v21.4.0)
+ * Monostring Unified Site Shell v3 (v21.4.0)
  * ==========================================
- * - Tracks exact sticky top-chrome height via ResizeObserver -> CSS --sticky-h
- * - Renders docked, collapsible, drag-resizable Right Navigation Panel
- *   (toggled by far-left `☰` button; persists open state & custom width across pages!)
- * - Renders smart floating Top/Bottom scroll pill
- * - Auto-syncs RU/EN via MutationObserver on <html lang>
+ * - Sticky full-width top chrome NEVER shifts when panel opens/resizes.
+ * - Left-side collapsible, drag-resizable navigation panel (toggled by `☰ Menu`).
+ * - Contact-only content compression: opens quietly inside the natural left margin
+ *   with ZERO content shift; ONLY when panel width reaches the left edge of the main
+ *   content block (drawerW + 10 > naturalLeftMargin) does it smoothly compress content!
  */
-(function initMonostringSiteShellV2() {
+(function initMonostringSiteShellV3() {
   "use strict";
 
   const isGenesis = window.location.pathname.toLowerCase().includes("genesis")
@@ -35,9 +35,8 @@
   if (stickyEl && typeof ResizeObserver !== "undefined") {
     new ResizeObserver(syncStickyHeight).observe(stickyEl);
   }
-  window.addEventListener("resize", syncStickyHeight, { passive: true });
 
-  // --- 2. Build Docked Resizable Right Panel + Mobile Backdrop ---
+  // --- 2. Build Left Collapsible Resizable Panel + Mobile Backdrop ---
   const backdrop = document.createElement("div");
   backdrop.className = "sd-backdrop";
   backdrop.id = "siteDrawerBackdrop";
@@ -47,10 +46,10 @@
   drawer.id = "siteDrawer";
   drawer.setAttribute("aria-label", "Site Navigation");
   drawer.innerHTML = `
-    <div class="sd-resizer" id="siteDrawerResizer" title="Drag to resize panel"></div>
+    <div class="sd-resizer" id="siteDrawerResizer" title="Drag edge to resize panel"></div>
     <div class="sd-head">
       <span class="sd-head-title" data-en="🧭 Navigation Panel" data-ru="🧭 Панель навигации">🧭 Navigation Panel</span>
-      <button class="sd-collapse" id="siteDrawerCollapse" type="button" title="Collapse panel">»</button>
+      <button class="sd-collapse" id="siteDrawerCollapse" type="button" title="Collapse panel">«</button>
     </div>
     <div class="sd-body">
       <div>
@@ -103,7 +102,7 @@
     </div>
   `;
 
-  // --- 3. Floating Top/Bottom Scroll Pill ---
+  // --- 3. Floating Top/Bottom Pill ---
   const fab = document.createElement("div");
   fab.className = "scroll-fab";
   fab.id = "siteScrollFab";
@@ -116,25 +115,69 @@
   document.body.appendChild(drawer);
   document.body.appendChild(fab);
 
-  // --- 4. Docked Toggle & Drag-Resizable Width (Persisted in localStorage!) ---
+  // --- 4. Contact-Only Content Compression Math (Zero Shift Until Panel Touches Content!) ---
   const toggleBtn = document.getElementById("siteDrawerToggle");
   const collapseBtn = document.getElementById("siteDrawerCollapse");
   const resizer = document.getElementById("siteDrawerResizer");
 
-  let drawerW = 290;
+  let drawerW = 265;
   let drawerOpen = false;
   try {
     const sw = parseInt(localStorage.getItem("monostring_drawer_w"), 10);
-    if (Number.isFinite(sw) && sw >= 210 && sw <= 480) drawerW = sw;
+    if (Number.isFinite(sw) && sw >= 200 && sw <= 520) drawerW = sw;
     if (window.innerWidth >= 1080) {
       drawerOpen = localStorage.getItem("monostring_drawer_open") === "1";
     }
   } catch (_) {}
 
+  function getContentContainers() {
+    if (isGenesis) {
+      const natW = (document.body.getAttribute("data-layout") === "article") ? 900 : 1380;
+      const list = [];
+      const sh = document.querySelector(".stage-shell");
+      const cb = document.querySelector(".crystal-banner");
+      if (sh) list.push({ el: sh, natW });
+      if (cb) list.push({ el: cb, natW: 1380 });
+      return list;
+    }
+    const m = document.querySelector("main");
+    return m ? [{ el: m, natW: 1320 }] : [];
+  }
+
+  function updateContentCompression() {
+    const vw = document.documentElement.clientWidth || window.innerWidth;
+    const targets = getContentContainers();
+
+    for (const { el, natW } of targets) {
+      if (!drawerOpen || vw < 1080) {
+        // Panel closed or mobile overlay -> zero change to centered layout!
+        el.style.marginLeft = "";
+        el.style.marginRight = "";
+        el.style.maxWidth = "";
+        continue;
+      }
+      const natMargin = Math.max(0, (vw - natW) * 0.5);
+      const contactEdge = drawerW + 10;
+      if (contactEdge <= natMargin) {
+        // Panel fits completely inside natural empty left margin -> ZERO SHIFT!
+        el.style.marginLeft = "";
+        el.style.marginRight = "";
+        el.style.maxWidth = "";
+      } else {
+        // Panel physically touches content -> pin right edge at natural margin & gently compress width from left!
+        const rightMargin = Math.max(12, Math.round(natMargin));
+        el.style.maxWidth = "none";
+        el.style.marginLeft = Math.round(contactEdge) + "px";
+        el.style.marginRight = rightMargin + "px";
+      }
+    }
+  }
+
   function applyDrawerWidth(w) {
-    drawerW = Math.max(210, Math.min(480, Math.round(w)));
+    drawerW = Math.max(200, Math.min(520, Math.round(w)));
     document.documentElement.style.setProperty("--drawer-w", drawerW + "px");
     try { localStorage.setItem("monostring_drawer_w", String(drawerW)); } catch (_) {}
+    updateContentCompression();
   }
 
   function setDrawerOpen(open, persist) {
@@ -147,7 +190,7 @@
     if (persist) {
       try { localStorage.setItem("monostring_drawer_open", drawerOpen ? "1" : "0"); } catch (_) {}
     }
-    setTimeout(syncStickyHeight, 230);
+    updateContentCompression();
   }
 
   applyDrawerWidth(drawerW);
@@ -160,7 +203,7 @@
     if (e.key === "Escape" && window.innerWidth < 1080 && drawerOpen) setDrawerOpen(false, false);
   });
 
-  // Mouse/Touch Drag Resizing on Left Edge of Docked Panel
+  // Mouse/Touch Drag Resizing on the RIGHT edge of the LEFT panel
   let resizing = false;
   resizer.addEventListener("pointerdown", e => {
     resizing = true;
@@ -169,16 +212,23 @@
   });
   resizer.addEventListener("pointermove", e => {
     if (!resizing) return;
-    applyDrawerWidth(window.innerWidth - e.clientX);
+    applyDrawerWidth(e.clientX);
   });
   function stopResize() {
     if (!resizing) return;
     resizing = false;
     document.body.classList.remove("sd-resizing");
-    syncStickyHeight();
   }
   resizer.addEventListener("pointerup", stopResize);
   resizer.addEventListener("pointercancel", stopResize);
+
+  // Re-evaluate contact geometry on resize or Genesis cinema/article layout switch
+  window.addEventListener("resize", () => { syncStickyHeight(); updateContentCompression(); }, { passive: true });
+  if (typeof MutationObserver !== "undefined") {
+    new MutationObserver(updateContentCompression).observe(document.body, {
+      attributes: true, attributeFilter: ["data-layout", "data-cut"]
+    });
+  }
 
   // --- 5. Smooth Scroll Buttons ---
   function scrollToTop() { window.scrollTo({ top: 0, behavior: "smooth" }); }
@@ -202,7 +252,7 @@
   window.addEventListener("resize", updateFabVisibility, { passive: true });
   updateFabVisibility();
 
-  // --- 6. Smart Navigation Links (Preserve ?lang=&level=!) ---
+  // --- 6. Smart Navigation Links ---
   drawer.querySelectorAll("[data-nav-lab]").forEach(btn => {
     btn.addEventListener("click", () => {
       const tab = btn.getAttribute("data-nav-lab");
@@ -250,7 +300,7 @@
     });
     sfabTop.title = lg === "ru" ? "В начало страницы" : "Back to top";
     sfabBot.title = lg === "ru" ? "В конец страницы" : "Jump to bottom";
-    resizer.title = lg === "ru" ? "Тяни влево/вправо, чтобы изменить ширину панели" : "Drag left/right to resize panel";
+    resizer.title = lg === "ru" ? "Тяни вправо/влево, чтобы изменить ширину панели" : "Drag right/left to resize panel";
     collapseBtn.title = lg === "ru" ? "Свернуть панель" : "Collapse panel";
     if (toggleBtn) {
       const t = toggleBtn.getAttribute("data-" + lg);
