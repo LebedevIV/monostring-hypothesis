@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f172a' stroke='%2338bdf8' stroke-width='4'/%3E%3Cpath d='M10 34 Q21 10 32 32 T54 30' fill='none' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genesis Storyboard — From One Primordial Oscillation to Real Quantum Fields</title>
+<link rel="describedby" type="text/markdown" href="https://lebedeviv.github.io/monostring-hypothesis/llms.txt">
+<script>
+(function() {
+  var pref = "system";
+  try { pref = localStorage.getItem("monostring_theme") || "system"; } catch (_) {}
+  try {
+    var sp = new URLSearchParams(window.location.search);
+    if (sp.has("theme")) {
+      var t = sp.get("theme").toLowerCase();
+      if (t === "light" || t === "dark" || t === "system") pref = t;
+    }
+  } catch (_) {}
+  var sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.setAttribute("data-theme", pref === "system" ? (sysDark ? "dark" : "light") : pref);
+  window.__INIT_THEME_PREF = pref;
+})();
+</script>
+<style>
+  :root, :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #080d17;
+    --panel: #11192b;
+    --panel2: #17233a;
+    --sub-bg: #0c1322;
+    --canvas-bg: #060a13;
+    --border: #243452;
+    --header-bg: linear-gradient(135deg, #0f172a 0%, #172554 55%, #1e1b4b 100%);
+    --pill-bg: #091020;
+    --text: #e6edf7;
+    --heading: #f8fafc;
+    --body-text: #cbd5e1;
+    --muted: #8fa3c2;
+    --accent: #38bdf8;
+    --green: #22c55e;
+    --orange: #f59e0b;
+    --red: #ef4444;
+    --purple: #a855f7;
+    --pink: #ec4899;
+    --eq-bg: #0a1120;
+    --eq-text: #e2d9f3;
+    --eq-border: #334a78;
+    --art-bg: rgba(239,68,68,0.08);
+    --art-border: rgba(239,68,68,0.35);
+    --crystal-bg: rgba(56,189,248,0.10);
+    --crystal-border: rgba(56,189,248,0.38);
+    --active-ring: rgba(56,189,248,0.45);
+    --btn-hover: #1e2e4a;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f1f5f9;
+    --panel: #ffffff;
+    --panel2: #f8fafc;
+    --sub-bg: #f1f5f9;
+    --canvas-bg: #ffffff;
+    --border: #cbd5e1;
+    --header-bg: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 58%, #e0e7ff 100%);
+    --pill-bg: #e2e8f0;
+    --text: #0f172a;
+    --heading: #0f172a;
+    --body-text: #1e293b;
+    --muted: #475569;
+    --accent: #0284c7;
+    --green: #15803d;
+    --orange: #d97706;
+    --red: #dc2626;
+    --purple: #7c3aed;
+    --pink: #db2777;
+    --eq-bg: #f5f3ff;
+    --eq-text: #3b0764;
+    --eq-border: #c4b5fd;
+    --art-bg: rgba(220,38,38,0.06);
+    --art-border: rgba(220,38,38,0.32);
+    --crystal-bg: rgba(2,132,199,0.08);
+    --crystal-border: rgba(2,132,199,0.35);
+    --active-ring: rgba(2,132,199,0.40);
+    --btn-hover: #e2e8f0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.54; min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  /* Audience level visibility */
+  body[data-level="basic"] .only-adv,
+  body[data-level="basic"] .only-pro,
+  body[data-level="basic"] .hide-basic { display: none !important; }
+
+  body[data-level="advanced"] .only-basic,
+  body[data-level="advanced"] .only-pro { display: none !important; }
+
+  body[data-level="pro"] .only-basic,
+  body[data-level="pro"] .only-adv { display: none !important; }
+
+  /* Crystal Cut filter visibility */
+  body[data-cut="crystal"] .deadend-only { display: none !important; }
+  body[data-cut="full"] .crystal-banner { display: none !important; }
+
+  header {
+    background: var(--header-bg); border-bottom: 1px solid var(--border);
+    padding: 13px 20px; display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 10px;
+    position: sticky; top: 0; z-index: 40;
+  }
+  .title-block h1 { font-size: 1.14rem; font-weight: 700; color: var(--heading); }
+  .title-block p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .pill-group {
+    display: inline-flex; background: var(--pill-bg);
+    border: 1px solid var(--border); border-radius: 9px; padding: 2px; gap: 2px;
+  }
+  .pill-btn {
+    background: transparent; color: var(--muted); border: none; border-radius: 7px;
+    padding: 5px 9px; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.14s;
+  }
+  .pill-btn:hover { color: var(--text); }
+  .pill-btn.active { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; }
+  .pill-btn.active[data-lvl="basic"] { background: linear-gradient(135deg, #16a34a, #059669); }
+  .pill-btn.active[data-lvl="pro"] { background: linear-gradient(135deg, #7c3aed, #4f46e5); }
+  .pill-btn.active[data-cut="crystal"] { background: linear-gradient(135deg, #0ea5e9, #6366f1); }
+
+  .nav-link-btn, .ctrl-btn {
+    background: var(--panel); color: var(--text); border: 1px solid var(--accent);
+    border-radius: 8px; padding: 5px 10px; font-size: 0.75rem; font-weight: 700;
+    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    transition: all 0.14s;
+  }
+  .nav-link-btn:hover, .ctrl-btn:hover { background: var(--accent); color: #fff; }
+
+  .crystal-banner {
+    max-width: 1380px; margin: 12px auto 0; padding: 9px 15px;
+    background: var(--crystal-bg); border: 1px solid var(--crystal-border);
+    border-radius: 10px; font-size: 0.80rem; color: var(--body-text);
+  }
+
+  /* Main Scrollytelling vs Linear Article Layout */
+  .stage-shell {
+    max-width: 1380px; margin: 0 auto; padding: 16px 20px 60px;
+    display: grid; grid-template-columns: minmax(340px, 43%) 1fr; gap: 22px; align-items: start;
+  }
+  body[data-layout="article"] .stage-shell {
+    grid-template-columns: 1fr; max-width: 900px;
+  }
+  @media (max-width: 980px) {
+    .stage-shell { grid-template-columns: 1fr; }
+  }
+
+  /* Sticky Right Cinema Stage */
+  .cinema-col {
+    position: sticky; top: 82px; z-index: 15;
+  }
+  body[data-layout="article"] .cinema-col {
+    order: -1; position: sticky; top: 72px;
+  }
+  @media (max-width: 980px) {
+    .cinema-col { order: -1; position: sticky; top: 68px; }
+  }
+
+  .cinema-card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 14px; padding: 12px; box-shadow: 0 6px 26px rgba(0,0,0,0.18);
+  }
+  .cinema-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin-bottom: 8px; flex-wrap: wrap;
+  }
+  .cinema-title { font-size: 0.92rem; font-weight: 700; color: var(--heading); }
+  .cinema-sub { font-size: 0.74rem; color: var(--muted); font-family: monospace; }
+
+  #stageCanvas {
+    width: 100%; display: block; border-radius: 10px;
+    background: var(--canvas-bg); border: 1px solid var(--border);
+    cursor: grab; touch-action: none;
+  }
+  #stageCanvas:active { cursor: grabbing; }
+  body[data-layout="article"] #stageCanvas { max-height: 310px; object-fit: contain; }
+
+  .progress-track {
+    width: 100%; height: 4px; background: var(--pill-bg);
+    border-radius: 999px; overflow: hidden; margin-top: 9px;
+  }
+  .progress-fill {
+    height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--purple));
+    transition: width 0.12s linear;
+  }
+
+  .director-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 8px; margin-top: 10px;
+  }
+  .dir-btns { display: flex; gap: 6px; align-items: center; }
+  .dir-btn {
+    background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 11px; font-size: 0.77rem; font-weight: 600;
+    cursor: pointer; transition: all 0.14s;
+  }
+  .dir-btn:hover { border-color: var(--accent); background: var(--btn-hover); }
+  .dir-btn.playing { background: linear-gradient(135deg, #dc2626, #ea580c); color: #fff; border-color: #f87171; }
+  .dir-btn.play-ready { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border-color: #38bdf8; }
+
+  .act-dots { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+  .act-dot {
+    width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--border);
+    background: var(--panel2); color: var(--muted); font-size: 0.72rem; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .act-dot:hover { border-color: var(--accent); color: var(--text); }
+  .act-dot.active { background: var(--accent); color: #fff; border-color: var(--accent); transform: scale(1.1); }
+  .act-dot.dot-red { border-color: rgba(239,68,68,0.55); }
+  .act-dot.dot-green { border-color: rgba(34,197,94,0.55); }
+
+  /* Left Storyboard Cards */
+  .story-col { display: flex; flex-direction: column; gap: 18px; }
+
+  .act-card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px 20px; cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+    position: relative;
+  }
+  .act-card:hover { border-color: var(--accent); }
+  .act-card.active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--active-ring), 0 8px 24px rgba(0,0,0,0.16);
+  }
+
+  .act-meta {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 8px; margin-bottom: 9px;
+  }
+  .act-num { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
+
+  .status-badge {
+    font-size: 0.71rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    border: 1px solid transparent;
+  }
+  .st-hyp { background: rgba(168,85,247,0.14); border-color: rgba(168,85,247,0.45); color: var(--purple); }
+  .st-fal { background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.48); color: var(--red); }
+  .st-mod { background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.48); color: var(--orange); }
+  .st-prv { background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.48); color: var(--green); }
+  .st-epi { background: rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.45); color: var(--accent); }
+
+  .act-card h2 { font-size: 1.05rem; color: var(--heading); margin-bottom: 8px; line-height: 1.32; }
+  .act-card p { font-size: 0.87rem; color: var(--body-text); margin-bottom: 8px; }
+  .act-card p:last-child { margin-bottom: 0; }
+
+  .eq-box {
+    background: var(--eq-bg); border: 1px solid var(--eq-border); border-left: 3px solid var(--purple);
+    border-radius: 8px; padding: 9px 12px; margin: 10px 0;
+    font-family: "Cambria Math", "Times New Roman", Georgia, monospace;
+    font-size: 0.84rem; color: var(--eq-text); overflow-x: auto;
+  }
+  .eq-gloss {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.77rem; color: var(--muted); margin-top: 5px;
+  }
+
+  .artifact-callout {
+    background: var(--art-bg); border: 1px solid var(--art-border);
+    border-radius: 8px; padding: 8px 11px; margin-top: 9px;
+    font-size: 0.78rem; color: var(--body-text);
+  }
+  .artifact-callout strong { color: var(--red); }
+
+  .act-footer {
+    margin-top: 11px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  }
+  .lab-jump {
+    font-size: 0.76rem; font-weight: 600; color: var(--accent); text-decoration: none;
+    padding: 4px 9px; border-radius: 7px; border: 1px solid rgba(56,189,248,0.35);
+    background: rgba(56,189,248,0.08);
+  }
+  .lab-jump:hover { background: var(--accent); color: #fff; }
+
+  footer {
+    text-align: center; padding: 18px; color: var(--muted); font-size: 0.78rem;
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body data-level="advanced" data-cut="full" data-layout="cinema">
+
+<header>
+  <div class="title-block">
+    <h1 data-en="🎬 Genesis Storyboard: From One Oscillation to Real Quantum Fields"
+        data-ru="🎬 Хроника Генезиса: От одного колебания к реальным квантовым полям">
+        🎬 Genesis Storyboard: From One Oscillation to Real Quantum Fields
+    </h1>
+    <p data-en="Interactive 8-Act Documentary Blueprint · Scroll or click ▶ Play Film · Drag 3D scenes to orbit"
+       data-ru="Интерактивная 8-актная раскадровка научного фильма · Листай или жми ▶ Режим фильма · Вращай 3D мышью">
+       Interactive 8-Act Documentary Blueprint · Scroll or click ▶ Play Film · Drag 3D scenes to orbit
+    </p>
+  </div>
+
+  <div class="toolbar">
+    <a class="nav-link-btn" href="index.html" id="backLabBtn"
+       data-en="🧪 Interactive Lab" data-ru="🧪 Лаборатория">🧪 Interactive Lab</a>
+
+    <div class="pill-group" role="group" aria-label="Story Cut Filter">
+      <button class="pill-btn active" data-cut="full" id="cutFull"
+              data-en="🔍 Full Journey" data-ru="🔍 Полный путь">🔍 Full Journey</button>
+      <button class="pill-btn" data-cut="crystal" id="cutCrystal"
+              data-en="💎 Crystal Cut" data-ru="💎 Кристалл">💎 Crystal Cut</button>
+    </div>
+
+    <div class="pill-group" role="group" aria-label="Audience Level">
+      <button class="pill-btn" data-lvl="basic" id="lvlBasic"
+              data-en="🌱 Explorer" data-ru="🌱 Популярный">🌱 Explorer</button>
+      <button class="pill-btn active" data-lvl="advanced" id="lvlAdv"
+              data-en="🔭 Enthusiast" data-ru="🔭 Продвинутый">🔭 Enthusiast</button>
+      <button class="pill-btn" data-lvl="pro" id="lvlPro"
+              data-en="⚛️ Physicist" data-ru="⚛️ Профессионал">⚛️ Physicist</button>
+    </div>
+
+    <div class="pill-group" role="group" aria-label="Layout">
+      <button class="pill-btn active" data-lay="cinema" id="layCinema"
+              data-en="🎬 Stage" data-ru="🎬 Сцена">🎬 Stage</button>
+      <button class="pill-btn" data-lay="article" id="layArticle"
+              data-en="📄 Stream" data-ru="📄 Лента">📄 Stream</button>
+    </div>
+
+    <button class="ctrl-btn" id="themeToggle">💻 System</button>
+    <button class="ctrl-btn" id="langToggle">🌐 Русский</button>
+  </div>
+</header>
+
+<div class="crystal-banner"
+     data-en="💎 Crystal Cut active: falsified classical dead-ends (Act 1) and numerical-artifact digressions are hidden for a clean visual flow from hypothesis (🟣) through mathematical models (🟡) to verified lattice QFT &amp; soliton physics (🟢). Epistemic badges and honest open boundaries (Act 7) remain visible — this is NOT a claim of a finished Theory of Everything."
+     data-ru="💎 Включён режим «Кристалл»: опровергнутая классическая ветвь (Акт 1) и разборы численных артефактов скрыты, чтобы спокойно посмотреть чистую логику звеньев от пролога (🟣) через математические модели (🟡) к проверенным КТП и солитонам (🟢). Маркеры статуса и честные границы знания (Акт 7) сохранены — это НЕ претензия на готовую Теорию Всего.">
+     💎 Crystal Cut active: falsified classical dead-ends (Act 1) and numerical-artifact digressions are hidden for a clean visual flow from hypothesis (🟣) through mathematical models (🟡) to verified lattice QFT &amp; soliton physics (🟢). Epistemic badges and honest open boundaries (Act 7) remain visible — this is NOT a claim of a finished Theory of Everything.
+</div>
+
+<div class="stage-shell">
+  <!-- ==================== LEFT COLUMN: 8-ACT STORYBOARD ==================== -->
+  <div class="story-col" id="storyCol">
+
+    <!-- ACT 0 -->
+    <article class="act-card active" data-act="0" id="act-0">
+      <div class="act-meta">
+        <span class="act-num" data-en="Act 0 · Prologue" data-ru="Акт 0 · Пролог">Act 0 · Prologue</span>
+        <span class="status-badge st-hyp" data-en="🟣 Philosophical Hypothesis" data-ru="🟣 Философская гипотеза">🟣 Philosophical Hypothesis</span>
+      </div>
+      <h2 data-en="One Question: Why Are All 10⁸⁸ Electrons Identical?"
+          data-ru="Один вопрос: почему все 10⁸⁸ электронов во Вселенной тождественны?">
+          One Question: Why Are All 10⁸⁸ Electrons Identical?
+      </h2>
+      <p class="only-basic"
+         data-en="Every electron in your hand is an exact clone of an electron in a galaxy ten billion light-years away — down to the last decimal place. What if nature did not manufacture 10⁸⁸ separate beads, but instead began from ONE primordial oscillation ('Monostring') whose echoes and splittings create space, time, and particles?"
+         data-ru="Каждый электрон в твоей руке — абсолютная копия электрона в галактике за десять миллиардов световых лет, до последнего знака. А что, если природа не штамповала 10⁸⁸ отдельных бусинок, а всё выросло из ОДНОГО первичного колебания («Моноструны»), чьи отражения и деления рождают пространство, время и частицы?">
+      </p>
+      <p class="only-adv"
+         data-en="The starting intuition of the Monostring (Sole Oscillator) Hypothesis: particle identity, wave–particle duality, and spacetime geometry might share a common monistic root — a single primordial oscillating degree of freedom branching into an entangled network."
+         data-ru="Исходная интуиция Гипотезы Моноструны (Единого Осциллятора): тождественность частиц, корпускулярно-волновой дуализм и геометрия пространства могут иметь один монистический корень — единственную первичную колеблющуюся степень свободы, разветвляющуюся в запутанную сеть.">
+      </p>
+      <p class="only-pro"
+         data-en="Methodological premise: treat the monistic intuition strictly as a falsifiable hypothesis generator. Every classical and quantum realization is tested against matched-subspace null models, exact diagonalization, FP64 GPU PDEs, and axiom-free Lean 4 verification."
+         data-ru="Методологическая постановка: относимся к монистической интуиции строго как к генератору фальсифицируемых гипотез. Каждая классическая и квантовая реализация проверяется против нулевых моделей, точной диагонализации, GPU-расчётов в FP64 и без-аксиомного Lean 4.">
+      </p>
+      <div class="eq-box only-adv">
+        |ψ₀⟩ = (|0⟩ + e^{iπ/4}|1⟩) / √2  →  1 → 2 → 4 → 8 → 16 ...
+        <div class="eq-gloss" data-en="One root quantum oscillation before space or time exists." data-ru="Один корневой квантовый осциллятор до появления пространства и времени."></div>
+      </div>
+      <div class="eq-box only-pro">
+        Epistemic Protocol: Classical Torus (Parts I–XXVII) → Quantum MERA &amp; Sieve (XXXI–XXXIII) → Exact Lattice QFT (XXXIV, XXXVI–XXXVII) → Standalone Solitons (XXXVIII, PRE)
+      </div>
+    </article>
+
+    <!-- ACT 1 (DEAD-END — HIDDEN IN CRYSTAL CUT!) -->
+    <article class="act-card deadend-only" data-act="1" id="act-1">
+      <div class="act-meta">
+        <span class="act-num" data-en="Act 1 · The First Crisis (Parts I–XXVII)" data-ru="Акт 1 · Первый кризис (Части I–XXVII)">Act 1 · The First Crisis (Parts I–XXVII)</span>
+        <span class="status-badge st-fal" data-en="🔴 100% Falsified" data-ru="🔴 100% Опровергнуто">🔴 100% Falsified</span>
+      </div>
+      <h2 data-en="Dead End: Why a Classical Bead on a 6D Torus Cannot Build a Universe"
+          data-ru="Тупик: почему классическая «бусинка» на 6D-торе не может создать Вселенную">
+          Dead End: Why a Classical Bead on a 6D Torus Cannot Build a Universe
+      </h2>
+      <p class="only-basic"
+         data-en="Our very first attempt imagined one classical bead zipping around a 6-dimensional donut (like a beam in an old CRT TV) fast enough to paint the entire universe. After 27 brutal computer tests, we proved this idea is 100% WRONG: mathematical symmetry traps the bead onto a smaller 3D slice, every 'miraculous anomaly' vanished against a fair control, and classical waves cooled into ordinary dust instead of dark energy!"
+         data-ru="Первая версия представляла классическую бусинку, носящуюся по 6-мерному бублику (как луч в старом кинескопе), чтобы нарисовать всю Вселенную. 27 безжалостных тестов доказали, что эта идея на 100% НЕВЕРНА: математическая симметрия запирает бусинку в меньшем 3D-срезе, все «аномалии» исчезли в честном контроле, а волны остыли в обычную пыль вместо тёмной энергии!">
+      </p>
+      <p class="only-adv"
+         data-en="Across Parts I–XXVII we falsified every classical torus and cosmological monostring claim: E₆ Coxeter frequency pairing confines orbits to a 3D subtorus T³ ⊂ T⁶ (Theorem 1), erasing all apparent memory anomalies against a 3D Weyl-paired null (p = 1.0000). Expanding FRW soliton bags relax virially to dust (w → 0), refuting the DESI dark-energy link."
+         data-ru="В Частях I–XXVII мы полностью фальсифицировали классические торовые и космологические модели: спаривание показателей Кокстера E₆ запирает орбиты на 3D-подторе T³ ⊂ T⁶ (Теорема 1), обнуляя все аномалии памяти против 3D-нуля (p = 1.0000). В расширяющемся FRW солитонные мешки вириально релаксируют в пыль (w → 0), опровергая связь с тёмной энергией DESI.">
+      </p>
+      <p class="only-pro"
+         data-en="Parts I–XXII, XXV–XXVII (Theorems 1–14, Artifacts #1–#21): Dissipative D_KY ≈ 4 is an IVT artifact (symplectic = 2r); E₆ Kuramoto 12.5× hierarchy is Dynkin vertex degree (ρ = −0.949); Weyl involution m_i + m_{r+1−i} = h gives subspace null match p = 1.0000 / 0.9261 (#21); FRW DSG virial identity ⟨G⟩=⟨U⟩ yields w_1D = +0.019; CRT walks preserve Gibbs measure (α = −1.94)."
+         data-ru="Части I–XXII, XXV–XXVII (Теоремы 1–14, Артефакты #1–#21): D_KY ≈ 4 — артефакт диссипации (симплектика = 2r); иерархия Kuramoto — степень вершины Дынкина (ρ = −0.949); инволюция Вейля m_i + m_{r+1−i} = h даёт совпадение с 3D-нулём p = 1.0000 / 0.9261 (#21); вириал FRW → пыль w → 0.">
+      </p>
+      <div class="eq-box only-adv">
+        m_i + m_{r+1−i} = h  ⇒  T³ ⊂ T⁶ (p = 1.0000)  |  FRW: ⟨G⟩ = ⟨U⟩ ⇒ w → 0
+        <div class="eq-gloss" data-en="Symmetry locks the 6D orbit into 3D; expanding solitons turn into dust." data-ru="Симметрия запирает 6D-орбиту в 3D; расширяющиеся солитоны превращаются в пыль."></div>
+      </div>
+      <div class="eq-box only-pro">
+        Lean 4 Certified (no axioms): E₆/E₈ Weyl involution &amp; exact subspace confinement | Artifact #21 (p=1.0000, 0.9261) | Submitted to CPC (COMPHY-S-26-02198)
+      </div>
+    </article>
+
+    <!-- ACT 2 -->
+    <article class="act-card" data-act="2" id="act-2">
+      <div class="act-meta">
+        <span class="act-num" data-en="Act 2 · Quantum Pivot (Parts XXXI–XXXII)" data-ru="Акт 2 · Квантовый поворот (Части XXXI–XXXII)">Act 2 · Quantum Pivot (Parts XXXI–XXXII)</span>
+        <span class="status-badge st-mod" data-en="🟡 Mathematical Model" data-ru="🟡 Математическая модель">🟡 Mathematical Model</span>
+      </div>
+      <h2 data-en="Weaving Spacetime &amp; Time from One Doubling Qubit (MERA)"
+          data-ru="Ткань пространства и внутреннее время из одного удваивающегося кубита (MERA)">
+          Weaving Spacetime &amp; Time from One Doubling Qubit (MERA)
+      </h2>
+      <p class="only-basic"
+         data-en="Six classical numbers can never grow into a universe — but ONE quantum bit splitting recursively (1 → 2 → 4 → 8 → 16) explodes exponentially in richness! When neighbouring branches resonate together, 'distance' simply becomes how strongly two nodes are entangled: curved space weaves itself out of pure quantum connections, and internal time ticks inside a timeless universe."
+         data-ru="Шесть классических чисел никогда не станут Вселенной — но ОДИН квантовый кубит, делясь пополам (1 → 2 → 4 → 8 → 16), растёт экспоненциально! Когда соседние ветви вступают в резонанс, «расстоянием» становится сила их запутанности: искривлённое пространство само сшивается из чистых связей, а внутри безвременного состояния начинает тикать время.">
+      </p>
+      <p class="only-adv"
+         data-en="4 generations of isometric binary doubling (1 → 16 qubits, dim H = 65,536) plus cross-branch resonance U_cross spontaneously yield a curved AdS₂ holographic metric (r_AdS = 0.981), the Ryu–Takayanagi entropy law (r_RT = 0.9956), and exact Page–Wootters internal Schrödinger time (MSE = 0.0) inside a zero-energy Wheeler–DeWitt state Ĥ|Ψ⟩ = 0."
+         data-ru="4 поколения изометрического удвоения (1 → 16 кубитов, dim H = 65 536) плюс межветвевой резонанс U_cross порождают гиперболическую метрику AdS₂ (r_AdS = 0.981), закон Рю — Таканаги (r_RT = 0.9956) и точное внутреннее время Пейджа — Вуттерса (MSE = 0.0) внутри безвременного состояния Ĥ|Ψ⟩ = 0.">
+      </p>
+      <p class="only-pro"
+         data-en="Parts XXXI–XXXII (Theorem 16): Blind variational optimization of period-4 unit-cell MERA on dim H = 2¹⁶ reveals 3 exact phases: (I) Living AdS₂ (r_RT = 0.9956, r_AdS = 0.9810, c_eff = 2.25); (II) Monogamy Dimer Trap (θ_cross → 0.006, d(r≥4) → 27.96); (III) 1-Bit GHZ Freeze ('Informational Black Hole', S ≡ ln 2, c_eff = 0). Page–Wootters cancellation verified axiom-free in Lean 4."
+         data-ru="Части XXXI–XXXII (Теорема 16): Вариационная оптимизация MERA (dim H = 65 536) выявляет 3 фазы: (I) живое AdS₂ (r_RT = 0.9956, c_eff = 2.25); (II) Ловушку димеров (θ_cross → 0.006); (III) 1-битную Чёрную Дыру GHZ (S ≡ ln 2, c_eff = 0). Безвременное условие Пейджа — Вуттерса доказано в Lean 4 без аксиом.">
+      </p>
+      <div class="eq-box only-adv">
+        d_info(i, j) = −ln( I(i : j) / I₀ )  |  S(ℓ_A) = (c_eff / 3) ln[(N/π) sin(πℓ_A/N)] + s₀
+        <div class="eq-gloss" data-en="Stronger quantum mutual information I(i:j) = shorter emergent distance d_info." data-ru="Сильнее квантовая взаимная информация I(i:j) — короче эмерджентное расстояние d_info."></div>
+      </div>
+      <div class="eq-box only-pro">
+        W(α)|0⟩ = cos α|00⟩ + sin α|01⟩,  Ĥ_total|Ψ⟩ = 0 (MSE = 0.0)  |  3 Attractors: AdS₂ / Dimer / GHZ
+      </div>
+      <div class="artifact-callout deadend-only hide-basic">
+        <strong data-en="Artifact #25 (Dimer Trap) &amp; GHZ Freeze:" data-ru="Артефакт #25 (Ловушка димеров) и заморозка GHZ:"></strong>
+        <span data-en=" If cross-branch resonance snaps (θ_cross → 0), space rips into disconnected pairs; if branching freezes (α → 0), all 16 nodes collapse into a 1-bit purple GHZ clone."
+              data-ru=" При обрыве межветвевого резонанса (θ_cross → 0) пространство рвётся на изолированные пары; при заморозке ветвления (α → 0) все 16 узлов схлопываются в 1-битный клон GHZ."></span>
+      </div>
+      <div class="act-footer">
+        <a class="lab-jump" href="index.html?tab=mera" data-en="🧪 Play live 8-qubit MERA in Lab →" data-ru="🧪 Покрутить MERA в Лаборатории →">🧪 Play live 8-qubit MERA in Lab →</a>
+      </div>
+    </article>
+
+    <!-- ACT 3 -->
+    <article class="act-card" data-act="3" id="act-3">
+      <div class="act-meta">
+        <span class="act-num" data-en="Act 3 · From Waves to Quanta (Part XXXIII)" data-ru="Акт 3 · От волны к квантам (Часть XXXIII)">Act 3 · From Waves to Quanta (Part XXXIII)</span>
+        <span class="status-badge st-mod" data-en="🟡 Ergodic Bridge + Bell Limit" data-ru="🟡 Эргодический мост + Белл">🟡 Ergodic Bridge + Bell Limit</span>
+      </div>
+      <h2 data-en="The 'Resonance Sieve': How a Smooth Wave Drops Discrete Quanta"
+          data-ru="«Решето с крупой»: как гладкая волна рождает штучные кванты">
+          The 'Resonance Sieve': How a Smooth Wave Drops Discrete Quanta
+      </h2>
+      <p class="only-basic"
+         data-en="How can a smooth continuous wave produce discrete, random-looking clicks on a detector? Imagine grain poured onto a shaking sieve: both wave and mesh are 100% continuous and deterministic (ZERO random numbers used!), yet individual grains drop through at unpredictable spots — piling up into the EXACT quantum Born probability curve! Yet Bell's theorem proves this local sieve still needs Act 2's entanglement bridges for spooky action at a distance."
+         data-ru="Как гладкая непрерывная волна даёт штучные случайные вспышки на детекторе? Представь крупу на трясущемся решете: и волна, и сетка на 100% непрерывны и предсказуемы (НОЛЬ случайных чисел!), но крупинки высыпаются поштучно в непредсказуемых точках — и складываются ТОЧНО в квантовую кривую вероятностей Борна! При этом теорема Белла честно показывает: для нелокальности всё равно нужны мосты запутанности из Акта 2.">
+      </p>
+      <p class="only-adv"
+         data-en="With zero RNG calls, cumulative phase-action sifting driven by 10 incommensurate √p_m harmonics emits 19,627 discrete pseudo-random quanta reproducing Born's rule P(x) = |ψ(x)|² to Pearson r = 0.999996 (0.172% error). Explicit CHSH testing cleanly marks the physical boundary: Level-0 sieve is bounded by |S_CHSH| ≤ 2.000, requiring Level-1 MERA entanglement bridges to reach 2√2 = 2.8284."
+         data-ru="С нулём вызовов ГСЧ накопительное фазовое сито с 10 несоизмеримыми гармониками √p_m испускает 19 627 квантов, воспроизводя правило Борна P(x) = |ψ(x)|² с r = 0.999996 (ошибка 0.172%). Тест Белла CHSH фиксирует точную границу: Уровень 0 ограничен |S_CHSH| ≤ 2.000, и для выхода на 2√2 = 2.8284 необходимы квантовые мосты MERA Уровня 1.">
+      </p>
+      <p class="only-pro"
+         data-en="Part XXXIII (Theorem 17): Ergodic action-flux accumulation d𝒜/dt = |ψ(x)|² max(0, 1 + B_det) mod h_sieve achieves r = 0.999996 (0.172% TV error, CV_ISI = 0.149, 0 RNGs). Strictly respects Bell–CHSH locality (|S_L0| = 2.0000 vs. Tsirelson bound |S_L1| = 2√2 on MERA bridges): an ergodic sampling analogy, not a local hidden-variable claim."
+         data-ru="Часть XXXIII (Теорема 17): Эргодическое накопление фазового действия d𝒜/dt = |ψ(x)|² max(0, 1 + B_det) mod h_sieve даёт r = 0.999996 (ошибка 0.172%, 0 RNG). Строго соблюдает границу Белла (|S_L0| = 2.0000 против 2√2 на мостах MERA): эргодический механизм квантования, без претензии на локальные скрытые параметры.">
+      </p>
+      <div class="eq-box only-adv">
+        d𝒜(x,t)/dt = |ψ(x)|² · (1 + B_det(x,t))  (mod h_sieve)  ⇒  P(x) = |ψ(x)|²  (r = 0.999996)
+        <div class="eq-gloss" data-en="When accumulated wave action hits threshold h_sieve, one quantum drops." data-ru="Как только накопленное действие достигает кванта h_sieve, просыпается одна частица."></div>
+      </div>
+      <div class="eq-box only-pro">
+        Zero RNGs: r = 0.999996 (0.172% err)  |  CHSH Bell Bound: |S_L0| ≤ 2.000 → |S_L1| = 2√2 = 2.8284
+      </div>
+      <div class="artifact-callout deadend-only hide-basic">
+        <strong data-en="Artifact #26 (Kac–Rice Distortion):" data-ru="Артефакт #26 (Искажение Каца — Райса):"></strong>
+        <span data-en=" A naive instantaneous height threshold fails badly (26.84% error), starving secondary wave lobes to zero."
+              data-ru=" Наивный мгновенный порог по высоте терпит провал (ошибка 26.84%), полностью обнуляя боковые горбы волны."></span>
+      </div>
+      <div class="act-footer">
+        <a class="lab-jump" href="index.html?tab=sieve" data-en="🧪 Run Zero-RNG Sieve in Lab →" data-ru="🧪 Запустить Решето в Лаборатории →">🧪 Run Zero-RNG Sieve in Lab →</a>
+      </div>
+    </article>
+
+    <!-- ACT 4 -->
+    <article class="act-card" data-act="4" id="act-4">
+      <div class="act-meta">
+        <span class="act-num" data-en="Act 4 · Matter &amp; Two-Field Forces (Parts XXXIV &amp; XXXVI)" data-ru="Акт 4 · Материя и силы двух полей (Части XXXIV и XXXVI)">Act 4 · Matter &amp; Two-Field Forces (Parts XXXIV &amp; XXXVI)</span>
+        <span class="status-badge st-prv" data-en="🟢 Exact Lattice QFT" data-ru="🟢 Точная решёточная КТП">🟢 Exact Lattice QFT</span>
+      </div>
+      <h2 data-en="Real Electrons, Emergent Mass &amp; Attraction Without Touching"
+          data-ru="Реальные электроны, рождение массы и притяжение без касания">
+          Real Electrons, Emergent Mass &amp; Attraction Without Touching
+      </h2>
+      <p class="only-basic"
+         data-en="Now we meet REAL particle physics! When binary doubling creates balanced particle–antiparticle pairs, our fractal matches the real quantum vacuum of electrons to 99.984%! Better still: place two electrons with ZERO direct attraction onto a living Higgs-like boson field. Like two balls on a 3D trampoline, they bend the golden field beneath them, acquire mass out of pure interaction, roll together, and orbit — while in quark fields (QED₂), stretching a flux string snaps it into two new particles!"
+         data-ru="А теперь — стыковка с НАСТОЯЩЕЙ физикой частиц! Как только бинарное удвоение рождает нейтральные пары частица–античастица, наш фрактал совпадает с реальным квантовым вакуумом электронов на 99.984%! Более того: посадим два электрона с НУЛЕВЫМ прямым притяжением на живое бозонное поле. Как два шара на 3D-батуте, они прогибают золотое поле, обретают массу из чистого взаимодействия и затягиваются в связанную орбиту — а в кварковом поле (QED₂) растянутая струна рвётся на две новые частицы!">
+      </p>
+      <p class="only-adv"
+         data-en="Top-down QFT bridge: (1) U(1) pair-doubling MERA reproduces the N=16 Dirac electron sea to r_RT = 0.99983 (m=0) and F = 99.984% (m=0.70). (2) In N=64 Dirac–Yukawa QFT, m₀=0 electrons spontaneously condense Φ to gain rest mass m_e = g v₀, then bind in real time via shared Higgs bags (ΔE/E₀ = 2.7×10⁻⁶). (3) In a 1,638,400-D fully quantized dual-GPU QFT, virtual bosons bind two free electrons (E_bind = −0.3866, 22.3% mass defect) and melt the condensate by 77%, while N=12 QED₂ demonstrates quark string breaking at R_crit = 4."
+         data-ru="Встречный мост КТП: (1) U(1)-парный MERA воспроизводит море Дирака N=16 с r_RT = 0.99983 (m=0) и точностью F = 99.984% (m=0.70). (2) В N=64 Дирака — Юкавы безмассовые электроны (m₀=0) спонтанно конденсируют Φ, обретая массу m_e = g v₀, и связываются в реальном времени через общий хиггсовский мешок. (3) В 1 638 400-мерной полностью квантованной КТП на GPU виртуальные бозоны связывают пару (E_bind = −0.3866, дефект массы 22.3%), проплавляя конденсат на 77%, а QED₂ показывает разрыв кварковой струны при R_crit = 4.">
+      </p>
+      <p class="only-pro"
+         data-en="Parts XXXIV &amp; XXXVI (Theorems 18–19): Blind Part XXXII MERA fails on the Dirac sea (F = 4.4×10⁻⁶), proving U(1) symmetry is mandatory; PyTorch FP64 autograd U(1) MERA (56 params in 12,870-D) hits F = 0.99984 (m=0.70). Matrix-free DVR GPU Lanczos (dim H = 1,638,400, N=6, d_bos=4; 0.19% Fock audit on N=4) measures exact virtual-boson E_bind = −0.3866, critical vacuum inter-field entanglement peak S_ent(ψ̂:Φ̂) = 0.550 at g=0.90 (soaring to 1.171 in the 2e bag), and on-site bunching C(0)=+0.076 vs C(2)=−0.015. N=12 Schwinger QED₂ (dim_phys=924) breaks flux string at R_crit=4 (E_mid → 0, Lean 4 verified)."
+         data-ru="Части XXXIV и XXXVI (Теоремы 18–19): Слепой MERA проваливается на море Дирака (F = 4.4×10⁻⁶), доказывая необходимость U(1); GPU autograd U(1)-MERA (56 пар.) даёт F = 0.99984 (m=0.70). Безматричный GPU DVR-Ланцош (dim H = 1 638 400, сходимость Фока 0.19% на N=4) даёт E_bind = −0.3866, критический пик межполевой запутанности S_ent = 0.550 (g=0.90) → 1.171 в 2e-мешке, слипание C(0)=+0.076. В QED₂ (N=12) разрыв струны при R_crit=4 (Lean 4).">
+      </p>
+      <div class="eq-box only-adv">
+        Ĥ = ½ Σ (ĉ†_j ĉ_{j+1} + h.c.) + g Σ (−1)^j Φ̂_j (n̂_↑ + n̂_↓ − 1) + Ĥ_boson  ⇒  E_bind = −0.3866
+        <div class="eq-gloss" data-en="Zero direct electron–electron force in Ĥ — attraction comes 100% from exchanging virtual bosons Φ̂." data-ru="В Ĥ нет прямой силы между электронами — притяжение на 100% рождается обменом виртуальными бозонами Φ̂."></div>
+      </div>
+      <div class="eq-box only-pro">
+        1,638,400-D DVR GPU Lanczos: E_bind = −0.3866 (22.3% defect) | S_ent(ψ̂:Φ̂) peak 0.550 → 1.171 | U(1) MERA F = 0.99984
+      </div>
+      <div class="artifact-callout deadend-only hide-basic">
+        <strong data-en="Artifact #30 (Band-Top Negative Mass):" data-ru="Артефакт #30 (Отрицательная масса на вершине зоны):"></strong>
+        <span data-en=" Initializing staggered electrons as a phaseless Gaussian puts them at Brillouin-zone top p=0 (m_eff < 0), inverting Yukawa attraction into spurious repulsion until the Dirac-cone phase (−1)^{j/2} (p=π/2) is restored."
+              data-ru=" Гауссиан без фазы сажает решёточный электрон на вершину зоны p=0 (m_eff < 0), превращая притяжение в ложное отталкивание, пока не возвращена фаза дна дираковского конуса (−1)^{j/2} (p=π/2)."></span>
+      </div>
+      <div class="act-footer">
+        <a class="lab-jump" href="index.html?tab=qft" data-en="🧪 Live Two-Field QFT in Lab →" data-ru="🧪 Живые электроны и поле в Лаборатории →">🧪 Live Two-Field QFT in Lab →</a>
+      </div>
+    </article>
+
+    <!-- ACT 5 -->
+    <article class="act-card" data-act="5" id="act-5">
+      <div class="act-meta">
+        <span class="act-num" data-en="Act 5 · Birth of Light in 2D (Part XXXVII)" data-ru="Акт 5 · Рождение света в 2D (Часть XXXVII)">Act 5 · Birth of Light in 2D (Part XXXVII)</span>
+        <span class="status-badge st-prv" data-en="🟢 Exact (2+1)D Lattice QED₃" data-ru="🟢 Точная (2+1)D КЭД (QED₃)">🟢 Exact (2+1)D Lattice QED₃</span>
+      </div>
+      <h2 data-en="Magnetic Loops, Propagating Photons &amp; 2D Faraday Dipole Lines"
+          data-ru="Магнитные плакеты, летящие фотоны и 2D-силовые линии Фарадея">
+          Magnetic Loops, Propagating Photons &amp; 2D Faraday Dipole Lines
+      </h2>
+      <p class="only-basic"
+         data-en="In a 1D line, light cannot exist — electric fields are trapped as rigid strings! The moment space becomes 2-dimensional (closed square loops called plaquettes), a real magnetic field B̂ is born. Watch on the right as quantum magnetic fluctuations melt a rigid red 1D string into glowing curved blue 2D Faraday dipole lines — and launch a real transverse photon wave racing across space!"
+         data-ru="На одномерной линии свет существовать не может — электрическое поле зажато в жёсткую струну! Как только пространство становится двумерным (замкнутые квадратные петли — плакеты), рождается настоящее магнитное поле B̂. Смотри справа, как квантовые магнитные флуктуации расплавляют жёсткую красную 1D-струну в изогнутые синие 2D-линии Фарадея — и запускают настоящий летящий фотон!">
+      </p>
+      <p class="only-adv"
+         data-en="In exact (2+1)D Kogut–Susskind QED₃ (1,953,125-D dual-GPU Lanczos on a true 2D 3×3 plaquette grid, 2D Gauss's law exact to 10⁻¹³), weakening coupling g from 2.40 to 0.75 melts a rigid 1D string (99.96% center) into 61.88% transverse 2D Faraday side flux (−54.8% potential softening). In 390,625-D real-time Krylov evolution, a magnetic pulse propagates ballistically across all 8 plaquettes with out-of-phase E ↔ B Maxwell exchange — vs. exact zero (1.4×10⁻¹⁷) when B̂ ≡ 0."
+         data-ru="В точной (2+1)D QED₃ Когута — Сасскинда (1 953 125-D GPU-Ланцош на настоящей 2D-сетке 3×3, 2D закон Гаусса точен до 10⁻¹³) ослабление связи g от 2.40 до 0.75 расплавляет жёсткую 1D-струну (99.96%) в 61.88% боковых 2D-линий Фарадея (−54.8% энергии диполя). В 390 625-D реальном времени магнитный импульс летит через все 8 плакетов с противофазным обменом E ↔ B против строгого нуля (1.4×10⁻¹⁷) при B̂ ≡ 0.">
+      </p>
+      <p class="only-pro"
+         data-en="Part XXXVII (Theorem 20): Exact dual magnetic-loop basis |m_p⟩ (m_p ∈ {−Λ..+Λ}, Λ=2 → dim H = 5⁹ = 1,953,125; CPU/GPU verified to 6 digits). 3×3 2D dipole transitions from linear V(R) (ratio 0.999 at g=2.0) to sub-linear 2D Coulomb softening (0.603 → 0.479 at g=0.60, 61.88% side flux at g=0.75, P_bound=2.84%). 390,625-D real-time photon (g=0.60): max_disp=2.753 plaq (ΔE=3.7×10⁻¹⁴, 2,040× faster than g=2.0), plaquette MI surges 64,000× (r=1) to 5×10⁹× (r=3)."
+         data-ru="Часть XXXVII (Теорема 20): Дуальный базис магнитных петель |m_p⟩ (Λ=2 → dim H = 5⁹ = 1 953 125; сверка CPU/GPU до 6 знаков). 3×3 диполь переходит от линейного V(R) (0.999 при g=2.0) к сублинейному 2D-кулоновскому (0.603 → 0.479 при g=0.60, 61.88% бокового потока при g=0.75). В 390 625-D фотон (g=0.60) даёт max_disp=2.753 (ΔE=3.7×10⁻¹⁴), рост I(p₀:p_r) в 64 000×–5×10⁹×.">
+      </p>
+      <div class="eq-box only-adv">
+        Ĥ_QED3 = (g²/2) Σ_links Ê_l² − (1/2g²) Σ_plaq (Û_p + Û_p†)  |  [Ê, B̂] ≠ 0 ⇒ Light!
+        <div class="eq-gloss" data-en="Non-commuting electric links Ê and 2D magnetic plaquettes B̂ drive propagating photons." data-ru="Некоммутирующие электрические рёбра Ê и 2D магнитные плакеты B̂ рождают летящие фотоны."></div>
+      </div>
+      <div class="eq-box only-pro">
+        1,953,125-D (5⁹) GPU QED₃: 61.88% 2D Faraday side flux | 390,625-D Maxwell photon Δx = 2.753 vs 1.4×10⁻¹⁷ (B̂=0)
+      </div>
+      <div class="artifact-callout deadend-only hide-basic">
+        <strong data-en="Artifact #31 (Spin-1 Λ=1 Truncation Re-Confinement):" data-ru="Артефакт #31 (Ложный ре-конфайнмент при Λ=1):"></strong>
+        <span data-en=" Truncating electric flux at |m| ≤ 1 saturates at 46% in weak coupling, inflating the photon gap by +57% and faking re-confinement (43.4% → 15.7%) until upgraded to Λ=2 (1.95M-D)."
+              data-ru=" Обрезание потока |m| ≤ 1 насыщается на 46% в слабой связи, раздувая щель на +57% и имитируя ре-конфайнмент (43.4% → 15.7%), пока мы не вышли на Λ=2 (1.95M-D)."></span>
+      </div>
+    </article>
+
+    <!-- ACT 6 -->
+    <article class="act-card" data-act="6" id="act-6">
+      <div class="act-meta">
+        <span class="act-num" data-en="Act 6 · Solitons, Vortices &amp; PRE Discovery (Parts XXIX &amp; XXXVIII)" data-ru="Акт 6 · Солитоны, вихри и открытие для PRE (Части XXIX и XXXVIII)">Act 6 · Solitons, Vortices &amp; PRE Discovery (Parts XXIX &amp; XXXVIII)</span>
+        <span class="status-badge st-prv" data-en="🟢 Submitted to Physical Review E" data-ru="🟢 Подано в Physical Review E">🟢 Submitted to Physical Review E</span>
+      </div>
+      <h2 data-en="Particle-Like Knots, Vortex Fission &amp; the √2 Thermal Law in φ⁴ / DSG"
+          data-ru="Частицы-узлы, деление вихрей и закон √2 в тепловой бане φ⁴ и DSG">
+          Particle-Like Knots, Vortex Fission &amp; the √2 Thermal Law in φ⁴ / DSG
+      </h2>
+      <p class="only-basic"
+         data-en="Finally, our study produced standalone, publishable nonlinear physics! Topological knots (kinks) collide and ring like tuning forks (and even trap zero-energy electrons inside their cores!), while 2D complex whirlpools cleanly split from 1 giant vortex into 4 mini-vortices. In ~35,000 GPU runs submitted to Physical Review E, we discovered a remarkably clean law: out of thousands of thermal vacuum ripples, ONLY TWO localized modes — impact speed and the kink's internal heartbeat — control how thermal noise blurs collision windows!"
+         data-ru="И наконец, исследование принесло самостоятельное физическое открытие! Топологические узлы (кинки) сталкиваются и звенят как камертоны (и даже запирают внутри себя электроны!), а 2D-водоворот устойчиво делится с 1 гигантского вихря на 4 отдельных. В 35 000 прогонах на GPU (подано в Physical Review E) мы открыли удивительно чистый закон: из тысяч тепловых волн вакуума за размытие окон столкновения отвечают ровно ДВЕ локализованные моды — скорость удара и внутреннее «биение сердца» самого кинка!">
+      </p>
+      <p class="only-adv"
+         data-en="In ~35,000 reflection-free zero-drag (γ ≡ 0) FP64 GPU trajectories of φ⁴ and DSG (η=0.75) submitted to Physical Review E (Dec 22, 2026), we proved that thermal broadening of fractal multi-bounce windows exceeds pure CM translational jitter σ_CM = √(T/2M) by √2: σ_2DOF ≈ √(T/M) (T₁/₂ ≈ 0.550 M (Δv_w)²). Exact-relativity causal ablation with zero continuum phonons proved that thermalizing solely the 2 Pöschl–Teller shape modes matches the full 2,600-mode bath across all 8/8 probes (p = 0.13–1.00), while UV phonons yield 0.0% enhancement despite 13.8× more energy!"
+         data-ru="В ~35 000 безэховых FP64 GPU-траекториях без трения (γ ≡ 0) для φ⁴ и DSG (подано в Physical Review E 22 дек. 2026) мы доказали, что тепловое уширение окон шире чистого разброса скорости СЦМ σ_CM = √(T/2M) ровно в √2 раз: σ_2DOF ≈ √(T/M) (T₁/₂ ≈ 0.550 M (Δv_w)²). Точная релятивистская абляция без единого фонона доказала, что две моды Пёшля — Теллера совпадают с полной 2600-модовой баней на всех 8 из 8 точек (p = 0.13–1.00), а УФ-фононы дают 0.0% даже при в 13.8 раза большей энергии!">
+      </p>
+      <p class="only-pro"
+         data-en="Part XXXVIII (Theorem 21, Submitted to Phys. Rev. E Dec 22, 2026, TEMPID es2026dec21_1195, Zenodo 10.5281/zenodo.25504694): Separatrix-map derivation σ_2DOF = √[(T/2M)(1 + E_b/Mv_in²)] explains R_true = 1.26–1.57 (cutting 1-DOF RMSE 0.086 → 0.032 at T=5×10⁻⁵). Exact-relativity boost (t' = ∓γv(x ± x₀), spurious dP ratio 0.0023, N_MC=256): 1-DOF fails on 5/8 probes (up to p=1.2×10⁻⁸), 2-DOF passes 8/8 (p=0.13–1.00). UV-finite (k_cut=1.5–31.4, 20.8× E); grid/horizon Fisher p=0.72–1.00. DSG 4-channel branching cleanly separates K–AK / Bion / 2-OSC / 3-OSC. Also Part XXIX: W=4 → 4×(W=+1) plaquette vortex fission vs. Derrick collapse."
+         data-ru="Часть XXXVIII (Теорема 21, подано в Phys. Rev. E 22 дек. 2026, es2026dec21_1195, Zenodo 10.5281/zenodo.25504694): Вывод из сепаратрисного отображения σ_2DOF = √[(T/2M)(1 + E_b/Mv_in²)] объясняет R_true = 1.26–1.57 (RMSE 0.086 → 0.032). Точный релятивистский буст (t' = ∓γv(x ± x₀), N_MC=256): 1-DOF проваливается на 5/8 точек (до p=1.2×10⁻⁸), 2-DOF проходит 8/8 (p=0.13–1.00). УФ-конечность (20.8× E); сетка/горизонт p=0.72–1.00; 4-канальный DSG.">
+      </p>
+      <div class="eq-box only-adv">
+        σ_2DOF = √[ (T / 2M) · (1 + E_b / M v_in²) ] ≈ √(T / M) = √2 · σ_CM  |  T₁/₂ ≈ 0.550 M (Δv_w)²
+        <div class="eq-gloss" data-en="Two localized modes (CM velocity + internal Pöschl–Teller shape mode) add in quadrature." data-ru="Две локализованные моды (скорость СЦМ + внутренняя мода Пёшля — Теллера) складываются в квадратуре."></div>
+      </div>
+      <div class="eq-box only-pro">
+        Exact-Relativity Causal Ablation (0 phonons, N_MC=256): 1-DOF fails p = 1.2×10⁻⁸ | 2-DOF matches 2,600-mode bath 8/8 (p = 0.13–1.00)
+      </div>
+      <div class="artifact-callout deadend-only hide-basic">
+        <strong data-en="Artifacts #27–#29 &amp; #32–#33 (Why Honesty Saved Paper #1):" data-ru="Артефакты #27–#29 и #32–#33 (как честность спасла Статью №1):"></strong>
+        <span data-en=" Forensic re-audits caught rescaled-SG ringing (#27), cold-vacuum lag (#28), viscous drag (#29), unmatched SG binding energy (#32), and breathing-oscillon phase aliasing of single-time sin⁴(φ/2) detectors (#33) — retiring our early Physica D draft and yielding this clean phase-immune PRE result."
+              data-ru=" Судебные аудиты поймали звон сжатого SG (#27), недогрев вакуума (#28), вязкое трение (#29), несовпадение энергии связи SG (#32) и фазовый алиасинг дышащих осциллонов в одномоментном sin⁴(φ/2) (#33) — старый черновик снят и пересобран в чистую статью для PRE."></span>
+      </div>
+      <div class="act-footer">
+        <a class="lab-jump" href="index.html?tab=dsg" data-en="🧪 Solitons in Lab →" data-ru="🧪 Солитоны в Лаборатории →">🧪 Solitons in Lab →</a>
+        <a class="lab-jump" href="index.html?tab=3d" data-en="🧊 3D Vortex Fission →" data-ru="🧊 3D-деление вихря →">🧊 3D Vortex Fission →</a>
+        <a class="lab-jump" href="https://doi.org/10.5281/zenodo.25504694" target="_blank" data-en="📦 Clean PRE Dataset (Zenodo) →" data-ru="📦 Датасет для PRE (Zenodo) →">📦 Clean PRE Dataset (Zenodo) →</a>
+      </div>
+    </article>
+
+    <!-- ACT 7 -->
+    <article class="act-card" data-act="7" id="act-7">
+      <div class="act-meta">
+        <span class="act-num" data-en="Act 7 · Epilogue &amp; Epistemic Map" data-ru="Акт 7 · Эпилог и границы знания">Act 7 · Epilogue &amp; Epistemic Map</span>
+        <span class="status-badge st-epi" data-en="⚖️ Honest Boundaries" data-ru="⚖️ Честные границы знания">⚖️ Honest Boundaries</span>
+      </div>
+      <h2 data-en="What We Truly Proved — And What Remains Wide Open"
+          data-ru="Что мы действительно доказали — а что остаётся открытым">
+          What We Truly Proved — And What Remains Wide Open
+      </h2>
+      <p class="only-basic"
+         data-en="A truly honest science film ends by drawing the border of the map. Did we prove a complete Theory of Everything? NO! Nobody here derived the electron's mass in MeV, the fine-structure constant 1/137, or 4D quantum gravity. What we DID build is far more valuable: an open, reproducible journey from a bold philosophical question to 21 verified theorems, 33 exposed traps, axiom-free Lean 4 proofs, and two real journal submissions to Physical Review E and Computer Physics Communications."
+         data-ru="По-настоящему честный научный фильм заканчивается границей карты. Доказали ли мы готовую Теорию Всего? НЕТ! Здесь нет вывода массы электрона в МэВ, постоянной тонкой структуры 1/137 или 4D квантовой гравитации. Но мы сделали нечто гораздо более ценное: прошли открытый, воспроизводимый путь от смелого философского вопроса к 21 проверенной теореме, 33 разоблачённым ловушкам, доказательствам в Lean 4 без аксиом и двум реальным журнальным подачам в Physical Review E и Computer Physics Communications.">
+      </p>
+      <p class="only-adv"
+         data-en="Summary of the verified crystal: (1) Classical torus monostring models are 100% falsified; (2) U(1) binary quantum branching connects emergent AdS₂ geometry directly to the real Dirac sea (99.984%), two-field Yukawa binding (1.64M-D), and 2D QED₃ light (1.95M-D); (3) Standalone soliton thermodynamics yields the 2-DOF √2 broadening law (submitted to PRE). Open frontiers remain (3+1)D non-Abelian gauge fields, Bose–Einstein quantum baths, and Einstein gravity."
+         data-ru="Итог проверенного кристалла: (1) классические торовые модели на 100% опровергнуты; (2) U(1)-бинарное квантовое ветвление связывает эмерджентную геометрию AdS₂ с реальным морем Дирака (99.984%), двухполевым связыванием Юкавы (1.64M-D) и 2D-светом QED₃ (1.95M-D); (3) физика солитонов дала 2-DOF закон √2 (подано в PRE). Открытые рубежи: (3+1)D неабелевы поля, квантовые бани Бозе — Эйнштейна и 4D-гравитация.">
+      </p>
+      <p class="only-pro"
+         data-en="38 computational parts · 21 theorems · 33 documented numerical artifacts (paper/ARTIFACTS_CATALOG.md) · Axiom-free Lean 4 verification (#print axioms -> no axioms) · Active submissions: Physical Review E (es2026dec21_1195, Zenodo 10.5281/zenodo.25504694) &amp; Computer Physics Communications (COMPHY-S-26-02198, Concept DOI 10.5281/zenodo.18890266). Open MIT code."
+         data-ru="38 расчётных частей · 21 теорема · 33 документированных артефакта (paper/ARTIFACTS_CATALOG.md) · Без-аксиомный Lean 4 · Активные подачи: Physical Review E (es2026dec21_1195, Zenodo 10.5281/zenodo.25504694) и Computer Physics Communications (COMPHY-S-26-02198, Concept DOI 10.5281/zenodo.18890266). Открытый код MIT.">
+      </p>
+      <div class="act-footer">
+        <a class="lab-jump" href="index.html" data-en="🧪 Open Full 5-Tab Interactive Lab →" data-ru="🧪 Открыть Интерактивную Лабораторию →">🧪 Open Full 5-Tab Interactive Lab →</a>
+        <a class="lab-jump" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PRE_Phi4_DSG_Thermal_Broadening.pdf" target="_blank" data-en="📄 PRE Preprint PDF →" data-ru="📄 Препринт PRE (PDF) →">📄 PRE Preprint PDF →</a>
+        <a class="lab-jump" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/ARTIFACTS_CATALOG.md" target="_blank" data-en="📋 33 Artifacts Catalog →" data-ru="📋 Каталог 33 артефактов →">📋 33 Artifacts Catalog →</a>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- ==================== RIGHT COLUMN: STICKY 60 FPS CINEMA STAGE ==================== -->
+  <div class="cinema-col">
+    <div class="cinema-card">
+      <div class="cinema-head">
+        <div>
+          <div class="cinema-title" id="stageTitle">Act 0: One Primordial Oscillation</div>
+          <div class="cinema-sub" id="stageSub">Live 60 FPS Procedural Stage · Drag to orbit 3D scenes</div>
+        </div>
+        <span class="status-badge st-hyp" id="stageBadge">🟣 Hypothesis</span>
+      </div>
+
+      <canvas id="stageCanvas" width="760" height="500"></canvas>
+
+      <div class="progress-track"><div class="progress-fill" id="filmProgress"></div></div>
+
+      <div class="director-bar">
+        <div class="dir-btns">
+          <button class="dir-btn" id="btnPrev" data-en="⏮ Prev" data-ru="⏮ Назад">⏮ Prev</button>
+          <button class="dir-btn play-ready" id="btnFilm" data-en="▶ Play Film" data-ru="▶ Режим фильма">▶ Play Film</button>
+          <button class="dir-btn" id="btnNext" data-en="Next ⏭" data-ru="Далее ⏭">Next ⏭</button>
+        </div>
+        <div class="act-dots" id="actDots"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span data-en="Authors: Igor V. Lebedev (ORCID: 0009-0007-8694-0771) &amp; Google Gemini · MIT License · "
+        data-ru="Авторы: Игорь В. Лебедев (ORCID: 0009-0007-8694-0771) и Google Gemini · Лицензия MIT · ">
+        Authors: Igor V. Lebedev (ORCID: 0009-0007-8694-0771) &amp; Google Gemini · MIT License ·
+  </span>
+  <a href="index.html" data-en="Interactive Lab" data-ru="Интерактивная Лаборатория">Interactive Lab</a> ·
+  <a href="https://github.com/LebedevIV/monostring-hypothesis" target="_blank">GitHub</a> ·
+  <a href="https://doi.org/10.5281/zenodo.25504694" target="_blank">PRE Dataset DOI</a> ·
+  <a href="https://doi.org/10.5281/zenodo.18890266" target="_blank">Archive Concept DOI</a>
+</footer>
+
+<script>
+// ============================================================================
+// PREFERENCES, SHARED THEME / LANG / LEVEL / CUT / LAYOUT & DEEP LINKS
+// ============================================================================
+let currentLang = "en";
+let currentLevel = "advanced";
+let currentCut = "full";     // "full" | "crystal"
+let currentLayout = "cinema"; // "cinema" | "article"
+let themePref = window.__INIT_THEME_PREF || "system";
+let currentAct = 0;
+let filmPlaying = false;
+let filmElapsed = 0.0;
+const FILM_ACT_DURATION = 9.0; // seconds per Act in Play Film mode
+let programmaticScroll = false;
+
+const sysDarkMQ = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+const themeBtnText = {
+  en: { system: "💻 System", light: "☀️ Light", dark: "🌙 Dark" },
+  ru: { system: "💻 Авто", light: "☀️ День", dark: "🌙 Ночь" }
+};
+
+function getResolvedTheme() {
+  if (themePref === "system") return (sysDarkMQ && sysDarkMQ.matches) ? "dark" : "light";
+  return themePref;
+}
+
+function getPal() {
+  if (getResolvedTheme() === "light") {
+    return {
+      isLight: true, bg: "#ffffff", sub: "#f8fafc", border: "#cbd5e1", grid: "#e2e8f0",
+      text: "#0f172a", muted: "#475569", accent: "#0284c7", gold: "#d97706",
+      green: "#15803d", red: "#dc2626", purple: "#7c3aed", pink: "#db2777",
+      wire: "rgba(15,23,42,0.16)"
+    };
+  }
+  return {
+    isLight: false, bg: "#060a13", sub: "#0d1526", border: "#243452", grid: "#17233a",
+    text: "#e6edf7", muted: "#94a3b8", accent: "#38bdf8", gold: "#f59e0b",
+    green: "#22c55e", red: "#ef4444", purple: "#c084fc", pink: "#ec4899",
+    wire: "rgba(226,232,240,0.14)"
+  };
+}
+
+function getVisibleActs() {
+  return currentCut === "crystal" ? [0, 2, 3, 4, 5, 6, 7] : [0, 1, 2, 3, 4, 5, 6, 7];
+}
+
+const ACT_META = [
+  { en: "Act 0: One Primordial Oscillation", ru: "Акт 0: Один первичный осциллятор", cls: "st-hyp", bEn: "🟣 Hypothesis", bRu: "🟣 Гипотеза" },
+  { en: "Act 1: Classical Torus T⁶ → T³ Falsified", ru: "Акт 1: Крах классического тора T⁶ → T³", cls: "st-fal", bEn: "🔴 Falsified", bRu: "🔴 Опровергнуто" },
+  { en: "Act 2: 3D MERA Doubling → AdS₂ Spacetime", ru: "Акт 2: 3D-удвоение MERA → Пространство AdS₂", cls: "st-mod", bEn: "🟡 Model", bRu: "🟡 Модель" },
+  { en: "Act 3: Zero-RNG Resonance Sieve → Born Rule", ru: "Акт 3: Решето с крупой (0 RNG) → Правило Борна", cls: "st-mod", bEn: "🟡 Bridge + Bell", bRu: "🟡 Мост + Белл" },
+  { en: "Act 4: 3D Higgs Trampoline & Two-Field QFT", ru: "Акт 4: 3D Хиггсовский батут и КТП двух полей", cls: "st-prv", bEn: "🟢 Exact QFT", bRu: "🟢 Точная КТП" },
+  { en: "Act 5: 2D QED₃ Faraday Dipole & Maxwell Photon", ru: "Акт 5: 2D QED₃ диполь Фарадея и фотон Максвелла", cls: "st-prv", bEn: "🟢 Exact QED₃", bRu: "🟢 Точная QED₃" },
+  { en: "Act 6: Live φ⁴ Kinks, 2-DOF √2 Law & 3D Vortex", ru: "Акт 6: Живые кинки φ⁴, закон √2 и 3D вихрь", cls: "st-prv", bEn: "🟢 PRE Physics", bRu: "🟢 Физика PRE" },
+  { en: "Act 7: Honest Map of Knowledge Boundaries", ru: "Акт 7: Честная карта границ знания", cls: "st-epi", bEn: "⚖️ Boundaries", bRu: "⚖️ Границы" }
+];
+
+function detectBrowserLang() {
+  const list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+  for (const raw of list) {
+    const c = String(raw || "").toLowerCase();
+    if (c.startsWith("ru")) return "ru";
+    if (c.startsWith("en")) return "en";
+  }
+  return "en";
+}
+
+function syncUrlAndStorage(writeUrl) {
+  try {
+    localStorage.setItem("monostring_lang", currentLang);
+    localStorage.setItem("monostring_level", currentLevel);
+    localStorage.setItem("monostring_theme", themePref);
+  } catch (_) {}
+  if (writeUrl && window.location.protocol.startsWith("http")) {
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set("lang", currentLang);
+      u.searchParams.set("level", currentLevel);
+      u.searchParams.set("cut", currentCut);
+      u.searchParams.set("act", String(currentAct));
+      history.replaceState(null, "", u.toString());
+    } catch (_) {}
+  }
+}
+
+function renderDots() {
+  const wrap = document.getElementById("actDots");
+  wrap.innerHTML = "";
+  for (const idx of getVisibleActs()) {
+    const b = document.createElement("button");
+    b.className = "act-dot" + (idx === currentAct ? " active" : "") + (idx === 1 ? " dot-red" : (idx >= 4 && idx <= 6 ? " dot-green" : ""));
+    b.textContent = String(idx);
+    b.title = ACT_META[idx][currentLang];
+    b.addEventListener("click", () => { setFilmPlaying(false); goToAct(idx, true); });
+    wrap.appendChild(b);
+  }
+}
+
+function updateStageHeader() {
+  const m = ACT_META[currentAct];
+  document.getElementById("stageTitle").textContent = m[currentLang];
+  const sb = document.getElementById("stageBadge");
+  sb.className = "status-badge " + m.cls;
+  sb.textContent = currentLang === "ru" ? m.bRu : m.bEn;
+  const sub = document.getElementById("stageSub");
+  const is3D = (currentAct === 1 || currentAct === 2 || currentAct === 4 || currentAct === 6);
+  sub.textContent = currentLang === "ru"
+    ? (is3D ? "Живая 3D-сцена 60 FPS · Тяни мышью для вращения" : "Живая 2D-симуляция 60 FPS · Реальные уравнения")
+    : (is3D ? "Live 60 FPS 3D Stage · Drag mouse to orbit" : "Live 60 FPS 2D Simulation · Real Math");
+}
+
+function goToAct(actIdx, scrollCard) {
+  const vis = getVisibleActs();
+  if (!vis.includes(actIdx)) actIdx = vis[0];
+  currentAct = actIdx;
+  filmElapsed = 0.0;
+  document.getElementById("filmProgress").style.width = "0%";
+  document.querySelectorAll(".act-card").forEach(c => {
+    c.classList.toggle("active", parseInt(c.getAttribute("data-act"), 10) === currentAct);
+  });
+  renderDots();
+  updateStageHeader();
+  if (actIdx === 3) resetSieveScene();
+  if (actIdx === 6) resetPhi4Scene();
+  if (scrollCard) {
+    const card = document.getElementById("act-" + currentAct);
+    if (card) {
+      programmaticScroll = true;
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => { programmaticScroll = false; }, 650);
+    }
+  }
+  syncUrlAndStorage(true);
+}
+
+function setFilmPlaying(on) {
+  filmPlaying = Boolean(on);
+  const btn = document.getElementById("btnFilm");
+  if (filmPlaying) {
+    btn.classList.remove("play-ready"); btn.classList.add("playing");
+    btn.textContent = currentLang === "ru" ? "⏸ Пауза фильма" : "⏸ Pause Film";
+  } else {
+    btn.classList.remove("playing"); btn.classList.add("play-ready");
+    btn.textContent = currentLang === "ru" ? "▶ Режим фильма" : "▶ Play Film";
+  }
+}
+
+function applyLanguage(writeUrl) {
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll("[data-en]").forEach(el => {
+    const t = el.getAttribute("data-" + currentLang);
+    if (t !== null) el.textContent = t;
+  });
+  document.getElementById("langToggle").textContent = currentLang === "en" ? "🌐 Русский" : "🌐 English";
+  document.getElementById("themeToggle").textContent = themeBtnText[currentLang][themePref];
+  setFilmPlaying(filmPlaying);
+  renderDots();
+  updateStageHeader();
+  syncUrlAndStorage(writeUrl);
+}
+
+function applyLevel(lvl, writeUrl) {
+  const m = { basic: "basic", explorer: "basic", advanced: "advanced", enthusiast: "advanced", pro: "pro", physicist: "pro" };
+  currentLevel = m[String(lvl).toLowerCase()] || "advanced";
+  document.body.setAttribute("data-level", currentLevel);
+  document.querySelectorAll("[data-lvl]").forEach(b => b.classList.toggle("active", b.getAttribute("data-lvl") === currentLevel));
+  syncUrlAndStorage(writeUrl);
+}
+
+function applyCut(cut, writeUrl) {
+  currentCut = (String(cut).toLowerCase() === "crystal") ? "crystal" : "full";
+  document.body.setAttribute("data-cut", currentCut);
+  document.querySelectorAll("[data-cut]").forEach(b => b.classList.toggle("active", b.getAttribute("data-cut") === currentCut));
+  if (!getVisibleActs().includes(currentAct)) goToAct(2, true);
+  else renderDots();
+  syncUrlAndStorage(writeUrl);
+}
+
+function applyLayout(lay) {
+  currentLayout = (lay === "article") ? "article" : "cinema";
+  document.body.setAttribute("data-layout", currentLayout);
+  document.querySelectorAll("[data-lay]").forEach(b => b.classList.toggle("active", b.getAttribute("data-lay") === currentLayout));
+}
+
+function applyTheme(pref, writeUrl) {
+  if (pref === "system" || pref === "light" || pref === "dark") themePref = pref;
+  document.documentElement.setAttribute("data-theme", getResolvedTheme());
+  document.getElementById("themeToggle").textContent = themeBtnText[currentLang][themePref];
+  syncUrlAndStorage(writeUrl);
+}
+
+// Click on any Act card activates it
+document.querySelectorAll(".act-card").forEach(card => {
+  card.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    setFilmPlaying(false);
+    goToAct(parseInt(card.getAttribute("data-act"), 10), false);
+  });
+});
+
+// Scroll-driven Scrollytelling via IntersectionObserver
+const io = new IntersectionObserver(entries => {
+  if (programmaticScroll || filmPlaying) return;
+  for (const ent of entries) {
+    if (ent.isIntersecting && ent.intersectionRatio >= 0.5) {
+      const idx = parseInt(ent.target.getAttribute("data-act"), 10);
+      if (idx !== currentAct && getVisibleActs().includes(idx)) goToAct(idx, false);
+    }
+  }
+}, { threshold: [0.55] });
+document.querySelectorAll(".act-card").forEach(c => io.observe(c));
+
+// Controls listeners
+document.getElementById("themeToggle").addEventListener("click", () => {
+  applyTheme(themePref === "system" ? "light" : (themePref === "light" ? "dark" : "system"), true);
+});
+document.getElementById("langToggle").addEventListener("click", () => {
+  currentLang = currentLang === "en" ? "ru" : "en";
+  applyLanguage(true);
+});
+document.querySelectorAll("[data-lvl]").forEach(b => b.addEventListener("click", () => applyLevel(b.getAttribute("data-lvl"), true)));
+document.querySelectorAll("[data-cut]").forEach(b => b.addEventListener("click", () => applyCut(b.getAttribute("data-cut"), true)));
+document.querySelectorAll("[data-lay]").forEach(b => b.addEventListener("click", () => applyLayout(b.getAttribute("data-lay"))));
+document.getElementById("btnFilm").addEventListener("click", () => setFilmPlaying(!filmPlaying));
+document.getElementById("btnPrev").addEventListener("click", () => {
+  setFilmPlaying(false);
+  const vis = getVisibleActs(), pos = vis.indexOf(currentAct);
+  goToAct(vis[(pos - 1 + vis.length) % vis.length], true);
+});
+document.getElementById("btnNext").addEventListener("click", () => {
+  setFilmPlaying(false);
+  const vis = getVisibleActs(), pos = vis.indexOf(currentAct);
+  goToAct(vis[(pos + 1) % vis.length], true);
+});
+
+// ============================================================================
+// 60 FPS CINEMA STAGE ENGINE — 8 LIVE 2D/3D SCENES (ZERO EXTERNAL LIBRARIES!)
+// ============================================================================
+const cv = document.getElementById("stageCanvas");
+const ctx = cv.getContext("2d");
+
+let camYaw = 0.55, camPitch = 0.52, dragging = false, lx = 0, ly = 0;
+cv.addEventListener("pointerdown", e => { dragging = true; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  camYaw -= (e.clientX - lx) * 0.008;
+  camPitch = Math.max(-1.15, Math.min(1.20, camPitch + (e.clientY - ly) * 0.007));
+  lx = e.clientX; ly = e.clientY;
+});
+cv.addEventListener("pointerup", () => { dragging = false; });
+cv.addEventListener("pointercancel", () => { dragging = false; });
+
+function proj3D(x, y, z, cx, cy, fov) {
+  const cY = Math.cos(camYaw), sY = Math.sin(camYaw), cP = Math.cos(camPitch), sP = Math.sin(camPitch);
+  const x1 = x * cY - y * sY, y1 = x * sY + y * cY;
+  const depth = y1 * cP - z * sP + 5.6;
+  const up = z * cP + y1 * sP;
+  const f = (fov || 460) / Math.max(0.9, depth);
+  return { sx: (cx || cv.width * 0.5) + x1 * f, sy: (cy || cv.height * 0.52) - up * f, depth, scale: f };
+}
+
+// Precompute Fibonacci 16 sphere nodes for Scene 2
+const fib16 = [];
+const gAng = Math.PI * (3 - Math.sqrt(5));
+for (let i = 0; i < 16; i++) {
+  const y = 1 - (i / 15) * 2, r = Math.sqrt(Math.max(0, 1 - y * y)), th = gAng * i;
+  fib16.push([Math.cos(th) * r, Math.sin(th) * r, y]);
+}
+
+// Scene 3: Real Zero-RNG Deterministic Sieve state
+const SNx = 110, sPrimes = [2, 3, 5, 7, 11, 13, 17, 19];
+const sOm = sPrimes.map(p => Math.sqrt(p) * 3.1), sKs = sPrimes.map((p, i) => Math.PI * (i + 1.37));
+const sPsi2 = new Float64Array(SNx), sBorn = new Float64Array(SNx);
+let sSum = 0;
+for (let i = 0; i < SNx; i++) {
+  const x = (i + 0.5) / SNx, psi = 0.52 * Math.sin(2 * Math.PI * x) + 0.68 * Math.sin(3 * Math.PI * x) - 0.46 * Math.sin(5 * Math.PI * x);
+  sPsi2[i] = psi * psi; sSum += sPsi2[i];
+}
+for (let i = 0; i < SNx; i++) { sPsi2[i] /= (sSum / SNx); sBorn[i] = sPsi2[i] / SNx; }
+const sAcc = new Float64Array(SNx), sCnt = new Float64Array(SNx);
+let sDrops = [], sTot = 0, sTime = 0;
+function resetSieveScene() {
+  sCnt.fill(0); sDrops = []; sTot = 0; sTime = 0;
+  for (let i = 0; i < SNx; i++) sAcc[i] = ((i * 0.6180339887) % 1.0) * 1.1;
+}
+resetSieveScene();
+
+// Scene 6: Real Live 1D phi^4 Kink-Antikink 2-Bounce Window PDE!
+const P4N = 220, P4L = 40.0, P4dx = P4L / P4N, P4inv2 = 1 / (P4dx * P4dx), P4dt = 0.042;
+const p4Phi = new Float64Array(P4N), p4Pi = new Float64Array(P4N), p4Acc = new Float64Array(P4N);
+let p4t = 0.0;
+function p4ComputeAcc() {
+  for (let i = 0; i < P4N; i++) {
+    const im = i > 0 ? i - 1 : P4N - 1, ip = i < P4N - 1 ? i + 1 : 0, p = p4Phi[i];
+    p4Acc[i] = (p4Phi[ip] - 2 * p + p4Phi[im]) * P4inv2 - p * (p * p - 1.0);
+  }
+}
+function resetPhi4Scene() {
+  p4t = 0.0;
+  const v = 0.197, gam = 1 / Math.sqrt(1 - v * v), invR2 = 1 / Math.sqrt(2), x0 = 6.2;
+  for (let i = 0; i < P4N; i++) {
+    const x = -0.5 * P4L + i * P4dx;
+    const u1 = Math.max(-25, Math.min(25, gam * (x + x0) * invR2));
+    const u2 = Math.max(-25, Math.min(25, gam * (x - x0) * invR2));
+    p4Phi[i] = Math.tanh(u1) - Math.tanh(u2) - 1.0;
+    const s1 = 1 / Math.cosh(u1), s2 = 1 / Math.cosh(u2);
+    p4Pi[i] = -v * gam * invR2 * (s1 * s1 + s2 * s2);
+  }
+  p4ComputeAcc();
+}
+resetPhi4Scene();
+
+let gTime = 0.0, lastFrameMs = performance.now();
+
+// ---- 8 SCENE RENDERERS ----
+function drawScene0(pal, t) {
+  const cx = cv.width * 0.5, cy = cv.height * 0.5;
+  for (let r = 1; r <= 9; r++) {
+    const rad = ((r * 34 + t * 42) % 300) + 12;
+    const alpha = Math.max(0, 1 - rad / 310) * 0.45;
+    ctx.strokeStyle = pal.gold; ctx.globalAlpha = alpha; ctx.lineWidth = 2.0;
+    ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.globalAlpha = 1.0;
+  // Harmonic standing wave ring
+  ctx.strokeStyle = pal.accent; ctx.lineWidth = 2.2; ctx.beginPath();
+  for (let k = 0; k <= 160; k++) {
+    const a = (k / 160) * Math.PI * 2;
+    const rad = 115 + 16 * Math.sin(6 * a - t * 2.5) * Math.cos(t * 1.1);
+    const px = cx + rad * Math.cos(a), py = cy + rad * Math.sin(a);
+    if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.closePath(); ctx.stroke();
+  // Primordial pulsing core
+  const pulse = 22 + 6 * Math.sin(t * 3.2);
+  const g = ctx.createRadialGradient(cx, cy, 2, cx, cy, pulse * 2.6);
+  g.addColorStop(0, "#ffffff"); g.addColorStop(0.35, pal.gold); g.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, pulse * 2.6, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = pal.text; ctx.font = "bold 14px sans-serif"; ctx.textAlign = "center";
+  ctx.fillText(currentLang === "ru" ? "1 Первичное колебание → 10⁸⁸ тождественных электронов?" : "1 Primordial Oscillation → 10⁸⁸ Identical Electrons?", cx, 42);
+  ctx.fillStyle = pal.muted; ctx.font = "12px monospace";
+  ctx.fillText("|ψ₀⟩ = (|0⟩ + e^{iπ/4}|1⟩) / √2", cx, cv.height - 26);
+  ctx.textAlign = "left";
+}
+
+function drawScene1(pal, t) {
+  // Rotatable 3D Torus T^3 inside T^6 with trapped Weyl orbit + RED FALSIFIED stamp
+  const R = 1.45, r = 0.56, U = 26, V = 14;
+  ctx.strokeStyle = pal.grid; ctx.lineWidth = 0.85;
+  for (let iu = 0; iu < U; iu++) {
+    const u = (iu / U) * Math.PI * 2;
+    ctx.beginPath();
+    for (let iv = 0; iv <= V; iv++) {
+      const v = (iv / V) * Math.PI * 2;
+      const p = proj3D((R + r * Math.cos(v)) * Math.cos(u), (R + r * Math.cos(v)) * Math.sin(u), r * Math.sin(v), cv.width * 0.5, cv.height * 0.52, 470);
+      if (iv === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+    }
+    ctx.stroke();
+  }
+  // Trapped Weyl-paired diagonal orbit
+  ctx.strokeStyle = pal.red; ctx.lineWidth = 2.4; ctx.beginPath();
+  let head = null;
+  for (let k = 0; k <= 140; k++) {
+    const s = t * 1.4 - (140 - k) * 0.032;
+    const u = s, v = 2.0 * s; // locked frequency ratio (Weyl subtorus)
+    const p = proj3D((R + r * Math.cos(v)) * Math.cos(u), (R + r * Math.cos(v)) * Math.sin(u), r * Math.sin(v), cv.width * 0.5, cv.height * 0.52, 470);
+    if (k === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+    head = p;
+  }
+  ctx.stroke();
+  if (head) {
+    ctx.fillStyle = pal.gold; ctx.beginPath(); ctx.arc(head.sx, head.sy, 6.5, 0, Math.PI * 2); ctx.fill();
+  }
+  // Crisp honest FALSIFIED badge
+  ctx.fillStyle = pal.isLight ? "rgba(220,38,38,0.12)" : "rgba(239,68,68,0.18)";
+  ctx.strokeStyle = pal.red; ctx.lineWidth = 1.6;
+  ctx.fillRect(22, 20, 310, 56); ctx.strokeRect(22, 20, 310, 56);
+  ctx.fillStyle = pal.red; ctx.font = "bold 13px monospace";
+  ctx.fillText(currentLang === "ru" ? "ОПРОВЕРГНУТО (Parts I–XXVII)" : "100% FALSIFIED (Parts I–XXVII)", 34, 42);
+  ctx.fillStyle = pal.text; ctx.font = "11.5px monospace";
+  ctx.fillText("T³ ⊂ T⁶ (p = 1.0000) | FRW EoS w → 0 (Dust)", 34, 62);
+}
+
+function drawScene2(pal, t) {
+  // 3D MERA Fractal Doubling 1 -> 2 -> 4 -> 8 -> 16 (+ phase preview in Full Journey)
+  const cycle = (t * 0.38) % 6.0;
+  const gen = Math.min(4, Math.floor(cycle));
+  const nNodes = 1 << gen;
+  const phase = (currentCut === "full" && cycle > 4.9) ? (cycle > 5.45 ? 3 : 2) : 1;
+  const rad = phase === 3 ? 0.30 : 1.58;
+  const pC = proj3D(0, 0, 0);
+  const pts = [];
+  for (let i = 0; i < nNodes; i++) {
+    const b = fib16[Math.floor((i * 16) / nNodes)];
+    let px = b[0] * rad, py = b[1] * rad, pz = b[2] * rad;
+    if (phase === 2 && nNodes >= 2) {
+      const nb = fib16[Math.floor(((i % 2 === 0 ? i + 1 : i - 1) * 16) / nNodes)];
+      px = 0.55 * px + 0.45 * nb[0] * rad; py = 0.55 * py + 0.45 * nb[1] * rad; pz = 0.55 * pz + 0.45 * nb[2] * rad;
+    }
+    pts.push({ raw: [px, py, pz], p: proj3D(px, py, pz) });
+  }
+  const items = [];
+  for (let i = 0; i < nNodes; i++) {
+    items.push({ type: "edge", p1: pC, p2: pts[i].p, depth: 0.5 * (pC.depth + pts[i].p.depth), col: pal.gold, a: 0.25, lw: 1.2 });
+    for (let j = i + 1; j < nNodes; j++) {
+      const isPair = (i % 2 === 0 && j === i + 1);
+      const d3 = Math.hypot(pts[i].raw[0] - pts[j].raw[0], pts[i].raw[1] - pts[j].raw[1], pts[i].raw[2] - pts[j].raw[2]);
+      if (isPair) items.push({ type: "edge", p1: pts[i].p, p2: pts[j].p, depth: 0.5 * (pts[i].p.depth + pts[j].p.depth), col: phase === 3 ? pal.purple : pal.accent, a: 0.9, lw: 2.6 });
+      else if (phase !== 2 && d3 < 1.85 * rad && nNodes >= 4) items.push({ type: "edge", p1: pts[i].p, p2: pts[j].p, depth: 0.5 * (pts[i].p.depth + pts[j].p.depth), col: phase === 3 ? pal.purple : pal.green, a: 0.58, lw: 1.8 });
+    }
+    items.push({ type: "node", i, p: pts[i].p, depth: pts[i].p.depth });
+  }
+  items.push({ type: "root", p: pC, depth: pC.depth });
+  items.sort((a, b) => b.depth - a.depth);
+  for (const it of items) {
+    if (it.type === "edge") {
+      ctx.strokeStyle = it.col; ctx.globalAlpha = it.a; ctx.lineWidth = it.lw;
+      ctx.beginPath(); ctx.moveTo(it.p1.sx, it.p1.sy); ctx.lineTo(it.p2.sx, it.p2.sy); ctx.stroke(); ctx.globalAlpha = 1;
+    } else if (it.type === "root") {
+      const r0 = phase === 3 ? 22 : 11;
+      const g = ctx.createRadialGradient(it.p.sx, it.p.sy, 2, it.p.sx, it.p.sy, r0 * 2);
+      g.addColorStop(0, "#fff"); g.addColorStop(0.4, phase === 3 ? pal.purple : pal.gold); g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(it.p.sx, it.p.sy, r0 * 2, 0, Math.PI * 2); ctx.fill();
+    } else if (nNodes > 1) {
+      ctx.fillStyle = phase === 3 ? pal.purple : (it.i % 2 === 0 ? pal.accent : pal.green);
+      ctx.beginPath(); ctx.arc(it.p.sx, it.p.sy, 7.5, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  ctx.fillStyle = pal.text; ctx.font = "bold 13px monospace";
+  const pTxt = phase === 1 ? `Gen ${gen}: ${nNodes} qubits (dim H = ${(1 << nNodes).toLocaleString()}) · AdS₂ r_RT = 0.9956`
+    : (phase === 2 ? "Artifact #25: Dimer Trap (θ_cross → 0)" : "Phase III: 1-Bit GHZ Black Hole (S = ln 2, c = 0)");
+  ctx.fillText(pTxt, 20, 30);
+}
+
+function drawScene3(pal) {
+  // Real Zero-RNG Deterministic Sieve
+  const dt = 0.045;
+  for (let sub = 0; sub < 5; sub++) {
+    sTime += dt;
+    for (let i = 0; i < SNx; i++) {
+      const x = (i + 0.5) / SNx; let B = 0;
+      for (let m = 0; m < 8; m++) B += Math.cos(sKs[m] * x - sOm[m] * sTime + m * 0.7);
+      B *= 0.72 / Math.sqrt(8);
+      sAcc[i] += sPsi2[i] * Math.max(0, 1 + B) * dt;
+      if (sAcc[i] >= 1.1) {
+        sAcc[i] -= 1.1; sCnt[i] += 1; sTot += 1;
+        if (sDrops.length < 140) sDrops.push({ i, y: 182, vy: 2.8 });
+      }
+    }
+  }
+  for (let k = sDrops.length - 1; k >= 0; k--) { sDrops[k].y += sDrops[k].vy; sDrops[k].vy += 0.2; if (sDrops[k].y > 275) sDrops.splice(k, 1); }
+
+  const W = cv.width, H = cv.height;
+  // Top wave
+  ctx.beginPath(); ctx.moveTo(28, 170);
+  for (let i = 0; i < SNx; i++) {
+    const x = (i + 0.5) / SNx; let B = 0;
+    for (let m = 0; m < 8; m++) B += Math.cos(sKs[m] * x - sOm[m] * sTime + m * 0.7);
+    B *= 0.72 / Math.sqrt(8);
+    ctx.lineTo(28 + (i / (SNx - 1)) * (W - 56), 170 - Math.min(130, Math.max(0, sPsi2[i] * (1 + B)) * 27));
+  }
+  ctx.lineTo(W - 28, 170); ctx.closePath();
+  ctx.fillStyle = pal.isLight ? "rgba(2,132,199,0.16)" : "rgba(56,189,248,0.22)"; ctx.fill();
+  ctx.strokeStyle = pal.accent; ctx.lineWidth = 1.9; ctx.stroke();
+
+  // Sieve mesh
+  ctx.strokeStyle = pal.green; ctx.lineWidth = 2.4; ctx.setLineDash([6, 4]);
+  ctx.beginPath(); ctx.moveTo(24, 179); ctx.lineTo(W - 24, 179); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = pal.green;
+  for (const d of sDrops) { ctx.beginPath(); ctx.arc(28 + (d.i / (SNx - 1)) * (W - 56), d.y, 2.7, 0, Math.PI * 2); ctx.fill(); }
+
+  // Bottom Born histogram
+  const yB = H - 30, hMax = 172, maxB = Math.max(...sBorn), bw = (W - 56) / SNx;
+  ctx.fillStyle = pal.sub; ctx.fillRect(28, yB - hMax - 10, W - 56, hMax + 10);
+  ctx.strokeStyle = pal.border; ctx.strokeRect(28, yB - hMax - 10, W - 56, hMax + 10);
+  let sX = 0, sY = 0, sXX = 0, sYY = 0, sXY = 0;
+  if (sTot > 0) {
+    ctx.fillStyle = pal.isLight ? "rgba(21,128,61,0.58)" : "rgba(34,197,94,0.65)";
+    for (let i = 0; i < SNx; i++) {
+      const pe = sCnt[i] / sTot, px = sBorn[i];
+      sX += px; sY += pe; sXX += px * px; sYY += pe * pe; sXY += px * pe;
+      const bh = Math.min(hMax, (pe / (maxB * 1.15)) * hMax);
+      ctx.fillRect(28 + i * bw, yB - bh, Math.max(1.5, bw - 0.5), bh);
+    }
+  }
+  ctx.strokeStyle = pal.text; ctx.lineWidth = 2.4; ctx.beginPath();
+  for (let i = 0; i < SNx; i++) {
+    const sx = 28 + (i + 0.5) * bw, sy = yB - (sBorn[i] / (maxB * 1.15)) * hMax;
+    if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+  }
+  ctx.stroke();
+  const rV = sTot > 20 ? (SNx * sXY - sX * sY) / Math.sqrt(Math.max(1e-18, (SNx * sXX - sX * sX) * (SNx * sYY - sY * sY))) : 0;
+  ctx.fillStyle = pal.text; ctx.font = "bold 12px monospace";
+  ctx.fillText(`RNG Calls = 0 (EXACT) | Quanta = ${sTot} | r = ${rV.toFixed(4)} | Bell: |S_L0|≤2.00 → |S_L1|=2√2`, 28, 26);
+}
+
+function drawScene4(pal, t) {
+  // 3D Quantum Higgs Trampoline with 2 Orbiting Electrons + bottom QED2 String Breaking strip!
+  const M = 24;
+  const xEl = 1.05 * Math.cos(t * 1.35); // smooth bound orbital pass-through matching Part XXXVI!
+  const x1 = -xEl, x2 = +xEl;
+  const pts = Array.from({ length: M }, () => new Array(M));
+  const zs = Array.from({ length: M }, () => new Float64Array(M));
+  for (let iy = 0; iy < M; iy++) {
+    const y = -1.9 + (iy / (M - 1)) * 3.8;
+    for (let ix = 0; ix < M; ix++) {
+      const x = -2.2 + (ix / (M - 1)) * 4.4;
+      const r1 = Math.hypot(x - x1, y), r2 = Math.hypot(x - x2, y);
+      const bag = -0.82 * Math.exp(-r1 * r1 / 0.55) - 0.82 * Math.exp(-r2 * r2 / 0.55);
+      const rip = 0.06 * Math.sin(4.5 * Math.hypot(x, y) - t * 3.8) * Math.exp(-0.22 * (x * x + y * y));
+      zs[iy][ix] = bag + rip;
+      pts[iy][ix] = proj3D(x, y, zs[iy][ix], cv.width * 0.5, cv.height * 0.44, 440);
+    }
+  }
+  const quads = [];
+  for (let iy = 0; iy < M - 1; iy++) {
+    for (let ix = 0; ix < M - 1; ix++) {
+      const p00 = pts[iy][ix], p10 = pts[iy][ix + 1], p11 = pts[iy + 1][ix + 1], p01 = pts[iy + 1][ix];
+      quads.push({ p00, p10, p11, p01, d: 0.25 * (p00.depth + p10.depth + p11.depth + p01.depth), z: 0.25 * (zs[iy][ix] + zs[iy][ix + 1] + zs[iy + 1][ix + 1] + zs[iy + 1][ix]) });
+    }
+  }
+  quads.sort((a, b) => b.d - a.d);
+  for (const q of quads) {
+    const dip = Math.max(0, Math.min(1, -q.z / 1.25));
+    const light = pal.isLight ? (88 - dip * 40) : (16 + dip * 38);
+    ctx.fillStyle = `hsla(${42 - dip * 26}, ${60 + dip * 35}%, ${light}%, 0.86)`;
+    ctx.strokeStyle = pal.wire; ctx.lineWidth = 0.6;
+    ctx.beginPath(); ctx.moveTo(q.p00.sx, q.p00.sy); ctx.lineTo(q.p10.sx, q.p10.sy); ctx.lineTo(q.p11.sx, q.p11.sy); ctx.lineTo(q.p01.sx, q.p01.sy); ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+  function orbEl(xc, col, lbl) {
+    const zS = -0.82 - 0.82 * Math.exp(-(2 * xEl) * (2 * xEl) / 0.55);
+    const pT = proj3D(xc, 0, zS + 0.48, cv.width * 0.5, cv.height * 0.44, 440);
+    const g = ctx.createRadialGradient(pT.sx - 4, pT.sy - 4, 2, pT.sx, pT.sy, 24);
+    g.addColorStop(0, "#fff"); g.addColorStop(0.4, col); g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(pT.sx, pT.sy, 24, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = pal.text; ctx.font = "bold 12px monospace"; ctx.fillText(lbl, pT.sx - 8, pT.sy - 18);
+  }
+  orbEl(x1, pal.accent, "e↑"); orbEl(x2, pal.pink, "e↓");
+
+  // Bottom mini strip: QED2 Quark String Breaking at R_crit = 4
+  const by = cv.height - 68;
+  ctx.fillStyle = pal.sub; ctx.fillRect(22, by, cv.width - 44, 52);
+  ctx.strokeStyle = pal.border; ctx.strokeRect(22, by, cv.width - 44, 52);
+  const strPhase = (t * 0.45) % 2.0;
+  const broken = strPhase > 1.05;
+  const sep = 80 + Math.min(1.0, strPhase) * 180;
+  const mx = cv.width * 0.5, my = by + 30;
+  ctx.fillStyle = pal.muted; ctx.font = "11px monospace";
+  ctx.fillText(broken ? "QED₂ (Part XXXIV): R ≥ R_crit = 4 ⇒ Vacuum q̄q materializes → 2 Neutral Mesons (E_mid → 0)!" : "QED₂ String Stretching: Linear Confinement V(R) = σR ...", 32, by + 15);
+  if (!broken) {
+    ctx.strokeStyle = pal.gold; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(mx - sep, my); ctx.lineTo(mx + sep, my); ctx.stroke();
+  } else {
+    ctx.strokeStyle = pal.green; ctx.lineWidth = 3.2;
+    ctx.beginPath(); ctx.moveTo(mx - sep, my); ctx.lineTo(mx - sep + 48, my); ctx.moveTo(mx + sep - 48, my); ctx.lineTo(mx + sep, my); ctx.stroke();
+    ctx.fillStyle = pal.pink; ctx.beginPath(); ctx.arc(mx - sep + 48, my, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = pal.accent; ctx.beginPath(); ctx.arc(mx + sep - 48, my, 6, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = pal.accent; ctx.beginPath(); ctx.arc(mx - sep, my, 7, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = pal.pink; ctx.beginPath(); ctx.arc(mx + sep, my, 7, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = pal.text; ctx.font = "bold 12px monospace";
+  ctx.fillText("1,638,400-D Fully Quantized QFT: E_bind = −0.3866 | −77% Higgs Bag Melt | U(1) MERA F = 99.984%", 20, 26);
+}
+
+function drawScene5(pal, t) {
+  // Left: Exact 2D 3x3 QED3 Dipole Melting (g: 2.4 -> 0.75, side flux 0.04% -> 61.9%)
+  // Right: Transverse Maxwell Photon Light Cone (E <-> B oscillation across 8 plaquettes!)
+  const melt = 0.5 - 0.5 * Math.cos(t * 0.75); // 0 = rigid 1D string, 1 = full 61.9% 2D Faraday dipole!
+  const gx0 = 56, gy0 = 110, step = 92;
+  // Plaquette magnetic glow
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) {
+      const bVal = 0.02 + 0.70 * melt;
+      ctx.fillStyle = pal.isLight ? `rgba(2,132,199,${0.06 + 0.25 * bVal})` : `rgba(56,189,248,${0.06 + 0.28 * bVal})`;
+      ctx.fillRect(gx0 + c * step, gy0 + (2 - r) * step, step, step);
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1; ctx.strokeRect(gx0 + c * step, gy0 + (2 - r) * step, step, step);
+    }
+  }
+  function arrow(x1, y1, x2, y2, w, col) {
+    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - 8 * Math.cos(ang - 0.45), y2 - 8 * Math.sin(ang - 0.45));
+    ctx.lineTo(x2 - 8 * Math.cos(ang + 0.45), y2 - 8 * Math.sin(ang + 0.45)); ctx.closePath(); ctx.fill();
+  }
+  // Interpolate exact 1,953,125-D fluxes from g=2.40 (melt=0) to g=0.75 (melt=1)
+  const fCenter = 1.0 - 0.619 * melt, fBot = 0.265 * melt, fUp = 0.224 * melt, fTop = 0.130 * melt;
+  for (let c = 0; c < 3; c++) {
+    const xA = gx0 + c * step + 12, xB = gx0 + (c + 1) * step - 12;
+    arrow(xA, gy0 + 2 * step, xB, gy0 + 2 * step, 1.2 + 5.2 * fCenter, pal.red);
+    if (fBot > 0.02) arrow(xA, gy0 + 3 * step, xB, gy0 + 3 * step, 1.0 + 5.0 * fBot, pal.accent);
+    if (fUp > 0.02) arrow(xA, gy0 + 1 * step, xB, gy0 + 1 * step, 1.0 + 5.0 * fUp, pal.accent);
+    if (fTop > 0.02) arrow(xA, gy0 + 0 * step, xB, gy0 + 0 * step, 1.0 + 5.0 * fTop, pal.accent);
+  }
+  if (melt > 0.06) {
+    arrow(gx0, gy0 + 2 * step + 10, gx0, gy0 + 3 * step - 10, 1 + 4.5 * fBot, pal.accent);
+    arrow(gx0, gy0 + 2 * step - 10, gx0, gy0 + 1 * step + 10, 1 + 4.5 * fUp, pal.accent);
+    arrow(gx0 + 3 * step, gy0 + 3 * step - 10, gx0 + 3 * step, gy0 + 2 * step + 10, 1 + 4.5 * fBot, pal.accent);
+    arrow(gx0 + 3 * step, gy0 + 1 * step + 10, gx0 + 3 * step, gy0 + 2 * step - 10, 1 + 4.5 * fUp, pal.accent);
+  }
+  // +Q and -Q charges
+  ctx.fillStyle = pal.red; ctx.beginPath(); ctx.arc(gx0, gy0 + 2 * step, 11, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.font = "bold 10px monospace"; ctx.fillText("+Q", gx0 - 7, gy0 + 2 * step + 3.5);
+  ctx.fillStyle = pal.accent; ctx.beginPath(); ctx.arc(gx0 + 3 * step, gy0 + 2 * step, 11, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.fillText("-Q", gx0 + 3 * step - 7, gy0 + 2 * step + 3.5);
+
+  ctx.fillStyle = pal.text; ctx.font = "bold 12px monospace";
+  ctx.fillText(`2D 3×3 Dipole (1.95M-D): Side Flux = ${(61.88 * melt).toFixed(1)}%`, 32, 42);
+  ctx.fillStyle = pal.muted; ctx.font = "11px monospace";
+  ctx.fillText(`g = ${(2.40 - 1.65 * melt).toFixed(2)} | <B_plaq> = ${(0.015 + 0.70 * melt).toFixed(2)}`, 32, 62);
+
+  // Right Panel: Real-Time Transverse Maxwell Photon Wave (E <-> B out-of-phase!)
+  const rx = 410, ry = 100, rw = 325, rh = 310;
+  ctx.fillStyle = pal.sub; ctx.fillRect(rx, ry, rw, rh); ctx.strokeStyle = pal.border; ctx.strokeRect(rx, ry, rw, rh);
+  ctx.fillStyle = pal.text; ctx.font = "bold 12px monospace";
+  ctx.fillText("390,625-D Maxwell Photon (E ↔ B)", rx + 12, ry - 12);
+
+  const phPos = ((t * 1.45) % 8.5);
+  for (let p = 0; p < 8; p++) {
+    const px = rx + 26 + p * 38, py = ry + 150;
+    const env = Math.exp(-0.5 * Math.pow((p - phPos) / 1.15, 2));
+    const eH = env * (0.55 + 0.45 * Math.cos(t * 5.0 - p * 0.9)) * 95;
+    const bH = env * (0.55 - 0.45 * Math.cos(t * 5.0 - p * 0.9)) * 95;
+    // Electric bar (red, up) & Magnetic bar (cyan, down)
+    ctx.fillStyle = pal.red; ctx.fillRect(px - 8, py - eH, 16, eH);
+    ctx.fillStyle = pal.accent; ctx.fillRect(px - 8, py, 16, bH);
+    ctx.fillStyle = pal.muted; ctx.font = "10px monospace"; ctx.fillText("p" + p, px - 6, ry + rh - 12);
+  }
+  ctx.strokeStyle = pal.border; ctx.beginPath(); ctx.moveTo(rx, ry + 150); ctx.lineTo(rx + rw, ry + 150); ctx.stroke();
+  ctx.fillStyle = pal.red; ctx.font = "11px monospace"; ctx.fillText("▲ ΔE² (Electric)", rx + 14, ry + 22);
+  ctx.fillStyle = pal.accent; ctx.fillText("▼ −ΔB (Magnetic, out-of-phase)", rx + 14, ry + rh - 32);
+}
+
+function drawScene6(pal, t) {
+  // Real Live 1D phi^4 Kink-Antikink 2-Bounce Window PDE (top) + 3D Rainbow Vortex Fission preview (bottom-right)!
+  for (let s = 0; s < 5; s++) {
+    for (let i = 0; i < P4N; i++) { p4Pi[i] += 0.5 * P4dt * p4Acc[i]; p4Phi[i] += P4dt * p4Pi[i]; }
+    p4ComputeAcc();
+    for (let i = 0; i < P4N; i++) p4Pi[i] += 0.5 * P4dt * p4Acc[i];
+    p4t += P4dt;
+  }
+  if (p4t > 135.0) resetPhi4Scene();
+
+  const W = cv.width, H = cv.height;
+  // Energy density glow (shows golden Poschl-Teller shape-mode ringing!)
+  const yBase = 235;
+  ctx.beginPath(); ctx.moveTo(28, yBase);
+  for (let i = 1; i < P4N - 1; i++) {
+    const dpx = (p4Phi[i + 1] - p4Phi[i - 1]) / (2 * P4dx);
+    const ed = 0.5 * p4Pi[i] * p4Pi[i] + 0.5 * dpx * dpx + 0.25 * Math.pow(p4Phi[i] * p4Phi[i] - 1, 2);
+    ctx.lineTo(28 + (i / (P4N - 1)) * (W - 56), yBase - Math.min(185, ed * 140));
+  }
+  ctx.lineTo(W - 28, yBase); ctx.closePath();
+  ctx.fillStyle = pal.isLight ? "rgba(217,119,6,0.28)" : "rgba(245,158,11,0.34)"; ctx.fill();
+
+  // phi(x,t) curve (-1 -> +1 -> -1)
+  ctx.strokeStyle = pal.accent; ctx.lineWidth = 2.6; ctx.beginPath();
+  for (let i = 0; i < P4N; i++) {
+    const sx = 28 + (i / (P4N - 1)) * (W - 56), sy = 148 - p4Phi[i] * 72;
+    if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+  }
+  ctx.stroke();
+
+  ctx.fillStyle = pal.text; ctx.font = "bold 12px monospace";
+  ctx.fillText(`Live φ⁴ K–AK 2-Bounce Window (v=0.197, t=${p4t.toFixed(1)}) · Pöschl–Teller Shape Mode ω_s = √(3/2)`, 24, 26);
+
+  // Bottom Left: 2-DOF Causal Ablation Summary Card
+  ctx.fillStyle = pal.sub; ctx.fillRect(24, 268, 365, 206); ctx.strokeStyle = pal.border; ctx.strokeRect(24, 268, 365, 206);
+  ctx.fillStyle = pal.green; ctx.font = "bold 12px monospace";
+  ctx.fillText("Physical Review E (Part XXXVIII · 2-DOF Law):", 38, 294);
+  ctx.fillStyle = pal.text; ctx.font = "11.5px monospace";
+  ctx.fillText("σ_2DOF = √(T/M) = √2 · σ_CM  (R = 1.26–1.57)", 38, 320);
+  ctx.fillText("• 1-DOF CM only: FAILS 5/8 probes (p = 1.2e-8)", 38, 346);
+  ctx.fillText("• 2-DOF + Shape Mode (0 ph.): PASS 8/8 (p=0.13–1)", 38, 370);
+  ctx.fillText("• UV Band [5.5, 5.75]: 0.0% even at 13.8× E!", 38, 394);
+  ctx.fillText("• DSG (η=0.75): 4-channel K–AK / 2-OSC / 3-OSC", 38, 418);
+  ctx.fillStyle = pal.muted;
+  ctx.fillText("Zenodo Dataset: 10.5281/zenodo.25504694", 38, 452);
+
+  // Bottom Right: 3D Topological Vortex Fission W=4 -> 4x(W=+1) (Part XXIX!)
+  const vx0 = 575, vy0 = 374, Rsep = 0.1 + 1.05 * (0.5 - 0.5 * Math.cos(t * 0.65));
+  const rot = t * 0.6;
+  ctx.fillStyle = pal.sub; ctx.fillRect(408, 268, 328, 206); ctx.strokeStyle = pal.border; ctx.strokeRect(408, 268, 328, 206);
+  ctx.fillStyle = pal.text; ctx.font = "bold 11.5px monospace";
+  ctx.fillText("Part XXIX: 3D Vortex Fission W=4 → 4×(W=+1)", 420, 290);
+  for (let k = 0; k < 4; k++) {
+    const a = rot + k * Math.PI * 0.5, cx = vx0 + Math.cos(a) * Rsep * 56, cy = vy0 + Math.sin(a) * Rsep * 34;
+    for (let ring = 1; ring <= 4; ring++) {
+      ctx.strokeStyle = `hsla(${(k * 90 + ring * 55 + t * 80) % 360}, 85%, 58%, 0.72)`; ctx.lineWidth = 2.0;
+      ctx.beginPath(); ctx.arc(cx, cy, ring * 9, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.fillStyle = "#fde047"; ctx.beginPath(); ctx.arc(cx, cy, 4.2, 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+function drawScene7(pal, t) {
+  // Honest Map of Knowledge Boundaries (3 Pillars + Lean 4 Shield + Open 4D Frontier)
+  const W = cv.width, H = cv.height, cx = W * 0.5;
+  ctx.textAlign = "center";
+  ctx.fillStyle = pal.text; ctx.font = "bold 15px sans-serif";
+  ctx.fillText(currentLang === "ru" ? "Честная карта итогов исследования (38 частей · 21 теорема · 33 артефакта)" : "Honest Map of Verified Knowledge (38 Parts · 21 Theorems · 33 Artifacts)", cx, 42);
+
+  const cards = [
+    { x: 32,  col: pal.red,    tEn: "PILLAR I · FALSIFIED", tRu: "КОЛОННА I · ОПРОВЕРГНУТО",
+      l1: "Classical Torus T⁶ → T³", l2: "FRW Dust (w → 0)", l3: "33 Artifacts Cataloged", l4: "Submitted: CPC" },
+    { x: 266, col: pal.green,  tEn: "PILLAR II · SOLITONS", tRu: "КОЛОННА II · СОЛИТОНЫ",
+      l1: "φ⁴ 2-DOF √2 Law (8/8)", l2: "UV-Finite · 0% UV Band", l3: "DSG 4-Channel Branching", l4: "Submitted: Phys. Rev. E" },
+    { x: 500, col: pal.accent, tEn: "PILLAR III · QFT BRIDGES", tRu: "КОЛОННА III · МОСТЫ КТП",
+      l1: "U(1) MERA F = 99.984%", l2: "1.64M-D Two-Field QFT", l3: "1.95M-D 2D QED₃ Light", l4: "Zero-RNG Sieve + Lean 4" }
+  ];
+  for (let i = 0; i < 3; i++) {
+    const c = cards[i], y = 76 + 4 * Math.sin(t * 2.0 + i * 1.4);
+    ctx.fillStyle = pal.sub; ctx.fillRect(c.x, y, 224, 210);
+    ctx.strokeStyle = c.col; ctx.lineWidth = 2.0; ctx.strokeRect(c.x, y, 224, 210);
+    ctx.fillStyle = c.col; ctx.font = "bold 12px monospace";
+    ctx.fillText(currentLang === "ru" ? c.tRu : c.tEn, c.x + 112, y + 32);
+    ctx.fillStyle = pal.text; ctx.font = "12px sans-serif";
+    ctx.fillText(c.l1, c.x + 112, y + 76); ctx.fillText(c.l2, c.x + 112, y + 108);
+    ctx.fillText(c.l3, c.x + 112, y + 140);
+    ctx.fillStyle = pal.gold; ctx.font = "bold 12px monospace";
+    ctx.fillText(c.l4, c.x + 112, y + 182);
+  }
+
+  // Open Frontier Horizon Box
+  ctx.fillStyle = pal.isLight ? "rgba(124,58,237,0.08)" : "rgba(168,85,247,0.12)";
+  ctx.strokeStyle = pal.purple; ctx.lineWidth = 1.6;
+  ctx.fillRect(32, 326, W - 64, 134); ctx.strokeRect(32, 326, W - 64, 134);
+  ctx.fillStyle = pal.purple; ctx.font = "bold 13px sans-serif";
+  ctx.fillText(currentLang === "ru" ? "⚖️ Честные открытые границы (НЕ решено и НЕ заявляется!):" : "⚖️ Honest Open Frontiers (NOT Solved & NOT Claimed!):", cx, 356);
+  ctx.fillStyle = pal.text; ctx.font = "12.5px sans-serif";
+  ctx.fillText(currentLang === "ru" ? "• Нет вывода постоянной тонкой структуры α ≈ 1/137 и масс частиц Стандартной Модели" : "• No derivation of fine-structure constant α ≈ 1/137 or Standard Model particle masses", cx, 388);
+  ctx.fillText(currentLang === "ru" ? "• Нет (3+1)D квантовой гравитации Эйнштейна и неабелевых полей SU(3)×SU(2)" : "• No (3+1)D Einstein quantum gravity or non-Abelian SU(3)×SU(2) gauge dynamics", cx, 414);
+  ctx.fillText(currentLang === "ru" ? "• Формальные теоремы проверены в ядре Lean 4 без единой аксиомы (открытый код MIT)" : "• Algebraic theorems verified axiom-free in Lean 4 kernel · 100% Open MIT Science", cx, 440);
+  ctx.textAlign = "left";
+}
+
+// ============================================================================
+// MASTER 60 FPS ANIMATION & FILM DIRECTOR LOOP
+// ============================================================================
+function mainLoop(now) {
+  const dtWall = Math.min(0.05, (now - lastFrameMs) * 0.001);
+  lastFrameMs = now;
+  gTime += dtWall;
+  if (!dragging) camYaw += 0.0042;
+
+  if (filmPlaying) {
+    filmElapsed += dtWall;
+    const pct = Math.min(100, (filmElapsed / FILM_ACT_DURATION) * 100);
+    document.getElementById("filmProgress").style.width = pct.toFixed(1) + "%";
+    if (filmElapsed >= FILM_ACT_DURATION) {
+      const vis = getVisibleActs(), pos = vis.indexOf(currentAct);
+      if (pos < vis.length - 1) goToAct(vis[pos + 1], true);
+      else { setFilmPlaying(false); document.getElementById("filmProgress").style.width = "100%"; }
+    }
+  }
+
+  const pal = getPal();
+  ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, cv.width, cv.height);
+
+  if (currentAct === 0) drawScene0(pal, gTime);
+  else if (currentAct === 1) drawScene1(pal, gTime);
+  else if (currentAct === 2) drawScene2(pal, gTime);
+  else if (currentAct === 3) drawScene3(pal);
+  else if (currentAct === 4) drawScene4(pal, gTime);
+  else if (currentAct === 5) drawScene5(pal, gTime);
+  else if (currentAct === 6) drawScene6(pal, gTime);
+  else drawScene7(pal, gTime);
+
+  requestAnimationFrame(mainLoop);
+}
+
+// ============================================================================
+// LIGHTWEIGHT WEBMCP v21.4 + window.MonostringGenesisAPI
+// ============================================================================
+(function initGenesisAgentAPI() {
+  const abort = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  const api = {
+    version: "21.4.0",
+    goToAct(act) {
+      const n = parseInt(act, 10);
+      if (!Number.isInteger(n) || n < 0 || n > 7) return { ok: false, error: "act must be 0..7" };
+      if (n === 1 && currentCut === "crystal") applyCut("full", true);
+      goToAct(n, true);
+      return { ok: true, act: currentAct, title: ACT_META[currentAct][currentLang] };
+    },
+    setCut(cut) { applyCut(cut, true); return { ok: true, cut: currentCut, visible_acts: getVisibleActs() }; },
+    setLevel(lvl) { applyLevel(lvl, true); return { ok: true, level: currentLevel }; },
+    setFilm(play) { setFilmPlaying(Boolean(play)); return { ok: true, filmPlaying }; },
+    getState() { return { ok: true, act: currentAct, cut: currentCut, level: currentLevel, lang: currentLang, filmPlaying, visible_acts: getVisibleActs() }; }
+  };
+  window.MonostringGenesisAPI = api;
+
+  try {
+    const mc = (document && document.modelContext) || (navigator && navigator.modelContext);
+    if (mc && typeof mc.registerTool === "function") {
+      const spec = {
+        name: "control_genesis_storyboard",
+        title: "Navigate Genesis Storyboard Film",
+        description: "Navigates the 8-Act Monostring Genesis Storyboard (goToAct 0..7, switch cut full|crystal, level basic|advanced|pro, or play/pause film mode).",
+        inputSchema: {
+          type: "object",
+          properties: {
+            act: { type: "integer", minimum: 0, maximum: 7 },
+            cut: { type: "string", enum: ["full", "crystal"] },
+            level: { type: "string", enum: ["basic", "advanced", "pro"] },
+            play_film: { type: "boolean" }
+          }
+        },
+        annotations: { readOnlyHint: false },
+        execute: async (inp) => {
+          const a = inp || {};
+          if (a.cut) api.setCut(a.cut);
+          if (a.level) api.setLevel(a.level);
+          if (a.act !== undefined) api.goToAct(a.act);
+          if (a.play_film !== undefined) api.setFilm(a.play_film);
+          return api.getState();
+        }
+      };
+      try { if (abort) mc.registerTool(spec, { signal: abort.signal }); else mc.registerTool(spec); }
+      catch (_) { mc.registerTool(spec); }
+      window.addEventListener("pagehide", () => { if (abort) abort.abort(); });
+    }
+  } catch (_) {}
+})();
+
+// ============================================================================
+// INIT FROM URL PARAMS / LOCALSTORAGE
+// ============================================================================
+(function init() {
+  let savedLang = null, savedLvl = null;
+  try { savedLang = localStorage.getItem("monostring_lang"); savedLvl = localStorage.getItem("monostring_level"); } catch (_) {}
+  currentLang = (savedLang === "ru" || savedLang === "en") ? savedLang : detectBrowserLang();
+  let initLvl = savedLvl || "advanced", initCut = "full", initLay = "cinema", initAct = 0;
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    if (sp.has("lang")) { const l = sp.get("lang").toLowerCase(); if (l === "ru" || l === "en") currentLang = l; }
+    if (sp.has("level")) initLvl = sp.get("level");
+    if (sp.has("cut")) initCut = sp.get("cut");
+    if (sp.has("layout")) initLay = sp.get("layout");
+    if (sp.has("act")) { const n = parseInt(sp.get("act"), 10); if (n >= 0 && n <= 7) initAct = n; }
+  } catch (_) {}
+  applyLevel(initLvl, false);
+  applyCut(initCut, false);
+  applyLayout(initLay);
+  applyTheme(themePref, false);
+  applyLanguage(false);
+  goToAct(initAct, false);
+  requestAnimationFrame(mainLoop);
+})();
+</script>
+</body>
+</html>

@@ -25,3 +25,4 @@
 - [Root `AGENTS.md` Context Passport](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/AGENTS.md)
 - [Master Catalogue of 33 Numerical Artifacts](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/paper/ARTIFACTS_CATALOG.md)
 - [Axiom-Free Lean 4 Formal Proofs](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/formal/MonostringTheorems.lean)
+- [8-Act Genesis Storyboard Film (`genesis.html`)](https://lebedeviv.github.io/monostring-hypothesis/genesis.html): Scrollytelling documentary blueprint (`?cut=full|crystal`, `?level=basic|advanced|pro`, `?lang=en|ru`) with `window.MonostringGenesisAPI` & WebMCP.
