@@ -1,22 +1,20 @@
 /**
- * Monostring Unified Site Shell (v21.4.0)
- * =======================================
- * Injects the shared click-triggered Slide-Out Right Navigation Drawer, smart
- * floating Top/Bottom buttons, automatic RU/EN sync via MutationObserver on
- * <html lang>, and seamless cross-page parameter preservation (?lang=&level=).
+ * Monostring Unified Site Shell v2 (v21.4.0)
+ * ==========================================
+ * - Tracks exact sticky top-chrome height via ResizeObserver -> CSS --sticky-h
+ * - Renders docked, collapsible, drag-resizable Right Navigation Panel
+ *   (toggled by far-left `☰` button; persists open state & custom width across pages!)
+ * - Renders smart floating Top/Bottom scroll pill
+ * - Auto-syncs RU/EN via MutationObserver on <html lang>
  */
-(function initMonostringSiteShell() {
+(function initMonostringSiteShellV2() {
   "use strict";
 
   const isGenesis = window.location.pathname.toLowerCase().includes("genesis")
     || Boolean(document.getElementById("storyCol"));
 
-  function curLang() {
-    return document.documentElement.lang === "ru" ? "ru" : "en";
-  }
-  function curLevel() {
-    return document.body.getAttribute("data-level") || "advanced";
-  }
+  function curLang() { return document.documentElement.lang === "ru" ? "ru" : "en"; }
+  function curLevel() { return document.body.getAttribute("data-level") || "advanced"; }
   function buildPageHref(pageFile, extraQuery) {
     const params = new URLSearchParams();
     params.set("lang", curLang());
@@ -27,7 +25,19 @@
     return pageFile + "?" + params.toString();
   }
 
-  // --- 1. Build Slide-Out Right Navigation Drawer + Backdrop ---
+  // --- 1. Live Sticky-Chrome Height Sync (--sticky-h) ---
+  const stickyEl = document.querySelector(".site-sticky-chrome");
+  function syncStickyHeight() {
+    if (!stickyEl) return;
+    document.documentElement.style.setProperty("--sticky-h", stickyEl.offsetHeight + "px");
+  }
+  syncStickyHeight();
+  if (stickyEl && typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(syncStickyHeight).observe(stickyEl);
+  }
+  window.addEventListener("resize", syncStickyHeight, { passive: true });
+
+  // --- 2. Build Docked Resizable Right Panel + Mobile Backdrop ---
   const backdrop = document.createElement("div");
   backdrop.className = "sd-backdrop";
   backdrop.id = "siteDrawerBackdrop";
@@ -37,13 +47,14 @@
   drawer.id = "siteDrawer";
   drawer.setAttribute("aria-label", "Site Navigation");
   drawer.innerHTML = `
+    <div class="sd-resizer" id="siteDrawerResizer" title="Drag to resize panel"></div>
     <div class="sd-head">
-      <span class="sd-head-title" data-en="🧭 Site Navigation" data-ru="🧭 Навигация по сайту">🧭 Site Navigation</span>
-      <button class="sd-close" id="siteDrawerClose" aria-label="Close">✕</button>
+      <span class="sd-head-title" data-en="🧭 Navigation Panel" data-ru="🧭 Панель навигации">🧭 Navigation Panel</span>
+      <button class="sd-collapse" id="siteDrawerCollapse" type="button" title="Collapse panel">»</button>
     </div>
     <div class="sd-body">
       <div>
-        <div class="sd-sec-title" data-en="Quick Scroll (Current Page)" data-ru="Навигация по странице">Quick Scroll (Current Page)</div>
+        <div class="sd-sec-title" data-en="Quick Scroll (Current Page)" data-ru="По текущей странице">Quick Scroll (Current Page)</div>
         <div class="sd-row-2">
           <button class="sd-link" id="sdScrollTop" type="button" data-en="⬆ Top" data-ru="⬆ В начало">⬆ Top</button>
           <button class="sd-link" id="sdScrollBot" type="button" data-en="⬇ Bottom" data-ru="⬇ В конец">⬇ Bottom</button>
@@ -51,7 +62,7 @@
       </div>
 
       <div>
-        <div class="sd-sec-title" data-en="🧪 Interactive Physics Lab (5 Tabs)" data-ru="🧪 Интерактивная Лаборатория (5 вкладок)">🧪 Interactive Physics Lab (5 Tabs)</div>
+        <div class="sd-sec-title" data-en="🧪 Interactive Physics Lab (5 Tabs)" data-ru="🧪 Лаборатория (5 вкладок)">🧪 Interactive Physics Lab (5 Tabs)</div>
         <div class="sd-list">
           <button class="sd-link" type="button" data-nav-lab="dsg" data-en="1. Solitons & Stochastic Resonance" data-ru="1. Солитоны и Стох. Резонанс">1. Solitons & Stochastic Resonance</button>
           <button class="sd-link" type="button" data-nav-lab="sieve" data-en="2. Resonance Sieve → Born Rule" data-ru="2. Решето с крупой → Правило Борна">2. Resonance Sieve → Born Rule</button>
@@ -62,7 +73,7 @@
       </div>
 
       <div>
-        <div class="sd-sec-title" data-en="🎬 Genesis Storyboard Film (8 Acts)" data-ru="🎬 Хроника Генезиса (8 Актов)">🎬 Genesis Storyboard Film (8 Acts)</div>
+        <div class="sd-sec-title" data-en="🎬 Genesis Storyboard (8 Acts)" data-ru="🎬 Хроника Генезиса (8 Актов)">🎬 Genesis Storyboard (8 Acts)</div>
         <div class="sd-list">
           <button class="sd-link" type="button" data-nav-act="0" data-en="🟣 Act 0 · Primordial Oscillation" data-ru="🟣 Акт 0 · Первичный осциллятор">🟣 Act 0 · Primordial Oscillation</button>
           <button class="sd-link" type="button" data-nav-act="1" data-en="🔴 Act 1 · Classical Torus T⁶ Falsified" data-ru="🔴 Акт 1 · Крах классического тора T⁶">🔴 Act 1 · Classical Torus T⁶ Falsified</button>
@@ -92,7 +103,7 @@
     </div>
   `;
 
-  // --- 2. Build Smart Floating Top / Bottom Pill ---
+  // --- 3. Floating Top/Bottom Scroll Pill ---
   const fab = document.createElement("div");
   fab.className = "scroll-fab";
   fab.id = "siteScrollFab";
@@ -105,27 +116,77 @@
   document.body.appendChild(drawer);
   document.body.appendChild(fab);
 
-  // --- 3. Drawer Open / Close Mechanics (Strict Click Only — Never Hover!) ---
+  // --- 4. Docked Toggle & Drag-Resizable Width (Persisted in localStorage!) ---
   const toggleBtn = document.getElementById("siteDrawerToggle");
-  const closeBtn = document.getElementById("siteDrawerClose");
+  const collapseBtn = document.getElementById("siteDrawerCollapse");
+  const resizer = document.getElementById("siteDrawerResizer");
 
-  function setDrawerOpen(open) {
-    drawer.classList.toggle("open", open);
-    backdrop.classList.toggle("open", open);
-    if (toggleBtn) toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  let drawerW = 290;
+  let drawerOpen = false;
+  try {
+    const sw = parseInt(localStorage.getItem("monostring_drawer_w"), 10);
+    if (Number.isFinite(sw) && sw >= 210 && sw <= 480) drawerW = sw;
+    if (window.innerWidth >= 1080) {
+      drawerOpen = localStorage.getItem("monostring_drawer_open") === "1";
+    }
+  } catch (_) {}
+
+  function applyDrawerWidth(w) {
+    drawerW = Math.max(210, Math.min(480, Math.round(w)));
+    document.documentElement.style.setProperty("--drawer-w", drawerW + "px");
+    try { localStorage.setItem("monostring_drawer_w", String(drawerW)); } catch (_) {}
   }
-  if (toggleBtn) toggleBtn.addEventListener("click", () => setDrawerOpen(!drawer.classList.contains("open")));
-  if (closeBtn) closeBtn.addEventListener("click", () => setDrawerOpen(false));
-  backdrop.addEventListener("click", () => setDrawerOpen(false));
-  document.addEventListener("keydown", e => { if (e.key === "Escape") setDrawerOpen(false); });
 
-  // --- 4. Smooth Scroll Buttons (Drawer + Floating FAB) ---
+  function setDrawerOpen(open, persist) {
+    drawerOpen = Boolean(open);
+    document.body.classList.toggle("sd-open", drawerOpen);
+    if (toggleBtn) {
+      toggleBtn.classList.toggle("is-open", drawerOpen);
+      toggleBtn.setAttribute("aria-expanded", drawerOpen ? "true" : "false");
+    }
+    if (persist) {
+      try { localStorage.setItem("monostring_drawer_open", drawerOpen ? "1" : "0"); } catch (_) {}
+    }
+    setTimeout(syncStickyHeight, 230);
+  }
+
+  applyDrawerWidth(drawerW);
+  setDrawerOpen(drawerOpen, false);
+
+  if (toggleBtn) toggleBtn.addEventListener("click", () => setDrawerOpen(!drawerOpen, true));
+  if (collapseBtn) collapseBtn.addEventListener("click", () => setDrawerOpen(false, true));
+  backdrop.addEventListener("click", () => setDrawerOpen(false, true));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && window.innerWidth < 1080 && drawerOpen) setDrawerOpen(false, false);
+  });
+
+  // Mouse/Touch Drag Resizing on Left Edge of Docked Panel
+  let resizing = false;
+  resizer.addEventListener("pointerdown", e => {
+    resizing = true;
+    document.body.classList.add("sd-resizing");
+    resizer.setPointerCapture(e.pointerId);
+  });
+  resizer.addEventListener("pointermove", e => {
+    if (!resizing) return;
+    applyDrawerWidth(window.innerWidth - e.clientX);
+  });
+  function stopResize() {
+    if (!resizing) return;
+    resizing = false;
+    document.body.classList.remove("sd-resizing");
+    syncStickyHeight();
+  }
+  resizer.addEventListener("pointerup", stopResize);
+  resizer.addEventListener("pointercancel", stopResize);
+
+  // --- 5. Smooth Scroll Buttons ---
   function scrollToTop() { window.scrollTo({ top: 0, behavior: "smooth" }); }
   function scrollToBottom() {
     window.scrollTo({ top: Math.max(document.body.scrollHeight, document.documentElement.scrollHeight), behavior: "smooth" });
   }
-  document.getElementById("sdScrollTop").addEventListener("click", () => { setDrawerOpen(false); scrollToTop(); });
-  document.getElementById("sdScrollBot").addEventListener("click", () => { setDrawerOpen(false); scrollToBottom(); });
+  document.getElementById("sdScrollTop").addEventListener("click", scrollToTop);
+  document.getElementById("sdScrollBot").addEventListener("click", scrollToBottom);
   const sfabTop = document.getElementById("sfabTop");
   const sfabBot = document.getElementById("sfabBot");
   sfabTop.addEventListener("click", scrollToTop);
@@ -141,11 +202,11 @@
   window.addEventListener("resize", updateFabVisibility, { passive: true });
   updateFabVisibility();
 
-  // --- 5. Smart In-Page & Cross-Page Jump Handlers (Preserve ?lang=&level=!) ---
+  // --- 6. Smart Navigation Links (Preserve ?lang=&level=!) ---
   drawer.querySelectorAll("[data-nav-lab]").forEach(btn => {
     btn.addEventListener("click", () => {
       const tab = btn.getAttribute("data-nav-lab");
-      setDrawerOpen(false);
+      if (window.innerWidth < 1080) setDrawerOpen(false, false);
       if (!isGenesis && typeof window.activateTab === "function") {
         window.activateTab("tab-" + tab);
         scrollToTop();
@@ -158,7 +219,7 @@
   drawer.querySelectorAll("[data-nav-act]").forEach(btn => {
     btn.addEventListener("click", () => {
       const act = parseInt(btn.getAttribute("data-nav-act"), 10);
-      setDrawerOpen(false);
+      if (window.innerWidth < 1080) setDrawerOpen(false, false);
       if (isGenesis && window.MonostringGenesisAPI && typeof window.MonostringGenesisAPI.goToAct === "function") {
         window.MonostringGenesisAPI.goToAct(act);
       } else {
@@ -167,7 +228,6 @@
     });
   });
 
-  // Preserve current ?lang=&level= when clicking the top page switcher links!
   document.querySelectorAll(".sh-pg-link").forEach(a => {
     a.addEventListener("click", e => {
       const pg = a.getAttribute("data-page");
@@ -181,7 +241,7 @@
     });
   });
 
-  // --- 6. Automatic Language Sync via MutationObserver on <html lang="..."> ---
+  // --- 7. Automatic RU/EN Translation Sync ---
   function syncShellLang() {
     const lg = curLang();
     drawer.querySelectorAll("[data-en]").forEach(el => {
@@ -190,15 +250,19 @@
     });
     sfabTop.title = lg === "ru" ? "В начало страницы" : "Back to top";
     sfabBot.title = lg === "ru" ? "В конец страницы" : "Jump to bottom";
+    resizer.title = lg === "ru" ? "Тяни влево/вправо, чтобы изменить ширину панели" : "Drag left/right to resize panel";
+    collapseBtn.title = lg === "ru" ? "Свернуть панель" : "Collapse panel";
     if (toggleBtn) {
       const t = toggleBtn.getAttribute("data-" + lg);
       if (t !== null) toggleBtn.textContent = t;
     }
+    syncStickyHeight();
   }
   syncShellLang();
 
   if (typeof MutationObserver !== "undefined") {
-    const mo = new MutationObserver(syncShellLang);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    new MutationObserver(syncShellLang).observe(document.documentElement, {
+      attributes: true, attributeFilter: ["lang"]
+    });
   }
 })();
