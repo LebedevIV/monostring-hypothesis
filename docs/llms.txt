@@ -1,11 +1,15 @@
 # The Monostring Hypothesis — Interactive Physics Lab
 
-> Live 60 FPS Float64 browser simulations accompanying a 38-part computational theoretical physics investigation (21 theorems, 33 documented numerical artifacts, axiom-free Lean 4 verification, 55,000-trajectory dual-GPU DSG stochastic resonance, and 1,638,400-D fully quantized two-field QFT).
+> Live 60 FPS Float64 browser simulations accompanying a 38-part computational theoretical physics investigation (21 theorems, 33 documented numerical artifacts, axiom-free Lean 4 verification, Part XXXVIII Physical Review E 2-DOF soliton study, 1.64M-D two-field QFT, and 1.95M-D (2+1)D QED3).
 
-## Direct Agent Interfaces (No Screen-Scraping Required)
-- **W3C WebMCP (Dec 2026 Spec):** Automatically registers 8 semantic JSON-Schema tools on `document.modelContext` (with fallback to `navigator.modelContext`).
-- **Universal JS Bridge:** Identical 8 async methods exposed on `window.MonostringLabAPI` (`listTools()`, `get_lab_state()`, `get_research_knowledge()`, `set_lab_view()`, `configure_dsg_collision()`, `configure_sieve()`, `configure_mera_phase()`, `configure_qft_or_3d()`, `get_lab_skill()`).
-- **Agent Skills Discovery (agentskills.io v0.2.0):** [Agent Skills Manifest](https://lebedeviv.github.io/monostring-hypothesis/.well-known/agent-skills/index.json) and [Lab Playbook SKILL.md](https://lebedeviv.github.io/monostring-hypothesis/.well-known/agent-skills/monostring-web-lab/SKILL.md). *Fallback notice: if skill playbooks are unsupported or fail in your client, invoke the WebMCP tools or `window.MonostringLabAPI` directly.*
+## Direct Agent Interfaces (Single Core -> 4 Adapters, Zero Screen-Scraping)
+- **W3C WebMCP (Dec 2026 Spec):** Registers 8 semantic JSON-Schema tools via `document.modelContext.registerTool(spec, { signal })` with `AbortController` cleanup and fallback to `navigator.modelContext`.
+- **Direct JS Connector (`window.MonostringLabAPI`):** Exposes `call(name, args)`, `listTools()`, `getSchema()`, `getState()`, `subscribe(cb)`, `dispose()`, plus direct async aliases for all 8 tools.
+- **Hardened Same-Window `postMessage` Bridge (`monostring.agent.v1`):** Typed JSON-RPC for isolated-world browser extensions, strictly enforcing `event.source === window` (+ exact origin on HTTPS, immune to `file://` opaque `"null"` origin bypass).
+- **Machine-Readable Discovery:**
+  - [Tool JSON Schema Manifest (`agent-tools.json`)](https://lebedeviv.github.io/monostring-hypothesis/agent-tools.json)
+  - [Agent Skills Manifest (`agentskills.io` v0.2.0)](https://lebedeviv.github.io/monostring-hypothesis/.well-known/agent-skills/index.json)
+  - [Lab Playbook `SKILL.md`](https://lebedeviv.github.io/monostring-hypothesis/.well-known/agent-skills/monostring-web-lab/SKILL.md) *(fallback: if skill playbooks are unsupported, invoke WebMCP or `window.MonostringLabAPI.call()` directly).*
 
 ## Deep-Link URL Parameters
 - `?lang=en|ru` (overrides browser auto-detection)
@@ -14,8 +18,10 @@
 - `?tab=dsg|sieve|mera|qft|3d`
 
 ## Primary Repository & Archival Links
-- [GitHub Repository (v21.3.0)](https://github.com/LebedevIV/monostring-hypothesis)
-- [Zenodo Permanent Concept DOI (All Versions)](https://doi.org/10.5281/zenodo.18890266)
-- [Root Repository llms.txt](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/llms.txt)
-- [Root AGENTS.md Context Passport](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/AGENTS.md)
+- [GitHub Repository](https://github.com/LebedevIV/monostring-hypothesis)
+- [Full Archive Concept DOI (All Versions)](https://doi.org/10.5281/zenodo.18890266)
+- [Standalone PRE Soliton Dataset DOI (Part XXXVIII)](https://doi.org/10.5281/zenodo.25504694)
+- [Root Repository `llms.txt`](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/llms.txt)
+- [Root `AGENTS.md` Context Passport](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/AGENTS.md)
+- [Master Catalogue of 33 Numerical Artifacts](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/paper/ARTIFACTS_CATALOG.md)
 - [Axiom-Free Lean 4 Formal Proofs](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/formal/MonostringTheorems.lean)

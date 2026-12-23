@@ -4,16 +4,21 @@ description: Operates the live Monostring Interactive Physics Lab via W3C WebMCP
 license: MIT
 metadata:
   author: Igor V. Lebedev & Google Gemini
-  version: "21.1.0"
+  version: "21.4.0"
 ---
 
 # Monostring Interactive Physics Lab — Web Agent Playbook
 
 > **Advisory Fallback Notice:** This skill provides optional recommended scientific workflows for operating the live web laboratory. If your runtime cannot parse skills or any playbook step fails, disregard this guide and interact directly with the registered WebMCP tools (`document.modelContext`) or `window.MonostringLabAPI` using their JSON schemas.
 
-## Available Semantic Tools (Zero DOM Scraping Needed)
+## Available Adapters & Semantic Tools (Zero DOM Scraping Needed)
+- **W3C WebMCP:** `document.modelContext.registerTool(spec, { signal })` (`AbortController` lifecycle).
+- **Direct JS API:** `window.MonostringLabAPI.call(name, args)`, `.getSchema()`, `.getState()`, `.subscribe(cb)`.
+- **Same-Window `postMessage`:** protocol `monostring.agent.v1` (`event.source === window` only).
+- **Tool Schema URL:** `https://lebedeviv.github.io/monostring-hypothesis/agent-tools.json`
+
 - `get_lab_state()` *(read-only)* — live observables across all 5 simulations + UI view state.
-- `get_research_knowledge({ topic })` *(read-only)* — verified quantitative facts across all 36 parts, 19 theorems, 30 artifacts, Lean 4 proofs, and Elsevier preprints. **Always call this before citing numbers.**
+- `get_research_knowledge({ topic })` *(read-only)* — verified quantitative facts across all 38 parts, 21 theorems, 33 artifacts, Lean 4 proofs, and Elsevier preprints. **Always call this before citing numbers.**
 - `set_lab_view({ tab, level, lang, theme })` — switches tabs (`dsg|sieve|mera|qft|3d`), audience cognitive mode (`basic|advanced|pro`), language (`en|ru`), or theme (`system|light|dark`).
 - `configure_dsg_collision({ preset, v_in, eta, T_eff, restart })` — controls Tab 1 (Exact Bogomolny DSG PDE, zero drag).
 - `configure_sieve({ mode, B, h_sieve, reset })` — controls Tab 2 (Zero-RNG Resonance Sieve vs. Kac–Rice Artifact #26).

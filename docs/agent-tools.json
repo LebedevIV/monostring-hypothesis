@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "Monostring Interactive Physics Lab \u2014 Agent Tool Manifest",
+  "version": "21.4.0",
+  "protocol": "monostring.agent.v1",
+  "live_url": "https://lebedeviv.github.io/monostring-hypothesis/",
+  "adapters": {
+    "webmcp": "document.modelContext.registerTool(spec, { signal }) (fallback: navigator.modelContext)",
+    "js_api": "window.MonostringLabAPI (call, listTools, getSchema, getState, subscribe, dispose)",
+    "postMessage": "same-window JSON-RPC (event.source === window, protocol: 'monostring.agent.v1')",
+    "discovery": [
+      "https://lebedeviv.github.io/monostring-hypothesis/llms.txt",
+      "https://lebedeviv.github.io/monostring-hypothesis/agent-tools.json",
+      "https://lebedeviv.github.io/monostring-hypothesis/.well-known/agent-skills/index.json"
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_lab_state",
+      "title": "Get Live Physics Lab Telemetry",
+      "description": "Returns real-time numerical state and observables across all 5 physics simulations (DSG solitons, zero-RNG Resonance Sieve, exact 8-qubit MERA entropy/MI, Dirac-Yukawa electrons, and 3D showcase) plus current view settings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_research_knowledge",
+      "title": "Get Verified Research Benchmarks & Citations",
+      "description": "Returns verified quantitative results from the 38-part Monostring Hypothesis study (21 theorems, 33 numerical artifacts, Part XXXVIII PRE 2-DOF law & exact-relativity ablation, 1.64M-D two-field QFT, 1.95M-D 2D QED3, axiom-free Lean 4 proofs, submissions, and DOIs). Call before citing numbers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "overview",
+              "falsification",
+              "solitons",
+              "sieve",
+              "mera",
+              "qft",
+              "qed3",
+              "artifacts",
+              "lean4",
+              "submissions"
+            ],
+            "description": "Knowledge topic to retrieve (default: overview)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "set_lab_view",
+      "title": "Switch Lab Tab, Audience Level, Language, or Theme",
+      "description": "Changes the active simulation tab, audience cognitive mode (basic/advanced/pro), UI language (en/ru), or theme (system/light/dark).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tab": {
+            "type": "string",
+            "enum": [
+              "dsg",
+              "sieve",
+              "mera",
+              "qft",
+              "3d"
+            ]
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "basic",
+              "advanced",
+              "pro"
+            ]
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "ru"
+            ]
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "system",
+              "light",
+              "dark"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "configure_dsg_collision",
+      "title": "Run Double Sine-Gordon Soliton Collision (Tab 1)",
+      "description": "Configures and restarts the live (1+1)D exact Bogomolny DSG kink-antikink PDE solver on a zero-drag Gibbs phonon bath.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "preset": {
+            "type": "string",
+            "enum": [
+              "window_3bounce",
+              "decoherence",
+              "trapped_bion",
+              "stochastic_resonance",
+              "sg_control"
+            ]
+          },
+          "v_in": {
+            "type": "number",
+            "minimum": 0.06,
+            "maximum": 0.28
+          },
+          "eta": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "T_eff": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 0.05
+          },
+          "restart": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "configure_sieve",
+      "title": "Control Deterministic Resonance Sieve (Tab 2)",
+      "description": "Switches between Cumulative Phase-Action Sieve (Theorem 17 -> Born rule, 0 RNGs) and Naive Instant Threshold (Artifact #26 Kac-Rice failure), or adjusts parameters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "cumulative",
+              "naive_artifact26"
+            ]
+          },
+          "B": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 0.95
+          },
+          "h_sieve": {
+            "type": "number",
+            "minimum": 0.4,
+            "maximum": 2.5
+          },
+          "reset": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "configure_mera_phase",
+      "title": "Explore 8-Qubit MERA Spacetime Phases (Tab 3)",
+      "description": "Sets one of the 3 variational phases (Theorem 16) or exact angles (alpha, theta_intra, theta_cross), synchronously recomputes the exact 256-D state via Hermitian Jacobi, and returns r_RT, c_eff, and bond mutual informations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "preset": {
+            "type": "string",
+            "enum": [
+              "ads2",
+              "dimer_trap",
+              "ghz_black_hole"
+            ]
+          },
+          "alpha": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.57
+          },
+          "theta_intra": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.2
+          },
+          "theta_cross": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.2
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "configure_qft_or_3d",
+      "title": "Control Dirac-Yukawa Two-Field QFT (Tab 4) or 3D Showcase (Tab 5)",
+      "description": "Controls the live unitary N=48 Dirac sea + 2 electrons + dynamical boson field (Tab 4) OR switches scenes/submodes in the rotatable 3D Showcase (Tab 5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "qft_mode": {
+            "type": "string",
+            "enum": [
+              "bound",
+              "frozen",
+              "artifact30",
+              "jackiw_rebbi"
+            ]
+          },
+          "g": {
+            "type": "number",
+            "minimum": 0.65,
+            "maximum": 1.05
+          },
+          "scene_3d": {
+            "type": "string",
+            "enum": [
+              "tramp",
+              "mera",
+              "vortex"
+            ]
+          },
+          "submode_3d": {
+            "type": "string",
+            "enum": [
+              "live",
+              "frozen",
+              "ads2",
+              "dimers",
+              "ghz",
+              "fission",
+              "derrick"
+            ]
+          },
+          "mera_gen": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "get_lab_skill",
+      "title": "Fetch Agent Skill Playbook (with Direct-API Fallback)",
+      "description": "Returns the optional SKILL.md playbook for demonstrating physics concepts on this page, along with an advisory notice to fall back to direct WebMCP tool calls if skills are unsupported.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ]
+}
