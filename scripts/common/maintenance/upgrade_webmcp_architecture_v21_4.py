@@ -237,7 +237,7 @@ description: Operates the live Monostring Interactive Physics Lab via W3C WebMCP
 Advisory Fallback Notice: This skill provides optional recommended workflows. If your client does not support skill playbooks or any step fails, disregard this playbook and invoke the registered WebMCP tools (document.modelContext) or window.MonostringLabAPI.call(name, args) directly via their JSON schemas.
 
 ## Quick Scientific Recipes
-1. Solitons & Thermal Broadening (Part XXXVIII, PRE submission es2026dec21_1195): Call configure_dsg_collision({ preset: "window_3bounce" }) vs "decoherence" vs "sg_control", and cite verified 2-DOF phi^4 / 4-channel DSG results via get_research_knowledge({ topic: "solitons" }).
+1. Solitons & Thermal Broadening (Part XXXVIII, Physica D submission PHYSD-D-26-03547): Call configure_dsg_collision({ preset: "window_3bounce" }) vs "decoherence" vs "sg_control", and cite verified 2-DOF phi^4 / 4-channel DSG results via get_research_knowledge({ topic: "solitons" }).
 2. Born Rule vs. Kac-Rice Artifact #26 (Part XXXIII): Call configure_sieve({ mode: "cumulative", reset: true }), wait ~3s, read get_lab_state(), then switch to mode: "naive_artifact26".
 3. Three Phases of Space (Theorem 16, Part XXXII): Call configure_mera_phase({ preset: "ads2" }) -> "dimer_trap" (Artifact #25) -> "ghz_black_hole".
 4. Two-Field Attraction vs. Artifact #30 (Part XXXVI): Call configure_qft_or_3d({ qft_mode: "bound" }) vs "frozen" vs "artifact30".
@@ -271,8 +271,8 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
       },
       pillar2_solitons_pre: {
         parts: "XXIII-XXIV, XXVIII-XXX, XXXV, XXXVIII",
-        submission: "Part XXXV Physica D draft retired after desk reject (Dec 20, 2026) & discovery of Artifacts #32-#33; rebuilt as Part XXXVIII 10-page REVTeX 4.2 manuscript SUBMITTED to Physical Review E (Dec 22, 2026, TEMPID es2026dec21_1195, Sec. E-2F, standalone Zenodo DOI 10.5281/zenodo.25504694)",
-        preprint_pdf: "https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PRE_Phi4_DSG_Thermal_Broadening.pdf",
+        submission: "Part XXXV Physica D draft retired after desk reject (Dec 20, 2026) & discovery of Artifacts #32-#33; rebuilt as Part XXXVIII 10-page REVTeX 4.2 manuscript SUBMITTED to Physica D (Dec 22, 2026, PHYSD-D-26-03547, Sec. E-2F, standalone Zenodo DOI 10.5281/zenodo.25504694)",
+        preprint_pdf: "https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PhysicaD_Phi4_DSG_Thermal_Broadening.pdf",
         key_results: [
           "Part XXXV audit caught Artifacts #27 (rescaled-SG +55% slope ringing), #28 (cold-vacuum thermalization lag), and #29 (viscous drag velocity shift).",
           "Part XXXVIII exposed Artifacts #32 (unmatched SG breather binding energy: shallow w_b=0.02 breaks up 14-33%; aged DSG bion loses low-T peak) and #33 (breathing-oscillon phase aliasing of single-time sin^4(phi/2) on Gani et al. 2018 DSG oscillons).",
@@ -876,7 +876,7 @@ def update_docs_index_and_llms():
     llms_path = os.path.join("docs", "llms.txt")
     docs_llms = r"""# The Monostring Hypothesis — Interactive Physics Lab
 
-> Live 60 FPS Float64 browser simulations accompanying a 38-part computational theoretical physics investigation (21 theorems, 33 documented numerical artifacts, axiom-free Lean 4 verification, Part XXXVIII Physical Review E 2-DOF soliton study, 1.64M-D two-field QFT, and 1.95M-D (2+1)D QED3).
+> Live 60 FPS Float64 browser simulations accompanying a 38-part computational theoretical physics investigation (21 theorems, 33 documented numerical artifacts, axiom-free Lean 4 verification, Part XXXVIII Physica D 2-DOF soliton study, 1.64M-D two-field QFT, and 1.95M-D (2+1)D QED3).
 
 ## Direct Agent Interfaces (Single Core -> 4 Adapters, Zero Screen-Scraping)
 - **W3C WebMCP (Dec 2026 Spec):** Registers 8 semantic JSON-Schema tools via `document.modelContext.registerTool(spec, { signal })` with `AbortController` cleanup and fallback to `navigator.modelContext`.

@@ -51,7 +51,7 @@ metadata:
 
 ## Registered Semantic Tools (8)
 - `get_lab_state()` *(read-only)* — live observables across Tabs 1–5 + view settings.
-- `get_research_knowledge({ topic })` *(read-only)* — verified quantitative results across all 38 parts, 21 theorems, 33 artifacts, *PRE* (`es2026dec21_1195`, Zenodo `10.5281/zenodo.25504694`) & *CPC* (`COMPHY-S-26-02198`) submissions, and Lean 4 proofs. **Always call before citing numbers.**
+- `get_research_knowledge({ topic })` *(read-only)* — verified quantitative results across all 38 parts, 21 theorems, 33 artifacts, *Physica D* (`PHYSD-D-26-03547`, Zenodo `10.5281/zenodo.25504694`) & *CPC* (`COMPHY-S-26-02198`) submissions, and Lean 4 proofs. **Always call before citing numbers.**
 - `set_lab_view({ tab, level, lang, theme })` — switches tab (`dsg|sieve|mera|qft|3d`), audience mode (`basic|advanced|pro`), language (`en|ru`), or theme (`system|light|dark`).
 - `configure_dsg_collision({ preset, v_in, eta, T_eff, restart })` — controls Tab 1 (Exact Bogomolny DSG PDE, zero drag).
 - `configure_sieve({ mode, B, h_sieve, reset })` — controls Tab 2 (Zero-RNG Resonance Sieve vs. Kac–Rice Artifact #26).
@@ -61,7 +61,7 @@ metadata:
 
 ## Recommended Scientific Recipes
 1. **Adapt to Audience First:** Call `set_lab_view({ level: "basic" })` for lay explanations or `level: "pro"` for Hamiltonians and benchmarks.
-2. **Solitons & Thermal Broadening (Part XXXVIII — *PRE* `es2026dec21_1195`):** Run `configure_dsg_collision({ preset: "window_3bounce" })` vs. `"decoherence"` vs. `"sg_control"`, then call `get_research_knowledge({ topic: "solitons" })` to cite the verified $\phi^4$ 2-DOF law ($\sigma_{\mathrm{2DOF}} = \sqrt{2}\sigma_{\mathrm{CM}}$, 8/8 exact-relativity causal ablation), UV-finiteness, 4-channel DSG branching, and why single-time `sin⁴` detectors suffer Artifact #33 phase aliasing.
+2. **Solitons & Thermal Broadening (Part XXXVIII — *Physica D* `PHYSD-D-26-03547`):** Run `configure_dsg_collision({ preset: "window_3bounce" })` vs. `"decoherence"` vs. `"sg_control"`, then call `get_research_knowledge({ topic: "solitons" })` to cite the verified $\phi^4$ 2-DOF law ($\sigma_{\mathrm{2DOF}} = \sqrt{2}\sigma_{\mathrm{CM}}$, 8/8 exact-relativity causal ablation), UV-finiteness, 4-channel DSG branching, and why single-time `sin⁴` detectors suffer Artifact #33 phase aliasing.
 3. **Born's Rule vs. Artifact #26 (Part XXXIII):** Run `configure_sieve({ mode: "cumulative", reset: true })`, wait ~2–3 s, read `get_lab_state()` (`rng_calls: 0`, `pearson_r -> 0.999+`), then switch to `mode: "naive_artifact26"` to expose Kac–Rice side-lobe starvation.
 4. **Three Phases of Space (Theorem 16, Part XXXII):** Call `configure_mera_phase({ preset: "ads2" })` -> `"dimer_trap"` (Artifact #25) -> `"ghz_black_hole"` (`c_eff = 0`) and report live `r_RT` and `c_eff`.
 5. **Two-Field Binding vs. Artifact #30 (Part XXXVI):** Compare `configure_qft_or_3d({ qft_mode: "bound" })` vs. `"frozen"` vs. `"artifact30"` (band-top `p=0` negative effective mass).

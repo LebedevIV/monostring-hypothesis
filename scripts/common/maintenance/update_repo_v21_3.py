@@ -100,7 +100,7 @@ The repository is organized into **Three Pillars** across 38 computational parts
   - *Physica D* desk-rejected `PHYSD-D-26-03430` (Dec 20, 2026). Subsequent Extra-High forensic re-audit caught two deeper confounders in the Part XXXV draft, retiring it:
     - **Artifact #32 (Unmatched Control Breather Binding Energy):** Shallow SG breathers ($\omega_b=0.02, \Delta E_{\text{bind}}=0.0032$) dissociate at `14.1%–32.8%` at $T=10^{-5}\text{--}5\times 10^{-5}$, and aging a captured DSG bion ($E_{\text{core}}-2M\to -4.01$) removes its low-$T$ escape peak.
     - **Artifact #33 (Breathing-Oscillon Phase Aliasing):** Below $v_{\text{cr}}$ at $\eta=0.75$, collisions primarily emit breathing 2- and 3-oscillon states (Gani et al. *EPJC* 2018), along which single-time $\int_{|x|>r_c}\sin^4(\phi/2)\,dx$ oscillates between `0.0006` and `1.71`, mimicking escape windows and stochastic resonance at fixed $t_{\max}=220$.
-- **Part XXXVIII — Clean Phase-Immune $\phi^4$ & DSG Study & Two-DOF Broadening Law (`scripts/part38/`, `results/part38/`, `paper/preprints/Paper1_PRE_Phi4_DSG_Thermal_Broadening.pdf`, Theorem 21):**
+- **Part XXXVIII — Clean Phase-Immune $\phi^4$ & DSG Study & Two-DOF Broadening Law (`scripts/part38/`, `results/part38/`, `paper/preprints/Paper1_PhysicaD_Phi4_DSG_Thermal_Broadening.pdf`, Theorem 21):**
   - ~35,000 reflection-free zero-drag ($\gamma \equiv 0$) FP64 Kaggle Dual-T4 runs + 1,536 zero-phonon causal ablation runs on Core i5 using strictly phase-immune bath-subtracted energy and topological-plateau classifiers (verified Gibbs equipartition `0.9935 / 1.0025`).
   - **Theorem 21 (Two-DOF Equipartition Broadening in $\phi^4$):** Window decay and capture-zone escape enhancement follow a Gaussian convolution of the ultra-fine $T=0$ map with $\sigma_{\text{2DOF}} = \sqrt{T/M_{\text{kink}}} = \sqrt{2}\,\sigma_{v_{\text{imp}}}^{\text{eq}}$ ($\mathcal{R}_{\text{true}} = 1.26\text{--}1.57$ across $T \in [5\times 10^{-7}, 5\times 10^{-5}]$, cutting 1-DOF RMSE `0.086 -> 0.032` at $5\times 10^{-5}$; $T_{1/2} \approx 0.550\,M_{\text{kink}}(\Delta v_w)^2$). Direct causal ablation with **zero continuum phonons** proves that thermalizing just the two localized Pöschl–Teller shape modes ($\langle E_s\rangle=T$) closes the $21.6\%$ ($p=2.20\times 10^{-5}$) 1-DOF gap to within $0.7\%\text{--}3.4\%$ of the full 2,600-mode GPU bath ($p=0.50\text{--}0.91$).
   - **UV-Finiteness, Spectroscopy & Convergence:** Flat across $k_{\text{cut}}=1.5\text{--}31.4$ (`20.8×` energy); monotonic IR-to-UV decay (`41.4% -> 0.0%` in UV $[5.50, 5.75]$ despite `13.8×` energy); grid convergence ($\Delta x=0.10$ vs $0.05$, Fisher $p=0.716\text{--}1.000$); horizon invariance ($t_{\max}=220$ vs $340$, $p=1.000$).
@@ -123,7 +123,7 @@ See [`paper/monostring_epilogue_quantum_monism_en.md`](paper/monostring_epilogue
 - **Interactive 3D Physics Lab (`https://lebedeviv.github.io/monostring-hypothesis/`):** Live 60 FPS `Float64` browser lab (`docs/index.html`, `docs/webmcp-bridge.js`, `docs/llms.txt`, `docs/.well-known/agent-skills/index.json`) with 5 tabs (incl. rotatable 3D Showcase), 3 cognitive audience levels, auto RU/EN, System/Light/Dark themes, W3C WebMCP (`document.modelContext`), `window.MonostringLabAPI`, and live DOM telemetry.
 - **Journal Submissions (Traditional Subscription `$0` track; sole legal author Igor V. Lebedev with transparent AI disclosure):**
   1. *Physica D* (`PHYSD-D-26-03430`, submitted Dec 15, 2026) — **Desk-rejected Dec 20, 2026**; subsequent forensic audit caught Artifacts #32–#33, leading to complete phase-immune rebuild in Part XXXVIII.
-  2. ***Physical Review E* (APS, target for Paper #1 v2 — 9-page native `REVTeX 4.2` Overleaf PDF `paper/preprints/Paper1_PRE_Phi4_DSG_Thermal_Broadening.pdf`):** *"Two-Degree-of-Freedom Thermal Broadening, Escape Enhancement, and Infrared Phonon Selectivity of Kink–Antikink Resonance Windows in the $\phi^4$ and Double Sine-Gordon Models"*.
+  2. ***Physica D* (APS, target for Paper #1 v2 — 9-page native `REVTeX 4.2` Overleaf PDF `paper/preprints/Paper1_PhysicaD_Phi4_DSG_Thermal_Broadening.pdf`):** *"Two-Degree-of-Freedom Thermal Broadening, Escape Enhancement, and Infrared Phonon Selectivity of Kink–Antikink Resonance Windows in the $\phi^4$ and Double Sine-Gordon Models"*.
   3. *Computer Physics Communications* (`editorialmanager.com/COMPHY`, submitted Dec 16, 2026, Principal Editor Martin Weigel) — *"Adversarial AI Falsification and Negative Knowledge in Computational Physics..."* (note: upon editorial response or revision, incorporate Artifacts #32–#33 and re-typeset in single-column `elsarticle` LaTeX per Elsevier guidelines).
 
 ---
@@ -207,7 +207,7 @@ CHANGELOG_ENTRY = r"""## [21.3.0] - 2026-12-20 — Part XXXVIII: Two-DOF Thermal
 
 ### Added & Corrected (Co-authored with Google Gemini)
 - **Honest Forensic Audit of Part XXXV (Artifacts #32–#33):** Following the *Physica D* desk rejection (`PHYSD-D-26-03430`, Dec 20, 2026), exposed unmatched SG breather binding energy (**Artifact #32**: shallow $\omega_b=0.02$ SG breathers dissociate at `14.1%–32.8%`; aged DSG bions lose their low-$T$ peak) and breathing-oscillon phase aliasing of single-time $\int\sin^4(\phi/2)\,dx$ detectors on escaping Gani et al. (2018) DSG oscillons (**Artifact #33**), retiring the superseded Part XXXV draft.
-- **Part XXXVIII (`scripts/part38/`, `results/part38/`, `figures/part38/`, `paper/preprints/Paper1_PRE_Phi4_DSG_Thermal_Broadening.pdf` — Theorem 21):** Complete phase-immune ~35,000-trajectory dual-GPU study + 1,536-run zero-phonon causal ablation proving the 2-DOF equipartition broadening law $\sigma_{\mathrm{2DOF}}=\sqrt{T/M_{\mathrm{kink}}}=\sqrt{2}\,\sigma_{v_{\mathrm{imp}}}^{\mathrm{eq}}$ in $\phi^4$ ($\mathcal{R}_{\mathrm{true}}=1.26\text{--}1.57$, cutting 1-DOF RMSE `0.086 -> 0.032` at $T=5\times 10^{-5}$; causal ablation $p=2.20\times 10^{-5}$ vs. 1-DOF CM jitter and $p=0.50\text{--}0.91$ match to full 2,600-mode bath), UV-finiteness ($k_{\mathrm{cut}}=1.5\text{--}31.4$), monotonic IR-to-UV phonon selectivity (`0.0%` in UV despite `13.8×` energy), grid/horizon convergence ($p=0.72\text{--}1.00$), and 4-channel DSG ($\eta=0.75$) thermal branching.
+- **Part XXXVIII (`scripts/part38/`, `results/part38/`, `figures/part38/`, `paper/preprints/Paper1_PhysicaD_Phi4_DSG_Thermal_Broadening.pdf` — Theorem 21):** Complete phase-immune ~35,000-trajectory dual-GPU study + 1,536-run zero-phonon causal ablation proving the 2-DOF equipartition broadening law $\sigma_{\mathrm{2DOF}}=\sqrt{T/M_{\mathrm{kink}}}=\sqrt{2}\,\sigma_{v_{\mathrm{imp}}}^{\mathrm{eq}}$ in $\phi^4$ ($\mathcal{R}_{\mathrm{true}}=1.26\text{--}1.57$, cutting 1-DOF RMSE `0.086 -> 0.032` at $T=5\times 10^{-5}$; causal ablation $p=2.20\times 10^{-5}$ vs. 1-DOF CM jitter and $p=0.50\text{--}0.91$ match to full 2,600-mode bath), UV-finiteness ($k_{\mathrm{cut}}=1.5\text{--}31.4$), monotonic IR-to-UV phonon selectivity (`0.0%` in UV despite `13.8×` energy), grid/horizon convergence ($p=0.72\text{--}1.00$), and 4-channel DSG ($\eta=0.75$) thermal branching.
 
 """
 
@@ -225,19 +225,19 @@ README_FIGS_XXXVIII = r"""
 """
 
 LLMS_ADDON = """
-## Part XXXVIII (Two-DOF Thermal Broadening in phi^4 & DSG — Physical Review E Preprint, v21.3.0)
-- [PRE Preprint PDF (9-page REVTeX 4.2)](https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PRE_Phi4_DSG_Thermal_Broadening.pdf): Two-DOF thermal broadening (sigma_2DOF = sqrt(T/M) = sqrt(2)*sigma_CM), zero-phonon causal ablation, UV-finiteness, narrowband phonon spectroscopy, DSG 4-channel branching, and Artifacts #32-#33.
-- [PRE LaTeX Source](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/paper/preprints/paper1_phi4_dsg_thermal_pre.tex)
+## Part XXXVIII (Two-DOF Thermal Broadening in phi^4 & DSG — Physica D Preprint, v21.3.0)
+- [PRE Preprint PDF (9-page REVTeX 4.2)](https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PhysicaD_Phi4_DSG_Thermal_Broadening.pdf): Two-DOF thermal broadening (sigma_2DOF = sqrt(T/M) = sqrt(2)*sigma_CM), zero-phonon causal ablation, UV-finiteness, narrowband phonon spectroscopy, DSG 4-channel branching, and Artifacts #32-#33.
+- [PRE LaTeX Source](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/paper/preprints/paper1_phi4_dsg_physicad_clean.tex)
 - [Part XXXVIII Kaggle Dual-T4 GPU Script (~35k FP64 runs)](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/scripts/part38/kaggle_t4x2_phi4_dsg_clean_v3.py)
 - [Part XXXVIII Causal Shape-Mode Ablation Script (Numba)](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/scripts/part38/verify_sqrt2_shape_mode_phi4.py)
 - [Part XXXVIII Raw JSON Dataset](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/results/part38/kaggle_t4x2_phi4_dsg_clean_v3.json)
 """
 
 DOCS_INDEX_PRO_ROW_XXXVIII = """          <tr>
-            <td><strong>Part XXXVIII</strong><br>(Target: <em>Phys. Rev. E</em>, 9-page REVTeX)</td>
+            <td><strong>Part XXXVIII</strong><br>(Target: <em>Physica D</em>, 9-page REVTeX)</td>
             <td>Phase-immune bath-subtracted energy &amp; plateau classifiers on ~35,000 zero-drag (&gamma;&equiv;0) FP64 Kaggle T4&times;2 runs (&phi;&sup4; + DSG &eta;=0.75) + 1,536 zero-phonon causal ablation runs.</td>
             <td><strong>2-DOF law</strong> &sigma;<sub>2DOF</sub>=&radic;(T/M)=&radic;2&sigma;<sub>CM</sub> (R<sub>true</sub>=1.26&ndash;1.57, RMSE 0.086&rarr;0.032); causal ablation proves 2 P&ouml;schl&ndash;Teller shape modes close 21.6% (p=2.2&times;10<sup>&minus;5</sup>) 1-DOF gap to 0.7%&ndash;3.4% (p=0.50&ndash;0.91); UV-finite (k<sub>cut</sub>=1.5&ndash;31.4); UV band 0.0% at 13.8&times; energy; grid/horizon p=0.72&ndash;1.00; resolves <strong>Artifacts #32&ndash;#33</strong>.</td>
-            <td><a href="https://github.com/LebedevIV/monostring-hypothesis/tree/main/scripts/part38" target="_blank">scripts/part38</a> &middot; <a href="https://github.com/LebedevIV/monostring-hypothesis/tree/main/results/part38" target="_blank">JSON</a> &middot; <a href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PRE_Phi4_DSG_Thermal_Broadening.pdf" target="_blank">PRE PDF</a></td>
+            <td><a href="https://github.com/LebedevIV/monostring-hypothesis/tree/main/scripts/part38" target="_blank">scripts/part38</a> &middot; <a href="https://github.com/LebedevIV/monostring-hypothesis/tree/main/results/part38" target="_blank">JSON</a> &middot; <a href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PhysicaD_Phi4_DSG_Thermal_Broadening.pdf" target="_blank">PRE PDF</a></td>
           </tr>"""
 
 
@@ -408,11 +408,11 @@ def update_webmcp_bridge():
     # Update Pillar 2 submission info & append Part XXXVIII verified summary
     txt = txt.replace(
         'submission: "Submitted to Physica D: Nonlinear Phenomena (Dec 15, 2026, Subscription $0 track)"',
-        'submission: "Part XXXV Physica D draft retired after desk reject (Dec 20, 2026) & discovery of Artifacts #32-#33; rebuilt as Part XXXVIII 9-page REVTeX 4.2 manuscript targeting Physical Review E"'
+        'submission: "Part XXXV Physica D draft retired after desk reject (Dec 20, 2026) & discovery of Artifacts #32-#33; rebuilt as Part XXXVIII 9-page REVTeX 4.2 manuscript targeting Physica D"'
     )
     txt = txt.replace(
         "Paper1_PhysicaD_GoldStandard_Elsevier.pdf",
-        "Paper1_PRE_Phi4_DSG_Thermal_Broadening.pdf"
+        "Paper1_PhysicaD_Phi4_DSG_Thermal_Broadening.pdf"
     )
     if "Part XXXVIII (Theorem 21" not in txt:
         anchor = '"Part XXIX (2+1)D: Scalar DSG rings form transient 2D oscillons collapsing by t=98 (Artifact #22, Derrick\'s theorem); complex W=4 vortex fissions to 4x(W=+1) via plaquette winding (Artifact #23)."'
@@ -447,8 +447,8 @@ def audit_part38_assets():
         "figures/part38/fig3.pdf",
         "figures/part38/fig4.pdf",
         "figures/part38/fig5.pdf",
-        "paper/preprints/Paper1_PRE_Phi4_DSG_Thermal_Broadening.pdf",
-        "paper/preprints/paper1_phi4_dsg_thermal_pre.tex",
+        "paper/preprints/Paper1_PhysicaD_Phi4_DSG_Thermal_Broadening.pdf",
+        "paper/preprints/paper1_phi4_dsg_physicad_clean.tex",
     ]
     for p in expected:
         status = "FOUND" if os.path.exists(p) else "MISSING (please copy here!)"

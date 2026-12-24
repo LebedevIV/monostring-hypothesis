@@ -422,7 +422,7 @@ SITE_SHELL_JS = r"""/**
         <div class="sd-sec-title" data-en="📚 Papers, Data & AI Specs (v21.4.0)" data-ru="📚 Статьи, данные и ИИ-спеки (v21.4.0)">📚 Papers, Data & AI Specs (v21.4.0)</div>
         <div class="sd-list">
           <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis" target="_blank" data-en="💻 GitHub Repository (v21.4.0)" data-ru="💻 Репозиторий GitHub (v21.4.0)">💻 GitHub Repository (v21.4.0)</a>
-          <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PRE_Phi4_DSG_Thermal_Broadening.pdf" target="_blank" data-en="📄 Physical Review E Preprint (EN PDF)" data-ru="📄 Препринт Physical Review E (EN PDF)">📄 Physical Review E Preprint (EN PDF)</a>
+          <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PhysicaD_Phi4_DSG_Thermal_Broadening.pdf" target="_blank" data-en="📄 Physica D Preprint (EN PDF)" data-ru="📄 Препринт Physica D (EN PDF)">📄 Physica D Preprint (EN PDF)</a>
           <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PRE_Phi4_DSG_Thermal_Broadening_ru.pdf" target="_blank" data-en="📄 PRE Manuscript Russian Translation (PDF)" data-ru="📄 Перевод статьи для PRE на русский (PDF)">📄 PRE Manuscript Russian Translation (PDF)</a>
           <a class="sd-link" href="https://doi.org/10.5281/zenodo.25504694" target="_blank" data-en="📦 Standalone PRE Dataset (Zenodo 25504694)" data-ru="📦 Отдельный датасет PRE (Zenodo 25504694)">📦 Standalone PRE Dataset (Zenodo 25504694)</a>
           <a class="sd-link" href="https://doi.org/10.5281/zenodo.18890266" target="_blank" data-en="🏛️ Full Archive Concept DOI (18890266)" data-ru="🏛️ Вечный Concept DOI архива (18890266)">🏛️ Full Archive Concept DOI (18890266)</a>
@@ -597,9 +597,9 @@ INDEX_INTRO_STRIP = r"""<div class="page-intro-strip">
         Real-time Float64 numerical solvers &amp; 3D showcase at 60 FPS | 38 Experiments · 21 Theorems · 33 Artifacts · Lean 4
   </span>
   <span class="only-pro"
-        data-en="Live FP64 PDE / Unitary / Jacobi / 3D Solvers | Companion to Physical Review E (es2026dec21_1195) &amp; CPC (COMPHY-S-26-02198)"
-        data-ru="Живые FP64-решатели (PDE / Sträng–Trotter / Якоби / 3D) | Приложение к подачам в Physical Review E и CPC (v21.4.0)">
-        Live FP64 PDE / Unitary / Jacobi / 3D Solvers | Companion to Physical Review E (es2026dec21_1195) &amp; CPC (COMPHY-S-26-02198)
+        data-en="Live FP64 PDE / Unitary / Jacobi / 3D Solvers | Companion to Physica D (PHYSD-D-26-03547) &amp; CPC (COMPHY-S-26-02198)"
+        data-ru="Живые FP64-решатели (PDE / Sträng–Trotter / Якоби / 3D) | Приложение к подачам в Physica D и CPC (v21.4.0)">
+        Live FP64 PDE / Unitary / Jacobi / 3D Solvers | Companion to Physica D (PHYSD-D-26-03547) &amp; CPC (COMPHY-S-26-02198)
   </span>
 </div>"""
 

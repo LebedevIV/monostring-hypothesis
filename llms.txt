@@ -43,11 +43,12 @@
 - [Live Web Lab llms.txt & Agent Skills Manifest](https://lebedeviv.github.io/monostring-hypothesis/llms.txt): Live HTTPS interactive lab (2D + 3D) with W3C WebMCP tools and `.well-known/agent-skills/index.json`.
 
 - [Skill: Journal Submission Protocol (APS & Elsevier 2026)](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/.agents/skills/journal-submission-aps-elsevier/SKILL.md): Complete 2026 checklist for REVTeX 4.2 / elsarticle formatting, AI disclosures, URL-free body rules, PhySH, and Editorial Manager packaging.
-## Part XXXVIII (Two-DOF Thermal Broadening in phi^4 & DSG — Physical Review E Preprint, v21.3.0)
-- [PRE Preprint PDF (9-page REVTeX 4.2)](https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PRE_Phi4_DSG_Thermal_Broadening.pdf): Two-DOF thermal broadening (sigma_2DOF = sqrt(T/M) = sqrt(2)*sigma_CM), zero-phonon causal ablation, UV-finiteness, narrowband phonon spectroscopy, DSG 4-channel branching, and Artifacts #32-#33.
-- [PRE LaTeX Source](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/paper/preprints/paper1_phi4_dsg_thermal_pre.tex)
+- [Skill: Elsevier & Physica D 2026 Submission](https://githubusercontent.com.agents/skills/elsevier-physica-d-submission/SKILL.md): Verified 7-step Reimagined Portal workflow, elsarticle conversion, and Aug 2026 AI disclosure.
+## Part XXXVIII (Two-DOF Thermal Broadening in phi^4 & DSG — Physica D Submitted Manuscript, v21.5.0)
+- [Manuscript Preprint PDF (10-page elsarticle)](https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PhysicaD_Phi4_DSG_Thermal_Broadening.pdf): Two-DOF thermal broadening (sigma_2DOF = sqrt(T/M) = sqrt(2)*sigma_CM), zero-phonon causal ablation, UV-finiteness, narrowband phonon spectroscopy, DSG 4-channel branching, and Artifacts #32-#33.
+- [Manuscript LaTeX Source](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/paper/preprints/paper1_phi4_dsg_physicad_clean.tex)
 - [Part XXXVIII Kaggle Dual-T4 GPU Script (~35k FP64 runs)](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/scripts/part38/kaggle_t4x2_phi4_dsg_clean_v3.py)
 - [Part XXXVIII Causal Shape-Mode Ablation Script (Numba)](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/scripts/part38/verify_sqrt2_shape_mode_phi4.py)
 - [Part XXXVIII Raw JSON Dataset](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/results/part38/kaggle_t4x2_phi4_dsg_clean_v3.json)
-- [Standalone PRE Zenodo Dataset (Part XXXVIII, v1.0)](https://doi.org/10.5281/zenodo.25504694): Clean standalone archive for Physical Review E submission (TEMPID es2026dec21_1195).
+- [Standalone Manuscript Zenodo Dataset (Part XXXVIII, v1.0)](https://doi.org/10.5281/zenodo.25504694): Clean standalone archive for the standalone thermal kink-scattering study.
 - [Master Catalogue of 33 Numerical Artifacts](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/paper/ARTIFACTS_CATALOG.md)

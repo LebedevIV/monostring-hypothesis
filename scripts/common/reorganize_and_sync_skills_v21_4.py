@@ -17,7 +17,7 @@ Safe, non-destructive, 100% idempotent (strict UTF-8, LF):
   3. Organizes one-off migration helpers into scripts/common/maintenance/ and
      cleans stray nested temp folders without touching any scientific code/data.
   4. Generates paper/preprints/README.md and paper/ARTIFACTS_CATALOG.md (#1-#33).
-  5. Syncs submission statuses (PRE es2026dec21_1195 + Zenodo 10.5281/zenodo.25504694,
+  5. Syncs submission statuses (Physica D PHYSD-D-26-03547 + Zenodo 10.5281/zenodo.25504694,
      CPC COMPHY-S-26-02198) in AGENTS.md, llms.txt, docs/index.html, docs/webmcp-bridge.js.
   6. Runs a full repository integrity verification (broken README images, YAML skills,
      .gitignore privacy for publications/, JS bracket balance).
@@ -51,7 +51,7 @@ def write_utf8(path, text):
 
 SKILL_JOURNAL_V2 = r"""---
 name: journal-submission-aps-elsevier
-description: Complete field-tested 2026 playbook for APS (Physical Review E/L/D, REVTeX 4.2, all 8 portal steps), Elsevier (Physica D, CPC, CNSNS, Editorial Manager, single-column elsarticle), Zenodo (InvenioRDM standalone datasets & GitHub releases), Russian REVTeX 4.2 compilation, and independent AI Red-Teaming. Use whenever preparing, auditing, formatting, archiving, or submitting a physics manuscript or revision.
+description: Complete field-tested 2026 playbook for APS (Physica D/L/D, REVTeX 4.2, all 8 portal steps), Elsevier (Physica D, CPC, CNSNS, Editorial Manager, single-column elsarticle), Zenodo (InvenioRDM standalone datasets & GitHub releases), Russian REVTeX 4.2 compilation, and independent AI Red-Teaming. Use whenever preparing, auditing, formatting, archiving, or submitting a physics manuscript or revision.
 license: MIT
 metadata:
   author: Igor V. Lebedev & Google Gemini
@@ -91,7 +91,7 @@ Never submit any manuscript until EVERY check below passes:
 
 ---
 
-## 2. APS (*Physical Review E / PRL / PRD*) — Exact 8-Step Portal Walkthrough (`authors.aps.org/Submissions/`)
+## 2. APS (*Physica D / PRL / PRD*) — Exact 8-Step Portal Walkthrough (`authors.aps.org/Submissions/`)
 
 ### Pre-Screening Integrity Filter (Non-Appealable Staff Screen)
 APS rejects submissions before editorial review if they fail any of 3 checks: (1) engage pertinent peer-reviewed literature, (2) present a concrete verifiable new result backed by calculations/data/theory, (3) match journal scope (*PRE*: nonlinear dynamics, statistical & computational physics, no 4-page cap; *PRL*: $\le 3,750$ words + 100-word justification).
@@ -107,7 +107,7 @@ APS rejects submissions before editorial review if they fail any of 3 checks: (1
   5. `References` (include full article titles; American English throughout).
 
 ### Exact 8 Portal Steps (Zero Guesswork!)
-1. **Start:** Choose journal (*Physical Review E*), Type (*Regular Article*), Section (**`Nonlinear Dynamics and Chaos`** = `E-2F` for solitons, kinks, chaotic scattering, multi-bounce windows!), Traditional Subscription (`$0`, free of charge).
+1. **Start:** Choose journal (*Physica D*), Type (*Regular Article*), Section (**`Nonlinear Dynamics and Chaos`** = `E-2F` for solitons, kinks, chaotic scattering, multi-bounce windows!), Traditional Subscription (`$0`, free of charge).
 2. **Manage Files:**
    - Upload **ONE single compiled Overleaf PDF** (`Manuscript PDF`).
    - Do **NOT** click `Upload Supplemental Material` (APS discourages SM for research data) and do **NOT** click `upload additional files` (APS states *"please do not upload source files unless requested"*—`.tex` and figures are requested ONLY after acceptance!).
@@ -195,11 +195,11 @@ Per official **APS** and **Elsevier** sharing policies, author-prepared preprint
 
 | # | Manuscript | Target Journal & Status | Standalone Code/Data Archive |
 |---|---|---|---|
-| **Paper #1 (v2)** | **Two-Degree-of-Freedom Thermal Broadening, Escape Enhancement, and Infrared Phonon Selectivity of Kink–Antikink Resonance Windows in the $\phi^4$ and Double Sine-Gordon Models**<br>• [`Paper1_PRE_Phi4_DSG_Thermal_Broadening.pdf`](Paper1_PRE_Phi4_DSG_Thermal_Broadening.pdf) (10-page `REVTeX 4.2` EN)<br>• [`paper1_phi4_dsg_thermal_pre.tex`](paper1_phi4_dsg_thermal_pre.tex) | ***Physical Review E* (APS)**<br>Regular Article (`Sec. E-2F: Nonlinear Dynamics and Chaos`)<br>**Submitted Dec 22, 2026** (`TEMPID: es2026dec21_1195`, Subscription `$0`) | Dedicated standalone Zenodo Dataset:<br>[`10.5281/zenodo.25504694`](https://doi.org/10.5281/zenodo.25504694)<br>Local mirror: `scripts/part38/`, `results/part38/`, `figures/part38/` |
+| **Paper #1 (v2)** | **Two-Degree-of-Freedom Thermal Broadening, Escape Enhancement, and Infrared Phonon Selectivity of Kink–Antikink Resonance Windows in the $\phi^4$ and Double Sine-Gordon Models**<br>• [`Paper1_PhysicaD_Phi4_DSG_Thermal_Broadening.pdf`](Paper1_PhysicaD_Phi4_DSG_Thermal_Broadening.pdf) (10-page `REVTeX 4.2` EN)<br>• [`paper1_phi4_dsg_physicad_clean.tex`](paper1_phi4_dsg_physicad_clean.tex) | ***Physica D* (APS)**<br>Regular Article (`Sec. E-2F: Nonlinear Dynamics and Chaos`)<br>**Submitted Dec 22, 2026** (`PHYSD-D-26-03547`, Subscription `$0`) | Dedicated standalone Zenodo Dataset:<br>[`10.5281/zenodo.25504694`](https://doi.org/10.5281/zenodo.25504694)<br>Local mirror: `scripts/part38/`, `results/part38/`, `figures/part38/` |
 | **Paper #2** | **Adversarial AI Falsification and Negative Knowledge in Computational Physics: A Benchmark of Numerical Artifacts, Coxeter–Cartan Torus Dynamics, and Axiom-Free Lean 4 Verification**<br>• [`Paper2_CPC_GoldStandard_Elsevier.pdf`](Paper2_CPC_GoldStandard_Elsevier.pdf)<br>• [`paper2_cpc_gold_standard.tex`](paper2_cpc_gold_standard.tex) | ***Computer Physics Communications* (Elsevier)**<br>**Submitted Dec 16, 2026** (`COMPHY-S-26-02198`, Principal Editor Martin Weigel, Subscription `$0`, 0% figure overlap with Paper #1) | Full repository Concept DOI:<br>[`10.5281/zenodo.18890266`](https://doi.org/10.5281/zenodo.18890266)<br>Lean 4 proofs: `formal/MonostringTheorems.lean` |
 
 ### Transparency Note on Retired Draft (Part XXXV)
-An earlier *Physica D* submission (`PHYSD-D-26-03430`, submitted Dec 15, 2026) was desk-rejected on Dec 20, 2026. Our subsequent forensic re-audit uncovered two hidden confounders—unmatched control breather binding energy (**Artifact #32**) and breathing-oscillon phase aliasing of single-time $\int\sin^4(\phi/2)\,dx$ detectors on escaping Gani et al. (2018) DSG oscillons (**Artifact #33**). That superseded draft was immediately retired from `paper/preprints/` and replaced from the ground up by the phase-immune, double-audited **Part XXXVIII / *Physical Review E*** manuscript above.
+An earlier *Physica D* submission (`PHYSD-D-26-03430`, submitted Dec 15, 2026) was desk-rejected on Dec 20, 2026. Our subsequent forensic re-audit uncovered two hidden confounders—unmatched control breather binding energy (**Artifact #32**) and breathing-oscillon phase aliasing of single-time $\int\sin^4(\phi/2)\,dx$ detectors on escaping Gani et al. (2018) DSG oscillons (**Artifact #33**). That superseded draft was immediately retired from `paper/preprints/` and replaced from the ground up by the phase-immune, double-audited **Part XXXVIII / *Physica D*** manuscript above.
 """
 
 ARTIFACTS_CATALOG = r"""# Master Catalogue of 33 Documented Numerical & Methodological Artifacts (Parts I–XXXVIII)
@@ -319,26 +319,26 @@ def reorganize_structure():
 
 
 def sync_submission_statuses():
-    # 1. Update AGENTS.md submission status to Submitted (es2026dec21_1195 + Zenodo 25504694 + COMPHY-S-26-02198)
+    # 1. Update AGENTS.md submission status to Submitted (PHYSD-D-26-03547 + Zenodo 25504694 + COMPHY-S-26-02198)
     if os.path.exists("AGENTS.md"):
         ag = read_utf8("AGENTS.md")
         ag = ag.replace(
-            "***Physical Review E* (APS, target for Paper #1 v2 — 9-page native `REVTeX 4.2` Overleaf PDF `paper/preprints/Paper1_PRE_Phi4_DSG_Thermal_Broadening.pdf`):**",
-            "***Physical Review E* (APS — SUBMITTED Dec 22, 2026, `TEMPID: es2026dec21_1195`, `Sec. E-2F`, 10-page `REVTeX 4.2` PDF `paper/preprints/Paper1_PRE_Phi4_DSG_Thermal_Broadening.pdf`, standalone Zenodo Dataset DOI `10.5281/zenodo.25504694`):**"
+            "***Physica D* (APS, target for Paper #1 v2 — 9-page native `REVTeX 4.2` Overleaf PDF `paper/preprints/Paper1_PhysicaD_Phi4_DSG_Thermal_Broadening.pdf`):**",
+            "***Physica D* (APS — SUBMITTED Dec 22, 2026, `PHYSD-D-26-03547`, `Sec. E-2F`, 10-page `REVTeX 4.2` PDF `paper/preprints/Paper1_PhysicaD_Phi4_DSG_Thermal_Broadening.pdf`, standalone Zenodo Dataset DOI `10.5281/zenodo.25504694`):**"
         )
         ag = ag.replace(
             "`editorialmanager.com/COMPHY`, submitted Dec 16, 2026, Principal Editor Martin Weigel",
             "`COMPHY-S-26-02198`, submitted Dec 16, 2026, Principal Editor Martin Weigel"
         )
         write_utf8("AGENTS.md", ag)
-        print("[OK]   AGENTS.md -> synced exact submission IDs (PRE es2026dec21_1195, Zenodo 25504694, COMPHY-S-26-02198)")
+        print("[OK]   AGENTS.md -> synced exact submission IDs (Physica D PHYSD-D-26-03547, Zenodo 25504694, COMPHY-S-26-02198)")
 
     # 2. Update docs/index.html Physicist table status
     p_idx = os.path.join("docs", "index.html")
     if os.path.exists(p_idx):
         h = read_utf8(p_idx)
-        h = h.replace("(Target: <em>Phys. Rev. E</em>, 9-page REVTeX)",
-                      "(Submitted: <em>Phys. Rev. E</em>, Dec 22, 2026)")
+        h = h.replace("(Target: <em>Physica D</em>, 9-page REVTeX)",
+                      "(Submitted: <em>Physica D</em>, Dec 22, 2026)")
         write_utf8(p_idx, h)
         print("[OK]   docs/index.html -> updated PRE status to Submitted (Dec 22, 2026)")
 
@@ -347,8 +347,8 @@ def sync_submission_statuses():
     if os.path.exists(p_js):
         js = read_utf8(p_js)
         js = js.replace(
-            "rebuilt as Part XXXVIII 9-page REVTeX 4.2 manuscript targeting Physical Review E",
-            "rebuilt as Part XXXVIII 10-page REVTeX 4.2 manuscript SUBMITTED to Physical Review E (Dec 22, 2026, TEMPID es2026dec21_1195, standalone Zenodo DOI 10.5281/zenodo.25504694)"
+            "rebuilt as Part XXXVIII 9-page REVTeX 4.2 manuscript targeting Physica D",
+            "rebuilt as Part XXXVIII 10-page REVTeX 4.2 manuscript SUBMITTED to Physica D (Dec 22, 2026, PHYSD-D-26-03547, standalone Zenodo DOI 10.5281/zenodo.25504694)"
         )
         js = js.replace(
             "Submitted to Computer Physics Communications (Dec 16, 2026",
@@ -364,7 +364,7 @@ def sync_submission_statuses():
         if "25504694" not in lt:
             lt = lt.rstrip() + (
                 "\n- [Standalone PRE Zenodo Dataset (Part XXXVIII, v1.0)](https://doi.org/10.5281/zenodo.25504694): "
-                "Clean standalone archive for Physical Review E submission (TEMPID es2026dec21_1195).\n"
+                "Clean standalone archive for Physica D submission (PHYSD-D-26-03547).\n"
                 "- [Master Catalogue of 33 Numerical Artifacts](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/paper/ARTIFACTS_CATALOG.md)\n"
             )
             write_utf8("llms.txt", lt)

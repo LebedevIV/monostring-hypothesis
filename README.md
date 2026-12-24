@@ -11,7 +11,7 @@
 
 **38 computational experiments across 9 mathematical frameworks → 100% Falsification of Classical Torus Models, Discovery of Wobble-Assisted Stochastic Bion Fission in Double Sine-Gordon Systems, and Formulation of the Quantum Monism Epilogue (MERA / Page–Wootters / Resonance Sieve / QED₂ Quark Confinement & String Breaking)**
 
-**Authors:** Igor V. Lebedev, Google Gemini (AI Research Co-Author: `v0` & `Parts XXV–XXXVIII`), Anthropic Claude (AI Research Co-Author: `Parts I–XXIV`)
+**Author:** Igor V. Lebedev — *in transparent AI-assisted collaboration with* Google Gemini (AI Research Partner: `v0` & `Parts XXV–XXXVIII`), Anthropic Claude (AI Research Partner: `Parts I–XXIV`)
 
 ---
 
@@ -72,11 +72,11 @@ Instead of stopping at suggestive numerical coincidences (such as $D_{\text{KY}}
 | **XXXIV** | **Bridging to Real QFT: Dirac Quarks, Confinement & Quantum String Breaking ($\text{QED}_2$)** | Exact diagonalization of $N=12$ qubits ($\dim\mathcal{H}_{\text{phys}}=924$) mapped via Jordan–Wigner to Kogut–Susskind Dirac quarks + $U(1)$ gauge flux:<br>1) Heavy quarks ($m_q=15$): unbreakable linear confinement string $V(R) = \sigma R$ ($r=1.000$);<br>2) Dynamical light quarks ($m_q=0.18$): **Quantum String Breaking** at $R_{\text{crit}}=4$—a $q_{\text{vac}}\bar{q}_{\text{vac}}$ pair pops from vacuum ($\Delta N = 1.58$), screening central string flux to zero ($E_{\text{mid}}: 0.63 \to 0.02 \to 0.00$) and fissioning 1 flux string into 2 mesons;<br>3) Real-time unitary evolution $e^{-i\hat{H}t}$ generates a Schwinger quark-pair cascade ($N_{q\bar{q}}: 0 \to 3.82$ pairs) | ✅ Theorem 18 / Exact QFT Bridge (Epilogue Part 4) |
 | **XXXVI** | **Real Dirac Electron QFT $\leftrightarrow$ Quantum Monism & 1.64M-D Fully Quantized Two-Field Interaction ($\hat{\psi}\leftrightarrow\hat{\Phi}$)** | 1) Blind Part XXXII MERA fails on the real $N=16$ Dirac sea ($F=4.4\times 10^{-6}, \text{Var}(Q)=15.1$), whereas $U(1)$ pair-doubling 1-root MERA (GPU `autograd`, 56 params) hits $E=98.0\%, r_{\text{RT}}=0.99983$ ($m_e=0$) and **$E=99.996\%, F=0.99984$** ($m_e=0.70$).<br>2) $N=64$ Dirac–Yukawa QFT: spontaneous mass generation from $m_0=0$ ($g_c\approx 0.60$), real-time Higgs-bag bound pair oscillations (`Sep: 6.0 -> -2.88 -> 6.0`, $\Delta E/E_0=2.7\times 10^{-6}$) exposing band-top negative-mass inversion (**Artifact #30**), and Jackiw–Rebbi soliton zero modes ($|E_0|=1.8\times 10^{-7}, 99.3\%$ in kink cores).<br>3) **1,638,400-D fully quantized 2-field QFT** ($N=6, d_{\text{bos}}=4$, Kaggle Dual-T4): exact virtual-boson binding $E_{\text{bind}} = 0 \to -0.3866$ ($22.3\%$ mass defect, Fock convergence $0.19\%$ on $N=4$), critical peak in vacuum inter-field entanglement $S_{\text{ent}}(\hat{\psi}:\hat{\Phi}) = 0.550$ ($g=0.90$), $77\%$ condensate melt in 2e bag ($S_{\text{ent}}=1.171$), and on-site bunching $C(0)=+0.076$ vs $C(2)=-0.015$ | ✅ Theorem 19 / Artifact #30 (Two-Field QFT Bridge) |
 | **XXXVII** | **Real $(2+1)$D Lattice $\text{QED}_3$: Dynamical Magnetic Field $\hat{B}$, Transverse Photons & 2D Dipole Field Lines (`1,953,125-D` GPU)** | Exact 2D Gauss-law dual-loop $\text{QED}_3$ (local `float64` + Kaggle Dual-T4 GPU up to $\dim=5^9=\mathbf{1,953,125}$, CPU/GPU verified to 6 digits):<br>1) **2D Faraday Dipole ($3\times 3, \Lambda=2$):** Rigid 1D string at $g=2.40$ (`99.96%` center) melts at $g=0.75$ into **`61.88%` 2D transverse side flux** ($V/V_{\text{rigid}}=0.4523, P_{\text{bound}}=2.84\%$), softening $V(R=1..3)$ from linear (`0.999`) to sub-linear 2D Coulomb (`0.603 -> 0.479`).<br>2) **Artifact #31:** Spin-1 $\Lambda=1$ truncation saturates ($46\%$) at weak $g$, causing $+57\%$ fake gap inflation & spurious dipole re-confinement (`43.4% -> 15.7%`).<br>3) **390,625-D Transverse Maxwell Photons ($L_p=8, \Lambda=2$):** Light cone sweeps all 8 plaquettes (`max_disp=2.753`, $\Delta E=3.7\times 10^{-14}$, out-of-phase $\hat{E}\leftrightarrow\hat{B}$) vs. `0.001` confined ($g=2.0$) & **`1.4e-17` exact zero** at $\hat{B}=0$; plaquette MI $I(p_0:p_r)$ surges $64,000\times$ ($r=1$) to $5\times 10^9\times$ ($r=3$) | ✅ Theorem 20 / Artifact #31 ($(2+1)$D $\text{QED}_3$ Bridge) |
-| **XXXVIII** | **Two-DOF Thermal Broadening in $\phi^4$, Causal Ablation & 4-Channel DSG Branching (Artifacts #32–#33 Resolved; *PRE* Preprint)** | ~35,000 zero-drag ($\gamma\equiv 0$) FP64 Kaggle Dual-T4 runs + 1,536 zero-phonon causal ablation runs using strictly phase-immune bath-subtracted energy & plateau classifiers:<br>1) **Artifacts #32 & #33 exposed:** Shallow SG breathers ($\omega_b=0.02$) break up at `14–33%`, and single-time $\int\sin^4(\phi/2)\,dx$ suffers breathing-oscillon phase aliasing (`0.0006–1.71`) on escaping DSG oscillons (retiring the Part XXXV *Physica D* draft).<br>2) **Theorem 21 ($\phi^4$ 2-DOF Broadening Law):** Measured broadening equals $\sigma_{\mathrm{2DOF}} = \sqrt{T/M_{\mathrm{kink}}} = \sqrt{2}\,\sigma_{v_{\mathrm{imp}}}^{\mathrm{eq}}$ ($\mathcal{R}_{\mathrm{true}}=1.26\text{--}1.57$, cutting 1-DOF RMSE `0.086 -> 0.032` at $T=5\times 10^{-5}$; $T_{1/2}\approx 0.550\,M_{\mathrm{kink}}(\Delta v_w)^2$). Direct causal ablation with **zero continuum phonons** proves thermalizing the 2 Pöschl–Teller shape modes closes the $21.6\%$ ($p=2.2\times 10^{-5}$) 1-DOF gap to within `0.7–3.4%` of the full 2,600-mode GPU bath ($p=0.50\text{--}0.91$).<br>3) **UV-Finiteness & IR Selectivity:** Flat across $k_{\mathrm{cut}}=1.5\text{--}31.4$ (`20.8×` energy); monotonic IR-to-UV decay (`41.4% -> 0.0%` in UV $[5.50, 5.75]$ despite `13.8×` energy); grid ($p=0.72\text{--}1.00$) & horizon ($p=1.00$) convergence.<br>4) **DSG ($\eta=0.75$) 4-Channel Branching:** Clean thermal switching among `TRUE K+AK`, `BION`, `2-OSC`, and `3-OSC` (`v=0.185` $K\bar{K}$ `100% -> 16%`; `v=0.215` bion `100% -> 50% K+AK`) | ✅ Theorem 21 / Artifacts #32–#33 (Standalone *PRE* Manuscript) |
+| **XXXVIII** | **Two-DOF Thermal Broadening in $\phi^4$, Causal Ablation & 4-Channel DSG Branching (Artifacts #32–#33 Resolved; Submitted Manuscript)** | ~35,000 zero-drag ($\gamma\equiv 0$) FP64 Kaggle Dual-T4 runs + 1,536 zero-phonon causal ablation runs using strictly phase-immune bath-subtracted energy & plateau classifiers:<br>1) **Artifacts #32 & #33 exposed:** Shallow SG breathers ($\omega_b=0.02$) break up at `14–33%`, and single-time $\int\sin^4(\phi/2)\,dx$ suffers breathing-oscillon phase aliasing (`0.0006–1.71`) on escaping DSG oscillons (superseding the preliminary Part XXXV draft).<br>2) **Theorem 21 ($\phi^4$ 2-DOF Broadening Law):** Measured broadening equals $\sigma_{\mathrm{2DOF}} = \sqrt{T/M_{\mathrm{kink}}} = \sqrt{2}\,\sigma_{v_{\mathrm{imp}}}^{\mathrm{eq}}$ ($\mathcal{R}_{\mathrm{true}}=1.26\text{--}1.57$, cutting 1-DOF RMSE `0.086 -> 0.032` at $T=5\times 10^{-5}$; $T_{1/2}\approx 0.550\,M_{\mathrm{kink}}(\Delta v_w)^2$). Direct causal ablation with **zero continuum phonons** proves thermalizing the 2 Pöschl–Teller shape modes closes the $21.6\%$ ($p=2.2\times 10^{-5}$) 1-DOF gap to within `0.7–3.4%` of the full 2,600-mode GPU bath ($p=0.50\text{--}0.91$).<br>3) **UV-Finiteness & IR Selectivity:** Flat across $k_{\mathrm{cut}}=1.5\text{--}31.4$ (`20.8×` energy); monotonic IR-to-UV decay (`41.4% -> 0.0%` in UV $[5.50, 5.75]$ despite `13.8×` energy); grid ($p=0.72\text{--}1.00$) & horizon ($p=1.00$) convergence.<br>4) **DSG ($\eta=0.75$) 4-Channel Branching:** Clean thermal switching among `TRUE K+AK`, `BION`, `2-OSC`, and `3-OSC` (`v=0.185` $K\bar{K}$ `100% -> 16%`; `v=0.215` bion `100% -> 50% K+AK`) | ✅ Theorem 21 / Artifacts #32–#33 (Standalone *Physica D* Manuscript) |
 
 ---
 
-## Key Figures from Parts XXX–XXXVIIII
+## Key Figures from Parts XXX–XXXVIII
 
 ### 1. Standalone Soliton Physics: Exploratory Phase Decoherence & 2-DOF Theory (Part XXX)
 ![Part XXX Double Sine-Gordon Bion Fission Figure](figures/part30/part30_dsg_bion_fission_figure.png)
@@ -93,10 +93,10 @@ Instead of stopping at suggestive numerical coincidences (such as $D_{\text{KY}}
 ### 5. Bridging to Real QFT: Emergent Dirac Quarks, Linear Confinement & Quantum String Breaking (Part XXXIV)
 ![Part XXXIV Schwinger Quark Confinement Figure](figures/part34/part34_schwinger_quark_confinement_figure.png)
 
-### 6. 55,000-Trajectory Dual-GPU Audit: Zero-Drag DSG Phase Map & Window Decoherence (Part XXXV — *Physica D* Fig. 1)
+### 6. 55,000-Trajectory Dual-GPU Audit: Zero-Drag DSG Phase Map & Window Decoherence (Part XXXV — Exploratory DSG Audit Fig. 1)
 ![Part XXXV Gold Standard Phase Map](figures/part35/fig1_physica_d_gold_phase_map.png)
 
-### 7. Non-Monotonic Stochastic Resonance Bell Peaks vs. `0/768` Integrable SG Control (Part XXXV — *Physica D* Fig. 2)
+### 7. Non-Monotonic Stochastic Resonance Bell Peaks vs. `0/768` Integrable SG Control (Part XXXV — Exploratory DSG Audit Fig. 2)
 ![Part XXXV Gold Standard Stochastic Resonance](figures/part35/fig2_physica_d_gold_stochastic_resonance.png)
 
 ### 8. Real Dirac Electron QFT ↔ Quantum Monism, Yukawa Bound Pair & Jackiw–Rebbi Solitons (Part XXXVI, Stage 1)
@@ -111,11 +111,11 @@ Instead of stopping at suggestive numerical coincidences (such as $D_{\text{KY}}
 ### 11. 1,953,125-D $(2+1)$D Faraday Dipole Field Lines & 390,625-D Transverse Maxwell Photons (Part XXXVII, Stage 2)
 ![Part XXXVII Stage 2 1.95M-D QED3](figures/part37/part37_stage2_qed3_2M_gpu_figure.png)
 
-### 12. Phase-Immune $\phi^4$ & DSG Zero-Temperature Maps and 2D Thermal Phase Diagram (Part XXXVIII — *PRE* Figs. 1–2)
+### 12. Phase-Immune $\phi^4$ & DSG Zero-Temperature Maps and 2D Thermal Phase Diagram (Part XXXVIII — Manuscript Figs. 1–2)
 ![Part XXXVIII T=0 Maps](figures/part38/fig1.png)
 ![Part XXXVIII 2D Phase Diagram](figures/part38/fig2.png)
 
-### 13. Exact $\sqrt{2}$ Two-DOF Broadening Law, Causal Shape-Mode Ablation, UV-Finiteness & DSG 4-Channel Branching (Part XXXVIII — *PRE* Figs. 3–5)
+### 13. Exact $\sqrt{2}$ Two-DOF Broadening Law, Causal Shape-Mode Ablation, UV-Finiteness & DSG 4-Channel Branching (Part XXXVIII — Manuscript Figs. 3–5)
 ![Part XXXVIII 2-DOF & Causal Ablation](figures/part38/fig3.png)
 ![Part XXXVIII UV-Cutoff, Spectroscopy & Convergence](figures/part38/fig4.png)
 ![Part XXXVIII DSG 4-Channel Branching](figures/part38/fig5.png)
@@ -126,7 +126,7 @@ Instead of stopping at suggestive numerical coincidences (such as $D_{\text{KY}}
 
 | Category | Count | Details |
 |---|---|---|
-| **Total computational parts** | **37** | Across 9 mathematical frameworks (2025–2026) |
+| **Total computational parts** | **38** | Across 9 mathematical frameworks (2025–2026) |
 | **Classical Monostring hypotheses falsified** | **27 / 27** | 100% of classical torus ($E_6/E_8$), emergent-gravity, inflationary, QFT-slope, and Dark Energy claims |
 | **Standalone nonlinear soliton physics results** | **3 parts** | Parts XXIV, XXVIII, XXX: Wobble-Assisted Stochastic Bion Fission & 2-DOF Collective-Coordinate Theory (+ Part XXIX 2D topological vortex fission) |
 | **Quantum Monism Epilogue & QFT synthesis** | **4 parts** | Parts XXXI–XXXIV: Isometric Hilbert-space doubling (MERA), Page–Wootters time, Three-Phase Self-Assembly, Deterministic Action Sieve ($\to |\psi|^2$), and $\text{QED}_2$ Quark Confinement / String Breaking |
@@ -150,8 +150,8 @@ Instead of stopping at suggestive numerical coincidences (such as $D_{\text{KY}}
 ## Author Contributions (CRediT Taxonomy)
 
 - **Igor V. Lebedev:** Conceptualization of the Monostring (Single Protoelement) Hypothesis; Philosophical foundations; Methodology & execution of all numerical simulations (Parts I–XXXIV); Data curation; Repository & Zenodo maintenance; Writing – original draft & editing.
-- **Google Gemini (AI Research Co-Author):** Initial prototype (`v0`); Critical methodological audit of the 24-part campaign; Theoretical design and Numba/Python implementation of the closure, soliton, Quantum Monism, and QFT Schwinger suites (Parts XXV–XXXIV); Formulation of Theorems 12–18 and Artifacts #21–#26; Publication figures & synthesis.
-- **Anthropic Claude (AI Research Co-Author):** Adversarial falsification architecture and software implementation for Parts I–XXIV (`v1–v7`, Higgs/Gauge labs, spectral/algebraic/cosmological/soliton modules); Formulation of Theorems 1–11 and Artifacts #1–#20; Manuscript drafting for Parts I–XXIV.
+- **Google Gemini (AI Research Partner & Collaborative Assistant):** Initial prototype (`v0`); Critical methodological audit of the 24-part campaign; Theoretical design and Numba/Python implementation of the closure, soliton, Quantum Monism, and QFT Schwinger suites (Parts XXV–XXXIV); Formulation of Theorems 12–18 and Artifacts #21–#26; Publication figures & synthesis.
+- **Anthropic Claude (AI Research Partner & Collaborative Assistant):** Adversarial falsification architecture and software implementation for Parts I–XXIV (`v1–v7`, Higgs/Gauge labs, spectral/algebraic/cosmological/soliton modules); Formulation of Theorems 1–11 and Artifacts #1–#20; Manuscript drafting for Parts I–XXIV.
 
 ---
 
