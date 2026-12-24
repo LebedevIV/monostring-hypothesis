@@ -1,7 +1,7 @@
 # AGENTS.md — AI Co-Author Context Passport & Repository Operating Manual
 
 **Repository:** `https://github.com/LebedevIV/monostring-hypothesis`
-**Release Version:** `v21.4.0` (38 Experiments | 21 Theorems | 33 Main-Catalogue Artifacts)
+**Release Version:** `v21.6.0` (38 Experiments | 21 Theorems | 33 Main-Catalogue Artifacts)
 **Zenodo DOIs:** Permanent Concept DOI `10.5281/zenodo.18890266` (all versions) | Versioned `v20.2.0` `10.5281/zenodo.25109418`
 **Lead Author:** Igor V. Lebedev (`Independent Researcher`, ORCID: `0009-0007-8694-0771`)
 **AI Co-Authors:** Google Gemini (`v0`, `Parts XXV–XXXVIII` & Lean 4), Anthropic Claude (`Parts I–XXIV`)

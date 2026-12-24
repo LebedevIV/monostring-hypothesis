@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Part XXXVI (Stage 2 — Kaggle Dual-GPU T4 x2, Native FP64):
+Part XXXVI (Stage 2 â€” Kaggle Dual-GPU T4 x2, Native FP64):
 1. PyTorch Analytic-Autograd Precision Ceiling for N=16 U(1) 1-Root MERA Fractal
    (Depth-1 & Depth-2 vs. Exact Massless/Massive Dirac Electron Vacuum).
 2. 100% FULLY QUANTIZED Two-Field QFT (Dirac Electrons + Quantized Bosons a_j, a_j^dag)

@@ -622,13 +622,13 @@ def main():
     ax = axes[1, 1]
     rs = np.arange(1, 8)
     ax.semilogy(rs, mi_bridge["maxwell_g080"]["I_0_r"], "g-o", lw=2.3, ms=5.5,
-                label=r"Maxwell Photon Phase ($g=0.80$): long-range plaquette $I(\square_0:\square_r)$")
+                label=r"Maxwell Photon Phase ($g=0.80$): long-range plaquette $I(p_0:p_r)$")
     ax.semilogy(rs, mi_bridge["crossover_g120"]["I_0_r"], "b--s", lw=1.9, ms=5.0,
                 label=r"Crossover ($g=1.20$)")
     ax.semilogy(rs, mi_bridge["confined_g200"]["I_0_r"], "r:^", lw=1.9, ms=5.0,
                 label=r"Confined Strong Coupling ($g=2.00$): rapid exponential decay")
     ax.set_xlabel(r"Plaquette Separation $r$")
-    ax.set_ylabel(r"Quantum Mutual Information $I(\square_0 : \square_r)$ (log)")
+    ax.set_ylabel(r"Quantum Mutual Information $I(p_0 : p_r)$ (log)")
     ax.set_ylim(1e-12, 1.0)
     ax.grid(True, which="both", alpha=0.25)
     ax.legend(loc="lower left", framealpha=0.92, fontsize=6.9)

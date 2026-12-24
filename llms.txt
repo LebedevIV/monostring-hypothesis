@@ -52,3 +52,6 @@
 - [Part XXXVIII Raw JSON Dataset](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/results/part38/kaggle_t4x2_phi4_dsg_clean_v3.json)
 - [Standalone Manuscript Zenodo Dataset (Part XXXVIII, v1.0)](https://doi.org/10.5281/zenodo.25504694): Clean standalone archive for the standalone thermal kink-scattering study.
 - [Master Catalogue of 33 Numerical Artifacts](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/paper/ARTIFACTS_CATALOG.md)
+- [5-Layer Self-Evolving Research Harness Template (`docs/HARNESS_ARCHITECTURE.md`)](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/docs/HARNESS_ARCHITECTURE.md): Forkable open-science blueprint for AI-assisted research (Biphasic Mode, ACE weighted playbook, mechanical verifier gate).
+- [Living Weighted ACE Playbook (`.agents/HARNESS_PLAYBOOK.md`)](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/.agents/HARNESS_PLAYBOOK.md)
+- [1-Second Deterministic Harness Verifier (`scripts/common/verify_harness.py`)](https://raw.githubusercontent.com/LebedevIV/monostring-hypothesis/main/scripts/common/verify_harness.py)

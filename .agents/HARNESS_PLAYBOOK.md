@@ -1,0 +1,67 @@
+# HARNESS_PLAYBOOK.md — Living Weighted Experience Ledger (ACE / REINS Pattern)
+
+> **Purpose:** Implements the *Agentic Context Engineering* (ACE, Stanford, ICLR 2026) and *Self-Evolving Harness* (REINS, NeurIPS 2026) paradigm for AI-assisted theoretical & computational physics. Instead of blindly rewriting rules (which causes *Context Collapse* and *Context Rot*), heuristics evolve via **small atomic delta updates** with evidence counters `[+helpful / -harmful]` and explicit **regime/scope boundaries**.
+
+---
+
+## 1. Biphasic Operating Mode ("Wild Horse vs. Bridled Horse")
+
+Do NOT enforce 50% stiffness everywhere at once. Separate creative exploration from strict verification in time:
+
+- **Phase A — `[DIVERGENT / EXPLORE]` (Wild Horse — High Creative Freedom):**
+  - *When:* Brainstorming physical intuitions, geometric analogies (CRT beam, Resonance Sieve, 3D trampoline, informational black hole), and new bridges.
+  - *Active Constraints (ONLY 2):* (1) Never misrepresent established textbook physics; (2) Every bold idea must end with a concrete, falsifiable numerical or analytical test.
+- **Phase B — `[CONVERGENT / VERIFY]` (Bridled Horse — Strict Mechanical Gates):**
+  - *When:* Implementing solvers, running controls, auditing derivations, preparing manuscripts, or committing to Git.
+  - *Active Gates:* By-hand scaling estimates, dual-engine `float64` checks, 4-axis stability audits (`.agents/skills/mosaic-theory-consistency-protocol/SKILL.md`), `py scripts/common/verify_harness.py`, Lean 4 `#print axioms`, and cold second-model Red-Team audit.
+
+---
+
+## 2. Anti-Collapse & Anti-Tampering Governance (Three-Key Rule)
+
+1. **Delta-Only Updates (No Full Rewrites):** Never compress or rewrite this ledger from scratch. Increment `[+N / -M]` counters, add a new `H-NNN` row, or narrow a rule's scope (`ACTIVE -> ATTENUATED`).
+2. **Attenuate, Don't Erase:** Heuristics that failed in Regime A often succeed in Regime B (see `H-010`, `H-012`). Narrow their scope and lower priority rather than erasing memory of *why* they failed.
+3. **Gated Retrospectives (Avoid Overfitting):** Update this playbook **only at milestones** (completed Part, caught artifact, journal decision, or Red-Team audit)—never after trivial edits.
+4. **Three-Key Ratification (Prevent Rule Tampering):** Primary AI (`Generator / Reflector`) proposes playbook deltas; an independent Cold AI (`Auditor`) challenges assumptions without backstory; Human Lead (`Igor V. Lebedev`) ratifies permanent changes to deterministic gates (`scripts/common/verify_harness.py`, `formal/MonostringTheorems.lean`).
+
+---
+
+## 3. Weighted Heuristics Ledger (Seeded from Parts I–XXXVIII)
+
+Status legend:
+- `🟢 ACTIVE` — High-confidence proven practice; prioritize strongly.
+- `🔵 CONDITIONAL` — Valid strictly when explicit precondition holds.
+- `🟡 ATTENUATED` — Failed in one regime; scope narrowed (retained to prevent amnesia & allow reuse where valid).
+- `⚪ EXPLORE` — Newly introduced practice under active evaluation.
+
+| ID | Status | Score | Heuristic & Verified Scope | Evidence / Origin |
+|---|---|---|---|---|
+| **H-001** | `🟢 ACTIVE` | `[+12 / -0]` | **By-hand analytical estimate FIRST, GPU sweep SECOND.** Any discrepancy $\ge 1.3\times$ flags either a bug or a missing physical DOF. | Caught $\sqrt{2}$ CM velocity factor & $T_{1/2} \approx 0.550 M(\Delta v_w)^2$ (Part XXXVIII). |
+| **H-002** | `🟢 ACTIVE` | `[+9 / -0]` | **Subspace- & binding-energy-matched null controls.** Never compare a constrained manifold or super-threshold pair against an unmatched ambient null. | Killed $E_6$ memory ($p=1.000$, #21) and unmatched SG breather (#32). |
+| **H-003** | `🟢 ACTIVE` | `[+8 / -0]` | **Phase-immune conserved-energy + topological-plateau classifiers** for soliton scattering (using exact lattice forward-diff matching Störmer–Verlet). | Eliminated breathing-oscillon aliasing (#33); enabled 4-channel DSG. |
+| **H-004** | `🟢 ACTIVE` | `[+6 / -0]` | **Exact relativity-of-simultaneity boosts** $t' = \mp\gamma v(x \pm x_0)$ when initializing moving oscillating bound modes at lab $t=0$. | Cut spurious momentum kick $87\times$ (`19.2% -> 0.23%`), aligned 8/8 ablation probes. |
+| **H-005** | `🟢 ACTIVE` | `[+7 / -0]` | **"Don't make the LLM do the linter's job."** Move deterministic syntax, link, encoding, and SHA-256 checks into `scripts/common/verify_harness.py`. | Prevents Context Rot & keeps LLM attention free for physics. |
+| **H-006** | `🟢 ACTIVE` | `[+5 / -0]` | **Cold second-model Red-Team audit** (standalone PDF + `.py` only, zero philosophical backstory) **followed by mechanical `float64` verification of every auditor claim.** | Caught Ref. `[17]` optics, Eq. (8) $E_{\mathrm{rem}}$, $t'$ boost; filtered auditor's `11.16×` vs `13.83×` slip. |
+| **H-007** | `🟢 ACTIVE` | `[+5 / -0]` | **Live web verification of EVERY `\bibitem` title/vol/page** prior to journal submission. | Caught AI-paraphrased `Quintero2001` & `Simas2016`; certified all 30/30 *Physica D* refs. |
+| **H-008** | `🟢 ACTIVE` | `[+4 / -0]` | **Standalone domain-specific Zenodo Dataset DOI** for narrow journal papers (separate from umbrella multi-topic repo). | Clean `10.5281/zenodo.25504694` for Paper #1 (`PHYSD-D-26-03547`). |
+| **H-009** | `🟢 ACTIVE` | `[+6 / -0]` | **Boundary-truncation audit $P(|m|=\Lambda)$ / $P(n=n_{\max})$** on every truncated QFT Hilbert space. | Certified `0.19%` Fock convergence (Part XXXVI) & caught $\Lambda=1$ fake re-confinement (#31). |
+| **H-010** | `🟡 ATTENUATED` | `[+2 / -3]` | **Single-time amplitude integral $\int \sin^4(\phi/2)\,dx$.** **FORBIDDEN** for fixed-$t$ classification of breathing oscillons (#33); **VALID** only for sustained time-integrated exit detection (`emptyTime > 12s`) or static kink tracking. | Retired in Part XXXVIII; works cleanly as browser auto-restart in `docs/index.html`. |
+| **H-011** | `🟡 ATTENUATED` | `[+1 / -2]` | **Symmetry-blind variational MERA.** **VALID** for exploring pure geometric attractors (Theorem 16, Part XXXII); **INVALID** for fermionic QFT vacua without exact $U(1)$ charge conservation. | Blind MERA gave $F=4.4\times 10^{-6}$ on Dirac sea; $U(1)$ pair-doubling hit `99.984%` (Part XXXVI). |
+| **H-012** | `🟡 ATTENUATED` | `[+1 / -2]` | **Spontaneous bond dimerization ($\theta_{\text{even}} \neq \theta_{\text{odd}}$).** Destructive geometric trap in empty MERA (#25), yet **CONSTRUCTIVE** chiral Higgs/Peierls mass generation with Dirac fermions! | Part XXXII (#25) vs. Part XXXVI (Bridge 2A). |
+| **H-013** | `🟡 ATTENUATED` | `[+0 / -2]` | **Matplotlib-drawn summary PDFs with colored boxes.** **DEPRECATED** for journal submissions (breaks Editorial Manager extraction & triggers desk rejects); **VALID** only for slides/posters. Always compile real Overleaf LaTeX (`elsarticle` / `REVTeX`). | Desk rejection lesson (`PHYSD-D-26-03430`, Dec 20, 2026). |
+| **H-014** | `🟡 ATTENUATED` | `[+1 / -1]` | **Dedicated "Methodological Pitfalls" debugging section.** **KEEP** in computational-methods venues (*CPC*) and `ARTIFACTS_CATALOG.md`; inside physics journals (*Physica D* / *PRE*), reframe neutrally as *Numerical Validation and Control Protocols*. | Upgraded in `PHYSD-D-26-03547` (Dec 24, 2026). |
+| **H-015** | `🔵 CONDITIONAL` | `[+4 / -0]` | **Staggered Kogut–Susskind wavepackets:** ALWAYS verify positive effective mass $d^2E/dp^2 > 0$ at Dirac-cone bottom $p=\pi/2$ (`(-1)^(j//2)`), never phaseless $p=0$. | Caught & resolved Artifact #30 (Part XXXVI). |
+| **H-016** | `⚪ EXPLORE` | `[+1 / -0]` | **Dual-AI team loop (`Architect + Cold Auditor`) + `verify_harness.py` pre-commit gate.** | Under active evaluation across `PHYSD-D-26-03547` & `COMPHY-S-26-02198` cycles. |
+
+---
+
+## 4. Milestone Retrospective Template (Copy-Paste After Major Parts / Decisions)
+
+```text
+HARNESS RETRO — [Date / Milestone]:
+1. What objectively worked (execution/referee verified)? -> [+1 to H-xxx or add H-new]
+2. What failed or caused friction (with exact root cause)? -> [-1 / attenuate H-xxx + narrow scope]
+3. Can any prose rule be promoted into `scripts/common/verify_harness.py`? -> [Yes/No -> add check]
+4. Context-Rot Check: Is `AGENTS.md` still concise (~150 lines)? Any duplicate rules to deduplicate?
+5. Human Ratification (Igor): [Approved / Modified]
+```

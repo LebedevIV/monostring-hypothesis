@@ -1,5 +1,12 @@
 # Changelog
 
+## [21.6.0] - 2026-12-24 — 5-Layer Self-Evolving Research Harness Template (ACE Playbook + Mechanical Gate)
+
+### Added (Co-authored with Google Gemini)
+- **Living ACE Weighted Playbook (`.agents/HARNESS_PLAYBOOK.md`):** Formalizes Biphasic Mode (`[DIVERGENT / EXPLORE]` vs. `[CONVERGENT / VERIFY]`), Three-Key Anti-Tampering Governance, and 16 scored experience heuristics (`H-001`–`H-016`) seeded from Parts I–XXXVIII (attenuating rather than erasing failed-regime rules).
+- **Deterministic Mechanical Gate (`scripts/common/verify_harness.py`):** 1-second 8-check repository verifier automating `.gitignore` privacy, UTF-8 LF YAML skills, byte-exact `agentskills.io` SHA-256, `node --check` JS syntax, exact-case GitHub links & DOI completeness, LaTeX `\bibitem` completeness, and Matplotlib mathtext bans.
+- **Public Research Harness Template Guide (`docs/HARNESS_ARCHITECTURE.md`):** Reusable 5-layer documentation for external researchers and visiting AI agents, linked across `AGENTS.md`, `README.md`, and `llms.txt`.
+
 ## [21.4.0] - 2026-12-23 — Hardened 4-Adapter WebMCP Architecture, Finalized PRE Submission & Full Repo Hygiene
 
 ### Added & Updated (Co-authored with Google Gemini)

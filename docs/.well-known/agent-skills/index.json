@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "Operates the live Monostring Interactive Physics Lab via W3C WebMCP (document.modelContext + AbortSignal), window.MonostringLabAPI (call/getSchema/subscribe), or hardened same-window postMessage (monostring.agent.v1). Use when interacting with the live web lab from a browser AI sidebar, extension, or agent.",
       "url": "https://lebedeviv.github.io/monostring-hypothesis/.well-known/agent-skills/monostring-web-lab/SKILL.md",
-      "digest": "sha256:ef3ecf4b463779c0f0a6e2f3cd1b1dd12ecabb792c75bc7d0872d001141633ab"
+      "digest": "sha256:3ffd1c465b0bb4493d843efd6a97c472ecd0113a65e4e4a7f3b726bf72bd4c15"
     }
   ]
 }
