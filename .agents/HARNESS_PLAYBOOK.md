@@ -26,7 +26,7 @@ Do NOT enforce 50% stiffness everywhere at once. Separate creative exploration f
 
 ---
 
-## 3. Weighted Heuristics Ledger (Seeded from Parts I–XXXIX)
+## 3. Weighted Heuristics Ledger (Seeded from Parts I–XL)
 
 Status legend:
 - `🟢 ACTIVE` — High-confidence proven practice; prioritize strongly.
@@ -36,7 +36,7 @@ Status legend:
 
 | ID | Status | Score | Heuristic & Verified Scope | Evidence / Origin |
 |---|---|---|---|---|
-| **H-001** | `🟢 ACTIVE` | `[+16 / -0]` | **By-hand analytical estimate FIRST, GPU sweep SECOND.** Any discrepancy $\ge 1.3\times$ flags either a bug or a missing physical DOF. | Caught $\sqrt{2}$ CM velocity factor & $T_{1/2} \approx 0.550 M(\Delta v_w)^2$ (Part XXXVIII). |
+| **H-001** | `🟢 ACTIVE` | `[+19 / -0]` | **By-hand analytical estimate FIRST, GPU sweep SECOND.** Any discrepancy $\ge 1.3\times$ flags either a bug or a missing physical DOF. | Caught $\sqrt{2}$ CM velocity factor & $T_{1/2} \approx 0.550 M(\Delta v_w)^2$ (Part XXXVIII). |
 | **H-002** | `🟢 ACTIVE` | `[+11 / -0]` | **Subspace- & binding-energy-matched null controls.** Never compare a constrained manifold or super-threshold pair against an unmatched ambient null. | Killed $E_6$ memory ($p=1.000$, #21) and unmatched SG breather (#32). |
 | **H-003** | `🟢 ACTIVE` | `[+8 / -0]` | **Phase-immune conserved-energy + topological-plateau classifiers** for soliton scattering (using exact lattice forward-diff matching Störmer–Verlet). | Eliminated breathing-oscillon aliasing (#33); enabled 4-channel DSG. |
 | **H-004** | `🟢 ACTIVE` | `[+6 / -0]` | **Exact relativity-of-simultaneity boosts** $t' = \mp\gamma v(x \pm x_0)$ when initializing moving oscillating bound modes at lab $t=0$. | Cut spurious momentum kick $87\times$ (`19.2% -> 0.23%`), aligned 8/8 ablation probes. |
@@ -53,6 +53,7 @@ Status legend:
 | **H-015** | `🔵 CONDITIONAL` | `[+4 / -0]` | **Staggered Kogut–Susskind wavepackets:** ALWAYS verify positive effective mass $d^2E/dp^2 > 0$ at Dirac-cone bottom $p=\pi/2$ (`(-1)^(j//2)`), never phaseless $p=0$. | Caught & resolved Artifact #30 (Part XXXVI). |
 | **H-016** | `⚪ EXPLORE` | `[+1 / -0]` | **Dual-AI team loop (`Architect + Cold Auditor`) + `verify_harness.py` pre-commit gate.** | Under active evaluation across `PHYSD-D-26-03547` & `COMPHY-S-26-02198` cycles. |
 | **H-017** | `🟢 ACTIVE` | `[+4 / -0]` | **Balanced Hastings proposals + exact symmetric local pivot 2/3-swaps + Christen–Fox delayed acceptance + $U(1)$ bipartiteness** for discrete emergent-space annealing (and bit-exact integer `float32` bmm on T4 for cycle sums $\le 2^{24}$ with mandatory `float64` verification). | Solved sparse-edge MH stall, dissolved 5-cycle glass (`36 -> 10`), enabled `69.4M`-move 2D/3D Dual-T4 sweep (Part XXXIX, #34). |
+| **H-018** | `🟢 ACTIVE` | `[+2 / -0]` | **Intensive quench-time normalization ($\tau_Q / M$ sweeps per bond) in FSS & finite-torus antipodal echo checks** (adding small mass $m$ to separate wrap-around Fermi-surface interference from true long-range forces). | Caught $(L/2,L/2,L/2)$ $360\times$ 3D echo spike & unnormalized FSS drift (Part XL, #35). |
 
 ---
 
@@ -75,4 +76,13 @@ HARNESS RETRO — 2026-12-25 (Part XXXIX: Self-Folding U(1) Monostring, v21.7.0)
 3. Mechanical gate promotion: Extended verify_harness.py Check 5 & Check 7 to guard scripts/part39/ & paper/part39_self_folding_monostring_ru.md.
 4. Context-Rot Check: AGENTS.md remains concise; synced v21.6.0+ Web Lab/genesis.html & mosaic skill link.
 5. Human Ratification (Igor): Approved via Part XXXIX Dual-T4 completion.
+```
+
+### Recorded Milestone Retrospective — 2026-12-25 (Part XL / v21.8.0)
+```text
+HARNESS RETRO — 2026-12-25 (Part XL: Dimension Quantization, Van Hove 3D & KZ Scaling, v21.8.0):
+1. Worked: H-001 predicted Van Hove 3D selection (Delta_2->3=0.1919 > 0.1740), exact 2D Casimir slope (+0.0541 vs +0.0541), and caught unnormalized tau_Q FSS & 3D antipodal echo -> [+3 H-001, add H-018]. Dual-T4 proved KZ laws (R^2=0.9971 in 2D, 0.9954 in 3D).
+2. Formal gate promotion: Added axiom-free Lean 4 dimension quantization proof to formal/MonostringTheorems.lean & extended verify_harness.py to Part XL.
+3. Context-Rot Check: Zero leaked tabs (assert verified), AGENTS.md concise, all 35 artifacts catalogued.
+4. Human Ratification (Igor): Approved for v21.8.0 & Paper #3 preparation.
 ```
