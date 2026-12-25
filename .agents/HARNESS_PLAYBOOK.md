@@ -26,7 +26,7 @@ Do NOT enforce 50% stiffness everywhere at once. Separate creative exploration f
 
 ---
 
-## 3. Weighted Heuristics Ledger (Seeded from Parts I–XXXVIII)
+## 3. Weighted Heuristics Ledger (Seeded from Parts I–XXXIX)
 
 Status legend:
 - `🟢 ACTIVE` — High-confidence proven practice; prioritize strongly.
@@ -36,13 +36,13 @@ Status legend:
 
 | ID | Status | Score | Heuristic & Verified Scope | Evidence / Origin |
 |---|---|---|---|---|
-| **H-001** | `🟢 ACTIVE` | `[+12 / -0]` | **By-hand analytical estimate FIRST, GPU sweep SECOND.** Any discrepancy $\ge 1.3\times$ flags either a bug or a missing physical DOF. | Caught $\sqrt{2}$ CM velocity factor & $T_{1/2} \approx 0.550 M(\Delta v_w)^2$ (Part XXXVIII). |
-| **H-002** | `🟢 ACTIVE` | `[+9 / -0]` | **Subspace- & binding-energy-matched null controls.** Never compare a constrained manifold or super-threshold pair against an unmatched ambient null. | Killed $E_6$ memory ($p=1.000$, #21) and unmatched SG breather (#32). |
+| **H-001** | `🟢 ACTIVE` | `[+16 / -0]` | **By-hand analytical estimate FIRST, GPU sweep SECOND.** Any discrepancy $\ge 1.3\times$ flags either a bug or a missing physical DOF. | Caught $\sqrt{2}$ CM velocity factor & $T_{1/2} \approx 0.550 M(\Delta v_w)^2$ (Part XXXVIII). |
+| **H-002** | `🟢 ACTIVE` | `[+11 / -0]` | **Subspace- & binding-energy-matched null controls.** Never compare a constrained manifold or super-threshold pair against an unmatched ambient null. | Killed $E_6$ memory ($p=1.000$, #21) and unmatched SG breather (#32). |
 | **H-003** | `🟢 ACTIVE` | `[+8 / -0]` | **Phase-immune conserved-energy + topological-plateau classifiers** for soliton scattering (using exact lattice forward-diff matching Störmer–Verlet). | Eliminated breathing-oscillon aliasing (#33); enabled 4-channel DSG. |
 | **H-004** | `🟢 ACTIVE` | `[+6 / -0]` | **Exact relativity-of-simultaneity boosts** $t' = \mp\gamma v(x \pm x_0)$ when initializing moving oscillating bound modes at lab $t=0$. | Cut spurious momentum kick $87\times$ (`19.2% -> 0.23%`), aligned 8/8 ablation probes. |
 | **H-005** | `🟢 ACTIVE` | `[+7 / -0]` | **"Don't make the LLM do the linter's job."** Move deterministic syntax, link, encoding, and SHA-256 checks into `scripts/common/verify_harness.py`. | Prevents Context Rot & keeps LLM attention free for physics. |
 | **H-006** | `🟢 ACTIVE` | `[+5 / -0]` | **Cold second-model Red-Team audit** (standalone PDF + `.py` only, zero philosophical backstory) **followed by mechanical `float64` verification of every auditor claim.** | Caught Ref. `[17]` optics, Eq. (8) $E_{\mathrm{rem}}$, $t'$ boost; filtered auditor's `11.16×` vs `13.83×` slip. |
-| **H-007** | `🟢 ACTIVE` | `[+5 / -0]` | **Live web verification of EVERY `\bibitem` title/vol/page** prior to journal submission. | Caught AI-paraphrased `Quintero2001` & `Simas2016`; certified all 30/30 *Physica D* refs. |
+| **H-007** | `🟢 ACTIVE` | `[+5 / -0]` | **Live web verification of EVERY `\bibitem` title/vol/page** prior to journal submission. | Caught AI-paraphrased `Quintero2001` & `Simas2016`; certified all 30/30 *Physica D* journal refs (+1 Zenodo dataset = 31 total). |
 | **H-008** | `🟢 ACTIVE` | `[+4 / -0]` | **Standalone domain-specific Zenodo Dataset DOI** for narrow journal papers (separate from umbrella multi-topic repo). | Clean `10.5281/zenodo.25504694` for Paper #1 (`PHYSD-D-26-03547`). |
 | **H-009** | `🟢 ACTIVE` | `[+6 / -0]` | **Boundary-truncation audit $P(|m|=\Lambda)$ / $P(n=n_{\max})$** on every truncated QFT Hilbert space. | Certified `0.19%` Fock convergence (Part XXXVI) & caught $\Lambda=1$ fake re-confinement (#31). |
 | **H-010** | `🟡 ATTENUATED` | `[+2 / -3]` | **Single-time amplitude integral $\int \sin^4(\phi/2)\,dx$.** **FORBIDDEN** for fixed-$t$ classification of breathing oscillons (#33); **VALID** only for sustained time-integrated exit detection (`emptyTime > 12s`) or static kink tracking. | Retired in Part XXXVIII; works cleanly as browser auto-restart in `docs/index.html`. |
@@ -52,6 +52,7 @@ Status legend:
 | **H-014** | `🟡 ATTENUATED` | `[+1 / -1]` | **Dedicated "Methodological Pitfalls" debugging section.** **KEEP** in computational-methods venues (*CPC*) and `ARTIFACTS_CATALOG.md`; inside physics journals (*Physica D* / *PRE*), reframe neutrally as *Numerical Validation and Control Protocols*. | Upgraded in `PHYSD-D-26-03547` (Dec 24, 2026). |
 | **H-015** | `🔵 CONDITIONAL` | `[+4 / -0]` | **Staggered Kogut–Susskind wavepackets:** ALWAYS verify positive effective mass $d^2E/dp^2 > 0$ at Dirac-cone bottom $p=\pi/2$ (`(-1)^(j//2)`), never phaseless $p=0$. | Caught & resolved Artifact #30 (Part XXXVI). |
 | **H-016** | `⚪ EXPLORE` | `[+1 / -0]` | **Dual-AI team loop (`Architect + Cold Auditor`) + `verify_harness.py` pre-commit gate.** | Under active evaluation across `PHYSD-D-26-03547` & `COMPHY-S-26-02198` cycles. |
+| **H-017** | `🟢 ACTIVE` | `[+4 / -0]` | **Balanced Hastings proposals + exact symmetric local pivot 2/3-swaps + Christen–Fox delayed acceptance + $U(1)$ bipartiteness** for discrete emergent-space annealing (and bit-exact integer `float32` bmm on T4 for cycle sums $\le 2^{24}$ with mandatory `float64` verification). | Solved sparse-edge MH stall, dissolved 5-cycle glass (`36 -> 10`), enabled `69.4M`-move 2D/3D Dual-T4 sweep (Part XXXIX, #34). |
 
 ---
 
@@ -64,4 +65,14 @@ HARNESS RETRO — [Date / Milestone]:
 3. Can any prose rule be promoted into `scripts/common/verify_harness.py`? -> [Yes/No -> add check]
 4. Context-Rot Check: Is `AGENTS.md` still concise (~150 lines)? Any duplicate rules to deduplicate?
 5. Human Ratification (Igor): [Approved / Modified]
+```
+
+### Recorded Milestone Retrospective — 2026-12-25 (Part XXXIX / v21.7.0)
+```text
+HARNESS RETRO — 2026-12-25 (Part XXXIX: Self-Folding U(1) Monostring, v21.7.0):
+1. Worked: H-001 caught sparse-MH stall, predicted non-convexity (0.082<0.099) & Casimir defect well (p<=1e-4); H-002 matched N=64/100/216 controls; U(1) bipartiteness + symmetric local pivot 2/3-swaps + Christen-Fox (100x) -> [+4 H-001, +2 H-002, add H-017].
+2. Friction: Naive uniform toggle stalled at T0=1.2; blind gluing froze in 5-cycle glass; Numba int(uint64)+int64->float64 pitfall -> logged in H-017 & Artifact #34.
+3. Mechanical gate promotion: Extended verify_harness.py Check 5 & Check 7 to guard scripts/part39/ & paper/part39_self_folding_monostring_ru.md.
+4. Context-Rot Check: AGENTS.md remains concise; synced v21.6.0+ Web Lab/genesis.html & mosaic skill link.
+5. Human Ratification (Igor): Approved via Part XXXIX Dual-T4 completion.
 ```

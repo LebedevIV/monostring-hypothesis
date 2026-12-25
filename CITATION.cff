@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this software, falsification methodology, soliton datasets, or catalogue of numerical artifacts, please cite it as below."
 type: software
-title: "The Monostring Hypothesis: A Computational Falsification Study, Two-DOF Thermal Soliton Scattering & Quantum Monism Synthesis (Parts I–XXXVIII)"
-version: "21.6.0"
+title: "The Monostring Hypothesis: A Computational Falsification Study, Two-DOF Thermal Soliton Scattering & Quantum Monism Synthesis (Parts I–XXXIX)"
+version: "21.7.0"
 doi: "10.5281/zenodo.18890266"
-date-released: 2026-12-24
+date-released: 2026-12-25
 url: "https://github.com/LebedevIV/monostring-hypothesis"
 repository-code: "https://github.com/LebedevIV/monostring-hypothesis"
 license: MIT
@@ -21,6 +21,8 @@ keywords:
   - MERA tensor networks
   - Born rule
   - lattice QED3
+  - emergent space crystallization
+  - Kibble-Zurek topological defects
   - Lean 4
   - WebMCP
   - AI-assisted research
@@ -31,13 +33,13 @@ authors:
     affiliation: "Independent Researcher"
   - family-names: "Gemini"
     given-names: "Google"
-    affiliation: "AI Research Co-Author (v0 Prototype, Parts XXV–XXXVIII & Lean 4)"
+    affiliation: "AI Research Co-Author (v0 Prototype, Parts XXV–XXXIX & Lean 4)"
   - family-names: "Claude"
     given-names: "Anthropic"
     affiliation: "AI Research Co-Author (Parts I–XXIV Adversarial Falsification Suite)"
 preferred-citation:
   type: report
-  title: "The Monostring Hypothesis: A Computational Falsification Study, Two-DOF Thermal Soliton Scattering & Quantum Monism Synthesis (Parts I–XXXVIII)"
+  title: "The Monostring Hypothesis: A Computational Falsification Study, Two-DOF Thermal Soliton Scattering & Quantum Monism Synthesis (Parts I–XXXIX)"
   doi: "10.5281/zenodo.18890266"
   year: 2026
   month: 12

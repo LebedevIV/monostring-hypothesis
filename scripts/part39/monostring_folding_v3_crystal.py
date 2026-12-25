@@ -48,12 +48,12 @@ def xorshift64(state):
 
 @njit
 def rand_uniform(state):
-    return float(xorshift64(state) >> np.uint64(11)) * (1.0 / 9007199254740992.0)
+    return float(np.int64(xorshift64(state) >> np.uint64(11))) * (1.0 / 9007199254740992.0)
 
 
 @njit
 def rand_int(state, n):
-    return int(xorshift64(state) % np.uint64(n))
+    return np.int64(xorshift64(state) % np.uint64(n))
 
 
 @njit
@@ -67,12 +67,12 @@ def build_adj_and_edges(A, k0):
     for i in range(N):
         for j in range(i + 1, N):
             if A[i, j] > 0:
-                edges[e_idx, 0] = i
-                edges[e_idx, 1] = j
+                edges[e_idx, 0] = np.int32(i)
+                edges[e_idx, 1] = np.int32(j)
                 e_idx += 1
-                adj[i, deg_cnt[i]] = j
+                adj[i, deg_cnt[i]] = np.int32(j)
                 deg_cnt[i] += 1
-                adj[j, deg_cnt[j]] = i
+                adj[j, deg_cnt[j]] = np.int32(i)
                 deg_cnt[j] += 1
     return adj, edges
 
@@ -90,21 +90,19 @@ def eval_geom_numba(A, adj, edges, p0, w_tri, w_surf):
     tri_3x = 0
     sum_sq = 0.0
     for e in range(M):
-        u = edges[e, 0]
-        v = edges[e, 1]
-        # Count triangles containing (u, v)
+        u = np.int64(edges[e, 0])
+        v = np.int64(edges[e, 1])
         for i in range(k0):
-            w = adj[u, i]
+            w = np.int64(adj[u, i])
             if A[w, v] == 1:
                 tri_3x += 1
-        # Count simple 4-cycles containing (u, v): pairs (x in N(u)\{v}, y in N(v)\{u}) with x!=y, A[x,y]==1
         p_e = 0
         for i in range(k0):
-            x = adj[u, i]
+            x = np.int64(adj[u, i])
             if x == v:
                 continue
             for j in range(k0):
-                y = adj[v, j]
+                y = np.int64(adj[v, j])
                 if y == u or y == x:
                     continue
                 if A[x, y] == 1:
@@ -119,33 +117,37 @@ def eval_geom_numba(A, adj, edges, p0, w_tri, w_surf):
 def replace_neighbor(adj, node, old_nbr, new_nbr):
     k0 = adj.shape[1]
     for i in range(k0):
-        if adj[node, i] == old_nbr:
-            adj[node, i] = new_nbr
+        if np.int64(adj[node, i]) == old_nbr:
+            adj[node, i] = np.int32(new_nbr)
             return
 
 
 @njit
 def find_edge_idx(edges, u, v):
-    a = u if u < v else v
-    b = v if u < v else u
+    if u < v:
+        a = u
+        b = v
+    else:
+        a = v
+        b = u
     M = edges.shape[0]
     for i in range(M):
-        if edges[i, 0] == a and edges[i, 1] == b:
-            return i
-    return -1
+        if np.int64(edges[i, 0]) == a and np.int64(edges[i, 1]) == b:
+            return np.int64(i)
+    return np.int64(-1)
 
 
 @njit
 def try_2swap_inplace(A, adj, edges, e1, e2, flip_second):
     """Attempts double-edge swap on e1=(u,v), e2=(a,b). Returns (ok, u, v, a, b)."""
-    u = edges[e1, 0]
-    v = edges[e1, 1]
+    u = np.int64(edges[e1, 0])
+    v = np.int64(edges[e1, 1])
     if flip_second:
-        a = edges[e2, 1]
-        b = edges[e2, 0]
+        a = np.int64(edges[e2, 1])
+        b = np.int64(edges[e2, 0])
     else:
-        a = edges[e2, 0]
-        b = edges[e2, 1]
+        a = np.int64(edges[e2, 0])
+        b = np.int64(edges[e2, 1])
     if u == a or v == b or u == b or v == a:
         return False, u, v, a, b
     if A[u, a] == 1 or A[v, b] == 1:
@@ -166,13 +168,17 @@ def try_2swap_inplace(A, adj, edges, e1, e2, flip_second):
     replace_neighbor(adj, b, a, v)
 
     if u < a:
-        edges[e1, 0], edges[e1, 1] = u, a
+        edges[e1, 0] = np.int32(u)
+        edges[e1, 1] = np.int32(a)
     else:
-        edges[e1, 0], edges[e1, 1] = a, u
+        edges[e1, 0] = np.int32(a)
+        edges[e1, 1] = np.int32(u)
     if v < b:
-        edges[e2, 0], edges[e2, 1] = v, b
+        edges[e2, 0] = np.int32(v)
+        edges[e2, 1] = np.int32(b)
     else:
-        edges[e2, 0], edges[e2, 1] = b, v
+        edges[e2, 0] = np.int32(b)
+        edges[e2, 1] = np.int32(v)
     return True, u, v, a, b
 
 
@@ -193,13 +199,17 @@ def undo_2swap_inplace(A, adj, edges, e1, e2, u, v, a, b):
     replace_neighbor(adj, b, v, a)
 
     if u < v:
-        edges[e1, 0], edges[e1, 1] = u, v
+        edges[e1, 0] = np.int32(u)
+        edges[e1, 1] = np.int32(v)
     else:
-        edges[e1, 0], edges[e1, 1] = v, u
+        edges[e1, 0] = np.int32(v)
+        edges[e1, 1] = np.int32(u)
     if a < b:
-        edges[e2, 0], edges[e2, 1] = a, b
+        edges[e2, 0] = np.int32(a)
+        edges[e2, 1] = np.int32(b)
     else:
-        edges[e2, 0], edges[e2, 1] = b, a
+        edges[e2, 0] = np.int32(b)
+        edges[e2, 1] = np.int32(a)
 
 
 @njit
@@ -208,17 +218,21 @@ def try_3swap_inplace(A, adj, edges, e1, e2, e3, f2, f3):
     Cyclic 3-edge swap: (u1,v1), (u2,v2), (u3,v3) -> (u1,v2), (u2,v3), (u3,v1).
     Strictly preserves exact k0-regularity and tunnels directly over dislocation barriers!
     """
-    u1, v1 = edges[e1, 0], edges[e1, 1]
+    u1 = np.int64(edges[e1, 0])
+    v1 = np.int64(edges[e1, 1])
     if f2:
-        u2, v2 = edges[e2, 1], edges[e2, 0]
+        u2 = np.int64(edges[e2, 1])
+        v2 = np.int64(edges[e2, 0])
     else:
-        u2, v2 = edges[e2, 0], edges[e2, 1]
+        u2 = np.int64(edges[e2, 0])
+        v2 = np.int64(edges[e2, 1])
     if f3:
-        u3, v3 = edges[e3, 1], edges[e3, 0]
+        u3 = np.int64(edges[e3, 1])
+        v3 = np.int64(edges[e3, 0])
     else:
-        u3, v3 = edges[e3, 0], edges[e3, 1]
+        u3 = np.int64(edges[e3, 0])
+        v3 = np.int64(edges[e3, 1])
 
-    # Require all 6 endpoints distinct to guarantee clean, symmetric bijection
     if (u1 == u2 or u1 == v2 or u1 == u3 or u1 == v3 or
         v1 == u2 or v1 == v2 or v1 == u3 or v1 == v3 or
         u2 == u3 or u2 == v3 or v2 == u3 or v2 == v3):
@@ -227,13 +241,19 @@ def try_3swap_inplace(A, adj, edges, e1, e2, e3, f2, f3):
     if A[u1, v2] == 1 or A[u2, v3] == 1 or A[u3, v1] == 1:
         return False, u1, v1, u2, v2, u3, v3
 
-    A[u1, v1] = A[v1, u1] = 0
-    A[u2, v2] = A[v2, u2] = 0
-    A[u3, v3] = A[v3, u3] = 0
+    A[u1, v1] = 0
+    A[v1, u1] = 0
+    A[u2, v2] = 0
+    A[v2, u2] = 0
+    A[u3, v3] = 0
+    A[v3, u3] = 0
 
-    A[u1, v2] = A[v2, u1] = 1
-    A[u2, v3] = A[v3, u2] = 1
-    A[u3, v1] = A[v1, u3] = 1
+    A[u1, v2] = 1
+    A[v2, u1] = 1
+    A[u2, v3] = 1
+    A[v3, u2] = 1
+    A[u3, v1] = 1
+    A[v1, u3] = 1
 
     replace_neighbor(adj, u1, v1, v2)
     replace_neighbor(adj, v2, u2, u1)
@@ -242,21 +262,42 @@ def try_3swap_inplace(A, adj, edges, e1, e2, e3, f2, f3):
     replace_neighbor(adj, u3, v3, v1)
     replace_neighbor(adj, v1, u1, u3)
 
-    edges[e1, 0], edges[e1, 1] = (u1, v2) if u1 < v2 else (v2, u1)
-    edges[e2, 0], edges[e2, 1] = (u2, v3) if u2 < v3 else (v3, u2)
-    edges[e3, 0], edges[e3, 1] = (u3, v1) if u3 < v1 else (v1, u3)
+    if u1 < v2:
+        edges[e1, 0] = np.int32(u1)
+        edges[e1, 1] = np.int32(v2)
+    else:
+        edges[e1, 0] = np.int32(v2)
+        edges[e1, 1] = np.int32(u1)
+    if u2 < v3:
+        edges[e2, 0] = np.int32(u2)
+        edges[e2, 1] = np.int32(v3)
+    else:
+        edges[e2, 0] = np.int32(v3)
+        edges[e2, 1] = np.int32(u2)
+    if u3 < v1:
+        edges[e3, 0] = np.int32(u3)
+        edges[e3, 1] = np.int32(v1)
+    else:
+        edges[e3, 0] = np.int32(v1)
+        edges[e3, 1] = np.int32(u3)
     return True, u1, v1, u2, v2, u3, v3
 
 
 @njit
 def undo_3swap_inplace(A, adj, edges, e1, e2, e3, u1, v1, u2, v2, u3, v3):
-    A[u1, v2] = A[v2, u1] = 0
-    A[u2, v3] = A[v3, u2] = 0
-    A[u3, v1] = A[v1, u3] = 0
+    A[u1, v2] = 0
+    A[v2, u1] = 0
+    A[u2, v3] = 0
+    A[v3, u2] = 0
+    A[u3, v1] = 0
+    A[v1, u3] = 0
 
-    A[u1, v1] = A[v1, u1] = 1
-    A[u2, v2] = A[v2, u2] = 1
-    A[u3, v3] = A[v3, u3] = 1
+    A[u1, v1] = 1
+    A[v1, u1] = 1
+    A[u2, v2] = 1
+    A[v2, u2] = 1
+    A[u3, v3] = 1
+    A[v3, u3] = 1
 
     replace_neighbor(adj, u1, v2, v1)
     replace_neighbor(adj, v2, u1, u2)
@@ -265,9 +306,24 @@ def undo_3swap_inplace(A, adj, edges, e1, e2, e3, u1, v1, u2, v2, u3, v3):
     replace_neighbor(adj, u3, v1, v3)
     replace_neighbor(adj, v1, u3, u1)
 
-    edges[e1, 0], edges[e1, 1] = (u1, v1) if u1 < v1 else (v1, u1)
-    edges[e2, 0], edges[e2, 1] = (u2, v2) if u2 < v2 else (v2, u2)
-    edges[e3, 0], edges[e3, 1] = (u3, v3) if u3 < v3 else (v3, u3)
+    if u1 < v1:
+        edges[e1, 0] = np.int32(u1)
+        edges[e1, 1] = np.int32(v1)
+    else:
+        edges[e1, 0] = np.int32(v1)
+        edges[e1, 1] = np.int32(u1)
+    if u2 < v2:
+        edges[e2, 0] = np.int32(u2)
+        edges[e2, 1] = np.int32(v2)
+    else:
+        edges[e2, 0] = np.int32(v2)
+        edges[e2, 1] = np.int32(u2)
+    if u3 < v3:
+        edges[e3, 0] = np.int32(u3)
+        edges[e3, 1] = np.int32(v3)
+    else:
+        edges[e3, 0] = np.int32(v3)
+        edges[e3, 1] = np.int32(u3)
 
 
 @njit
@@ -291,7 +347,7 @@ def run_geom_parallel_tempering(
     """
     R = A_init_batch.shape[0]
     N = A_init_batch.shape[1]
-    M = (N * k0) // 2
+    M = np.int64((N * k0) // 2)
 
     state = np.empty(1, dtype=np.uint64)
     state[0] = np.uint64(seed_u64)
@@ -308,7 +364,10 @@ def run_geom_parallel_tempering(
         E_val, _, _ = eval_geom_numba(A_rep[r], adj_rep[r], edg_rep[r], p0, w_tri, w_surf)
         E_rep[r] = E_val
 
-    best_r = int(np.argmin(E_rep))
+    best_r = 0
+    for r in range(1, R):
+        if E_rep[r] < E_rep[best_r]:
+            best_r = r
     E_best = E_rep[best_r]
     A_best = A_rep[best_r].copy()
 
@@ -327,18 +386,17 @@ def run_geom_parallel_tempering(
             for _ in range(steps_per_sweep):
                 u_move = rand_uniform(state)
                 if u_move < 0.35:
-                    # Global 3-edge cyclic swap
                     e1 = rand_int(state, M)
                     e2 = rand_int(state, M - 1)
                     if e2 >= e1:
-                        e2 += 1
+                        e2 = e2 + 1
                     e3 = rand_int(state, M - 2)
                     lo = e1 if e1 < e2 else e2
                     hi = e2 if e1 < e2 else e1
                     if e3 >= lo:
-                        e3 += 1
+                        e3 = e3 + 1
                     if e3 >= hi:
-                        e3 += 1
+                        e3 = e3 + 1
                     f2 = rand_uniform(state) < 0.5
                     f3 = rand_uniform(state) < 0.5
                     ok, u1, v1, u2, v2, u3, v3 = try_3swap_inplace(A, adj, edges, e1, e2, e3, f2, f3)
@@ -354,19 +412,19 @@ def run_geom_parallel_tempering(
                     else:
                         undo_3swap_inplace(A, adj, edges, e1, e2, e3, u1, v1, u2, v2, u3, v3)
                 else:
-                    # 2-edge swap (either global or local radius-2 dislocation move)
                     e1 = rand_int(state, M)
                     if u_move < 0.75:
-                        # Global 2-swap
                         e2 = rand_int(state, M - 1)
                         if e2 >= e1:
-                            e2 += 1
+                            e2 = e2 + 1
                     else:
-                        # Local radius-2 dislocation move: jump 2 hops from u1 to pick nearby edge e2
-                        base = edges[e1, 0] if rand_uniform(state) < 0.5 else edges[e1, 1]
-                        hop1 = adj[base, rand_int(state, k0)]
-                        hop2 = adj[hop1, rand_int(state, k0)]
-                        hop3 = adj[hop2, rand_int(state, k0)]
+                        if rand_uniform(state) < 0.5:
+                            base = np.int64(edges[e1, 0])
+                        else:
+                            base = np.int64(edges[e1, 1])
+                        hop1 = np.int64(adj[base, rand_int(state, k0)])
+                        hop2 = np.int64(adj[hop1, rand_int(state, k0)])
+                        hop3 = np.int64(adj[hop2, rand_int(state, k0)])
                         e2 = find_edge_idx(edges, hop2, hop3)
                         if e2 < 0 or e2 == e1:
                             continue
@@ -392,10 +450,8 @@ def run_geom_parallel_tempering(
         for r in range(offset, R - 1, 2):
             d_beta = (1.0 / temps[r]) - (1.0 / temps[r + 1])
             d_E = E_rep[r] - E_rep[r + 1]
-            # Swap if (beta_r - beta_{r+1}) * (E_r - E_{r+1}) > 0
             log_p = d_beta * d_E
             if log_p >= 0.0 or rand_uniform(state) < math.exp(log_p):
-                # Swap states between replica r and r+1
                 tmpA = A_rep[r].copy()
                 A_rep[r] = A_rep[r + 1]
                 A_rep[r + 1] = tmpA
@@ -412,14 +468,13 @@ def run_geom_parallel_tempering(
                 E_rep[r] = E_rep[r + 1]
                 E_rep[r + 1] = tmpE
 
-        hist_sweeps[sw] = (sw + 1) * steps_per_sweep * R
+        hist_sweeps[sw] = np.int64((sw + 1) * steps_per_sweep * R)
         hist_Ebest[sw] = E_best
         hist_Ecold[sw] = E_rep[0]
 
         if E_best < 1e-12:
-            # Exact defect-free crystal reached! Fill remaining history cleanly and exit early
             for sw2 in range(sw + 1, n_sweeps):
-                hist_sweeps[sw2] = (sw2 + 1) * steps_per_sweep * R
+                hist_sweeps[sw2] = np.int64((sw2 + 1) * steps_per_sweep * R)
                 hist_Ebest[sw2] = E_best
                 hist_Ecold[sw2] = E_rep[0]
             break
@@ -445,7 +500,8 @@ def make_random_regular_int8(N=64, k=4, seed=101) -> np.ndarray:
             j = (i + step) % N
             u, v = (i, j) if i < j else (j, i)
             if A[u, v] == 0:
-                A[u, v] = A[v, u] = 1
+                A[u, v] = 1
+                A[v, u] = 1
                 edges.append((u, v))
     n_edges = len(edges)
     for _ in range(30 * n_edges):
@@ -461,10 +517,14 @@ def make_random_regular_int8(N=64, k=4, seed=101) -> np.ndarray:
             continue
         if A[u, a] == 1 or A[v, b] == 1:
             continue
-        A[u, v] = A[v, u] = 0
-        A[a, b] = A[b, a] = 0
-        A[u, a] = A[a, u] = 1
-        A[v, b] = A[b, v] = 1
+        A[u, v] = 0
+        A[v, u] = 0
+        A[a, b] = 0
+        A[b, a] = 0
+        A[u, a] = 1
+        A[a, u] = 1
+        A[v, b] = 1
+        A[b, v] = 1
         edges[e1] = (u, a) if u < a else (a, u)
         edges[e2] = (v, b) if v < b else (b, v)
     return A
@@ -478,23 +538,22 @@ def propose_fast_stage1_until_pass(
     Runs Stage-1 Christen-Fox fast geometric filter inside Numba until a candidate
     passes alpha_1 = min(1, exp(-beta * dE_geom)), avoiding expensive eigvalsh on
     the ~95% rejected moves! Strictly symmetric 2-swaps (60%) + 3-swaps (40%).
-    Returns (passed, move_type, E_geom_new, tries_used, undo_info_tuple).
     """
-    M = edges.shape[0]
+    M = np.int64(edges.shape[0])
+    neg1 = np.int64(-1)
     for tr in range(1, max_tries + 1):
         if rand_uniform(state) < 0.40:
-            # 3-swap
             e1 = rand_int(state, M)
             e2 = rand_int(state, M - 1)
             if e2 >= e1:
-                e2 += 1
+                e2 = e2 + 1
             e3 = rand_int(state, M - 2)
             lo = e1 if e1 < e2 else e2
             hi = e2 if e1 < e2 else e1
             if e3 >= lo:
-                e3 += 1
+                e3 = e3 + 1
             if e3 >= hi:
-                e3 += 1
+                e3 = e3 + 1
             f2 = rand_uniform(state) < 0.5
             f3 = rand_uniform(state) < 0.5
             ok, u1, v1, u2, v2, u3, v3 = try_3swap_inplace(A, adj, edges, e1, e2, e3, f2, f3)
@@ -503,15 +562,14 @@ def propose_fast_stage1_until_pass(
             E_new, _, _ = eval_geom_numba(A, adj, edges, p0, w_tri, w_surf)
             dE1 = E_new - E_geom_curr
             if dE1 <= 0.0 or rand_uniform(state) < math.exp(-beta * dE1):
-                return 3, E_new, tr, e1, e2, e3, u1, v1, u2, v2, u3, v3
+                return np.int64(3), E_new, np.int64(tr), e1, e2, e3, u1, v1, u2, v2, u3, v3
             else:
                 undo_3swap_inplace(A, adj, edges, e1, e2, e3, u1, v1, u2, v2, u3, v3)
         else:
-            # 2-swap
             e1 = rand_int(state, M)
             e2 = rand_int(state, M - 1)
             if e2 >= e1:
-                e2 += 1
+                e2 = e2 + 1
             flip2 = rand_uniform(state) < 0.5
             ok, u, v, a, b = try_2swap_inplace(A, adj, edges, e1, e2, flip2)
             if not ok:
@@ -519,10 +577,10 @@ def propose_fast_stage1_until_pass(
             E_new, _, _ = eval_geom_numba(A, adj, edges, p0, w_tri, w_surf)
             dE1 = E_new - E_geom_curr
             if dE1 <= 0.0 or rand_uniform(state) < math.exp(-beta * dE1):
-                return 2, E_new, tr, e1, e2, -1, u, v, a, b, -1, -1
+                return np.int64(2), E_new, np.int64(tr), e1, e2, neg1, u, v, a, b, neg1, neg1
             else:
                 undo_2swap_inplace(A, adj, edges, e1, e2, u, v, a, b)
-    return 0, E_geom_curr, max_tries, -1, -1, -1, -1, -1, -1, -1, -1, -1
+    return np.int64(0), E_geom_curr, np.int64(max_tries), neg1, neg1, neg1, neg1, neg1, neg1, neg1, neg1, neg1
 
 
 def run_full_quantum_pt_christen_fox(
@@ -569,7 +627,6 @@ def run_full_quantum_pt_christen_fox(
     total_stage1_proposals = 0
     total_eigvalsh_calls = 0
     hist_Fbest = []
-    hist_Eg_best = []
 
     for sw in range(n_sweeps):
         for r in range(n_replicas):
@@ -582,11 +639,10 @@ def run_full_quantum_pt_christen_fox(
                 mtype, Eg_new, used, e1, e2, e3, u1, v1, u2, v2, u3, v3 = propose_fast_stage1_until_pass(
                     A, adj, edges, Eg_rep[r], p0, w_tri, w_surf, beta, budget, states[r]
                 )
-                total_stage1_proposals += used
-                budget -= used
+                total_stage1_proposals += int(used)
+                budget -= int(used)
                 if mtype == 0:
                     break
-                # Exact Stage-2 Christen-Fox quantum evaluation!
                 Eq_new = exact_fermion_vacuum_energy(A)
                 total_eigvalsh_calls += 1
                 dE2 = Eq_new - Eq_rep[r]
@@ -604,7 +660,6 @@ def run_full_quantum_pt_christen_fox(
                     else:
                         undo_3swap_inplace(A, adj, edges, e1, e2, e3, u1, v1, u2, v2, u3, v3)
 
-        # Exact Parallel Tempering replica exchange on total F = E_vac + E_geom
         offset = sw % 2
         for r in range(offset, n_replicas - 1, 2):
             d_beta = (1.0 / temps[r]) - (1.0 / temps[r + 1])
@@ -619,8 +674,6 @@ def run_full_quantum_pt_christen_fox(
                 F_rep[r], F_rep[r + 1] = F_rep[r + 1], F_rep[r]
 
         hist_Fbest.append(F_best)
-        best_r_now = int(np.argmin(F_rep))
-        hist_Eg_best.append(float(Eg_rep[best_r_now]))
 
     speedup = float(total_stage1_proposals) / max(1, total_eigvalsh_calls)
     return A_best, F_best, total_stage1_proposals, total_eigvalsh_calls, speedup, np.array(hist_Fbest)
@@ -638,19 +691,19 @@ def eval_linplaq_numba(A, adj, edges, kp, w_tri):
     k0 = adj.shape[1]
     tri_3x = 0
     for e in range(M):
-        u, v = edges[e, 0], edges[e, 1]
+        u = np.int64(edges[e, 0])
+        v = np.int64(edges[e, 1])
         for i in range(k0):
-            if A[adj[u, i], v] == 1:
+            if A[np.int64(adj[u, i]), v] == 1:
                 tri_3x += 1
     n_tri = float(tri_3x) / 3.0
 
-    # Count pairs (u < v) with >= 2 common neighbors
     pairs_ge2 = 0
     for u in range(N):
         for v in range(u + 1, N):
             c = 0
             for i in range(k0):
-                if A[adj[u, i], v] == 1:
+                if A[np.int64(adj[u, i]), v] == 1:
                     c += 1
                     if c >= 2:
                         pairs_ge2 += 1
@@ -661,46 +714,48 @@ def eval_linplaq_numba(A, adj, edges, kp, w_tri):
 
 @njit
 def propose_linplaq_stage1(A, adj, edges, E1_curr, kp, w_tri, beta, max_tries, state):
-    M = edges.shape[0]
+    M = np.int64(edges.shape[0])
+    neg1 = np.int64(-1)
     for tr in range(1, max_tries + 1):
         if rand_uniform(state) < 0.35:
             e1 = rand_int(state, M)
             e2 = rand_int(state, M - 1)
             if e2 >= e1:
-                e2 += 1
+                e2 = e2 + 1
             e3 = rand_int(state, M - 2)
             lo = e1 if e1 < e2 else e2
             hi = e2 if e1 < e2 else e1
             if e3 >= lo:
-                e3 += 1
+                e3 = e3 + 1
             if e3 >= hi:
-                e3 += 1
-            ok, u1, v1, u2, v2, u3, v3 = try_3swap_inplace(
-                A, adj, edges, e1, e2, e3, rand_uniform(state) < 0.5, rand_uniform(state) < 0.5
-            )
+                e3 = e3 + 1
+            f2 = rand_uniform(state) < 0.5
+            f3 = rand_uniform(state) < 0.5
+            ok, u1, v1, u2, v2, u3, v3 = try_3swap_inplace(A, adj, edges, e1, e2, e3, f2, f3)
             if not ok:
                 continue
             E_new, _, _ = eval_linplaq_numba(A, adj, edges, kp, w_tri)
             dE1 = E_new - E1_curr
             if dE1 <= 0.0 or rand_uniform(state) < math.exp(-beta * dE1):
-                return 3, E_new, tr, e1, e2, e3, u1, v1, u2, v2, u3, v3
+                return np.int64(3), E_new, np.int64(tr), e1, e2, e3, u1, v1, u2, v2, u3, v3
             else:
                 undo_3swap_inplace(A, adj, edges, e1, e2, e3, u1, v1, u2, v2, u3, v3)
         else:
             e1 = rand_int(state, M)
             e2 = rand_int(state, M - 1)
             if e2 >= e1:
-                e2 += 1
-            ok, u, v, a, b = try_2swap_inplace(A, adj, edges, e1, e2, rand_uniform(state) < 0.5)
+                e2 = e2 + 1
+            flip2 = rand_uniform(state) < 0.5
+            ok, u, v, a, b = try_2swap_inplace(A, adj, edges, e1, e2, flip2)
             if not ok:
                 continue
             E_new, _, _ = eval_linplaq_numba(A, adj, edges, kp, w_tri)
             dE1 = E_new - E1_curr
             if dE1 <= 0.0 or rand_uniform(state) < math.exp(-beta * dE1):
-                return 2, E_new, tr, e1, e2, -1, u, v, a, b, -1, -1
+                return np.int64(2), E_new, np.int64(tr), e1, e2, neg1, u, v, a, b, neg1, neg1
             else:
                 undo_2swap_inplace(A, adj, edges, e1, e2, u, v, a, b)
-    return 0, E1_curr, max_tries, -1, -1, -1, -1, -1, -1, -1, -1, -1
+    return np.int64(0), E1_curr, np.int64(max_tries), neg1, neg1, neg1, neg1, neg1, neg1, neg1, neg1, neg1
 
 
 def run_linplaq_pt(kp, N=64, w_tri=0.80, n_replicas=8, n_sweeps=300, budget=100, seed=12000):
@@ -729,7 +784,7 @@ def run_linplaq_pt(kp, N=64, w_tri=0.80, n_replicas=8, n_sweeps=300, budget=100,
                 mt, e1n, used, e1, e2, e3, u1, v1, u2, v2, u3, v3 = propose_linplaq_stage1(
                     A_rep[r], adj_rep[r], edg_rep[r], E1_rep[r], kp, w_tri, beta, b_rem, states[r]
                 )
-                b_rem -= used
+                b_rem -= int(used)
                 if mt == 0:
                     break
                 e2n = exact_fermion_vacuum_energy(A_rep[r])
@@ -771,7 +826,8 @@ def make_2d_torus(Lx=8, Ly=8) -> np.ndarray:
             u = x * Ly + y
             for dx, dy in ((1, 0), (0, 1)):
                 v = ((x + dx) % Lx) * Ly + ((y + dy) % Ly)
-                A[u, v] = A[v, u] = 1
+                A[u, v] = 1
+                A[v, u] = 1
     return A
 
 
@@ -784,7 +840,8 @@ def make_3d_torus(L=4) -> np.ndarray:
                 u = (x * L + y) * L + z
                 for dx, dy, dz in ((1, 0, 0), (0, 1, 0), (0, 0, 1)):
                     v = (((x + dx) % L) * L + ((y + dy) % L)) * L + ((z + dz) % L)
-                    A[u, v] = A[v, u] = 1
+                    A[u, v] = 1
+                    A[v, u] = 1
     return A
 
 
@@ -971,7 +1028,6 @@ def analyze_graph(name: str, A_in: np.ndarray, t_ds: np.ndarray, t_lc: np.ndarra
     ds_peak = float(np.max(ds_curve[win]))
     r_lc, c_eff, r2_cone = quantum_light_cone(A, D_mat, t_lc)
     I_mat, r_ent = vacuum_entanglement_metrics(A, D_mat)
-    # Also compute full quantum F at w_tri=1.2, w_surf=0.60, p0=2.0 (if k=4)
     F_ref_2d = E_vac_pn * N + 1.2 * n_tri + 0.60 * float(np.sum((p_edges - 2.0) ** 2))
     return {
         "name": name,
@@ -1041,7 +1097,6 @@ def main():
     print("=" * len(hdr))
     verify_numba_vs_matrix()
 
-    # Benchmarks
     A_2d_ref = make_2d_torus(8, 8)
     A_3d_ref = make_3d_torus(4)
     A_exp4_ref = make_random_regular_int8(N, 4, seed=101)
@@ -1056,9 +1111,7 @@ def main():
     print_row(st_3d_ref)
     print_row(st_exp4_ref)
 
-    # -------------------------------------------------------------------------
     # [EXP 1A] 16-Replica Numba PT: Hunting EXACT E_geom == 0.0 (2D Crystal, k=4, p0=2)
-    # -------------------------------------------------------------------------
     print("\n[1A] NUMBA 16-REPLICA PARALLEL TEMPERING: 2D CRYSTALLIZATION (k=4, p0=2, 3.2M steps)")
     t1 = time.perf_counter()
     R1 = 16
@@ -1074,9 +1127,7 @@ def main():
     print("-" * len(hdr))
     print_row(st_pure2d)
 
-    # -------------------------------------------------------------------------
     # [EXP 1B] 16-Replica Numba PT: Hunting 3D Crystallization (k=6, p0=5, 4x4x4 Target)
-    # -------------------------------------------------------------------------
     print("\n[1B] NUMBA 16-REPLICA PARALLEL TEMPERING: 3D CRYSTALLIZATION (k=6, p0=5, 2.4M steps)")
     t1b = time.perf_counter()
     init_3d = np.stack([make_random_regular_int8(N, 6, 8500 + r) for r in range(R1)], axis=0)
@@ -1089,18 +1140,15 @@ def main():
     print(f"    Completed in {dt1b:.2f}s | Final E_geom(p0=5) = {E_pure3d:.4f} (0.0000 = exact 3D Torus 4x4x4!)")
     print_row(st_pure3d)
 
-    # -------------------------------------------------------------------------
     # [EXP 2] FULL QUANTUM VACUUM E_vac[A] + Dual Monogamy (Christen-Fox Exact PT!)
-    # -------------------------------------------------------------------------
     print("\n[2] FULL QUANTUM CHRISTEN-FOX PARALLEL TEMPERING (E_vac + 1.2*Tri + ks*sum(p_e-2)^2)")
     print(hdr)
     print("-" * len(hdr))
     exp2_stats = {}
     exp2_graphs = {}
-    exp2_hists = {}
     for idx, ks in enumerate([0.35, 0.60, 1.20]):
         t2 = time.perf_counter()
-        A_q, F_q, n_prop, n_eig, spd, h_F = run_full_quantum_pt_christen_fox(
+        A_q, F_q, n_prop, n_eig, spd, _ = run_full_quantum_pt_christen_fox(
             N=N, k0=4, p0=2.0, w_tri=1.2, w_surf=ks,
             n_replicas=10, T_min=0.04, T_max=3.0,
             n_sweeps=750, stage1_budget_per_sweep=180, seed=9100 + 100 * idx
@@ -1109,7 +1157,6 @@ def main():
         st_q = analyze_graph(nm, A_q, t_ds, t_lc)
         exp2_stats[nm] = st_q
         exp2_graphs[nm] = A_q
-        exp2_hists[nm] = h_F
         print_row(st_q)
         print(
             f"      -> dt={time.perf_counter()-t2:.1f}s | F_best={F_q:.2f} | "
@@ -1120,25 +1167,19 @@ def main():
     A_best_q = exp2_graphs[best_q_name]
     st_best_q = exp2_stats[best_q_name]
 
-    # -------------------------------------------------------------------------
     # [EXP 3] X-Ray of Round-2 Surprise (Linear Plaquette kp = 0.13 -> 0.55)
-    # -------------------------------------------------------------------------
     print("\n[3] LINEAR PLAQUETTE PHASE DIAGRAM (kp = 0.13 -> 0.55: Hunting 2D Cylinder -> 4x Q4 Split!)")
     print(hdr)
     print("-" * len(hdr))
     exp3_stats = {}
-    exp3_graphs = {}
     for idx, kp in enumerate([0.13, 0.25, 0.40, 0.55]):
-        A_lp, F_lp = run_linplaq_pt(kp=kp, N=N, w_tri=0.80, n_replicas=8, n_sweeps=320, budget=120, seed=12000 + 37 * idx)
+        A_lp, _ = run_linplaq_pt(kp=kp, N=N, w_tri=0.80, n_replicas=8, n_sweeps=320, budget=120, seed=12000 + 37 * idx)
         nm = f"3: LinPlaq kp={kp:.2f}"
         st_lp = analyze_graph(nm, A_lp, t_ds, t_lc)
         exp3_stats[nm] = st_lp
-        exp3_graphs[nm] = A_lp
         print_row(st_lp)
 
-    # -------------------------------------------------------------------------
     # [4] Bell CHSH(t) Survival & ER=EPR on Broken-Glass Crystals!
-    # -------------------------------------------------------------------------
     print("\n[4] BELL CHSH(t) SURVIVAL & ER=EPR ON ROUND-3 CRYSTALS")
     chsh_2d_ref = bell_pair_survival(A_2d_ref.astype(np.float64), st_2d_ref["D_mat"], t_bell)
     chsh_pure2d = bell_pair_survival(A_pure2d.astype(np.float64), st_pure2d["D_mat"], t_bell)
@@ -1150,13 +1191,13 @@ def main():
     print(f"  2  FullQuant 2D PT   (p_std={st_best_q['p_std']:.2f}): CHSH(5) = {chsh_best_q[-1]:.4f}, min = {np.min(chsh_best_q):.4f}")
     print(f"  Ref Rand 4-Reg Exp   (p_std={st_exp4_ref['p_std']:.2f}): CHSH(5) = {chsh_exp4[-1]:.4f}, min = {np.min(chsh_exp4):.4f}")
 
-    # ER = EPR on best full-quantum crystal
     D_q = st_best_q["D_mat"]
     far_q = np.unravel_index(int(np.argmax(D_q)), D_q.shape)
     i_f, j_f = int(far_q[0]), int(far_q[1])
     I_bef = float(st_best_q["I_mat"][i_f, j_f])
     A_q_worm = A_best_q.copy()
-    A_q_worm[i_f, j_f] = A_q_worm[j_f, i_f] = 1
+    A_q_worm[i_f, j_f] = 1
+    A_q_worm[j_f, i_f] = 1
     st_q_worm = analyze_graph("FullQuant + ER=EPR", A_q_worm, t_ds, t_lc)
     I_aft = float(st_q_worm["I_mat"][i_f, j_f])
     print(
@@ -1164,9 +1205,6 @@ def main():
         f"I = {I_bef:.3e} -> {I_aft:.4f} ({I_aft/max(I_bef,1e-16):.2e}x) | R^2_lc: {st_best_q['r2_cone']:.3f} -> {st_q_worm['r2_cone']:.3f}"
     )
 
-    # -------------------------------------------------------------------------
-    # Save JSON Summary
-    # -------------------------------------------------------------------------
     def clean(st):
         return {k: v for k, v in st.items() if not isinstance(v, np.ndarray)}
 
@@ -1197,9 +1235,7 @@ def main():
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2)
 
-    # -------------------------------------------------------------------------
     # 6-Panel Publication Diagnostic Figure
-    # -------------------------------------------------------------------------
     fig, axes = plt.subplots(2, 3, figsize=(16.0, 9.4))
     fig.suptitle(
         r"Part XXXIX (Round 3): Breaking the Quantum Glass Barrier via Parallel Tempering ($N=64$, Zero Hidden Coords)",
@@ -1208,7 +1244,6 @@ def main():
         y=0.98,
     )
 
-    # (a) Glass-Barrier Breakthrough Curve (Exp 1A & 1B E_geom vs steps)
     ax = axes[0, 0]
     ax.semilogy(sw_2d / 1e6, np.maximum(hist_Ebest_2d, 1e-3), "-", color="#ff00aa", lw=2.3, label=r"1A: 2D PT ($k=4, p_0=2$)")
     ax.semilogy(sw_3d / 1e6, np.maximum(hist_Ebest_3d, 1e-3), "--", color="#0055cc", lw=2.1, label=r"1B: 3D PT ($k=6, p_0=5$)")
@@ -1219,7 +1254,6 @@ def main():
     ax.grid(alpha=0.25)
     ax.legend(fontsize=7.8, loc="upper right")
 
-    # (b) Spectral X-Ray of Exp 1A Self-Crystallized 2D Manifold
     ax = axes[0, 1]
     x1, y1 = spectral_layout_2d(A_pure2d)
     ei, ej = np.where(np.triu(A_pure2d, k=1) > 0)
@@ -1236,7 +1270,6 @@ def main():
     ax.set_aspect("equal", adjustable="datalim")
     ax.grid(alpha=0.20)
 
-    # (c) Spectral X-Ray of Exp 2 Full Quantum Crystal
     ax = axes[0, 2]
     x2, y2 = spectral_layout_2d(A_best_q)
     ei, ej = np.where(np.triu(A_best_q, k=1) > 0)
@@ -1253,7 +1286,6 @@ def main():
     ax.set_aspect("equal", adjustable="datalim")
     ax.grid(alpha=0.20)
 
-    # (d) Spectral Dimension d_s(t) vs Exact 2D & 3D Tori
     ax = axes[1, 0]
     ax.semilogx(t_ds, st_2d_ref["ds_curve"], "-", color="#2ca02c", lw=2.3, label="Ref 2D Torus 8x8")
     ax.semilogx(t_ds, st_3d_ref["ds_curve"], "-", color="#17becf", lw=2.1, label="Ref 3D Torus 4x4x4")
@@ -1267,7 +1299,6 @@ def main():
     ax.grid(alpha=0.25)
     ax.legend(fontsize=7.3, loc="upper right")
 
-    # (e) Quantum Light Cone <r(t)>
     ax = axes[1, 1]
     ax.plot(t_lc, st_2d_ref["r_lc"], "-", color="#2ca02c", lw=2.4, label="Ref 2D Torus 8x8")
     ax.plot(t_lc, st_3d_ref["r_lc"], "-", color="#17becf", lw=2.0, label="Ref 3D Torus 4x4x4")
@@ -1281,7 +1312,6 @@ def main():
     ax.grid(alpha=0.25)
     ax.legend(fontsize=7.3, loc="lower right")
 
-    # (f) Bell CHSH(t) Survival
     ax = axes[1, 2]
     ax.axhline(2.0, color="k", ls="--", lw=1.3, label=r"Classical Bell Bound ($2.0$)")
     ax.axhline(2.0 * math.sqrt(2.0), color="#9467bd", ls=":", lw=1.3, label=r"Tsirelson Bound ($2\sqrt{2}$)")

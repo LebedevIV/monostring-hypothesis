@@ -177,6 +177,7 @@ def check_5_links_and_dois():
         ("README.md", ""),
         ("AGENTS.md", ""),
         (os.path.join("paper", "preprints", "README.md"), os.path.join("paper", "preprints")),
+        (os.path.join("paper", "part39_self_folding_monostring_ru.md"), "paper"),
     ]
     for md_path, base_dir in targets:
         if not os.path.exists(md_path):
@@ -231,10 +232,10 @@ def check_6_latex_preprints():
 
 
 def check_7_python_traps():
-    print("\n[7/8] Modern Python/Matplotlib Trap Gate (scripts/part35..38 & scripts/common)")
+    print("\n[7/8] Modern Python/Matplotlib Trap Gate (scripts/part35..39 & scripts/common)")
     banned = ["\\" + "implies", "\\" + "square", "\\" + "Box"]
     scan_paths = []
-    for pat in ("scripts/part35/*.py", "scripts/part36/*.py", "scripts/part37/*.py", "scripts/part38/*.py", "scripts/common/*.py"):
+    for pat in ("scripts/part35/*.py", "scripts/part36/*.py", "scripts/part37/*.py", "scripts/part38/*.py", "scripts/part39/*.py", "scripts/common/*.py"):
         scan_paths.extend(glob.glob(pat))
     issues = 0
     for sp in sorted(scan_paths):
