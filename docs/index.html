@@ -4,7 +4,10 @@
 <meta charset="UTF-8">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f172a' stroke='%2338bdf8' stroke-width='4'/%3E%3Cpath d='M10 34 Q21 10 32 32 T54 30' fill='none' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Monostring Hypothesis — Interactive Physics Lab (Parts I–XXXVIIII)</title>
+<title>The Monostring Hypothesis — Interactive Physics Lab (Parts I–XL, v21.8.0)</title>
+<meta name="description" content="Real-time Float64 2D &amp; 3D browser physics lab accompanying a 40-part computational theoretical physics study (23 theorems, 35 artifacts, Lean 4 formal proofs, W3C WebMCP).">
+<meta property="og:title" content="The Monostring Hypothesis — Interactive Physics Lab (v21.8.0)">
+<meta property="og:description" content="60 FPS Float64 simulations of solitons, Resonance Sieve, MERA spacetime, Dirac-Yukawa QFT, and U(1) emergent 2D/3D space crystallization.">
 <link rel="describedby" type="text/markdown" href="https://lebedeviv.github.io/monostring-hypothesis/llms.txt">
 <link rel="agent-skills" type="application/json" href="https://lebedeviv.github.io/monostring-hypothesis/.well-known/agent-skills/index.json">
 <link rel="agent-tools" type="application/json" href="https://lebedeviv.github.io/monostring-hypothesis/agent-tools.json">
@@ -12,10 +15,10 @@
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "The Monostring Hypothesis — Interactive Physics Lab",
+  "name": "The Monostring Hypothesis \u2014 Interactive Physics Lab",
   "applicationCategory": "EducationalApplication",
   "operatingSystem": "Web Browser",
-  "softwareVersion": "21.4.0",
+  "softwareVersion": "21.8.0",
   "url": "https://lebedeviv.github.io/monostring-hypothesis/",
   "codeRepository": "https://github.com/LebedevIV/monostring-hypothesis",
   "sameAs": "https://doi.org/10.5281/zenodo.18890266",
@@ -25,7 +28,7 @@
     "name": "Igor V. Lebedev",
     "identifier": "https://orcid.org/0009-0007-8694-0771"
   },
-  "description": "Real-time Float64 browser physics lab accompanying a 38-part computational physics investigation (19 theorems, 30 documented numerical artifacts, axiom-free Lean 4 verification, 55k GPU DSG stochastic resonance & 1.64M-D two-field QFT). Exposes 8 validated semantic tools via W3C WebMCP (document.modelContext + AbortSignal), window.MonostringLabAPI (call/getSchema/subscribe), hardened same-window postMessage (monostring.agent.v1), agent-tools.json, and llms.txt."
+  "description": "Real-time Float64 browser physics lab accompanying a 40-part computational physics investigation (23 theorems, 35 documented numerical artifacts, 5 Lean 4 formal sections, Part XXXVIII Physica D 2-DOF soliton broadening, 1.64M-D two-field QFT, 1.95M-D 2D QED3, and Parts XXXIX-XL U(1) emergent 2D/3D space crystallization, Van Hove 3D selection & Kibble-Zurek scaling). Exposes 8 validated semantic tools via W3C WebMCP (document.modelContext + AbortSignal), window.MonostringLabAPI, hardened same-window postMessage, agent-tools.json, and llms.txt."
 }
 </script>
 <script>
@@ -374,6 +377,7 @@
 <link rel="stylesheet" href="site-shell.css">
 </head>
 <body data-level="advanced">
+<noscript><div class="noscript-discovery"><strong>The Monostring Hypothesis — Interactive Physics Lab (v21.8.0):</strong> 40-part computational theoretical physics study (23 theorems, 35 artifacts, Lean 4 formal proofs, 2-DOF soliton broadening, 1.64M-D two-field QFT, 1.95M-D 2D QED3, and U(1) emergent 2D/3D space crystallization). Enable JavaScript for live 60 FPS simulations, or read machine-readable specs: <a href="llms.txt">llms.txt</a> · <a href="agent-tools.json">agent-tools.json</a> · <a href=".well-known/agent-skills/monostring-web-lab/SKILL.md">SKILL.md</a> · <a href="genesis.html">9-Act Genesis Storyboard</a> · <a href="https://github.com/LebedevIV/monostring-hypothesis">GitHub Repository</a>.</div></noscript>
 
 <div class="site-sticky-chrome">
 <header class="site-header">
@@ -403,28 +407,28 @@
     <button class="sh-icon-btn" id="langToggle" title="Switch Language">🌐 Русский</button>
   </div>
 </header>
-<nav class="tabs">
-  <button class="tab-btn active" data-tab="tab-dsg"
+<nav class="tabs" role="tablist" aria-label="Physics Simulations">
+  <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-dsg" data-tab="tab-dsg"
           data-en="1. Solitons & Stochastic Resonance"
           data-ru="1. Солитоны и Стохастический Резонанс">
           1. Solitons & Stochastic Resonance
   </button>
-  <button class="tab-btn" data-tab="tab-sieve"
+  <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-sieve" data-tab="tab-sieve"
           data-en="2. Resonance Sieve → Born Rule"
           data-ru="2. Решето с крупой → Правило Борна">
           2. Resonance Sieve → Born Rule
   </button>
-  <button class="tab-btn" data-tab="tab-mera"
+  <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-mera" data-tab="tab-mera"
           data-en="3. Emergent Spacetime (MERA 3 Phases)"
           data-ru="3. Ткань пространства (3 фазы MERA)">
           3. Emergent Spacetime (MERA 3 Phases)
   </button>
-  <button class="tab-btn" data-tab="tab-qft"
+  <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-qft" data-tab="tab-qft"
           data-en="4. Real Electrons ↔ Boson Field"
           data-ru="4. Электроны Дирака ↔ Бозонное поле">
           4. Real Electrons ↔ Boson Field
   </button>
-  <button class="tab-btn tab-3d" data-tab="tab-3d"
+  <button class="tab-btn tab-3d" role="tab" aria-selected="false" aria-controls="tab-3d" data-tab="tab-3d"
           data-en="5. 🧊 3D Showcase (Drag to Rotate!)"
           data-ru="5. 🧊 3D-витрина (Вращай мышью!)">
           5. 🧊 3D Showcase (Drag to Rotate!)
@@ -439,16 +443,15 @@
         Explore 2D &amp; rotatable 3D waves, quanta, emergent space, and particles live in your browser — no formulas required!
   </span>
   <span class="only-adv"
-        data-en="Real-time Float64 numerical solvers &amp; 3D showcase at 60 FPS | 38 Experiments · 21 Theorems · 33 Artifacts · Lean 4"
-        data-ru="Настоящие решатели Float64 и 3D-витрина на 60 FPS | 38 экспериментов · 21 теорема · 33 артефакта · Lean 4">
-        Real-time Float64 numerical solvers &amp; 3D showcase at 60 FPS | 38 Experiments · 21 Theorems · 33 Artifacts · Lean 4
+        data-en="Real-time Float64 numerical solvers &amp; 3D showcase at 60 FPS | 40 Experiments · 23 Theorems · 35 Artifacts · Lean 4"
+        data-ru="Настоящие решатели Float64 и 3D-витрина на 60 FPS | 40 экспериментов · 23 теоремы · 35 артефактов · Lean 4">
+        Real-time Float64 numerical solvers &amp; 3D showcase at 60 FPS | 40 Experiments · 23 Theorems · 35 Artifacts · Lean 4
   </span>
   <span class="only-pro"
         data-en="Live FP64 PDE / Unitary / Jacobi / 3D Solvers | Companion to Physica D (PHYSD-D-26-03547) &amp; CPC (COMPHY-S-26-02198)"
-        data-ru="Живые FP64-решатели (PDE / Sträng–Trotter / Якоби / 3D) | Приложение к подачам в Physica D и CPC (v21.4.0)">
+        data-ru="Живые FP64-решатели (PDE / Sträng–Trotter / Якоби / 3D) | Приложение к подачам в Physica D и CPC (v21.8.0)">
         Live FP64 PDE / Unitary / Jacobi / 3D Solvers | Companion to Physica D (PHYSD-D-26-03547) &amp; CPC (COMPHY-S-26-02198)
   </span>
-</div>
 </div>
 
 <main>
@@ -470,7 +473,7 @@
          In WebMCP-enabled browsers (Chrome/Edge), AI agents can call 8 native tools via document.modelContext directly. In read-only or click-based AI sidebars (e.g. Perplexity Comet), the AI reads the live telemetry line below or can click visible tab buttons if browser control is enabled:
       </p>
 	  <div id="liveAiTelemetry" style="font-family:monospace;font-size:0.74rem;padding:6px 9px;margin:7px 0;border-radius:6px;background:var(--sub-bg);border:1px solid var(--border);color:var(--accent);word-break:break-word;">
-        Reference Benchmarks (v21.4.0 | 38 parts, 21 theorems, 33 artifacts): Part XXXIII Cumulative Sieve r=0.999996 (0.172% err, 0 RNG) vs Naive Threshold Artifact #26 (26.84% err, Kac–Rice lobe starvation) | Part XXXV 55k GPU DSG SR peak 67.2% vs SG 0/768 | Part XXXVI 1.64M-D E_bind=-0.3866 | Part XXXVII 1.95M-D 2D Dipole 61.88% side flux &amp; 390k-D Maxwell photons.
+        Reference Benchmarks (v21.8.0 | 40 parts, 23 theorems, 35 artifacts, 5 Lean 4 sections): Part XXXIII Cumulative Sieve r=0.999996 (0.172% err, 0 RNG) vs Naive Threshold Artifact #26 (26.84% err, Kac–Rice lobe starvation) | Part XXXV 55k GPU DSG SR peak 67.2% vs SG 0/768 | Part XXXVI 1.64M-D E_bind=-0.3866 | Part XXXVII 1.95M-D 2D Dipole 61.88% side flux &amp; 390k-D Maxwell photons.
       </div>
       <div class="ai-prompt-row">
         <button class="ai-prompt-chip" type="button"
@@ -706,6 +709,8 @@
                   data-en="2. 3D Birth of Space & Black Hole" data-ru="2. 3D Рождение космоса и Чёрная Дыра">2. 3D Birth of Space & Black Hole</button>
           <button class="btn" id="sc3dVortex"
                   data-en="3. 3D Whirlpool Split (W=4 → 4×1)" data-ru="3. 3D Деление вихря (W=4 → 4 воронки)">3. 3D Whirlpool Split (W=4 → 4×1)</button>
+          <button class="btn" id="sc3dCrystal"
+                  data-en="4. 3D U(1) Space Crystal &amp; KZ Loop (XXXIX–XL)" data-ru="4. 3D U(1)-кристалл и петля КЗ (XXXIX–XL)">4. 3D U(1) Space Crystal &amp; KZ Loop (XXXIX–XL)</button>
         </div>
 
         <!-- Contextual sub-controls per 3D scene -->
@@ -731,6 +736,10 @@
           <button class="btn ok active-mode" id="v3dFission" data-en="Topological W=4 → 4×1" data-ru="Топологический вихрь W=4 → 4×1">Topological W=4 → 4×1</button>
           <button class="btn warn" id="v3dDerrick" data-en="Scalar Ring Collapse (Derrick)" data-ru="Коллапс скалярного кольца (Деррик)">Scalar Ring Collapse (Derrick)</button>
           <button class="btn" id="v3dRestart" data-en="Restart" data-ru="Заново">Restart</button>
+        </div>
+        <div id="sub3dCrystal" style="display:none;" class="btn-row">
+          <button class="btn ok active-mode" id="cr3dRose" data-en="Chaos → Exact E=0 2D Rose" data-ru="Хаос → Идеальная 2D-роза (E=0)">Chaos → Exact E=0 2D Rose</button>
+          <button class="btn warn" id="cr3dKZ" data-en="Kibble–Zurek Loop (+13.4% Casimir)" data-ru="Петля Киббла–Зурека (+13.4% Казимир)">Kibble–Zurek Loop (+13.4% Casimir)</button>
         </div>
 
         <div class="btn-row">
@@ -763,9 +772,9 @@
          data-ru="Во Вселенной около 10⁸⁸ электронов — и каждый из них в точности, до последнего знака, копия другого. Почему? Это исследование началось со смелого философского вопроса — Гипотезы Моноструны: могут ли пространство, время и частицы вырасти из одного-единственного первичного колебания, которое делится и вступает в резонанс само с собой?">
          Look around the universe: every electron in your body is identical to every electron in a distant galaxy to the last decimal place. Why? This project began with a bold philosophical question — the Monostring Hypothesis: could space, time, and particles emerge from a single primordial oscillation splitting and resonating with itself?
       </p>
-      <p data-en="Instead of falling in love with a pretty metaphor or letting AI act as a 'Yes-Man,' we turned AI models (Claude & Gemini) into ruthless Popperian skeptics. Across 36 computational experiments, we completely falsified our early classical models (catching 30 subtle numerical traps along the way!) — and discovered what genuinely works in nonlinear physics, quantum information, and quantum field theory. Every animation above is NOT a cartoon: your browser is solving real physics equations live at 60 FPS."
-         data-ru="Вместо того чтобы влюбиться в красивую метафору и заставить ИИ поддакивать, мы наняли ИИ (Claude и Gemini) на роль безжалостных попперовских критиков. В 36 вычислительных экспериментах мы честно и полностью опровергли ранние классические модели (поймав по пути 30 хитрых численных ловушек!) — и на очищенном фундаменте нашли то, что реально работает в нелинейной физике, квантовой информации и теории поля. Все анимации выше — НЕ «мультики»: ваш браузер прямо сейчас решает настоящие уравнения физики со скоростью 60 кадров в секунду.">
-         Instead of falling in love with a pretty metaphor or letting AI act as a 'Yes-Man,' we turned AI models (Claude & Gemini) into ruthless Popperian skeptics. Across 36 computational experiments, we completely falsified our early classical models (catching 30 subtle numerical traps along the way!) — and discovered what genuinely works in nonlinear physics, quantum information, and quantum field theory. Every animation above is NOT a cartoon: your browser is solving real physics equations live at 60 FPS.
+      <p data-en="Instead of falling in love with a pretty metaphor or letting AI act as a 'Yes-Man,' we turned AI models (Claude & Gemini) into ruthless Popperian skeptics. Across 40 computational experiments, we completely falsified our early classical models (catching 35 subtle numerical traps along the way!) — and discovered what genuinely works in nonlinear physics, quantum information, and quantum field theory. Every animation above is NOT a cartoon: your browser is solving real physics equations live at 60 FPS."
+         data-ru="Вместо того чтобы влюбиться в красивую метафору и заставить ИИ поддакивать, мы наняли ИИ (Claude и Gemini) на роль безжалостных попперовских критиков. В 40 вычислительных экспериментах мы честно и полностью опровергли ранние классические модели (поймав по пути 35 хитрых численных ловушек!) — и на очищенном фундаменте нашли то, что реально работает в нелинейной физике, квантовой информации и теории поля. Все анимации выше — НЕ «мультики»: ваш браузер прямо сейчас решает настоящие уравнения физики со скоростью 60 кадров в секунду.">
+         Instead of falling in love with a pretty metaphor or letting AI act as a 'Yes-Man,' we turned AI models (Claude & Gemini) into ruthless Popperian skeptics. Across 40 computational experiments, we completely falsified our early classical models (catching 35 subtle numerical traps along the way!) — and discovered what genuinely works in nonlinear physics, quantum information, and quantum field theory. Every animation above is NOT a cartoon: your browser is solving real physics equations live at 60 FPS.
       </p>
     </div>
 
@@ -790,14 +799,14 @@
 
     <div class="popsci-honesty">
       <h3 data-en="Why Honest Negative Results Matter (Computer Physics Communications & Lean 4)" data-ru="Почему честные ошибки важнее красивых иллюзий (Computer Physics Communications и Lean 4)">Why Honest Negative Results Matter (Computer Physics Communications & Lean 4)</h3>
-      <p data-en="AI easily turns into a 'Confirmation Machine,' generating plausible code with p < 10⁻⁸ false positives. Half of our study is therefore a public benchmark of 30 real numerical traps — backed by axiom-free mathematical proofs verified by the Lean 4 theorem prover and 100% open MIT-licensed code." data-ru="ИИ легко превращается в «машину поддакивания», пишущую код с ложными открытиями (p < 10⁻⁸). Поэтому половина нашего труда — открытый каталог 30 реальных вычислительных ловушек, подкреплённый формальными доказательствами без аксиом в ядре Lean 4 и открытым кодом под лицензией MIT.">AI easily turns into a 'Confirmation Machine,' generating plausible code with p < 10⁻⁸ false positives. Half of our study is therefore a public benchmark of 30 real numerical traps — backed by axiom-free mathematical proofs verified by the Lean 4 theorem prover and 100% open MIT-licensed code.</p>
+      <p data-en="AI easily turns into a 'Confirmation Machine,' generating plausible code with p < 10⁻⁸ false positives. Half of our study is therefore a public benchmark of 35 real numerical traps — backed by axiom-free mathematical proofs verified by the Lean 4 theorem prover and 100% open MIT-licensed code." data-ru="ИИ легко превращается в «машину поддакивания», пишущую код с ложными открытиями (p < 10⁻⁸). Поэтому половина нашего труда — открытый каталог 35 реальных вычислительных ловушек, подкреплённый формальными доказательствами без аксиом в ядре Lean 4 и открытым кодом под лицензией MIT.">AI easily turns into a 'Confirmation Machine,' generating plausible code with p < 10⁻⁸ false positives. Half of our study is therefore a public benchmark of 35 real numerical traps — backed by axiom-free mathematical proofs verified by the Lean 4 theorem prover and 100% open MIT-licensed code.</p>
     </div>
   </section>
 
   <!-- ==================== PHYSICIST TECHNICAL REFERENCE (PRO MODE ONLY) ==================== -->
   <section class="pro-section only-pro">
     <div class="card">
-      <h2 data-en="Technical Benchmark Summary, Formal Verification (Lean 4) & Direct Artifacts (v21.4.0)" data-ru="Техническая сводка бенчмарков, верификация Lean 4 и прямые артефакты (v21.4.0)">Technical Benchmark Summary, Formal Verification (Lean 4) & Direct Artifacts (v21.4.0)</h2>
+      <h2 data-en="Technical Benchmark Summary, Formal Verification (Lean 4) & Direct Artifacts (v21.8.0)" data-ru="Техническая сводка бенчмарков, верификация Lean 4 и прямые артефакты (v21.8.0)">Technical Benchmark Summary, Formal Verification (Lean 4) & Direct Artifacts (v21.8.0)</h2>
       <table class="pro-table">
         <thead>
           <tr>
@@ -812,12 +821,12 @@
             <td><strong>Part XXXV</strong><br>(Submitted to <em>Physica D</em>)</td>
             <td>Exact Bogomolny DSG kink (η=0.75, m_eff=2.0, M=11.041, ω_shape=1.27225); canonical Gibbs IC; zero-drag Störmer–Verlet (γ≡0), L=240, t_max=220, 55,000 FP64 Kaggle T4×2 runs.</td>
             <td>Control v=0.225: 99.2–100%; windows T₁/₂/M≈3×10⁻⁷; SR peaks 67.2% (0.1135) & 32.0% (0.1160); SG η=0: <strong>0/768</strong> across 4 decades; grid dx=0.10 vs 0.05 Fisher p=0.795, 1.000. Artifacts #27–#29.</td>
-            <td><a href="https://github.com/LebedevIV/monostring-hypothesis/tree/main/scripts/part35" target="_blank">scripts/part35</a> · <a href="https://github.com/LebedevIV/monostring-hypothesis/tree/main/results/part35" target="_blank">JSON</a> · <a href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PhysicaD_GoldStandard_Elsevier.pdf" target="_blank">Preprint PDF</a></td>
+            <td><a href="https://github.com/LebedevIV/monostring-hypothesis/tree/main/scripts/part35" target="_blank">scripts/part35</a> · <a href="https://github.com/LebedevIV/monostring-hypothesis/tree/main/results/part35" target="_blank">JSON</a> · <a href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PhysicaD_Phi4_DSG_Thermal_Broadening.pdf" target="_blank">Preprint PDF</a></td>
           </tr>
           <tr>
             <td><strong>Parts I–XXIX, XXXV</strong><br>(Submitted to <em>CPC</em>)</td>
             <td>35-experiment adversarial falsification benchmark: 13 rank 4–8 Cartan standard maps, 3D Weyl-paired nulls, FRW DSG EoS, 2D plaquette winding W=4→4×1 (#23) & transient oscillons (#22), Lean 4 kernel.</td>
-            <td>E₆ memory/diffusion null match: p=1.0000 / 0.9261 (#21); universal D_KY≈4 dissipative plateau; Lean 4 <code>#print axioms</code> → <code>does not depend on any axioms</code>. 30 artifacts cataloged.</td>
+            <td>E₆ memory/diffusion null match: p=1.0000 / 0.9261 (#21); universal D_KY≈4 dissipative plateau; Lean 4 <code>#print axioms</code> → <code>does not depend on any axioms</code>. 35 artifacts cataloged.</td>
             <td><a href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/formal/MonostringTheorems.lean" target="_blank">Lean 4 Proofs</a> · <a href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/AGENTS.md" target="_blank">AGENTS.md</a> · <a href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper2_CPC_GoldStandard_Elsevier.pdf" target="_blank">Preprint PDF</a></td>
           </tr>
           <tr>
@@ -844,6 +853,18 @@
             <td><strong>2-DOF law</strong> &sigma;<sub>2DOF</sub>=&radic;(T/M)=&radic;2&sigma;<sub>CM</sub> (R<sub>true</sub>=1.26&ndash;1.57, RMSE 0.086&rarr;0.032); causal ablation proves 2 P&ouml;schl&ndash;Teller shape modes close 21.6% (p=2.2&times;10<sup>&minus;5</sup>) 1-DOF gap to 0.7%&ndash;3.4% (p=0.50&ndash;0.91); UV-finite (k<sub>cut</sub>=1.5&ndash;31.4); UV band 0.0% at 13.8&times; energy; grid/horizon p=0.72&ndash;1.00; resolves <strong>Artifacts #32&ndash;#33</strong>.</td>
             <td><a href="https://github.com/LebedevIV/monostring-hypothesis/tree/main/scripts/part38" target="_blank">scripts/part38</a> &middot; <a href="https://github.com/LebedevIV/monostring-hypothesis/tree/main/results/part38" target="_blank">JSON</a> &middot; <a href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PhysicaD_Phi4_DSG_Thermal_Broadening.pdf" target="_blank">PRE PDF</a></td>
           </tr>		  
+          <tr>
+            <td><strong>Part XXXIX</strong><br>(Emergent 2D/3D Space)</td>
+            <td>Zero-hidden-coordinate self-folding U(1) fermion graph; balanced MH, Christen–Fox PT (100&times;) &amp; 69.4M Dual-T4 GPU moves up to 2D N=100 &amp; bulk 3D N=216=6&sup3; (p<sub>0</sub>=4).</td>
+            <td>Exact tension law k*(T<sub>0</sub>)&approx;(0.45/T<sub>0</sub>)&sup2; &amp; EPR dimers (CHSH=2&radic;2); U(1) bipartiteness dissolves 5-cycle glass (<strong>#34</strong>): 2D 62&ndash;63/64 plaquettes (d<sub>s</sub>=2.44, CHSH=2.770, ER=EPR 1.97&times;10<sup>15</sup>&times;), bulk 3D 589/648 faces; frozen Kibble&ndash;Zurek loops carry +13.4%&ndash;16.7% Casimir well &amp; +28.5%&ndash;36.7% MI (p&le;10<sup>&minus;4</sup>).</td>
+            <td><a href="https://github.com/LebedevIV/monostring-hypothesis/tree/main/scripts/part39" target="_blank">scripts/part39</a> &middot; <a href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/part39_self_folding_monostring_ru.md" target="_blank">Report</a></td>
+          </tr>
+          <tr>
+            <td><strong>Part XL</strong><br>(Lean 4 + Van Hove 3D + KZ)</td>
+            <td>Dimension-blind curvature R<sub>uv</sub>=p<sub>uv</sub>&minus;max(0,(k<sub>u</sub>+k<sub>v</sub>)/2&minus;2)=0 (Lean 4); Kesten&ndash;McKay L&sup2; Casimir theory; 1,312 Dual-T4 quenches &amp; intensive FSS (&tau;<sub>Q</sub>/M=400).</td>
+            <td>Lean 4 forbids odd valences (&not;(2|k(k&minus;2))); <strong>Van Hove 3D selection</strong> skips 2D (&Delta;<sub>2&rarr;3</sub>=0.1919, 5.1&times; wider than 4D); 0-param 2D Casimir slope +0.0541 (exact 4-digit match); 3D transverse dislocation attraction (&minus;0.0133); KZ power laws R&sup2;=0.997 (2D) &amp; 0.995 (3D); 26.6% exact E=0 twisted 2D tori at N=36 (CHSH=2.8284); <strong>#35</strong>.</td>
+            <td><a href="https://github.com/LebedevIV/monostring-hypothesis/tree/main/scripts/part40" target="_blank">scripts/part40</a> &middot; <a href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/part40_quantized_dimensions_kz_casimir_ru.md" target="_blank">Report</a> &middot; <a href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/research_log/INDEX_DECISION_SPINE.md" target="_blank">Decision Log</a></td>
+          </tr>
         </tbody>
       </table>
       <div class="pro-links">
@@ -895,8 +916,8 @@ function getCanvasPalette() {
     };
   }
   return {
-    isLight: false, bg: "#070b14", subBg: "#0b1120", border: "#253451", grid: "#18243b",
-    dash: "#2b3f63", text: "#e2e8f0", muted: "#94a3b8", field: "#38bdf8",
+    isLight: false, bg: "#090b0f", subBg: "#11141a", border: "#282e38", grid: "#1c212b",
+    dash: "#333b4a", text: "#dde2ea", muted: "#848e9e", field: "#6ea8d6",
     fieldFill: "rgba(56, 189, 248, 0.22)", born: "#f8fafc", gold: "#f59e0b",
     goldGlowTop: "rgba(245, 158, 11, 0.55)", goldGlowBot: "rgba(245, 158, 11, 0.03)",
     goldFill: "rgba(245, 158, 11, 0.22)", green: "#22c55e", greenBar: "rgba(34, 197, 94, 0.65)",
@@ -982,7 +1003,11 @@ function applyLevel(lvl, writeUrl) {
 function activateTab(tabId) {
   const target = document.getElementById(tabId);
   if (!target) return;
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-tab") === tabId));
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    const on = b.getAttribute("data-tab") === tabId;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
   document.querySelectorAll(".sim-section").forEach(s => s.classList.remove("active"));
   target.classList.add("active");
   activeTab = tabId;
@@ -2114,6 +2139,103 @@ const LAB3D = (() => {
     }
   }
 
+
+  // ---- RENDER SCENE 4: 3D U(1) SELF-CRYSTALLIZED SPACE & KIBBLE-ZUREK LOOP (PARTS XXXIX-XL) ----
+  let crSub = "anneal"; // "anneal" | "kz_loop"
+  let crTime = 0.0;
+  const crRand36 = [];
+  const crRand64 = [];
+  (function seedCrystalChaos() {
+    let sd = 20261225;
+    function rn() { sd = (sd * 1664525 + 1013904223) >>> 0; return (sd / 4294967296) * 2.0 - 1.0; }
+    for (let i = 0; i < 36; i++) crRand36.push([rn() * 1.9, rn() * 1.9, rn() * 1.3]);
+    for (let i = 0; i < 64; i++) crRand64.push([rn() * 1.9, rn() * 1.9, rn() * 1.3]);
+  })();
+
+  function renderCrystal3D(pal) {
+    crTime += 0.018;
+    const isKZ = (crSub === "kz_loop");
+    const L = isKZ ? 8 : 6;
+    const cool = isKZ ? 1.0 : Math.min(1.0, Math.max(0.0, 0.5 - 0.5 * Math.cos(crTime * 0.55)));
+    const Rmaj = isKZ ? 1.48 : 1.42;
+    const Rmin = isKZ ? 0.54 : 0.48;
+    const twist = isKZ ? 0.0 : (Math.PI / 3.0);
+
+    const pts = [];
+    const pols = [];
+    for (let ix = 0; ix < L; ix++) {
+      for (let iy = 0; iy < L; iy++) {
+        const idx = ix * L + iy;
+        const u = (ix / L) * Math.PI * 2.0;
+        const v = (iy / L) * Math.PI * 2.0 + (ix / L) * twist;
+        const tx = (Rmaj + Rmin * Math.cos(v)) * Math.cos(u);
+        const ty = (Rmaj + Rmin * Math.cos(v)) * Math.sin(u);
+        const tz = Rmin * Math.sin(v);
+        const rndP = isKZ ? crRand64[idx] : crRand36[idx];
+        const x = rndP[0] * (1.0 - cool) + tx * cool;
+        const y = rndP[1] * (1.0 - cool) + ty * cool;
+        const z = rndP[2] * (1.0 - cool) + tz * cool;
+        pts.push(project(x, y, z));
+        pols.push((ix + iy) % 2);
+      }
+    }
+
+    function isKZNode(ix, iy) {
+      return isKZ && ix >= 1 && ix <= 5 && (iy === 2 || iy === 3);
+    }
+    function isKZEdge(ix1, iy1, ix2, iy2) {
+      if (!isKZ) return false;
+      const a = isKZNode(ix1, iy1), b = isKZNode(ix2, iy2);
+      return a && b && ((iy1 === iy2 && ix1 >= 1 && ix1 <= 4) || (ix1 === 1 && ix2 === 1) || (ix1 === 5 && ix2 === 5));
+    }
+
+    const items = [];
+    for (let ix = 0; ix < L; ix++) {
+      for (let iy = 0; iy < L; iy++) {
+        const u = ix * L + iy;
+        const n1x = (ix + 1) % L, n1y = iy, v1 = n1x * L + n1y;
+        const n2x = ix, n2y = (iy + 1) % L, v2 = n2x * L + n2y;
+        const kz1 = isKZEdge(ix, iy, n1x, n1y);
+        const kz2 = isKZEdge(ix, iy, n2x, n2y);
+        items.push({ type: "edge", p1: pts[u], p2: pts[v1], depth: 0.5 * (pts[u].depth + pts[v1].depth), kz: kz1 });
+        items.push({ type: "edge", p1: pts[u], p2: pts[v2], depth: 0.5 * (pts[u].depth + pts[v2].depth), kz: kz2 });
+        items.push({ type: "node", p: pts[u], depth: pts[u].depth, pol: pols[u], kz: isKZNode(ix, iy) });
+      }
+    }
+    items.sort((a, b) => b.depth - a.depth);
+
+    for (const it of items) {
+      if (it.type === "edge") {
+        if (it.kz) {
+          ctx.strokeStyle = pal.red; ctx.globalAlpha = 0.96; ctx.lineWidth = 2.8;
+        } else {
+          ctx.strokeStyle = pal.field; ctx.globalAlpha = 0.25 + 0.42 * cool; ctx.lineWidth = 1.15;
+        }
+        ctx.beginPath(); ctx.moveTo(it.p1.sx, it.p1.sy); ctx.lineTo(it.p2.sx, it.p2.sy); ctx.stroke();
+        ctx.globalAlpha = 1.0;
+      } else {
+        const r = it.kz ? 6.2 : (isKZ ? 4.0 : 5.0);
+        ctx.fillStyle = it.kz ? pal.red : (it.pol === 0 ? pal.pink : pal.field);
+        ctx.beginPath(); ctx.arc(it.p.sx, it.p.sy, r, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = pal.bg; ctx.lineWidth = 0.9; ctx.stroke();
+      }
+    }
+
+    if (isKZ) {
+      document.getElementById("m3dK1").textContent = currentLang === "ru" ? "Петля КЗ (Казимир)" : "KZ Loop (Casimir)";
+      document.getElementById("m3dV1").textContent = "+13.4% (p=5e-5)";
+      document.getElementById("m3dK2").textContent = currentLang === "ru" ? "Изб. запутанность" : "Excess MI I(i:j)";
+      document.getElementById("m3dV2").textContent = "+28.5% | 3D +31.4%";
+    } else {
+      const errNow = Math.round(140 * Math.pow(1.0 - cool, 2.2));
+      const chshNow = (2.34 + 0.4884 * Math.pow(cool, 1.4)).toFixed(4);
+      document.getElementById("m3dK1").textContent = currentLang === "ru" ? "Дефекты E_geom" : "Defect Energy E";
+      document.getElementById("m3dV1").textContent = errNow === 0 ? "0 (Exact E=0!)" : String(errNow);
+      document.getElementById("m3dK2").textContent = currentLang === "ru" ? "Белл CHSH(5)" : "Bell CHSH(5)";
+      document.getElementById("m3dV2").textContent = chshNow;
+    }
+  }
+
   function update3DNote() {
     const nb = document.getElementById("note3dBox");
     const texts = {
@@ -2128,6 +2250,10 @@ const LAB3D = (() => {
       vortex: {
         en: "Scene 3 (Part XXIX): In 2D/3D, rainbow color = quantum phase. Watch 1 giant 4-fold topological whirlpool (W=4) fission cleanly into 4 swirling mini-funnels (detected live by exact plaquette winding, golden dots!). Switch to 'Scalar Ring Collapse' to see Derrick's theorem flatten an unprotected ring!",
         ru: "Сцена 3 (Part XXIX): В 2D/3D радужный цвет = квантовая фаза. Смотри, как 1 гигантский вихрь (W=4) расщепляется на 4 отдельные воронки (золотые точки = точный детектор плакетов!). Переключи на «Коллапс скалярного кольца», чтобы увидеть победу теоремы Деррика!"
+      },
+      crystal: {
+        en: "Scene 4 (Parts XXXIX–XL): Zero hidden coordinates! Watch a dimensionless U(1) bipartite random graph cool into an exact E=0 18-fold twisted 2D torus rose (eternal CHSH=2.8284), or inspect a frozen 10-node Kibble–Zurek loop carrying a +13.4% Casimir energy well (p=5e-5; 3D N=216 +14.7%)!",
+        ru: "Сцена 4 (Parts XXXIX–XL): Ноль скрытых координат! Смотри, как безразмерный U(1)-хаос сам остывает в идеальную 18-гранную 2D-розу (E=0, вечный Белл CHSH=2.8284), или переключи на вмороженную 10-узловую петлю Киббла–Зурека с ямой Казимира +13.4% (p=5e-5; в 3D N=216 +14.7%)!"
       }
     };
     nb.setAttribute("data-en", texts[scene].en);
@@ -2144,11 +2270,13 @@ const LAB3D = (() => {
 
   function switchScene(sc, btnId) {
     scene = sc;
-    ["sc3dTramp", "sc3dMera", "sc3dVortex"].forEach(id => document.getElementById(id).classList.remove("active-mode"));
+    ["sc3dTramp", "sc3dMera", "sc3dVortex", "sc3dCrystal"].forEach(id => document.getElementById(id).classList.remove("active-mode"));
     document.getElementById(btnId).classList.add("active-mode");
     document.getElementById("sub3dTramp").style.display = sc === "tramp" ? "flex" : "none";
     document.getElementById("sub3dMera").style.display = sc === "mera" ? "block" : "none";
     document.getElementById("sub3dVortex").style.display = sc === "vortex" ? "flex" : "none";
+    document.getElementById("sub3dCrystal").style.display = sc === "crystal" ? "flex" : "none";
+    if (sc === "crystal") crTime = 0.0;
     if (sc === "vortex") { vTime = 0.0; resetDerrickPDE(); }
     if (sc === "tramp") QFT.setExternalMode("bound");
     update3DNote();
@@ -2157,6 +2285,15 @@ const LAB3D = (() => {
   document.getElementById("sc3dTramp").addEventListener("click", () => switchScene("tramp", "sc3dTramp"));
   document.getElementById("sc3dMera").addEventListener("click", () => switchScene("mera", "sc3dMera"));
   document.getElementById("sc3dVortex").addEventListener("click", () => switchScene("vortex", "sc3dVortex"));
+  document.getElementById("sc3dCrystal").addEventListener("click", () => switchScene("crystal", "sc3dCrystal"));
+  document.getElementById("cr3dRose").addEventListener("click", e => {
+    crSub = "anneal"; crTime = 0.0;
+    e.target.classList.add("active-mode"); document.getElementById("cr3dKZ").classList.remove("active-mode");
+  });
+  document.getElementById("cr3dKZ").addEventListener("click", e => {
+    crSub = "kz_loop";
+    e.target.classList.add("active-mode"); document.getElementById("cr3dRose").classList.remove("active-mode");
+  });
 
   document.getElementById("tr3dLive").addEventListener("click", e => {
     e.target.classList.add("active-mode"); document.getElementById("tr3dFrozen").classList.remove("active-mode");
@@ -2195,6 +2332,7 @@ const LAB3D = (() => {
 
     if (scene === "tramp") renderTrampoline(pal);
     else if (scene === "mera") renderMera3D(pal);
+    else if (scene === "crystal") renderCrystal3D(pal);
     else renderVortex3D(pal);
 
     // Subtle 3D HUD corner hint

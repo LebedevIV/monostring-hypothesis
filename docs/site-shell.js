@@ -1,13 +1,13 @@
 /**
- * Monostring Unified Site Shell v3 (v21.4.0)
+ * Monostring Unified Site Shell v4 (v21.8.0)
  * ==========================================
+ * - Subtle 2-layer 3D parallax canvas: distant starfield (0.07x scrollY) + abstract
+ *   bipartite U(1) emergent graph (0.18x scrollY), respecting prefers-reduced-motion.
  * - Sticky full-width top chrome NEVER shifts when panel opens/resizes.
- * - Left-side collapsible, drag-resizable navigation panel (toggled by `☰ Menu`).
- * - Contact-only content compression: opens quietly inside the natural left margin
- *   with ZERO content shift; ONLY when panel width reaches the left edge of the main
- *   content block (drawerW + 10 > naturalLeftMargin) does it smoothly compress content!
+ * - Left-side collapsible, drag-resizable navigation panel (9 Genesis Acts + 5 Lab Tabs + v21.8.0 links).
+ * - Contact-only content compression: zero shift until panel physically reaches content.
  */
-(function initMonostringSiteShellV3() {
+(function initMonostringSiteShellV4() {
   "use strict";
 
   const isGenesis = window.location.pathname.toLowerCase().includes("genesis")
@@ -24,6 +24,143 @@
     }
     return pageFile + "?" + params.toString();
   }
+
+  // --- 0. Subtle 2-Layer Parallax Background (Distant Stars + Abstract U(1) Graph) ---
+  (function initParallaxBackground() {
+    if (document.getElementById("bgParallaxCanvas")) return;
+    const bgCv = document.createElement("canvas");
+    bgCv.id = "bgParallaxCanvas";
+    bgCv.setAttribute("aria-hidden", "true");
+    document.body.insertBefore(bgCv, document.body.firstChild);
+    const bctx = bgCv.getContext("2d");
+    if (!bctx) return;
+
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let W = 0, H = 0, dpr = 1;
+
+    let seed = 20261226;
+    function rnd() {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+
+    const stars = [];
+    for (let i = 0; i < 90; i++) {
+      stars.push({
+        x: rnd(), y: rnd(),
+        r: 0.65 + rnd() * 1.15,
+        a: 0.10 + rnd() * 0.24,
+        phase: rnd() * Math.PI * 2
+      });
+    }
+
+    const gNodes = [];
+    for (let i = 0; i < 34; i++) {
+      gNodes.push({
+        x: rnd(), y: rnd(),
+        vx: (rnd() - 0.5) * 0.000045,
+        vy: (rnd() - 0.5) * 0.000035,
+        pol: i % 2
+      });
+    }
+
+    function resizeBg() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      bgCv.width = Math.round(W * dpr);
+      bgCv.height = Math.round(H * dpr);
+      bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeBg();
+    window.addEventListener("resize", resizeBg, { passive: true });
+
+    let tBg = 0;
+    function drawBg() {
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      const sy = window.scrollY || document.documentElement.scrollTop || 0;
+      bctx.clearRect(0, 0, W, H);
+
+      const shiftStar = sy * 0.07;
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        const px = s.x * W;
+        const py = (((s.y * H - shiftStar) % H) + H) % H;
+        const tw = reduceMotion ? 1.0 : (0.78 + 0.22 * Math.sin(tBg * 0.7 + s.phase));
+        const alpha = (isLight ? s.a * 0.45 : s.a) * tw;
+        bctx.fillStyle = isLight
+          ? `rgba(71, 85, 105, ${alpha.toFixed(3)})`
+          : `rgba(186, 198, 218, ${alpha.toFixed(3)})`;
+        bctx.beginPath();
+        bctx.arc(px, py, s.r, 0, Math.PI * 2);
+        bctx.fill();
+      }
+
+      const shiftGraph = sy * 0.18;
+      const pts = [];
+      for (let i = 0; i < gNodes.length; i++) {
+        const n = gNodes[i];
+        if (!reduceMotion) {
+          n.x = (n.x + n.vx + 1) % 1;
+          n.y = (n.y + n.vy + 1) % 1;
+        }
+        pts.push({
+          x: n.x * W,
+          y: (((n.y * H - shiftGraph) % H) + H) % H,
+          pol: n.pol
+        });
+      }
+
+      const maxD = Math.min(230, Math.max(145, W * 0.14));
+      bctx.lineWidth = 0.85;
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          if (pts[i].pol === pts[j].pol) continue;
+          const dx = pts[i].x - pts[j].x;
+          const dy = pts[i].y - pts[j].y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < maxD) {
+            const fade = (1.0 - dist / maxD);
+            const a = fade * (isLight ? 0.10 : 0.13);
+            bctx.strokeStyle = isLight
+              ? `rgba(37, 93, 140, ${a.toFixed(3)})`
+              : `rgba(125, 152, 184, ${a.toFixed(3)})`;
+            bctx.beginPath();
+            bctx.moveTo(pts[i].x, pts[i].y);
+            bctx.lineTo(pts[j].x, pts[j].y);
+            bctx.stroke();
+          }
+        }
+      }
+
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        bctx.fillStyle = isLight
+          ? (p.pol === 0 ? "rgba(37, 93, 140, 0.22)" : "rgba(100, 73, 163, 0.20)")
+          : (p.pol === 0 ? "rgba(130, 175, 215, 0.26)" : "rgba(180, 155, 215, 0.22)");
+        bctx.beginPath();
+        bctx.arc(p.x, p.y, 1.85, 0, Math.PI * 2);
+        bctx.fill();
+      }
+    }
+
+    if (reduceMotion) {
+      drawBg();
+      window.addEventListener("scroll", drawBg, { passive: true });
+    } else {
+      let frameSkip = 0;
+      function tickBg() {
+        frameSkip++;
+        if ((frameSkip % 2) === 0) {
+          tBg += 0.025;
+          drawBg();
+        }
+        requestAnimationFrame(tickBg);
+      }
+      drawBg();
+      requestAnimationFrame(tickBg);
+    }
+  })();
 
   // --- 1. Live Sticky-Chrome Height Sync (--sticky-h) ---
   const stickyEl = document.querySelector(".site-sticky-chrome");
@@ -48,12 +185,12 @@
   drawer.innerHTML = `
     <div class="sd-resizer" id="siteDrawerResizer" title="Drag edge to resize panel"></div>
     <div class="sd-head">
-      <span class="sd-head-title" data-en="🧭 Navigation Panel" data-ru="🧭 Панель навигации">🧭 Navigation Panel</span>
-      <button class="sd-collapse" id="siteDrawerCollapse" type="button" title="Collapse panel">«</button>
+      <span class="sd-head-title" data-en="Navigation Panel" data-ru="Панель навигации">Navigation Panel</span>
+      <button class="sd-collapse" id="siteDrawerCollapse" type="button" aria-label="Collapse navigation panel" title="Collapse panel">«</button>
     </div>
     <div class="sd-body">
       <div>
-        <div class="sd-sec-title" data-en="Quick Scroll (Current Page)" data-ru="По текущей странице">Quick Scroll (Current Page)</div>
+        <div class="sd-sec-title" data-en="Quick Scroll" data-ru="По текущей странице">Quick Scroll</div>
         <div class="sd-row-2">
           <button class="sd-link" id="sdScrollTop" type="button" data-en="⬆ Top" data-ru="⬆ В начало">⬆ Top</button>
           <button class="sd-link" id="sdScrollBot" type="button" data-en="⬇ Bottom" data-ru="⬇ В конец">⬇ Bottom</button>
@@ -61,18 +198,18 @@
       </div>
 
       <div>
-        <div class="sd-sec-title" data-en="🧪 Interactive Physics Lab (5 Tabs)" data-ru="🧪 Лаборатория (5 вкладок)">🧪 Interactive Physics Lab (5 Tabs)</div>
+        <div class="sd-sec-title" data-en="Interactive Physics Lab (5 Tabs)" data-ru="Лаборатория (5 вкладок)">Interactive Physics Lab (5 Tabs)</div>
         <div class="sd-list">
           <button class="sd-link" type="button" data-nav-lab="dsg" data-en="1. Solitons & Stochastic Resonance" data-ru="1. Солитоны и Стох. Резонанс">1. Solitons & Stochastic Resonance</button>
           <button class="sd-link" type="button" data-nav-lab="sieve" data-en="2. Resonance Sieve → Born Rule" data-ru="2. Решето с крупой → Правило Борна">2. Resonance Sieve → Born Rule</button>
           <button class="sd-link" type="button" data-nav-lab="mera" data-en="3. Emergent Spacetime (MERA)" data-ru="3. Ткань пространства (MERA)">3. Emergent Spacetime (MERA)</button>
           <button class="sd-link" type="button" data-nav-lab="qft" data-en="4. Real Electrons ↔ Boson Field" data-ru="4. Электроны Дирака ↔ Бозонное поле">4. Real Electrons ↔ Boson Field</button>
-          <button class="sd-link" type="button" data-nav-lab="3d" data-en="5. 🧊 3D Interactive Showcase" data-ru="5. 🧊 3D-витрина (вращение 360°)">5. 🧊 3D Interactive Showcase</button>
+          <button class="sd-link" type="button" data-nav-lab="3d" data-en="5. 3D Showcase (4 Live Scenes)" data-ru="5. 3D-витрина (4 живые сцены)">5. 3D Showcase (4 Live Scenes)</button>
         </div>
       </div>
 
       <div>
-        <div class="sd-sec-title" data-en="🎬 Genesis Storyboard (8 Acts)" data-ru="🎬 Хроника Генезиса (8 Актов)">🎬 Genesis Storyboard (8 Acts)</div>
+        <div class="sd-sec-title" data-en="Genesis Storyboard (9 Acts)" data-ru="Хроника Генезиса (9 Актов)">Genesis Storyboard (9 Acts)</div>
         <div class="sd-list">
           <button class="sd-link" type="button" data-nav-act="0" data-en="🟣 Act 0 · Primordial Oscillation" data-ru="🟣 Акт 0 · Первичный осциллятор">🟣 Act 0 · Primordial Oscillation</button>
           <button class="sd-link" type="button" data-nav-act="1" data-en="🔴 Act 1 · Classical Torus T⁶ Falsified" data-ru="🔴 Акт 1 · Крах классического тора T⁶">🔴 Act 1 · Classical Torus T⁶ Falsified</button>
@@ -80,23 +217,26 @@
           <button class="sd-link" type="button" data-nav-act="3" data-en="🟡 Act 3 · Resonance Sieve & Bell Limit" data-ru="🟡 Акт 3 · Решето и граница Белла">🟡 Act 3 · Resonance Sieve & Bell Limit</button>
           <button class="sd-link" type="button" data-nav-act="4" data-en="🟢 Act 4 · Electrons, Higgs & 1.64M-D QFT" data-ru="🟢 Акт 4 · Электроны и 1.64M-D КТП">🟢 Act 4 · Electrons, Higgs & 1.64M-D QFT</button>
           <button class="sd-link" type="button" data-nav-act="5" data-en="🟢 Act 5 · 2D Light & 1.95M-D QED₃" data-ru="🟢 Акт 5 · Свет в 2D и 1.95M-D QED₃">🟢 Act 5 · 2D Light & 1.95M-D QED₃</button>
-          <button class="sd-link" type="button" data-nav-act="6" data-en="🟢 Act 6 · Solitons & PRE 2-DOF √2 Law" data-ru="🟢 Акт 6 · Солитоны и закон √2 (PRE)">🟢 Act 6 · Solitons & PRE 2-DOF √2 Law</button>
-          <button class="sd-link" type="button" data-nav-act="7" data-en="⚖️ Act 7 · Honest Knowledge Boundaries" data-ru="⚖️ Акт 7 · Границы знания">⚖️ Act 7 · Honest Knowledge Boundaries</button>
+          <button class="sd-link" type="button" data-nav-act="6" data-en="🟢 Act 6 · Solitons & 2-DOF √2 Law" data-ru="🟢 Акт 6 · Солитоны и закон √2">🟢 Act 6 · Solitons & 2-DOF √2 Law</button>
+          <button class="sd-link" type="button" data-nav-act="7" data-en="🟢 Act 7 · Emergent 2D/3D Space & Lean 4" data-ru="🟢 Акт 7 · Самозарождение 2D/3D и Lean 4">🟢 Act 7 · Emergent 2D/3D Space & Lean 4</button>
+          <button class="sd-link" type="button" data-nav-act="8" data-en="⚖️ Act 8 · Honest Knowledge Boundaries" data-ru="⚖️ Акт 8 · Границы знания">⚖️ Act 8 · Honest Knowledge Boundaries</button>
         </div>
       </div>
 
       <div>
-        <div class="sd-sec-title" data-en="📚 Papers, Data & AI Specs (v21.4.0)" data-ru="📚 Статьи, данные и ИИ-спеки (v21.4.0)">📚 Papers, Data & AI Specs (v21.4.0)</div>
+        <div class="sd-sec-title" data-en="Papers, Data & AI Specs (v21.8.0)" data-ru="Статьи, данные и ИИ-спеки (v21.8.0)">Papers, Data & AI Specs (v21.8.0)</div>
         <div class="sd-list">
-          <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis" target="_blank" data-en="💻 GitHub Repository (v21.4.0)" data-ru="💻 Репозиторий GitHub (v21.4.0)">💻 GitHub Repository (v21.4.0)</a>
-          <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PhysicaD_Phi4_DSG_Thermal_Broadening.pdf" target="_blank" data-en="📄 Physica D Preprint (EN PDF)" data-ru="📄 Препринт Physica D (EN PDF)">📄 Physica D Preprint (EN PDF)</a>
-          <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PRE_Phi4_DSG_Thermal_Broadening_ru.pdf" target="_blank" data-en="📄 PRE Manuscript Russian Translation (PDF)" data-ru="📄 Перевод статьи для PRE на русский (PDF)">📄 PRE Manuscript Russian Translation (PDF)</a>
-          <a class="sd-link" href="https://doi.org/10.5281/zenodo.25504694" target="_blank" data-en="📦 Standalone PRE Dataset (Zenodo 25504694)" data-ru="📦 Отдельный датасет PRE (Zenodo 25504694)">📦 Standalone PRE Dataset (Zenodo 25504694)</a>
-          <a class="sd-link" href="https://doi.org/10.5281/zenodo.18890266" target="_blank" data-en="🏛️ Full Archive Concept DOI (18890266)" data-ru="🏛️ Вечный Concept DOI архива (18890266)">🏛️ Full Archive Concept DOI (18890266)</a>
-          <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/ARTIFACTS_CATALOG.md" target="_blank" data-en="📋 Master Catalogue of 33 Artifacts" data-ru="📋 Сводный каталог 33 артефактов">📋 Master Catalogue of 33 Artifacts</a>
-          <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/formal/MonostringTheorems.lean" target="_blank" data-en="🛡️ Axiom-Free Lean 4 Proofs" data-ru="🛡️ Доказательства Lean 4 без аксиом">🛡️ Axiom-Free Lean 4 Proofs</a>
-          <a class="sd-link" href="https://lebedeviv.github.io/monostring-hypothesis/agent-tools.json" target="_blank" data-en="🤖 WebMCP Tools Schema (agent-tools.json)" data-ru="🤖 Схема инструментов ИИ (agent-tools.json)">🤖 WebMCP Tools Schema (agent-tools.json)</a>
-          <a class="sd-link" href="https://lebedeviv.github.io/monostring-hypothesis/llms.txt" target="_blank" data-en="🤖 Lab Context Index (llms.txt)" data-ru="🤖 Карта сайта для ИИ (llms.txt)">🤖 Lab Context Index (llms.txt)</a>
+          <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis" target="_blank" data-en="GitHub Repository (v21.8.0 · 40 Parts)" data-ru="Репозиторий GitHub (v21.8.0 · 40 частей)">GitHub Repository (v21.8.0 · 40 Parts)</a>
+          <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PhysicaD_Phi4_DSG_Thermal_Broadening.pdf" target="_blank" data-en="Paper #1 Preprint — φ⁴/DSG (EN PDF)" data-ru="Препринт Статьи №1 — φ⁴/DSG (EN PDF)">Paper #1 Preprint — φ⁴/DSG (EN PDF)</a>
+          <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PRE_Phi4_DSG_Thermal_Broadening_ru.pdf" target="_blank" data-en="Paper #1 Russian Translation (PDF)" data-ru="Статья №1 — перевод на русский (PDF)">Paper #1 Russian Translation (PDF)</a>
+          <a class="sd-link" href="https://doi.org/10.5281/zenodo.25504694" target="_blank" data-en="Standalone Soliton Dataset (Zenodo 25504694)" data-ru="Датасет солитонов (Zenodo 25504694)">Standalone Soliton Dataset (Zenodo 25504694)</a>
+          <a class="sd-link" href="https://doi.org/10.5281/zenodo.18890266" target="_blank" data-en="Full Archive Concept DOI (18890266)" data-ru="Вечный Concept DOI архива (18890266)">Full Archive Concept DOI (18890266)</a>
+          <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/ARTIFACTS_CATALOG.md" target="_blank" data-en="Master Catalogue of 35 Artifacts" data-ru="Сводный каталог 35 артефактов">Master Catalogue of 35 Artifacts</a>
+          <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/research_log/INDEX_DECISION_SPINE.md" target="_blank" data-en="Two-Layer Scientific Decision Log" data-ru="Научный протокол развилок (Parts XXV–XL)">Two-Layer Scientific Decision Log</a>
+          <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/formal/MonostringTheorems.lean" target="_blank" data-en="Lean 4 Formal Proofs (5 Sections)" data-ru="Формальные доказательства Lean 4">Lean 4 Formal Proofs (5 Sections)</a>
+          <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/docs/HARNESS_ARCHITECTURE.md" target="_blank" data-en="5-Layer AI Research Harness Template" data-ru="Шаблон 5-слойного ИИ-харнеса">5-Layer AI Research Harness Template</a>
+          <a class="sd-link" href="https://lebedeviv.github.io/monostring-hypothesis/agent-tools.json" target="_blank" data-en="WebMCP Tools Schema (agent-tools.json)" data-ru="Схема инструментов ИИ (agent-tools.json)">WebMCP Tools Schema (agent-tools.json)</a>
+          <a class="sd-link" href="https://lebedeviv.github.io/monostring-hypothesis/llms.txt" target="_blank" data-en="Lab Context Index (llms.txt)" data-ru="Карта сайта для ИИ (llms.txt)">Lab Context Index (llms.txt)</a>
         </div>
       </div>
     </div>
@@ -115,7 +255,7 @@
   document.body.appendChild(drawer);
   document.body.appendChild(fab);
 
-  // --- 4. Contact-Only Content Compression Math (Zero Shift Until Panel Touches Content!) ---
+  // --- 4. Contact-Only Content Compression ---
   const toggleBtn = document.getElementById("siteDrawerToggle");
   const collapseBtn = document.getElementById("siteDrawerCollapse");
   const resizer = document.getElementById("siteDrawerResizer");
@@ -150,7 +290,6 @@
 
     for (const { el, natW } of targets) {
       if (!drawerOpen || vw < 1080) {
-        // Panel closed or mobile overlay -> zero change to centered layout!
         el.style.marginLeft = "";
         el.style.marginRight = "";
         el.style.maxWidth = "";
@@ -159,12 +298,10 @@
       const natMargin = Math.max(0, (vw - natW) * 0.5);
       const contactEdge = drawerW + 10;
       if (contactEdge <= natMargin) {
-        // Panel fits completely inside natural empty left margin -> ZERO SHIFT!
         el.style.marginLeft = "";
         el.style.marginRight = "";
         el.style.maxWidth = "";
       } else {
-        // Panel physically touches content -> pin right edge at natural margin & gently compress width from left!
         const rightMargin = Math.max(12, Math.round(natMargin));
         el.style.maxWidth = "none";
         el.style.marginLeft = Math.round(contactEdge) + "px";
@@ -203,7 +340,6 @@
     if (e.key === "Escape" && window.innerWidth < 1080 && drawerOpen) setDrawerOpen(false, false);
   });
 
-  // Mouse/Touch Drag Resizing on the RIGHT edge of the LEFT panel
   let resizing = false;
   resizer.addEventListener("pointerdown", e => {
     resizing = true;
@@ -222,7 +358,6 @@
   resizer.addEventListener("pointerup", stopResize);
   resizer.addEventListener("pointercancel", stopResize);
 
-  // Re-evaluate contact geometry on resize or Genesis cinema/article layout switch
   window.addEventListener("resize", () => { syncStickyHeight(); updateContentCompression(); }, { passive: true });
   if (typeof MutationObserver !== "undefined") {
     new MutationObserver(updateContentCompression).observe(document.body, {

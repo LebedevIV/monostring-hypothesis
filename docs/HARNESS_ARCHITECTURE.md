@@ -1,8 +1,8 @@
-# 5-Layer Self-Evolving Research Harness — Open-Science Template (`v21.6.0`)
+# 5-Layer Self-Evolving Research Harness — Open-Science Template (`v21.8.0`)
 
 > **Core Equation (2026 Harness Engineering):** `Scientific Agent = Frozen LLM + Self-Evolving Research Harness`
 >
-> This repository serves both as a 38-part computational theoretical-physics investigation (**21 theorems · 33 documented numerical artifacts · axiom-free Lean 4**) and as a **forkable, production-tested template** for researchers and AI agents seeking maximum creative exploration *without* sacrificing mathematical rigor, reproducibility, or intellectual honesty.
+> This repository serves both as a **40-part** computational theoretical-physics investigation (**23 theorems · 35 documented numerical artifacts · 5 Lean 4 formal sections · 10 Agent Skills**) and as a **forkable, production-tested template** for researchers and AI agents seeking maximum creative exploration *without* sacrificing mathematical rigor, reproducibility, or intellectual honesty.
 
 ---
 
@@ -21,13 +21,13 @@ Our architecture resolves the **Freedom vs. Rigor paradox** through **five light
 │   scripts/common/verify_harness.py (1s gate) + formal/MonostringTheorems  │
 ├───────────────────────────────────────────────────────────────────────────┤
 │ Layer 3: Living Weighted Playbook (ACE Delta Ledger, Attenuate Not Erase) │
-│   .agents/HARNESS_PLAYBOOK.md ([+helpful / -harmful] + Biphasic Mode)     │
+│   .agents/HARNESS_PLAYBOOK.md (H-001..H-018 + Biphasic Mode + Retro)      │
 ├───────────────────────────────────────────────────────────────────────────┤
 │ Layer 2: Modular Just-in-Time Domain Skills (agentskills.io Open Standard)│
-│   .agents/skills/*/SKILL.md (7-8 skills loaded strictly on demand)        │
+│   .agents/skills/*/SKILL.md (10 skills loaded strictly on demand)         │
 ├───────────────────────────────────────────────────────────────────────────┤
-│ Layer 1: Thin Always-Loaded Router (Prevents Context Rot)                 │
-│   AGENTS.md (~150-line passport) + llms.txt + paper/ARTIFACTS_CATALOG.md  │
+│ Layer 1: Thin Always-Loaded Router + Two-Layer Provenance Spine           │
+│   AGENTS.md + llms.txt + paper/ARTIFACTS_CATALOG.md + paper/research_log/ │
 └───────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -35,43 +35,32 @@ Our architecture resolves the **Freedom vs. Rigor paradox** through **five light
 
 ## 2. How the Five Layers Work Together
 
-1. **Layer 1 — Thin Router (`AGENTS.md` & `llms.txt`):**
-   Always loaded at session start. Keeps context lean by holding core collaboration rules, hardware limits, project map, and pointers to specialized skills—never bloated with repetitive logs.
-2. **Layer 2 — Just-in-Time Domain Skills (`.agents/skills/*/SKILL.md`):**
+1. **Layer 1 — Thin Router & Two-Layer Provenance (`AGENTS.md`, `llms.txt`, `paper/research_log/`):**
+   Always loaded at session start. Keeps context lean by holding core collaboration rules, hardware limits, project map, and pointers to skills—while deep sanitized session decision logs live separately in `paper/research_log/INDEX_DECISION_SPINE.md`.
+2. **Layer 2 — Just-in-Time Domain Skills (10 skills in `.agents/skills/*/SKILL.md`):**
    Follows the open `agentskills.io` YAML frontmatter specification. An agent loads ONLY the skill needed for the current task:
-   - `popperian-falsification` — Subspace-matched null controls & avoiding Artifacts #1–#33;
+   - `popperian-falsification` — Subspace-matched null controls & avoiding Artifacts #1–#35;
    - `soliton-pde-collective-coords` — Exact Bogomolny profiles, zero-drag Gibbs baths, exact Lorentz $t'$ boosts, phase-immune energy classifiers;
-   - `quantum-mera-lattice-qft` — Pure-state MERA contractions, Page–Wootters, $\text{QED}_2/\text{QED}_3$, matrix-free GPU DVR Lanczos;
-   - `mosaic-theory-consistency-protocol` — 6-rule Ada/Silverstein/Craig step-by-step synthesis & cross-part interface checking;
-   - `journal-submission-aps-elsevier` — Battle-tested 2026 APS (`REVTeX 4.2`), Elsevier (`elsarticle`), and Zenodo (`InvenioRDM`) workflows;
+   - `quantum-mera-lattice-qft` — Pure-state MERA contractions, Page–Wootters, QED2/QED3, matrix-free GPU DVR Lanczos, U(1) emergent-space PT;
+   - `mosaic-theory-consistency-protocol` — 6-rule cross-part interface checking & 4-axis stability audits;
+   - `journal-submission-aps-elsevier` & `elsevier-physica-d-submission` — Battle-tested 2026 APS (`REVTeX 4.2`), Elsevier (`elsarticle`), and Zenodo (`InvenioRDM`) workflows;
    - `monostring-web-lab` — Operating the live 2D/3D browser lab via W3C WebMCP (`document.modelContext` + `AbortSignal`), `window.MonostringLabAPI`, and hardened same-window `postMessage`;
-   - `repo-ops-pdf-and-tooling` — Python 3.14/Numba, Matplotlib bans, Windows UTF-8/CP1251 defenses, Lean 4, and reusable WebMCP patterns.
+   - `repo-ops-pdf-and-tooling` — Python 3.14/Numba, Matplotlib bans, Windows UTF-8/CP1251 defenses, Lean 4, and reusable WebMCP patterns;
+   - `chat-handoff-soul-and-context` — Lossless 3-file Wakeup Bundle protocol for migrating 700k-token chats to fresh 5k-token chats;
+   - `scientific-decision-log` — Two-layer sanitized Decision & Provenance Log protocol + universal chat distiller (`scripts/common/distill_chat_json.py`).
 3. **Layer 3 — Living Weighted Playbook (`.agents/HARNESS_PLAYBOOK.md`):**
-   - **Biphasic Mode:** Explicitly separates **Phase A (`[DIVERGENT / EXPLORE]`)** (high creative freedom, geometric intuition, zero micro-nitpicking) from **Phase B (`[CONVERGENT / VERIFY]`)** (strict controls, exact algebra, mechanical gates).
-   - **ACE Delta Ledger:** Rules evolve by small atomic increments (`[+helpful / -harmful]`) at major milestones—never rewritten wholesale (preventing *Context Collapse*). Failed ideas are **attenuated and scope-narrowed** (`🟡 ATTENUATED`), not erased, because a mechanism that fails in one regime (e.g. dimerization #25 in empty MERA) can become essential in another (chiral Higgs mass generation in Part XXXVI)!
+   - **Biphasic Mode:** Explicitly separates **Phase A (`[DIVERGENT / EXPLORE]`)** from **Phase B (`[CONVERGENT / VERIFY]`)**.
+   - **ACE Delta Ledger (`H-001`–`H-018`):** Rules evolve by atomic increments (`[+helpful / -harmful]`) at major milestones—never rewritten wholesale (*Context Collapse* defense). Failed ideas are attenuated (`🟡 ATTENUATED`), not erased.
 4. **Layer 4 — Deterministic Mechanical Verifier (`scripts/common/verify_harness.py` + Lean 4):**
-   Every check a computer can run deterministically is removed from prose prompts and enforced in 1 second of code: `.gitignore` privacy for private correspondence (`publications/`), UTF-8 LF + YAML checks on all skills, cryptographic SHA-256 verification of `docs/.well-known/agent-skills/index.json`, `node --check` on JS, Linux case-sensitive link & complete-DOI auditing, LaTeX `\bibitem` citation completeness, and Matplotlib/Numba ban scanning—complemented by axiom-free **Lean 4** (`formal/MonostringTheorems.lean`).
+   Enforces `.gitignore` privacy (`publications/`), UTF-8 LF + YAML checks on all 10 skills, cryptographic SHA-256 verification of `docs/.well-known/agent-skills/index.json`, `node --check` on JS, Linux case-sensitive link & complete-DOI auditing across README/AGENTS/reports/research logs, LaTeX `\bibitem` hygiene, and Matplotlib/Numba ban scanning across `scripts/part35..40`—complemented by standard-kernel **Lean 4** proofs (`formal/MonostringTheorems.lean`).
 5. **Layer 5 — Cold Multi-Model Red-Team & Three-Key Human Governance:**
-   Before freezing a major milestone or submitting a manuscript, an independent second AI model (given *only* the standalone PDF + `.py` scripts, zero project backstory) audits algebra, code, and references; every audit claim is then verified mechanically in `float64`, and the human lead ratifies any change to permanent verifier gates (preventing AI *Rule Tampering*).
+   An independent second AI model audits standalone PDFs + `.py` scripts without project backstory; every claim is verified mechanically in `float64`, and the human lead ratifies permanent gate changes.
 
 ---
 
 ## 3. Operating Protocol for Visiting AI Agents (Claude / Gemini / Codex / Cursor)
 
-If you are an AI agent entering this repository (or a fork using this template), follow this 4-step loop:
-1. **Read First:** `AGENTS.md` -> `.agents/HARNESS_PLAYBOOK.md` (check active `🟢` & attenuated `🟡` heuristics).
-2. **Load Just-in-Time Skill:** Open ONLY the relevant `.agents/skills/<skill>/SKILL.md` for the current task.
-3. **Declare Phase:** Explicitly work in `[DIVERGENT / EXPLORE]` during ideation, then switch to `[CONVERGENT / VERIFY]` before coding/claiming results.
-4. **Pass Mechanical Gate Before Commit:** Run `py scripts/common/verify_harness.py` from repository root and confirm **8/8 PASS** (0 FAIL). At major milestones, propose a concise **ACE Delta** for `.agents/HARNESS_PLAYBOOK.md` for human ratification.
-
----
-
-## 4. How Other Researchers Can Reuse This Template (5-Minute Quickstart)
-
-1. Copy four lightweight artifacts into your own research repository:
-   - `AGENTS.md` *(adapt Section 2 hardware & Section 3 architecture to your field)*,
-   - `.agents/HARNESS_PLAYBOOK.md` *(reset Section 3 ledger with your domain heuristics)*,
-   - `.agents/skills/` *(keep `popperian-falsification`, `mosaic-theory-consistency-protocol`, `journal-submission-aps-elsevier`, and add your domain skills)*,
-   - `scripts/common/verify_harness.py` *(adapt Check 7 to your language/tooling)*!
-2. Keep private editorial correspondence in a git-ignored `publications/` folder and public author preprints in `paper/preprints/`.
-3. Archive clean, domain-focused Zenodo datasets per paper alongside your full lab archive.
+1. **Read First:** `AGENTS.md` -> `.agents/HARNESS_PLAYBOOK.md`.
+2. **Load Just-in-Time Skill:** Open ONLY the relevant `.agents/skills/<skill>/SKILL.md`.
+3. **Declare Phase:** Explore freely in `[DIVERGENT / EXPLORE]`, verify strictly in `[CONVERGENT / VERIFY]`.
+4. **Pass Mechanical Gate Before Commit:** Run `py scripts/common/verify_harness.py` and confirm **8/8 PASS** (0 errors).

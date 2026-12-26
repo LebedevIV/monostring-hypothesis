@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "Monostring Interactive Physics Lab \u2014 Agent Tool Manifest",
-  "version": "21.4.0",
+  "version": "21.8.0",
   "protocol": "monostring.agent.v1",
   "live_url": "https://lebedeviv.github.io/monostring-hypothesis/",
   "adapters": {
@@ -18,7 +18,7 @@
     {
       "name": "get_lab_state",
       "title": "Get Live Physics Lab Telemetry",
-      "description": "Returns real-time numerical state and observables across all 5 physics simulations (DSG solitons, zero-RNG Resonance Sieve, exact 8-qubit MERA entropy/MI, Dirac-Yukawa electrons, and 3D showcase) plus current view settings.",
+      "description": "Returns real-time numerical state and observables across all 5 physics simulations (DSG solitons, zero-RNG Resonance Sieve, exact 8-qubit MERA, Dirac-Yukawa electrons, and 4-scene 3D showcase including Parts XXXIX-XL U(1) emergent space) plus current view settings.",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -31,7 +31,7 @@
     {
       "name": "get_research_knowledge",
       "title": "Get Verified Research Benchmarks & Citations",
-      "description": "Returns verified quantitative results from the 38-part Monostring Hypothesis study (21 theorems, 33 numerical artifacts, Part XXXVIII PRE 2-DOF law & exact-relativity ablation, 1.64M-D two-field QFT, 1.95M-D 2D QED3, axiom-free Lean 4 proofs, submissions, and DOIs). Call before citing numbers.",
+      "description": "Returns verified quantitative results from the 40-part Monostring Hypothesis study (23 theorems, 35 numerical artifacts, Part XXXVIII 2-DOF law, 1.64M-D two-field QFT, 1.95M-D 2D QED3, Parts XXXIX-XL U(1) 2D/3D space crystallization, Van Hove 3D selection, Kibble-Zurek scaling, Lean 4 proofs, and DOIs). Call before citing numbers.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -45,6 +45,7 @@
               "mera",
               "qft",
               "qed3",
+              "emergent_space",
               "artifacts",
               "lean4",
               "submissions"
@@ -184,7 +185,7 @@
     {
       "name": "configure_mera_phase",
       "title": "Explore 8-Qubit MERA Spacetime Phases (Tab 3)",
-      "description": "Sets one of the 3 variational phases (Theorem 16) or exact angles (alpha, theta_intra, theta_cross), synchronously recomputes the exact 256-D state via Hermitian Jacobi, and returns r_RT, c_eff, and bond mutual informations.",
+      "description": "Sets one of the 3 variational phases (Theorem 16) or exact angles, synchronously recomputes the exact 256-D state via Hermitian Jacobi, and returns r_RT, c_eff, and bond mutual informations.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -220,8 +221,8 @@
     },
     {
       "name": "configure_qft_or_3d",
-      "title": "Control Dirac-Yukawa Two-Field QFT (Tab 4) or 3D Showcase (Tab 5)",
-      "description": "Controls the live unitary N=48 Dirac sea + 2 electrons + dynamical boson field (Tab 4) OR switches scenes/submodes in the rotatable 3D Showcase (Tab 5).",
+      "title": "Control Dirac-Yukawa Two-Field QFT (Tab 4) or 4-Scene 3D Showcase (Tab 5)",
+      "description": "Controls the live unitary N=48 Dirac sea + 2 electrons + dynamical boson field (Tab 4) OR switches scenes/submodes in the rotatable 3D Showcase (Tab 5: tramp, mera, vortex, or crystal for Parts XXXIX-XL U(1) emergent space).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -244,7 +245,8 @@
             "enum": [
               "tramp",
               "mera",
-              "vortex"
+              "vortex",
+              "crystal"
             ]
           },
           "submode_3d": {
@@ -256,7 +258,9 @@
               "dimers",
               "ghz",
               "fission",
-              "derrick"
+              "derrick",
+              "anneal",
+              "kz_loop"
             ]
           },
           "mera_gen": {

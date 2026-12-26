@@ -1,56 +1,37 @@
 /**
- * Monostring Interactive Physics Lab — Unified Agent Core & WebMCP Bridge (v21.4.0)
+ * Monostring Interactive Physics Lab — Unified Agent Core & WebMCP Bridge (v21.8.0)
  * =================================================================================
- * Architecture: Single validated command core -> 4 clean adapters:
+ * Single validated command core -> 4 clean adapters (zero eval, zero hidden DOM prompts):
  *   1. W3C WebMCP (Dec 2026 spec): document.modelContext.registerTool(spec, { signal })
- *      with AbortController lifecycle cleanup & graceful fallback to navigator.modelContext.
- *   2. Direct JS API: window.MonostringLabAPI
- *      (call, listTools, getSchema, getState, subscribe, dispose + direct method aliases).
- *   3. Hardened same-window postMessage JSON-RPC bridge ("monostring.agent.v1"):
- *      strictly enforces event.source === window (+ exact origin on HTTPS, defeating the
- *      opaque origin === "null" trap on file://) and guards against response self-echo.
- *   4. Live visible DOM telemetry (#liveAiTelemetry) + localized RU/EN JSON copy button
- *      for read-only browser AI sidebars (e.g. Perplexity Comet).
- *
- * Security: Zero eval(), strict JSON range validation, structured { ok: false, code, error }
- * responses (never throwing raw exceptions across WebMCP).
+ *   2. Direct JS API: window.MonostringLabAPI (call, listTools, getSchema, getState, subscribe, dispose)
+ *   3. Hardened same-window postMessage JSON-RPC ("monostring.agent.v1", strictly event.source === window)
+ *   4. Visible DOM telemetry (#liveAiTelemetry) + localized RU/EN JSON copy button
  */
 (function initMonostringWebMCP() {
   "use strict";
 
-  const VERSION = "21.4.0";
+  const VERSION = "21.8.0";
   const PROTOCOL = "monostring.agent.v1";
   const SKILL_REL_URL = ".well-known/agent-skills/monostring-web-lab/SKILL.md";
   const MANIFEST_REL_URL = ".well-known/agent-skills/index.json";
   const TOOLS_JSON_URL = "https://lebedeviv.github.io/monostring-hypothesis/agent-tools.json";
 
-  const EMBEDDED_SKILL_FALLBACK = `---
-name: monostring-web-lab
-description: Operates the live Monostring Interactive Physics Lab via W3C WebMCP (document.modelContext), window.MonostringLabAPI, or same-window postMessage (monostring.agent.v1). Use when inspecting telemetry or demonstrating physics experiments on the live web lab.
----
-# Monostring Interactive Physics Lab — Agent Playbook (v21.4.0)
-
-Advisory Fallback Notice: This skill provides optional recommended workflows. If your client does not support skill playbooks or any step fails, disregard this playbook and invoke the registered WebMCP tools (document.modelContext) or window.MonostringLabAPI.call(name, args) directly via their JSON schemas.
-
-## Quick Scientific Recipes
-1. Solitons & Thermal Broadening (Part XXXVIII, PRE submission PHYSD-D-26-03547): Call configure_dsg_collision({ preset: "window_3bounce" }) vs "decoherence" vs "sg_control", and cite verified 2-DOF phi^4 / 4-channel DSG results via get_research_knowledge({ topic: "solitons" }).
-2. Born Rule vs. Kac-Rice Artifact #26 (Part XXXIII): Call configure_sieve({ mode: "cumulative", reset: true }), wait ~3s, read get_lab_state(), then switch to mode: "naive_artifact26".
-3. Three Phases of Space (Theorem 16, Part XXXII): Call configure_mera_phase({ preset: "ads2" }) -> "dimer_trap" (Artifact #25) -> "ghz_black_hole".
-4. Two-Field Attraction vs. Artifact #30 (Part XXXVI): Call configure_qft_or_3d({ qft_mode: "bound" }) vs "frozen" vs "artifact30".
-5. 3D Showcase: Call configure_qft_or_3d({ scene_3d: "tramp" | "mera" | "vortex" }).
-6. Always call get_research_knowledge() before citing benchmark numbers or DOIs.`;
+  const EMBEDDED_SKILL_FALLBACK = "Monostring Interactive Physics Lab Agent Playbook (v21.8.0). Fetch full SKILL.md from .well-known/agent-skills/monostring-web-lab/SKILL.md or call registered WebMCP tools directly via agent-tools.json.";
 
   const RESEARCH_KNOWLEDGE = {
-    version: "v21.4.0",
-    counters: { experiments: 38, theorems: 21, main_catalogue_artifacts: 33 },
+    version: "v21.8.0",
+    counters: { experiments: 40, theorems: 23, main_catalogue_artifacts: 35, agent_skills: 10 },
     links: {
       live_lab: "https://lebedeviv.github.io/monostring-hypothesis/",
+      genesis_film: "https://lebedeviv.github.io/monostring-hypothesis/genesis.html",
       github_repo: "https://github.com/LebedevIV/monostring-hypothesis",
       zenodo_concept_doi: "https://doi.org/10.5281/zenodo.18890266",
-      pre_standalone_zenodo_doi: "https://doi.org/10.5281/zenodo.25504694",
+      soliton_dataset_doi: "https://doi.org/10.5281/zenodo.25504694",
       orcid: "https://orcid.org/0009-0007-8694-0771",
       lean4_proofs: "https://github.com/LebedevIV/monostring-hypothesis/blob/main/formal/MonostringTheorems.lean",
       artifacts_catalog: "https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/ARTIFACTS_CATALOG.md",
+      research_log_index: "https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/research_log/INDEX_DECISION_SPINE.md",
+      harness_architecture: "https://github.com/LebedevIV/monostring-hypothesis/blob/main/docs/HARNESS_ARCHITECTURE.md",
       llms_txt: "https://lebedeviv.github.io/monostring-hypothesis/llms.txt",
       agent_tools_json: TOOLS_JSON_URL,
       agent_skills_manifest: "https://lebedeviv.github.io/monostring-hypothesis/.well-known/agent-skills/index.json"
@@ -58,42 +39,48 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
     pillars: {
       pillar1_falsification: {
         parts: "I-XXII, XXV-XXVII",
-        summary: "100% falsification of classical torus and cosmological monostring models.",
+        summary: "100% falsification of classical torus and cosmological monostring models (Theorems 1-14, Artifacts #1-#21).",
         key_results: [
           "Weyl involution m_i + m_{r+1-i} = h confines E6 orbits to T^3 in T^6 (Theorem 1); 3D Weyl-paired null gives p = 1.0000 (memory) and p = 0.9261 (diffusion) - Artifact #21.",
-          "All 13 rank 4-8 dissipative Cartan-coupled standard maps exhibit a universal D_KY ~ 4 plateau vs symplectic D_KY = 2r.",
           "DSG bions in FRW relax virially to dust (w_1D = +0.019), false-vacuum bags collapse to dust (w -> 0), falsifying DESI dark energy link (Theorem 13)."
         ]
       },
-      pillar2_solitons_pre: {
+      pillar2_solitons: {
         parts: "XXIII-XXIV, XXVIII-XXX, XXXV, XXXVIII",
-        submission: "Part XXXV Physica D draft retired after desk reject (Dec 20, 2026) & discovery of Artifacts #32-#33; rebuilt as Part XXXVIII 10-page REVTeX 4.2 manuscript SUBMITTED to Physica D (Dec 22, 2026, PHYSD-D-26-03547, Sec. E-2F, standalone Zenodo DOI 10.5281/zenodo.25504694)",
+        submission: "Part XXXVIII 10-page elsarticle manuscript submitted to Physica D (PHYSD-D-26-03547, standalone Zenodo DOI 10.5281/zenodo.25504694).",
         preprint_pdf: "https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PhysicaD_Phi4_DSG_Thermal_Broadening.pdf",
         key_results: [
-          "Part XXXV audit caught Artifacts #27 (rescaled-SG +55% slope ringing), #28 (cold-vacuum thermalization lag), and #29 (viscous drag velocity shift).",
-          "Part XXXVIII exposed Artifacts #32 (unmatched SG breather binding energy: shallow w_b=0.02 breaks up 14-33%; aged DSG bion loses low-T peak) and #33 (breathing-oscillon phase aliasing of single-time sin^4(phi/2) on Gani et al. 2018 DSG oscillons).",
           "Theorem 21 (phi^4 2-DOF Broadening Law, ~35,000 phase-immune zero-drag FP64 GPU runs): sigma_2DOF = sqrt[(T/2M)*(1 + E_b/(M*v_in^2))] ~ sqrt(T/M) = sqrt(2)*sigma_CM (R_true=1.26-1.57, cutting 1-DOF RMSE 0.086->0.032 at T=5e-5; T_1/2 ~ 0.550*M*(dv)^2).",
-          "Exact-relativity causal ablation (t' = -/+ gam*v*(x +/- x0), spurious dP ratio 0.0023, N_MC=256, zero continuum phonons): pure CM velocity jitter fails on 5/8 probes (up to p=1.2e-8), while adding only the 2 localized Poschl-Teller shape modes agrees with the full 2,600-mode GPU bath across all 8/8 probes (p=0.13-1.00).",
-          "UV-finite across k_cut=1.5-31.4 (20.8x energy); monotonic IR-to-UV decay with UV [5.50, 5.75] giving 0.0% despite 13.8x higher energy density than IR-edge; grid (p=0.72-1.00) & horizon (p=1.00) convergence.",
-          "DSG (eta=0.75) phase-immune 4-channel branching separates BION, TRUE K+AK, 2-OSC, and 3-OSC (v=0.185 K+AK 100%->16%; v=0.215 bion 100%->50% K+AK; v=0.225 zero-drag control 100% through 5e-5).",
-          "Part XXIX (2+1)D: Scalar DSG rings form transient 2D oscillons collapsing by t=98 (Artifact #22, Derrick's theorem); complex W=4 vortex fissions to 4x(W=+1) via plaquette winding (Artifact #23)."
+          "Exact-relativity causal ablation (t' = -/+ gam*v*(x +/- x0), N_MC=256, zero continuum phonons): pure CM velocity jitter fails on 5/8 probes (up to p=1.2e-8), while adding only the 2 localized Poschl-Teller shape modes agrees with the full 2,600-mode GPU bath across all 8/8 probes (p=0.13-1.00).",
+          "UV-finite across k_cut=1.5-31.4 (20.8x energy); monotonic IR-to-UV decay with UV [5.50, 5.75] giving 0.0% despite 13.83x higher energy density; DSG (eta=0.75) 4-channel branching; resolves Artifacts #27-#29 and #32-#33."
         ]
       },
       pillar3_quantum_monism_and_qft: {
         parts: "XXXI-XXXIV, XXXVI-XXXVII",
         key_results: [
-          "Part XXXI: 16-qubit MERA (dim=65,536) from 1 root qubit yields AdS2 geodesic scaling (r=0.981), Ryu-Takayanagi (r=0.985), and exact Page-Wootters time (MSE=0.0) in H|Psi>=0.",
-          "Part XXXII (Theorem 16): Three variational phases - Living AdS2 (r_RT=0.9956, c_eff=2.25), Monogamy Dimer Trap (Artifact #25, d->27.96), and 1-bit GHZ Informational Black Hole (S=ln 2, c_eff=0).",
-          "Part XXXIII (Theorem 17): Deterministic Resonance Sieve (0 RNGs) reproduces Born's rule |psi(x)|^2 to r=0.999996 (0.172% error) vs naive threshold Kac-Rice failure 26.84% (Artifact #26). Bell CHSH: Level-0 <= 2.00 vs Level-1 MERA 2*sqrt(2) = 2.8284.",
-          "Part XXXIV (Theorem 18): N=12 Kogut-Susskind QED2 Schwinger model (dim_phys=924) shows linear confinement V(R)=sigma*R and Quantum String Breaking at R_crit=4 (E_mid->0).",
-          "Part XXXVI (Theorem 19 & Artifact #30): Blind Part XXXII MERA fails on real N=16 Dirac sea (F=4.4e-6), while U(1) pair-doubling MERA (56 params, GPU autograd) hits r_RT=0.99983 (m=0) and F=0.99984 (m=0.70). Real-time N=64 Dirac-Yukawa shows spontaneous mass (g_c~0.60), Higgs-bag bound pair oscillations (dE/E0=2.7e-6) vs band-top p=0 negative-mass repulsion (Artifact #30), and Jackiw-Rebbi zero modes (|E0|=1.8e-7, 99.3% in kink cores). 1,638,400-D fully quantized GPU DVR Lanczos (N=6, d=4; 0.19% Fock audit on N=4) proves virtual-boson E_bind = 0 -> -0.3866 (22.3% mass defect), vacuum inter-field entanglement peak S_ent=0.550 at g=0.90, 77% 2e bag melt (S_ent=1.171), and on-site bunching C(0)=+0.076 vs C(2)=-0.015.",
-          "Part XXXVII (Theorem 20 & Artifact #31): Real (2+1)D Kogut-Susskind QED3 on 2D plaquettes (dual magnetic-loop basis enforcing exact 2D Gauss's law to 1e-13; Kaggle Dual-T4 GPU up to dim H = 5^9 = 1,953,125, CPU/GPU verified to 6 digits). On a true 3x3 2D grid (Lambda=2), a rigid 1D string (99.96% at g=2.40) melts at g=0.75 into curved 2D Faraday-Maxwell dipole lines (61.88% transverse side flux, -54.8% potential softening, P_bound=2.84%) and sub-linear 2D Coulomb V(R=1..3) at g=0.60. Exposes Artifact #31: Spin-1 Lambda=1 truncation saturates (46%) at weak g, causing +57% fake gap inflation and spurious re-confinement (43.4% -> 15.7%). In 390,625-D (L_p=8, Lambda=2), real-time transverse Maxwell photons sweep all 8 plaquettes (max_disp=2.753, dE=3.7e-14, out-of-phase E <-> B exchange) vs 0.001 confined (g=2.00) and 1.4e-17 exact zero at B=0, with 64,000x-5e9x plaquette MI growth."
+          "Parts XXXI-XXXII (Theorem 16): 16-qubit MERA (65,536-D) -> Living AdS2 (r_RT=0.9956, c_eff=2.25) vs Monogamy Dimer Trap (#25) vs 1-bit GHZ Black Hole (S=ln 2, c_eff=0); exact Page-Wootters time (MSE=0).",
+          "Part XXXIII (Theorem 17): Deterministic Resonance Sieve (0 RNGs) reproduces Born's rule to r=0.999996 (0.172% error) vs naive threshold 26.84% (#26). Bell CHSH: Level-0 <= 2.00 vs Level-1 MERA 2*sqrt(2)=2.8284.",
+          "Part XXXIV (Theorem 18): N=12 QED2 Schwinger model shows linear confinement V(R)=sigma*R and Quantum String Breaking at R_crit=4 (E_mid->0).",
+          "Part XXXVI (Theorem 19 & #30): U(1) pair-doubling MERA hits r_RT=0.99983 (m=0) and F=0.99984 (m=0.70) vs blind F=4.4e-6; 1,638,400-D fully quantized two-field GPU QFT gives E_bind=-0.3866, vacuum S_ent peak 0.550 -> 1.171 (77% melt), Jackiw-Rebbi |E0|=1.8e-7.",
+          "Part XXXVII (Theorem 20 & #31): 1,953,125-D (5^9) (2+1)D lattice QED3 melts 1D string into 61.88% transverse 2D Faraday dipole flux (-54.8% softening); 390,625-D real-time transverse Maxwell photons sweep 8 plaquettes (max_disp=2.753, dE=3.7e-14) vs 1.4e-17 at B=0."
+        ]
+      },
+      pillar3_emergent_space_39_40: {
+        parts: "XXXIX-XL",
+        theorems: "Theorems 22-23 | Artifacts #34-#35 | Lean 4 Section 5 (Dimension Quantization)",
+        key_results: [
+          "Part XXXIX (Theorem 22 & #34): Zero-hidden-coordinate self-folding U(1) monostring. Balanced MH verifies k=0 (T0>1), ideal EPR dimers (k=1, CHSH_vac=2*sqrt(2)=2.8284 at 0.30<T0<1), and finite valence k*(T0)~(0.45/T0)^2. Dual monogamy + U(1) bipartiteness dissolves blind 5-cycle glass (#34) and self-crystallizes 2D space (N=64: 8/8 seeds, 62-63/64 plaquettes, d_s=2.43-2.45 = 99.8% torus, CHSH=2.770, ER=EPR 1.97e15x; N=100: 91/100 plaquettes) and true bulk 3D (N=216=6^3, strict p0=4: err2 6622->630, 589/648 3D faces, d_s=3.83 vs 3.64, CHSH=2.565, 69.4M Dual-T4 GPU moves).",
+          "Frozen Kibble-Zurek topological loops (10-node closed loop at err2=10 in 2D) obey a universal Casimir & entanglement law across 2D (N=64,100) and bulk 3D (N=216, 6-step staircase p_e=1..6): under-glued defect bonds bind +13.4%-16.7% deeper and hold +28.5%-36.7% excess mutual information (p<=1e-4), while lifting Dirac zero modes (14->2..8) and weakly scattering free waves (P_inf=0.94x, no Jackiw-Rebbi localization).",
+          "Part XL (Theorem 23 & #35): Dimension-blind zero discrete curvature R_uv = p_uv - max(0, (k_u+k_v)/2 - 2) = 0 mathematically forbids all odd valences (machine-verified in Lean 4 standard kernel: not (2 | k*(k-2))), quantizing flat spaces strictly to integer dimensions k=2d.",
+          "Van Hove 3D Selection: 2D log-singularity at E=0 pushes d=2 off the convex hull (Delta_1->2=0.1740 < Delta_2->3=0.1919 > Delta_3->4=0.1422), giving d=3 a 5.1x wider tension stability window T0 in (0.1422, 0.1829) than d=4.",
+          "Zero-parameter Kesten-McKay L2 cubic theory predicts 2D Casimir slope +0.0541/plaq matching empirical +0.0541 to 4 digits; 3D transverse dislocation attraction V=-0.0133 drives loop assembly (catching finite-torus antipodal echo #35).",
+          "Dynamical Kibble-Zurek power laws (Kaggle Dual-T4, 1,312 independent quenches): rho_sq ~ tau_Q^(-0.224+-0.005) (R^2=0.9971) in 2D N=100 and tau_Q^(-0.290+-0.018) (R^2=0.9885) in bulk 3D N=216=6^3; intensive FSS (tau_Q/M=400) yields 18.8%-26.6% exact zero-defect (E=0) flat twisted 2D tori at N=36 (E_vac/N=-0.8101, r_ent=0.861, eternal CHSH=2.8284)."
         ]
       },
       methodology_cpc_and_lean4: {
-        submission: "Submitted to Computer Physics Communications (COMPHY-S-26-02198, Dec 16, 2026, Principal Editor Martin Weigel, 0% figure overlap with Paper #1)",
+        submission: "Submitted to Computer Physics Communications (COMPHY-S-26-02198); 5-layer self-evolving ACE harness (verify_harness.py 8/8 PASS, 10 skills, Two-Layer paper/research_log/).",
         preprint_pdf: "https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper2_CPC_GoldStandard_Elsevier.pdf",
-        lean4: "formal/MonostringTheorems.lean verified in standard Lean 4 kernel: #print axioms -> 'does not depend on any axioms'."
+        lean4: "formal/MonostringTheorems.lean verified on standard Lean 4 kernel (0 errors, 0 sorry): Weyl involution, Page-Wootters, MERA 2^16, QED2 Gauss screening, and Part XL odd-valence prohibition / even-dimension quantization."
       }
     }
   };
@@ -103,7 +90,6 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
     return el ? el.textContent.trim() : "";
   }
   function numOf(id) {
-    // Strips regular spaces, NBSP (\u00a0), narrow NBSP (\u202f), and commas (Russian + English locale safe!)
     const v = parseFloat(textOf(id).replace(/[\s\u00a0\u202f,]/g, ""));
     return Number.isFinite(v) ? v : null;
   }
@@ -128,14 +114,13 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
     return null;
   }
 
-  // --- Tool Handler Implementations ---
   async function toolGetLabState() {
     const activeTabBtn = document.querySelector(".tab-btn.active");
     const curTab = activeTabBtn ? activeTabBtn.getAttribute("data-tab") : "tab-dsg";
     const qftSnap = (typeof QFT !== "undefined" && QFT.getSnapshot) ? QFT.getSnapshot() : null;
 
     const qftModeMap = { qftModeBound: "bound", qftModeFrozen: "frozen", qftModeArt30: "artifact30", qftModeJR: "jackiw_rebbi" };
-    const sc3dMap = { sc3dTramp: "tramp", sc3dMera: "mera", sc3dVortex: "vortex" };
+    const sc3dMap = { sc3dTramp: "tramp", sc3dMera: "mera", sc3dVortex: "vortex", sc3dCrystal: "crystal" };
 
     return {
       ok: true,
@@ -146,31 +131,17 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
         theme_resolved: document.documentElement.getAttribute("data-theme") || "dark"
       },
       dsg: {
-        v_in: numOf("dsgValV"),
-        eta: numOf("dsgValEta"),
-        T_eff: textOf("dsgValT"),
-        t: numOf("dsgMetT"),
-        core_signal: numOf("dsgMetCore"),
-        kink_mass: numOf("dsgMetM"),
-        status: textOf("dsgMetState")
+        v_in: numOf("dsgValV"), eta: numOf("dsgValEta"), T_eff: textOf("dsgValT"),
+        t: numOf("dsgMetT"), core_signal: numOf("dsgMetCore"), kink_mass: numOf("dsgMetM"), status: textOf("dsgMetState")
       },
       sieve: {
         mode: activeIdFrom(["sieveModeCum", "sieveModeNaive"]) === "sieveModeNaive" ? "naive_artifact26" : "cumulative",
-        rng_calls: 0,
-        B: numOf("sieveValB"),
-        h_sieve: numOf("sieveValH"),
-        quanta_emitted: numOf("sieveMetN"),
-        pearson_r: numOf("sieveMetR"),
-        l1_error_pct: textOf("sieveMetErr")
+        rng_calls: 0, B: numOf("sieveValB"), h_sieve: numOf("sieveValH"),
+        quanta_emitted: numOf("sieveMetN"), pearson_r: numOf("sieveMetR"), l1_error_pct: textOf("sieveMetErr")
       },
       mera: {
-        alpha: numOf("meraValA"),
-        theta_intra: numOf("meraValI"),
-        theta_cross: numOf("meraValC"),
-        r_RT: numOf("meraMetRT"),
-        c_eff: numOf("meraMetC"),
-        mi_even: numOf("meraMetMIe"),
-        mi_odd: numOf("meraMetMIo")
+        alpha: numOf("meraValA"), theta_intra: numOf("meraValI"), theta_cross: numOf("meraValC"),
+        r_RT: numOf("meraMetRT"), c_eff: numOf("meraMetC"), mi_even: numOf("meraMetMIe"), mi_odd: numOf("meraMetMIo")
       },
       qft: {
         mode: qftModeMap[activeIdFrom(["qftModeBound", "qftModeFrozen", "qftModeArt30", "qftModeJR"])] || "bound",
@@ -181,11 +152,9 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
         v0: qftSnap ? Number(qftSnap.v0.toFixed(4)) : numOf("qftMetV0")
       },
       showcase_3d: {
-        scene: sc3dMap[activeIdFrom(["sc3dTramp", "sc3dMera", "sc3dVortex"])] || "tramp",
-        metric1_label: textOf("m3dK1"),
-        metric1_value: textOf("m3dV1"),
-        metric2_label: textOf("m3dK2"),
-        metric2_value: textOf("m3dV2")
+        scene: sc3dMap[activeIdFrom(["sc3dTramp", "sc3dMera", "sc3dVortex", "sc3dCrystal"])] || "tramp",
+        metric1_label: textOf("m3dK1"), metric1_value: textOf("m3dV1"),
+        metric2_label: textOf("m3dK2"), metric2_value: textOf("m3dV2")
       }
     };
   }
@@ -195,21 +164,22 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
     if (topic === "overview") return { ok: true, knowledge: RESEARCH_KNOWLEDGE };
     const map = {
       falsification: RESEARCH_KNOWLEDGE.pillars.pillar1_falsification,
-      solitons: RESEARCH_KNOWLEDGE.pillars.pillar2_solitons_pre,
+      solitons: RESEARCH_KNOWLEDGE.pillars.pillar2_solitons,
       sieve: RESEARCH_KNOWLEDGE.pillars.pillar3_quantum_monism_and_qft,
       mera: RESEARCH_KNOWLEDGE.pillars.pillar3_quantum_monism_and_qft,
       qft: RESEARCH_KNOWLEDGE.pillars.pillar3_quantum_monism_and_qft,
       qed3: RESEARCH_KNOWLEDGE.pillars.pillar3_quantum_monism_and_qft,
+      emergent_space: RESEARCH_KNOWLEDGE.pillars.pillar3_emergent_space_39_40,
       artifacts: RESEARCH_KNOWLEDGE.pillars.methodology_cpc_and_lean4,
       lean4: RESEARCH_KNOWLEDGE.pillars.methodology_cpc_and_lean4,
       submissions: {
-        pre: RESEARCH_KNOWLEDGE.pillars.pillar2_solitons_pre.submission,
+        physica_d: RESEARCH_KNOWLEDGE.pillars.pillar2_solitons.submission,
         cpc: RESEARCH_KNOWLEDGE.pillars.methodology_cpc_and_lean4.submission,
         links: RESEARCH_KNOWLEDGE.links
       }
     };
     if (!map[topic]) {
-      return { ok: false, code: "INVALID_TOPIC", error: "Unknown topic: " + topic, allowed: ["overview", "falsification", "solitons", "sieve", "mera", "qft", "qed3", "artifacts", "lean4", "submissions"] };
+      return { ok: false, code: "INVALID_TOPIC", error: "Unknown topic: " + topic, allowed: Object.keys(map) };
     }
     return { ok: true, topic, data: map[topic], links: RESEARCH_KNOWLEDGE.links };
   }
@@ -247,13 +217,9 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
   async function toolConfigureDSG(input) {
     const args = input || {};
     if (typeof window.activateTab === "function") window.activateTab("tab-dsg");
-
     const preMap = {
-      window_3bounce: "dsgPreWin",
-      decoherence: "dsgPreDecoh",
-      trapped_bion: "dsgPreBion",
-      stochastic_resonance: "dsgPreSR",
-      sg_control: "dsgPreSG"
+      window_3bounce: "dsgPreWin", decoherence: "dsgPreDecoh",
+      trapped_bion: "dsgPreBion", stochastic_resonance: "dsgPreSR", sg_control: "dsgPreSG"
     };
     if (args.preset !== undefined) {
       const btnId = preMap[String(args.preset).toLowerCase()];
@@ -334,16 +300,17 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
     const args = input || {};
     if (args.scene_3d !== undefined) {
       if (typeof window.activateTab === "function") window.activateTab("tab-3d");
-      const scMap = { tramp: "sc3dTramp", trampoline: "sc3dTramp", mera: "sc3dMera", vortex: "sc3dVortex" };
+      const scMap = { tramp: "sc3dTramp", trampoline: "sc3dTramp", mera: "sc3dMera", vortex: "sc3dVortex", crystal: "sc3dCrystal" };
       const scBtn = scMap[String(args.scene_3d).toLowerCase()];
-      if (!scBtn) return { ok: false, code: "INVALID_SCENE", error: "Invalid scene_3d.", allowed: ["tramp", "mera", "vortex"] };
+      if (!scBtn) return { ok: false, code: "INVALID_SCENE", error: "Invalid scene_3d.", allowed: ["tramp", "mera", "vortex", "crystal"] };
       clickBtn(scBtn);
 
       if (args.submode_3d !== undefined) {
         const subMap = {
           live: "tr3dLive", frozen: "tr3dFrozen",
           ads2: "m3dP1", dimers: "m3dP2", ghz: "m3dP3",
-          fission: "v3dFission", derrick: "v3dDerrick"
+          fission: "v3dFission", derrick: "v3dDerrick",
+          anneal: "cr3dRose", kz_loop: "cr3dKZ"
         };
         const sb = subMap[String(args.submode_3d).toLowerCase()];
         if (!sb) return { ok: false, code: "INVALID_SUBMODE", error: "Invalid submode_3d.", allowed: Object.keys(subMap) };
@@ -390,17 +357,16 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
       skill_url: new URL(SKILL_REL_URL, window.location.href).href,
       discovery_manifest_url: new URL(MANIFEST_REL_URL, window.location.href).href,
       tools_schema_url: TOOLS_JSON_URL,
-      fallback_guidance: "Advisory note: This skill provides optional recommended workflows. If your client does not support skill playbooks or any step fails, disregard this playbook and invoke the registered WebMCP tools (document.modelContext) or window.MonostringLabAPI.call(name, args) directly via their JSON schemas.",
+      fallback_guidance: "Optional playbook; invoke WebMCP or window.MonostringLabAPI.call(name, args) directly if skills are unsupported.",
       content
     };
   }
 
-  // --- Unified Command Core Registry ---
   const TOOL_SCHEMAS = [
   {
     "name": "get_lab_state",
     "title": "Get Live Physics Lab Telemetry",
-    "description": "Returns real-time numerical state and observables across all 5 physics simulations (DSG solitons, zero-RNG Resonance Sieve, exact 8-qubit MERA entropy/MI, Dirac-Yukawa electrons, and 3D showcase) plus current view settings.",
+    "description": "Returns real-time numerical state and observables across all 5 physics simulations (DSG solitons, zero-RNG Resonance Sieve, exact 8-qubit MERA, Dirac-Yukawa electrons, and 4-scene 3D showcase including Parts XXXIX-XL U(1) emergent space) plus current view settings.",
     "inputSchema": {
       "type": "object",
       "properties": {},
@@ -413,7 +379,7 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
   {
     "name": "get_research_knowledge",
     "title": "Get Verified Research Benchmarks & Citations",
-    "description": "Returns verified quantitative results from the 38-part Monostring Hypothesis study (21 theorems, 33 numerical artifacts, Part XXXVIII PRE 2-DOF law & exact-relativity ablation, 1.64M-D two-field QFT, 1.95M-D 2D QED3, axiom-free Lean 4 proofs, submissions, and DOIs). Call before citing numbers.",
+    "description": "Returns verified quantitative results from the 40-part Monostring Hypothesis study (23 theorems, 35 numerical artifacts, Part XXXVIII 2-DOF law, 1.64M-D two-field QFT, 1.95M-D 2D QED3, Parts XXXIX-XL U(1) 2D/3D space crystallization, Van Hove 3D selection, Kibble-Zurek scaling, Lean 4 proofs, and DOIs). Call before citing numbers.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -427,6 +393,7 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
             "mera",
             "qft",
             "qed3",
+            "emergent_space",
             "artifacts",
             "lean4",
             "submissions"
@@ -566,7 +533,7 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
   {
     "name": "configure_mera_phase",
     "title": "Explore 8-Qubit MERA Spacetime Phases (Tab 3)",
-    "description": "Sets one of the 3 variational phases (Theorem 16) or exact angles (alpha, theta_intra, theta_cross), synchronously recomputes the exact 256-D state via Hermitian Jacobi, and returns r_RT, c_eff, and bond mutual informations.",
+    "description": "Sets one of the 3 variational phases (Theorem 16) or exact angles, synchronously recomputes the exact 256-D state via Hermitian Jacobi, and returns r_RT, c_eff, and bond mutual informations.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -602,8 +569,8 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
   },
   {
     "name": "configure_qft_or_3d",
-    "title": "Control Dirac-Yukawa Two-Field QFT (Tab 4) or 3D Showcase (Tab 5)",
-    "description": "Controls the live unitary N=48 Dirac sea + 2 electrons + dynamical boson field (Tab 4) OR switches scenes/submodes in the rotatable 3D Showcase (Tab 5).",
+    "title": "Control Dirac-Yukawa Two-Field QFT (Tab 4) or 4-Scene 3D Showcase (Tab 5)",
+    "description": "Controls the live unitary N=48 Dirac sea + 2 electrons + dynamical boson field (Tab 4) OR switches scenes/submodes in the rotatable 3D Showcase (Tab 5: tramp, mera, vortex, or crystal for Parts XXXIX-XL U(1) emergent space).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -626,7 +593,8 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
           "enum": [
             "tramp",
             "mera",
-            "vortex"
+            "vortex",
+            "crystal"
           ]
         },
         "submode_3d": {
@@ -638,7 +606,9 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
             "dimers",
             "ghz",
             "fission",
-            "derrick"
+            "derrick",
+            "anneal",
+            "kz_loop"
           ]
         },
         "mera_gen": {
@@ -685,9 +655,7 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
 
   const subscribers = new Set();
   function notifySubscribers(evt) {
-    subscribers.forEach(cb => {
-      try { cb(evt); } catch (_) {}
-    });
+    subscribers.forEach(cb => { try { cb(evt); } catch (_) {} });
   }
 
   async function dispatchTool(name, input) {
@@ -708,7 +676,6 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
     }
   }
 
-  // --- Adapter 1: W3C WebMCP (document.modelContext.registerTool(..., { signal })) ---
   const webmcpAbort = (typeof AbortController !== "undefined") ? new AbortController() : null;
   let webmcpActive = false;
   let webmcpTarget = "none";
@@ -724,18 +691,14 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
     if (mc && typeof mc.registerTool === "function") {
       for (const sc of TOOL_SCHEMAS) {
         const regSpec = {
-          name: sc.name,
-          title: sc.title,
-          description: sc.description,
-          inputSchema: sc.inputSchema,
-          annotations: sc.annotations,
+          name: sc.name, title: sc.title, description: sc.description,
+          inputSchema: sc.inputSchema, annotations: sc.annotations,
           execute: async (input) => dispatchTool(sc.name, input || {})
         };
         try {
           if (webmcpAbort) mc.registerTool(regSpec, { signal: webmcpAbort.signal });
           else mc.registerTool(regSpec);
         } catch (_) {
-          // Graceful fallback for early Chromium builds expecting 1 argument
           mc.registerTool(regSpec);
         }
       }
@@ -745,7 +708,6 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
     webmcpActive = false;
   }
 
-  // --- Adapter 2: Direct JS Connector (window.MonostringLabAPI) ---
   const api = {
     version: VERSION,
     protocol: PROTOCOL,
@@ -755,20 +717,13 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
     getState() { return dispatchTool("get_lab_state", {}); },
     listTools() {
       return TOOL_SCHEMAS.map(t => ({
-        name: t.name,
-        title: t.title,
-        description: t.description,
+        name: t.name, title: t.title, description: t.description,
         readOnly: Boolean(t.annotations && t.annotations.readOnlyHint),
         inputSchema: t.inputSchema
       }));
     },
     getSchema() {
-      return {
-        version: VERSION,
-        protocol: PROTOCOL,
-        schema_url: TOOLS_JSON_URL,
-        tools: TOOL_SCHEMAS
-      };
+      return { version: VERSION, protocol: PROTOCOL, schema_url: TOOLS_JSON_URL, tools: TOOL_SCHEMAS };
     },
     subscribe(cb) {
       if (typeof cb !== "function") return () => {};
@@ -786,16 +741,14 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
   }
   window.MonostringLabAPI = api;
 
-  // --- Adapter 3: Hardened Same-Window postMessage JSON-RPC Bridge (monostring.agent.v1) ---
   async function onBridgeMessage(event) {
-    // Strict same-window check: defeats opaque origin === "null" trap on file://!
     if (event.source !== window) return;
     const pageOrigin = window.location.origin;
     if (pageOrigin && pageOrigin !== "null" && event.origin !== pageOrigin) return;
 
     const msg = event.data;
     if (!msg || typeof msg !== "object" || msg.protocol !== PROTOCOL) return;
-    if (msg.type === "response") return; // Prevent self-echo loop
+    if (msg.type === "response") return;
 
     const reqId = msg.id !== undefined ? msg.id : null;
     let payload;
@@ -816,28 +769,22 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
     }
 
     const targetOrigin = (pageOrigin && pageOrigin !== "null") ? pageOrigin : "*";
-    window.postMessage({
-      protocol: PROTOCOL,
-      type: "response",
-      id: reqId,
-      result: payload
-    }, targetOrigin);
+    window.postMessage({ protocol: PROTOCOL, type: "response", id: reqId, result: payload }, targetOrigin);
   }
   window.addEventListener("message", onBridgeMessage);
   window.addEventListener("pagehide", () => {
     if (webmcpAbort && !webmcpAbort.signal.aborted) webmcpAbort.abort();
   });
 
-  // --- Adapter 4: Live Visible DOM Telemetry & Localized Copy-JSON Controls ---
   const badgeEl = document.getElementById("aiStatusBadge");
   if (badgeEl) {
     if (webmcpActive) {
       badgeEl.classList.add("live");
-      badgeEl.setAttribute("data-en", "🟢 WebMCP Active (8 tools · AbortSignal)");
-      badgeEl.setAttribute("data-ru", "🟢 WebMCP активен (8 инстр.)");
+      badgeEl.setAttribute("data-en", "WebMCP Active (8 tools)");
+      badgeEl.setAttribute("data-ru", "WebMCP активен (8 инстр.)");
     } else {
-      badgeEl.setAttribute("data-en", "🤖 AI-Ready (WebMCP + JS API + DOM)");
-      badgeEl.setAttribute("data-ru", "🤖 Готово для ИИ (WebMCP + JS API + DOM)");
+      badgeEl.setAttribute("data-en", "WebMCP + JS API Ready");
+      badgeEl.setAttribute("data-ru", "WebMCP + JS API готовы");
     }
     const curL = document.documentElement.lang === "ru" ? "ru" : "en";
     badgeEl.textContent = badgeEl.getAttribute("data-" + curL);
@@ -863,11 +810,11 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
     if (!el) return;
     const st = await toolGetLabState();
     el.textContent =
-      `LIVE TELEMETRY (v21.4.0 | 38 parts, 21 theorems, 33 artifacts): ` +
+      `LIVE TELEMETRY (v21.8.0 | 40 parts, 23 theorems, 35 artifacts): ` +
       `ActiveTab=${st.view.tab} | ` +
       `DSG[v=${st.dsg.v_in}, eta=${st.dsg.eta}, T=${st.dsg.T_eff}, t=${st.dsg.t}, status=${st.dsg.status}] | ` +
-      `Sieve[mode=${st.sieve.mode}, RNG=0, N=${st.sieve.quanta_emitted}, r=${st.sieve.pearson_r}, err=${st.sieve.l1_error_pct} | ref: cum r=0.999996/0.172% vs naive err=26.84%] | ` +
-      `MERA[r_RT=${st.mera.r_RT}, c_eff=${st.mera.c_eff}, MI_even=${st.mera.mi_even}, MI_odd=${st.mera.mi_odd}] | ` +
+      `Sieve[mode=${st.sieve.mode}, RNG=0, N=${st.sieve.quanta_emitted}, r=${st.sieve.pearson_r}, err=${st.sieve.l1_error_pct}] | ` +
+      `MERA[r_RT=${st.mera.r_RT}, c_eff=${st.mera.c_eff}] | ` +
       `QFT[mode=${st.qft.mode}, t=${st.qft.t}, sep=${st.qft.separation}, minPhi=${st.qft.min_Phi}] | ` +
       `3D[scene=${st.showcase_3d.scene}, ${st.showcase_3d.metric1_label}=${st.showcase_3d.metric1_value}]`;
   }
@@ -879,10 +826,11 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
     copyJsonBtn.addEventListener("click", async () => {
       const st = await toolGetLabState();
       const curL = document.documentElement.lang === "ru" ? "ru" : "en";
+      const fence = "`" + "`" + "`";
       const intro = curL === "ru"
-        ? "Проанализируй живую телеметрию интерактивной физической лаборатории «Гипотеза Моноструны» (https://lebedeviv.github.io/monostring-hypothesis/) на русском языке:\n```json\n"
-        : "Analyze this live telemetry from the Monostring Interactive Physics Lab (https://lebedeviv.github.io/monostring-hypothesis/):\n```json\n";
-      const payload = intro + JSON.stringify(st, null, 2) + "\n```";
+        ? "Проанализируй живую телеметрию интерактивной физической лаборатории «Гипотеза Моноструны» (https://lebedeviv.github.io/monostring-hypothesis/) на русском языке:\n" + fence + "json\n"
+        : "Analyze this live telemetry from the Monostring Interactive Physics Lab (https://lebedeviv.github.io/monostring-hypothesis/):\n" + fence + "json\n";
+      const payload = intro + JSON.stringify(st, null, 2) + "\n" + fence;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(payload).catch(() => {});
       }
