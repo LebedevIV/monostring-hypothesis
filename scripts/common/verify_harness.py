@@ -180,6 +180,8 @@ def check_5_links_and_dois():
         (os.path.join("paper", "part39_self_folding_monostring_ru.md"), "paper"),
         (os.path.join("paper", "part40_quantized_dimensions_kz_casimir_ru.md"), "paper"),
         (os.path.join("paper", "research_log", "INDEX_DECISION_SPINE.md"), os.path.join("paper", "research_log")),
+        (os.path.join("paper", "research_log", "log_part25_35_closure_solitons_mera_qed2.md"), os.path.join("paper", "research_log")),
+        (os.path.join("paper", "research_log", "log_part36_38_qft_phi4_webmcp_harness.md"), os.path.join("paper", "research_log")),
         (os.path.join("paper", "research_log", "log_part39_40_self_folding_space.md"), os.path.join("paper", "research_log")),
     ]
     for md_path, base_dir in targets:
