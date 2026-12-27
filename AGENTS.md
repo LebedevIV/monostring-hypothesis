@@ -1,7 +1,7 @@
 # AGENTS.md — AI Co-Author Context Passport & Repository Operating Manual
 
 **Repository:** `https://github.com/LebedevIV/monostring-hypothesis`
-**Release Version:** `v21.8.0` (40 Experiments | 23 Theorems | 35 Main-Catalogue Artifacts)
+**Release Version:** `v21.9.0` (41 Experiments | 24 Theorems | 36 Main-Catalogue Artifacts)
 **Zenodo DOIs:** Permanent Concept DOI `10.5281/zenodo.18890266` (all versions) | Versioned `v20.2.0` `10.5281/zenodo.25109418`
 **Lead Author:** Igor V. Lebedev (`Independent Researcher`, ORCID: `0009-0007-8694-0771`)
 **AI Co-Authors:** Google Gemini (`v0`, `Parts XXV–XL` & Lean 4), Anthropic Claude (`Parts I–XXIV`)
@@ -36,7 +36,7 @@ Computational scripts in `scripts/` are executed locally on Igor's workstation o
 
 ---
 
-## 3. Complete Project Architecture (Parts I–XL)
+## 3. Complete Project Architecture (Parts I–XLI)
 
 The repository is organized into **Three Pillars** across 38 computational parts:
 
@@ -50,7 +50,7 @@ The repository is organized into **Three Pillars** across 38 computational parts
   - *Inflation & FRW Soliton EoS (Parts XII, XV, XIX–XX, XXII, XXVI):* Generic Coxeter potentials satisfy $|\eta| \ge 1$ (**Theorem 5**). In expanding FRW ($3H\dot{\phi}$), DSG bions relax virially to dust ($w_{\text{1D}} = +0.019$), while false-vacuum bags collapse under confinement tension into dust ($w \to 0$), falsifying Part XXII's DESI Dark Energy claim (**Theorem 13**).
   - *Stochastic БЭ & CRT Lattice Walks (Parts XXI, XXVII):* Random-site Metropolis equals Euclidean Klein–Gordon QFT ($\alpha_{\text{cont}} = -2.00$, lattice $-1.885$ via Artifact #19; **Theorem 6**). Local diffusive ($-1.959$) and ballistic CRT ($-1.942$) walks preserve the Gibbs measure; gradient polaron walks steepen UV decay to $-2.067$ (**Theorem 14**).
 
-### Pillar II: Standalone Nonlinear Soliton Physics — Two-DOF Thermal Broadening & Forensic Audits (Parts XXIII–XXIV, XXVIII–XXX, XXXV, XXXVIII)
+### Pillar II: Standalone Nonlinear Soliton Physics — Two-DOF Thermal Broadening, Cavity Modes & Entropic Force (Parts XXIII–XXIV, XXVIII–XXX, XXXV, XXXVIII, XLI)
 - **Classical $(1+1)$D & $(2+1)$D Exploratory Phase (Parts XXIV, XXVIII–XXX):** Identified Bion Apogee Aliasing (**Artifact #24**), 2-DOF collective-coordinate phase diffusion (**Theorem 15**), 2D transient DSG oscillon Derrick collapse (**Artifact #22**), and exact 2D complex vortex fission $W=4 \to 4\times(W=+1)$ via gauge-invariant plaquette winding (**Artifact #23**).
 - **Part XXXV — Dual-GPU Forensic Audit (Artifacts #27–#29; Later Superseded by Part XXXVIII via Artifacts #32–#33):**
   - Caught **Artifact #27** (rescaled-SG kink ansatz $+55\%$ core-slope ringing at $\eta=0.35$), **Artifact #28** (cold-vacuum thermalization lag at $\gamma=0.002$), and **Artifact #29** (viscous drag deceleration $\Delta v \approx -0.010$).
@@ -62,6 +62,7 @@ The repository is organized into **Three Pillars** across 38 computational parts
   - **Theorem 21 (Two-DOF Equipartition Broadening in $\phi^4$):** Window decay and capture-zone escape enhancement follow a Gaussian convolution of the ultra-fine $T=0$ map with $\sigma_{\text{2DOF}} = \sqrt{T/M_{\text{kink}}} = \sqrt{2}\,\sigma_{v_{\text{imp}}}^{\text{eq}}$ ($\mathcal{R}_{\text{true}} = 1.26\text{--}1.57$ across $T \in [5\times 10^{-7}, 5\times 10^{-5}]$, cutting 1-DOF RMSE `0.086 -> 0.032` at $5\times 10^{-5}$; $T_{1/2} \approx 0.550\,M_{\text{kink}}(\Delta v_w)^2$). Direct causal ablation with **zero continuum phonons** proves that thermalizing just the two localized Pöschl–Teller shape modes ($\langle E_s\rangle=T$) closes the $21.6\%$ ($p=2.20\times 10^{-5}$) 1-DOF gap to within $0.7\%\text{--}3.4\%$ of the full 2,600-mode GPU bath ($p=0.50\text{--}0.91$).
   - **UV-Finiteness, Spectroscopy & Convergence:** Flat across $k_{\text{cut}}=1.5\text{--}31.4$ (`20.8×` energy); monotonic IR-to-UV decay (`41.4% -> 0.0%` in UV $[5.50, 5.75]$ despite `13.8×` energy); grid convergence ($\Delta x=0.10$ vs $0.05$, Fisher $p=0.716\text{--}1.000$); horizon invariance ($t_{\max}=220$ vs $340$, $p=1.000$).
   - **DSG ($\eta=0.75$) 4-Channel Branching:** Phase-immune separation of `BION`, `TRUE K+AK`, `2-OSC`, and `3-OSC` (`321`-pt $T=0$ map: `5 / 63 / 144 / 109`), quantifying genuine thermal switching at `v=0.150, 0.185, 0.210, 0.215` with `v=0.225` control at `100%` through $5\times 10^{-5}$.
+- **Part XLI (*Experimentum Crucis* on $\phi^6$ Without Single-Kink Shape Modes — Theorem 24 / Artifact #36; [`paper/part41_phi6_cavity_modes_and_entropic_force_ru.md`](paper/part41_phi6_cavity_modes_and_entropic_force_ru.md)):** Direct cross-model test of Theorem 21 on asymmetric $\phi^6$ ($V=\frac{1}{2}\phi^2(1-\phi^2)^2$, $M=1/4$, `0` single-kink shape modes, $m_0=1$ inside $\bar{K}K$ cavity vs $m_1=2$ outside, `scripts/part41/`, `figures/part41/`) using an exact inhomogeneous eigenmode Gibbs bath (`E_kin=1.010, E_pot=1.021`, $\gamma\equiv 0$, $O(\Delta x^4)$ Laplacian giving $v_{\mathrm{cr}}=0.0454$ vs Dorey `0.0457`, and verified `splitmix64` RNG `std=0.99900` fixing **Artifact #36**). Proves two key laws: (1) Despite `0` single-kink shape modes, **the single lowest collective cavity mode $\omega_1=1.021$ drives `81%` of the full 2,558-mode bath suppression** (`71.9% -> 49.0%` vs `43.8%`, $p=1.85\times 10^{-3}$; full-bath $p_{\mathrm{AC}}$ down to $1.75\times 10^{-20}$ with `-50%` window-area loss due to $E_b/Mv_0^2\approx 2.9$), while upper cavity modes $\omega_{5..9}$ are adiabatically transparent (`78.1%`, $p=0.405$) and the drop is $x_0$-independent (`-29.2%` at $x_0=8$ vs `-30.2%` at $x_0=12$), generalizing Theorem 21 to collective cavity modes; (2) Vacuum mass asymmetry drives an exact zero-parameter **entropic force** $F_{\mathrm{ent}} = +\frac{1}{2}(m_1 - m_0) T$, verified directly on a resting kink ($v=0, N_{\mathrm{MC}}=128$) across 3 temperatures to `94.5%–99.2%` accuracy ($a_{\mathrm{meas}} = (3.970\pm 0.072)\times 10^{-5}$ vs $4.000\times 10^{-5}$ at $T=2\times 10^{-5}$, `55 sigma`) against symmetric $\phi^4$ null `(+0.020±0.015)×10⁻⁵`.
 
 ### Pillar III: Philosophical-Mathematical Epilogue — Quantum Monism & Exact QFT Bridges (Parts XXXI–XXXIV, XXXVI–XXXVII, XXXIX–XL)
 See [`paper/monostring_epilogue_quantum_monism_en.md`](paper/monostring_epilogue_quantum_monism_en.md) and `_ru.md`:
@@ -92,7 +93,7 @@ See [`paper/monostring_epilogue_quantum_monism_en.md`](paper/monostring_epilogue
 Before writing new simulation scripts or manuscripts, consult the modular skill protocols in `.agents/skills/`:
 - [`.agents/skills/scientific-decision-log/SKILL.md`](.agents/skills/scientific-decision-log/SKILL.md) — Two-layer sanitized Decision & Provenance Logs (`paper/research_log/`) + reusable chat-archiving prompt template.
 - [`.agents/skills/mosaic-theory-consistency-protocol/SKILL.md`](.agents/skills/mosaic-theory-consistency-protocol/SKILL.md) — 4-axis cross-model stability & consistency audits before promotion.
-- [`.agents/skills/popperian-falsification/SKILL.md`](.agents/skills/popperian-falsification/SKILL.md) — Subspace-matched null controls & avoiding Artifacts #1–#35.
+- [`.agents/skills/popperian-falsification/SKILL.md`](.agents/skills/popperian-falsification/SKILL.md) — Subspace-matched null controls & avoiding Artifacts #1–#36.
 - [`.agents/skills/soliton-pde-collective-coords/SKILL.md`](.agents/skills/soliton-pde-collective-coords/SKILL.md) — Exact Bogomolny kinks, zero-drag Gibbs baths, phase-immune conserved-energy detectors (no single-time `sin⁴`), plaquette winding, and 2-DOF theory.
 - [`.agents/skills/quantum-mera-lattice-qft/SKILL.md`](.agents/skills/quantum-mera-lattice-qft/SKILL.md) — Pure-state tensor contractions, period-4 MERA unit-cell averaging, Page–Wootters states, $\text{QED}_2$/$\text{QED}_3$ & two-field GPU Lanczos.
 - [`.agents/skills/repo-ops-pdf-and-tooling/SKILL.md`](.agents/skills/repo-ops-pdf-and-tooling/SKILL.md) — Live Zenodo/GitHub fetching, `CITATION.cff`, Python 3.14/Numba & Matplotlib rules (`\implies`, `\square`, `\Box`), Overleaf LaTeX typesetting, and Lean 4 diagnostics.
