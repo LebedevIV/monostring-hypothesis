@@ -180,11 +180,13 @@ def check_5_links_and_dois():
         (os.path.join("paper", "part39_self_folding_monostring_ru.md"), "paper"),
         (os.path.join("paper", "part40_quantized_dimensions_kz_casimir_ru.md"), "paper"),
         (os.path.join("paper", "part41_phi6_cavity_modes_and_entropic_force_ru.md"), "paper"),
+        (os.path.join("paper", "part42_pi_flux_dirac_emergent_space_ru.md"), "paper"),
         (os.path.join("paper", "research_log", "INDEX_DECISION_SPINE.md"), os.path.join("paper", "research_log")),
         (os.path.join("paper", "research_log", "log_part25_35_closure_solitons_mera_qed2.md"), os.path.join("paper", "research_log")),
         (os.path.join("paper", "research_log", "log_part36_38_qft_phi4_webmcp_harness.md"), os.path.join("paper", "research_log")),
         (os.path.join("paper", "research_log", "log_part39_40_self_folding_space.md"), os.path.join("paper", "research_log")),
         (os.path.join("paper", "research_log", "log_part41_phi6_cavity_and_entropic_force.md"), os.path.join("paper", "research_log")),
+        (os.path.join("paper", "research_log", "log_part42_pi_flux_dirac_space.md"), os.path.join("paper", "research_log")),
     ]
     for md_path, base_dir in targets:
         if not os.path.exists(md_path):
@@ -239,10 +241,10 @@ def check_6_latex_preprints():
 
 
 def check_7_python_traps():
-    print("\n[7/8] Modern Python/Matplotlib Trap Gate (scripts/part35..41 & scripts/common)")
+    print("\n[7/8] Modern Python/Matplotlib Trap Gate (scripts/part35..42 & scripts/common)")
     banned = ["\\" + "implies", "\\" + "square", "\\" + "Box"]
     scan_paths = []
-    for pat in ("scripts/part35/*.py", "scripts/part36/*.py", "scripts/part37/*.py", "scripts/part38/*.py", "scripts/part39/*.py", "scripts/part40/*.py", "scripts/part41/*.py", "scripts/common/*.py"):
+    for pat in ("scripts/part35/*.py", "scripts/part36/*.py", "scripts/part37/*.py", "scripts/part38/*.py", "scripts/part39/*.py", "scripts/part40/*.py", "scripts/part41/*.py", "scripts/part42/*.py", "scripts/common/*.py"):
         scan_paths.extend(glob.glob(pat))
     issues = 0
     for sp in sorted(scan_paths):
