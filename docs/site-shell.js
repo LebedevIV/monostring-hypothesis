@@ -1,10 +1,10 @@
 /**
- * Monostring Unified Site Shell v4 (v21.8.0)
+ * Monostring Unified Site Shell v4 (v21.11.0)
  * ==========================================
  * - Subtle 2-layer 3D parallax canvas: distant starfield (0.07x scrollY) + abstract
  *   bipartite U(1) emergent graph (0.18x scrollY), respecting prefers-reduced-motion.
  * - Sticky full-width top chrome NEVER shifts when panel opens/resizes.
- * - Left-side collapsible, drag-resizable navigation panel (9 Genesis Acts + 5 Lab Tabs + v21.8.0 links).
+ * - Left-side collapsible, drag-resizable navigation panel (9 Genesis Acts + 5 Lab Tabs + v21.11.0 links).
  * - Contact-only content compression: zero shift until panel physically reaches content.
  */
 (function initMonostringSiteShellV4() {
@@ -224,14 +224,14 @@
       </div>
 
       <div>
-        <div class="sd-sec-title" data-en="Papers, Data & AI Specs (v21.8.0)" data-ru="Статьи, данные и ИИ-спеки (v21.8.0)">Papers, Data & AI Specs (v21.8.0)</div>
+        <div class="sd-sec-title" data-en="Papers, Data & AI Specs (v21.11.0)" data-ru="Статьи, данные и ИИ-спеки (v21.11.0)">Papers, Data & AI Specs (v21.11.0)</div>
         <div class="sd-list">
-          <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis" target="_blank" data-en="GitHub Repository (v21.8.0 · 40 Parts)" data-ru="Репозиторий GitHub (v21.8.0 · 40 частей)">GitHub Repository (v21.8.0 · 40 Parts)</a>
+          <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis" target="_blank" data-en="GitHub Repository (v21.11.0 · 40 Parts)" data-ru="Репозиторий GitHub (v21.11.0 · 40 частей)">GitHub Repository (v21.11.0 · 40 Parts)</a>
           <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PhysicaD_Phi4_DSG_Thermal_Broadening.pdf" target="_blank" data-en="Paper #1 Preprint — φ⁴/DSG (EN PDF)" data-ru="Препринт Статьи №1 — φ⁴/DSG (EN PDF)">Paper #1 Preprint — φ⁴/DSG (EN PDF)</a>
           <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PRE_Phi4_DSG_Thermal_Broadening_ru.pdf" target="_blank" data-en="Paper #1 Russian Translation (PDF)" data-ru="Статья №1 — перевод на русский (PDF)">Paper #1 Russian Translation (PDF)</a>
           <a class="sd-link" href="https://doi.org/10.5281/zenodo.25504694" target="_blank" data-en="Standalone Soliton Dataset (Zenodo 25504694)" data-ru="Датасет солитонов (Zenodo 25504694)">Standalone Soliton Dataset (Zenodo 25504694)</a>
           <a class="sd-link" href="https://doi.org/10.5281/zenodo.18890266" target="_blank" data-en="Full Archive Concept DOI (18890266)" data-ru="Вечный Concept DOI архива (18890266)">Full Archive Concept DOI (18890266)</a>
-          <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/ARTIFACTS_CATALOG.md" target="_blank" data-en="Master Catalogue of 35 Artifacts" data-ru="Сводный каталог 35 артефактов">Master Catalogue of 35 Artifacts</a>
+          <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/ARTIFACTS_CATALOG.md" target="_blank" data-en="Master Catalogue of 37 Artifacts" data-ru="Сводный каталог 37 артефактов">Master Catalogue of 37 Artifacts</a>
           <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/research_log/INDEX_DECISION_SPINE.md" target="_blank" data-en="Two-Layer Scientific Decision Log" data-ru="Научный протокол развилок (Parts XXV–XL)">Two-Layer Scientific Decision Log</a>
           <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/formal/MonostringTheorems.lean" target="_blank" data-en="Lean 4 Formal Proofs (5 Sections)" data-ru="Формальные доказательства Lean 4">Lean 4 Formal Proofs (5 Sections)</a>
           <a class="sd-link" href="https://github.com/LebedevIV/monostring-hypothesis/blob/main/docs/HARNESS_ARCHITECTURE.md" target="_blank" data-en="5-Layer AI Research Harness Template" data-ru="Шаблон 5-слойного ИИ-харнеса">5-Layer AI Research Harness Template</a>

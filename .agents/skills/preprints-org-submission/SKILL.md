@@ -76,3 +76,6 @@ Provide exact copy-paste blocks for every screen so the user never needs to send
 - **Step 4 (`Overview` & Final Confirmation):**
   - Review summary card -> check all 3 confirmation boxes (`I confirm*`, `Terms of Use`, `copyrights/permissions`) -> click **`Submit`** -> click **`Proceed`** in the confirmation modal.
   - On the *"All steps completed / What's Next?"* screen, record the `Preprints-XXXXXX` ID and **skip** paid upsells (`Author Services`, `MDPI Topics`, `Preprints Friendly Journals`).
+
+## Empirical Screening Warning (Dec 29, 2026)
+- **High desk-decline risk for independent Gmail + broad GenAI disclosure:** Preprints.org (MDPI) editorial screening declines manuscripts without an institutional/custom domain email when the AI disclosure describes broad/extensive AI collaboration (no physics rationale provided). Prefer institutional/custom-domain email + concise APS/Elsevier-standard AI disclosure, or focus directly on Zenodo DOI + peer-reviewed journal submission + arXiv.

@@ -102,7 +102,7 @@ metadata:
 
 ## Registered Semantic Tools (8)
 - `get_lab_state()` *(read-only)* — live observables across Tabs 1–5 + view settings.
-- `get_research_knowledge({ topic })` *(read-only)* — verified quantitative results across all 38 parts, 21 theorems, 33 artifacts, *Nuclear Physics B* (`NPB-D-26-03527`, `Preprints-253219`, Zenodo `10.5281/zenodo.25504694`) & *CPC* (`COMPHY-S-26-02198`) submissions, and Lean 4 proofs. **Always call before citing numbers.**
+- `get_research_knowledge({ topic })` *(read-only)* — verified quantitative results across all 38 parts, 21 theorems, 33 artifacts, *Nuclear Physics B* (`NPB-D-26-03527`, Zenodo `10.5281/zenodo.25504694`) & *CPC* (`COMPHY-S-26-02198`) submissions, and Lean 4 proofs. **Always call before citing numbers.**
 - `set_lab_view({ tab, level, lang, theme })` — switches tab (`dsg|sieve|mera|qft|3d`), audience mode (`basic|advanced|pro`), language (`en|ru`), or theme (`system|light|dark`).
 - `configure_dsg_collision({ preset, v_in, eta, T_eff, restart })` — controls Tab 1 (Exact Bogomolny DSG PDE, zero drag).
 - `configure_sieve({ mode, B, h_sieve, reset })` — controls Tab 2 (Zero-RNG Resonance Sieve vs. Kac–Rice Artifact #26).

@@ -1,5 +1,5 @@
 /**
- * Monostring Interactive Physics Lab — Unified Agent Core & WebMCP Bridge (v21.8.0)
+ * Monostring Interactive Physics Lab — Unified Agent Core & WebMCP Bridge (v21.11.0)
  * =================================================================================
  * Single validated command core -> 4 clean adapters (zero eval, zero hidden DOM prompts):
  *   1. W3C WebMCP (Dec 2026 spec): document.modelContext.registerTool(spec, { signal })
@@ -10,17 +10,17 @@
 (function initMonostringWebMCP() {
   "use strict";
 
-  const VERSION = "21.8.0";
+  const VERSION = "21.11.0";
   const PROTOCOL = "monostring.agent.v1";
   const SKILL_REL_URL = ".well-known/agent-skills/monostring-web-lab/SKILL.md";
   const MANIFEST_REL_URL = ".well-known/agent-skills/index.json";
   const TOOLS_JSON_URL = "https://lebedeviv.github.io/monostring-hypothesis/agent-tools.json";
 
-  const EMBEDDED_SKILL_FALLBACK = "Monostring Interactive Physics Lab Agent Playbook (v21.8.0). Fetch full SKILL.md from .well-known/agent-skills/monostring-web-lab/SKILL.md or call registered WebMCP tools directly via agent-tools.json.";
+  const EMBEDDED_SKILL_FALLBACK = "Monostring Interactive Physics Lab Agent Playbook (v21.11.0). Fetch full SKILL.md from .well-known/agent-skills/monostring-web-lab/SKILL.md or call registered WebMCP tools directly via agent-tools.json.";
 
   const RESEARCH_KNOWLEDGE = {
-    version: "v21.8.0",
-    counters: { experiments: 40, theorems: 23, main_catalogue_artifacts: 35, agent_skills: 10 },
+    version: "v21.11.0",
+    counters: { experiments: 43, theorems: 26, main_catalogue_artifacts: 37, agent_skills: 12 },
     links: {
       live_lab: "https://lebedeviv.github.io/monostring-hypothesis/",
       genesis_film: "https://lebedeviv.github.io/monostring-hypothesis/genesis.html",
@@ -46,13 +46,14 @@
         ]
       },
       pillar2_solitons: {
-        parts: "XXIII-XXIV, XXVIII-XXX, XXXV, XXXVIII",
+        parts: "XXIII-XXIV, XXVIII-XXX, XXXV, XXXVIII, XLI",
         submission: "Part XXXVIII 10-page elsarticle manuscript submitted to Physica D (NPB-D-26-03527, standalone Zenodo DOI 10.5281/zenodo.25504694).",
         preprint_pdf: "https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PhysicaD_Phi4_DSG_Thermal_Broadening.pdf",
         key_results: [
           "Theorem 21 (phi^4 2-DOF Broadening Law, ~35,000 phase-immune zero-drag FP64 GPU runs): sigma_2DOF = sqrt[(T/2M)*(1 + E_b/(M*v_in^2))] ~ sqrt(T/M) = sqrt(2)*sigma_CM (R_true=1.26-1.57, cutting 1-DOF RMSE 0.086->0.032 at T=5e-5; T_1/2 ~ 0.550*M*(dv)^2).",
           "Exact-relativity causal ablation (t' = -/+ gam*v*(x +/- x0), N_MC=256, zero continuum phonons): pure CM velocity jitter fails on 5/8 probes (up to p=1.2e-8), while adding only the 2 localized Poschl-Teller shape modes agrees with the full 2,600-mode GPU bath across all 8/8 probes (p=0.13-1.00).",
-          "UV-finite across k_cut=1.5-31.4 (20.8x energy); monotonic IR-to-UV decay with UV [5.50, 5.75] giving 0.0% despite 13.83x higher energy density; DSG (eta=0.75) 4-channel branching; resolves Artifacts #27-#29 and #32-#33."
+          "UV-finite across k_cut=1.5-31.4 (20.8x energy); monotonic IR-to-UV decay with UV [5.50, 5.75] giving 0.0% despite 13.83x higher energy density; DSG (eta=0.75) 4-channel branching; resolves Artifacts #27-#29 and #32-#33.",
+          "Part XLI (Theorem 24 & #36): Crucial phi^6 test (0 single-kink shape modes, O(dx^4), splitmix64): single lowest collective cavity mode omega_1=1.021 drives 81% of full 2,558-mode bath drop (71.9%->49.0% vs 43.8%, p=1.85e-3; 5 upper cavity modes transparent, p=0.405); exact zero-parameter entropic force F_ent=0.5*(m1-m0)*T (a=2T) verified to 99.2% (55 sigma) vs 0 in phi^4."
         ]
       },
       pillar3_quantum_monism_and_qft: {
@@ -66,21 +67,23 @@
         ]
       },
       pillar3_emergent_space_39_40: {
-        parts: "XXXIX-XL",
-        theorems: "Theorems 22-23 | Artifacts #34-#35 | Lean 4 Section 5 (Dimension Quantization)",
+        parts: "XXXIX-XL, XLII-XLIII",
+        theorems: "Theorems 22-23, 25-26 | Artifacts #34-#35, #37 | Lean 4 Sections 5-6 (Dimension Quantization, F2 Obstruction & Hadamard Ceiling)",
         key_results: [
           "Part XXXIX (Theorem 22 & #34): Zero-hidden-coordinate self-folding U(1) monostring. Balanced MH verifies k=0 (T0>1), ideal EPR dimers (k=1, CHSH_vac=2*sqrt(2)=2.8284 at 0.30<T0<1), and finite valence k*(T0)~(0.45/T0)^2. Dual monogamy + U(1) bipartiteness dissolves blind 5-cycle glass (#34) and self-crystallizes 2D space (N=64: 8/8 seeds, 62-63/64 plaquettes, d_s=2.43-2.45 = 99.8% torus, CHSH=2.770, ER=EPR 1.97e15x; N=100: 91/100 plaquettes) and true bulk 3D (N=216=6^3, strict p0=4: err2 6622->630, 589/648 3D faces, d_s=3.83 vs 3.64, CHSH=2.565, 69.4M Dual-T4 GPU moves).",
           "Frozen Kibble-Zurek topological loops (10-node closed loop at err2=10 in 2D) obey a universal Casimir & entanglement law across 2D (N=64,100) and bulk 3D (N=216, 6-step staircase p_e=1..6): under-glued defect bonds bind +13.4%-16.7% deeper and hold +28.5%-36.7% excess mutual information (p<=1e-4), while lifting Dirac zero modes (14->2..8) and weakly scattering free waves (P_inf=0.94x, no Jackiw-Rebbi localization).",
           "Part XL (Theorem 23 & #35): Dimension-blind zero discrete curvature R_uv = p_uv - max(0, (k_u+k_v)/2 - 2) = 0 mathematically forbids all odd valences (machine-verified in Lean 4 standard kernel: not (2 | k*(k-2))), quantizing flat spaces strictly to integer dimensions k=2d.",
           "Van Hove 3D Selection: 2D log-singularity at E=0 pushes d=2 off the convex hull (Delta_1->2=0.1740 < Delta_2->3=0.1919 > Delta_3->4=0.1422), giving d=3 a 5.1x wider tension stability window T0 in (0.1422, 0.1829) than d=4.",
           "Zero-parameter Kesten-McKay L2 cubic theory predicts 2D Casimir slope +0.0541/plaq matching empirical +0.0541 to 4 digits; 3D transverse dislocation attraction V=-0.0133 drives loop assembly (catching finite-torus antipodal echo #35).",
-          "Dynamical Kibble-Zurek power laws (Kaggle Dual-T4, 1,312 independent quenches): rho_sq ~ tau_Q^(-0.224+-0.005) (R^2=0.9971) in 2D N=100 and tau_Q^(-0.290+-0.018) (R^2=0.9885) in bulk 3D N=216=6^3; intensive FSS (tau_Q/M=400) yields 18.8%-26.6% exact zero-defect (E=0) flat twisted 2D tori at N=36 (E_vac/N=-0.8101, r_ent=0.861, eternal CHSH=2.8284)."
+          "Dynamical Kibble-Zurek power laws (Kaggle Dual-T4, 1,312 independent quenches): rho_sq ~ tau_Q^(-0.224+-0.005) (R^2=0.9971) in 2D N=100 and tau_Q^(-0.290+-0.018) (R^2=0.9885) in bulk 3D N=216=6^3; intensive FSS (tau_Q/M=400) yields 18.8%-26.6% exact zero-defect (E=0) flat twisted 2D tori at N=36 (E_vac/N=-0.8101, r_ent=0.861, eternal CHSH=2.8284).",
+          "Part XLII (Theorem 25): Staggered pi-flux Dirac fermions (Z2 link signs) remove 2D Van Hove skip (+18.2%-22.0% Lieb gain, concave Z^d staircase), spontaneously nucleate 64 pi-plaquettes even at ks=0 (GCC=100%, D=8, ds=2.40, r_ent=0.804), mirror-flip Casimir bond contrast (+16.7% -> -12.2%, MI +36.7% -> -23.4%, p=1e-4), stabilize dislocations with positive rest mass (dE_1=+0.22..+0.34), and boost two-defect attraction 3.5x.",
+          "Part XLIII (Theorem 26 & #37): Continuous U(1) link phases J_ij=exp(i*theta_ij) spontaneously quantize to 100% pi-flux on flat 2D/3D tori (incl. emergent N=36 E=0) yet break T-symmetry on all KZ crystals (153 algebraic GF(2) obstructions in bulk 3D N=216, -3.955 below Z2-SA). Exact M x M Hessians certify induced continuum QED3 (Pi(q)/q_lat=0.2456 = 98.2% of exact 0.25 on T2_16x16 at m=0; local Maxwell g_eff^-2~0.119 at m=1) matched 98.5%-99.5% by coordinate-free N=100 crystal across 3,600 Dirac strings after removing finite-torus holonomy drift (#37). Bare Wilson coupling J_B unifies pi-flux and 0-flux through an Affleck-Marston staggered chiral phase (|I|=p_e*J_B*|sin Phi_0| to 8 digits, Zero-Casimir J_B,Cas~0.073, k=4 dislocation mass flip +0.160->-0.077), while Lean 4 Cauchy-Schwarz bound (E/N >= -1, K44/Q4) sets global stability above ks_c=0.0210."
         ]
       },
       methodology_cpc_and_lean4: {
-        submission: "Submitted to Computer Physics Communications (COMPHY-S-26-02198); 5-layer self-evolving ACE harness (verify_harness.py 8/8 PASS, 10 skills, Two-Layer paper/research_log/).",
+        submission: "Submitted to Computer Physics Communications (COMPHY-S-26-02198); 5-layer self-evolving ACE harness (verify_harness.py 8/8 PASS, 12 skills, Two-Layer paper/research_log/).",
         preprint_pdf: "https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper2_CPC_GoldStandard_Elsevier.pdf",
-        lean4: "formal/MonostringTheorems.lean verified on standard Lean 4 kernel (0 errors, 0 sorry): Weyl involution, Page-Wootters, MERA 2^16, QED2 Gauss screening, and Part XL odd-valence prohibition / even-dimension quantization."
+        lean4: "formal/MonostringTheorems.lean verified on standard Lean 4 kernel (0 errors, 0 sorry): Weyl involution, Page-Wootters, MERA 2^16, QED2 Gauss screening, Part XL odd-valence prohibition / even-dimension quantization, and Part XLIII F2 flux obstruction, inductive Cauchy-Schwarz k=4 Hadamard ceiling, flat-vs-Q4 threshold (ks_c=0.0210), and Kirchhoff staggered current conservation."
       }
     }
   };
@@ -379,7 +382,7 @@
   {
     "name": "get_research_knowledge",
     "title": "Get Verified Research Benchmarks & Citations",
-    "description": "Returns verified quantitative results from the 40-part Monostring Hypothesis study (23 theorems, 35 numerical artifacts, Part XXXVIII 2-DOF law, 1.64M-D two-field QFT, 1.95M-D 2D QED3, Parts XXXIX-XL U(1) 2D/3D space crystallization, Van Hove 3D selection, Kibble-Zurek scaling, Lean 4 proofs, and DOIs). Call before citing numbers.",
+    "description": "Returns verified quantitative results from the 43-part Monostring Hypothesis study (26 theorems, 37 numerical artifacts, Part XXXVIII 2-DOF law, 1.64M-D two-field QFT, 1.95M-D 2D QED3, Parts XXXIX-XL U(1) 2D/3D space crystallization, Van Hove 3D selection, Kibble-Zurek scaling, Lean 4 proofs, and DOIs). Call before citing numbers.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -810,7 +813,7 @@
     if (!el) return;
     const st = await toolGetLabState();
     el.textContent =
-      `LIVE TELEMETRY (v21.8.0 | 40 parts, 23 theorems, 35 artifacts): ` +
+      `LIVE TELEMETRY (v21.11.0 | 43 parts, 26 theorems, 37 artifacts): ` +
       `ActiveTab=${st.view.tab} | ` +
       `DSG[v=${st.dsg.v_in}, eta=${st.dsg.eta}, T=${st.dsg.T_eff}, t=${st.dsg.t}, status=${st.dsg.status}] | ` +
       `Sieve[mode=${st.sieve.mode}, RNG=0, N=${st.sieve.quanta_emitted}, r=${st.sieve.pearson_r}, err=${st.sieve.l1_error_pct}] | ` +

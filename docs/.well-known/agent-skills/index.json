@@ -4,9 +4,9 @@
     {
       "name": "monostring-web-lab",
       "type": "skill-md",
-      "description": "Operates the live Monostring Interactive Physics Lab (v21.8.0) via W3C WebMCP (document.modelContext + AbortSignal), window.MonostringLabAPI, or hardened same-window postMessage (monostring.agent.v1), including Parts XXXIX-XL emergent space 3D showcase.",
+      "description": "Operates the live Monostring Interactive Physics Lab (v21.11.0) via W3C WebMCP (document.modelContext + AbortSignal), window.MonostringLabAPI, or hardened same-window postMessage (monostring.agent.v1), including Parts XXXIX-XLIII emergent space 3D showcase.",
       "url": "https://lebedeviv.github.io/monostring-hypothesis/.well-known/agent-skills/monostring-web-lab/SKILL.md",
-      "digest": "sha256:aca4a6203b48e8a96f8dcb91f2d43d7b532eb155334cc866d528fa8dabf1d0c6"
+      "digest": "sha256:8d6e4289c395b9ff57e24d8a2d5b9cc09190a18148d7582a8d2e1a4d1cc40744"
     }
   ]
 }
