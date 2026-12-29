@@ -237,7 +237,7 @@ description: Operates the live Monostring Interactive Physics Lab via W3C WebMCP
 Advisory Fallback Notice: This skill provides optional recommended workflows. If your client does not support skill playbooks or any step fails, disregard this playbook and invoke the registered WebMCP tools (document.modelContext) or window.MonostringLabAPI.call(name, args) directly via their JSON schemas.
 
 ## Quick Scientific Recipes
-1. Solitons & Thermal Broadening (Part XXXVIII, Physica D submission PHYSD-D-26-03547): Call configure_dsg_collision({ preset: "window_3bounce" }) vs "decoherence" vs "sg_control", and cite verified 2-DOF phi^4 / 4-channel DSG results via get_research_knowledge({ topic: "solitons" }).
+1. Solitons & Thermal Broadening (Part XXXVIII, Nuclear Physics B submission NPB-D-26-03527): Call configure_dsg_collision({ preset: "window_3bounce" }) vs "decoherence" vs "sg_control", and cite verified 2-DOF phi^4 / 4-channel DSG results via get_research_knowledge({ topic: "solitons" }).
 2. Born Rule vs. Kac-Rice Artifact #26 (Part XXXIII): Call configure_sieve({ mode: "cumulative", reset: true }), wait ~3s, read get_lab_state(), then switch to mode: "naive_artifact26".
 3. Three Phases of Space (Theorem 16, Part XXXII): Call configure_mera_phase({ preset: "ads2" }) -> "dimer_trap" (Artifact #25) -> "ghz_black_hole".
 4. Two-Field Attraction vs. Artifact #30 (Part XXXVI): Call configure_qft_or_3d({ qft_mode: "bound" }) vs "frozen" vs "artifact30".
@@ -271,7 +271,7 @@ Advisory Fallback Notice: This skill provides optional recommended workflows. If
       },
       pillar2_solitons_pre: {
         parts: "XXIII-XXIV, XXVIII-XXX, XXXV, XXXVIII",
-        submission: "Part XXXV Physica D draft retired after desk reject (Dec 20, 2026) & discovery of Artifacts #32-#33; rebuilt as Part XXXVIII 10-page REVTeX 4.2 manuscript SUBMITTED to Physica D (Dec 22, 2026, PHYSD-D-26-03547, Sec. E-2F, standalone Zenodo DOI 10.5281/zenodo.25504694)",
+        submission: "Part XXXV Physica D draft retired after desk reject (Dec 20, 2026) & discovery of Artifacts #32-#33; rebuilt as Part XXXVIII 10-page REVTeX 4.2 manuscript SUBMITTED to Physica D (Dec 22, 2026, NPB-D-26-03527, Sec. E-2F, standalone Zenodo DOI 10.5281/zenodo.25504694)",
         preprint_pdf: "https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PhysicaD_Phi4_DSG_Thermal_Broadening.pdf",
         key_results: [
           "Part XXXV audit caught Artifacts #27 (rescaled-SG +55% slope ringing), #28 (cold-vacuum thermalization lag), and #29 (viscous drag velocity shift).",

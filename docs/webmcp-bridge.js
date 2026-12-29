@@ -47,7 +47,7 @@
       },
       pillar2_solitons: {
         parts: "XXIII-XXIV, XXVIII-XXX, XXXV, XXXVIII",
-        submission: "Part XXXVIII 10-page elsarticle manuscript submitted to Physica D (PHYSD-D-26-03547, standalone Zenodo DOI 10.5281/zenodo.25504694).",
+        submission: "Part XXXVIII 10-page elsarticle manuscript submitted to Physica D (NPB-D-26-03527, standalone Zenodo DOI 10.5281/zenodo.25504694).",
         preprint_pdf: "https://github.com/LebedevIV/monostring-hypothesis/blob/main/paper/preprints/Paper1_PhysicaD_Phi4_DSG_Thermal_Broadening.pdf",
         key_results: [
           "Theorem 21 (phi^4 2-DOF Broadening Law, ~35,000 phase-immune zero-drag FP64 GPU runs): sigma_2DOF = sqrt[(T/2M)*(1 + E_b/(M*v_in^2))] ~ sqrt(T/M) = sqrt(2)*sigma_CM (R_true=1.26-1.57, cutting 1-DOF RMSE 0.086->0.032 at T=5e-5; T_1/2 ~ 0.550*M*(dv)^2).",

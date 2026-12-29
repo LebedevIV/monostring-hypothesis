@@ -597,9 +597,9 @@ INDEX_INTRO_STRIP = r"""<div class="page-intro-strip">
         Real-time Float64 numerical solvers &amp; 3D showcase at 60 FPS | 38 Experiments · 21 Theorems · 33 Artifacts · Lean 4
   </span>
   <span class="only-pro"
-        data-en="Live FP64 PDE / Unitary / Jacobi / 3D Solvers | Companion to Physica D (PHYSD-D-26-03547) &amp; CPC (COMPHY-S-26-02198)"
+        data-en="Live FP64 PDE / Unitary / Jacobi / 3D Solvers | Companion to Nuclear Physics B (NPB-D-26-03527) &amp; CPC (COMPHY-S-26-02198)"
         data-ru="Живые FP64-решатели (PDE / Sträng–Trotter / Якоби / 3D) | Приложение к подачам в Physica D и CPC (v21.4.0)">
-        Live FP64 PDE / Unitary / Jacobi / 3D Solvers | Companion to Physica D (PHYSD-D-26-03547) &amp; CPC (COMPHY-S-26-02198)
+        Live FP64 PDE / Unitary / Jacobi / 3D Solvers | Companion to Nuclear Physics B (NPB-D-26-03527) &amp; CPC (COMPHY-S-26-02198)
   </span>
 </div>"""
 

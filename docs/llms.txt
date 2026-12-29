@@ -1,6 +1,6 @@
 # The Monostring Hypothesis — Interactive Physics Lab (v21.8.0)
 
-> Live 60 FPS Float64 browser simulations accompanying a 40-part computational theoretical physics investigation (23 theorems, 35 documented numerical artifacts, Lean 4 formal proofs, Part XXXVIII Physica D 2-DOF thermal soliton study, 1.64M-D two-field QFT, 1.95M-D (2+1)D QED3, and Parts XXXIX-XL U(1) emergent 2D/3D space crystallization, Van Hove 3D selection & Kibble-Zurek scaling).
+> Live 60 FPS Float64 browser simulations accompanying a 40-part computational theoretical physics investigation (23 theorems, 35 documented numerical artifacts, Lean 4 formal proofs, Part XXXVIII Nuclear Physics B (NPB-D-26-03527) & Preprints-253219 2-DOF thermal soliton study, 1.64M-D two-field QFT, 1.95M-D (2+1)D QED3, and Parts XXXIX-XL U(1) emergent 2D/3D space crystallization, Van Hove 3D selection & Kibble-Zurek scaling).
 
 ## Direct Agent Interfaces (Single Core -> 4 Adapters, Zero Screen-Scraping)
 - **W3C WebMCP (Dec 2026 Spec):** Registers 8 semantic JSON-Schema tools via `document.modelContext.registerTool(spec, { signal })` with `AbortController` cleanup and fallback to `navigator.modelContext`.
