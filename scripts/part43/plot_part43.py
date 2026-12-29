@@ -12,7 +12,7 @@ def load_json(path):
         return json.load(f)
 
 
-def make_fig1(d43a, d43b, d43c, out_dir):
+def make_fig1(d43a, d43b, d43c, d43d, out_dir):
     plt.rcParams.update({
         "font.size": 9.5,
         "axes.titlesize": 10.5,
@@ -52,7 +52,7 @@ def make_fig1(d43a, d43b, d43c, out_dir):
         "Cryst_2D_N64_err10": f"dE={d43b['xray_z2_f2_audit']['Cryst_2D_N64_err10']['true_delta_E_u1_minus_z2_sa']:.2f}",
         "Cryst_2D_N64_best": f"dE={d43b['xray_z2_f2_audit']['Cryst_2D_N64_best']['true_delta_E_u1_minus_z2_sa']:.2f}",
         "Cryst_2D_N100_best": f"dE={d43b['xray_z2_f2_audit']['Cryst_2D_N100_best']['true_delta_E_u1_minus_z2_sa']:.2f}",
-        "Cryst_3D_N216_best": "153 GF(2) obs.\ndE=-3.96",
+        "Cryst_3D_N216_best": "GF(2) unsolv.\ncoker=199, dE=-3.96",
         "K23_frustrated": r"$\Phi=\pm 2\pi/3$",
     }
     for idx, (k, _) in enumerate(names):
@@ -80,22 +80,21 @@ def make_fig1(d43a, d43b, d43c, out_dir):
     ax.set_title(r"(b) Artifact #37 Audit: Holonomy Drift vs. Pure Local Maxwell ($T^2_{10\times 10}$)")
     ax.legend(ncol=2, loc="lower right", frameon=True, fontsize=7.3)
 
-    # --- Panel (c): Emergent Cryst_2D_N100_best vs Flat T2_10x10 ---
+    # --- Panel (c): Coordinate-Free Hodge-Projected Emergent N100 vs Flat T2_10x10 ---
     ax = axes[1, 0]
-    scan_flat = d43a["massive_maxwell_scan"]["T2_10x10_flat"]
-    scan_emg = d43a["massive_maxwell_scan"]["Cryst_2D_N100_best"]
-    for mass_s, col in (("0.00", "#1f6feb"), ("0.30", "#2ea043"), ("0.60", "#e67e22"), ("1.00", "#d9534f")):
+    hp = d43d["hodge_projection"]
+    for mass_s, col in (("0.00", "#1f6feb"), ("0.30", "#2ea043"), ("1.00", "#d9534f")):
         r_vals = np.arange(1, 9)
-        yf = [scan_flat[mass_s]["by_r"][str(r)]["V_dip_mean"] for r in r_vals]
-        ye = [scan_emg[mass_s]["by_r"][str(r)]["V_dip_mean"] for r in r_vals]
-        yerr = [scan_emg[mass_s]["by_r"][str(r)]["V_dip_std"] for r in r_vals]
-        ax.plot(r_vals, yf, "--", color=col, linewidth=1.5, label=f"Flat 10x10 (m={mass_s})")
+        yf = [hp["T2_10x10_flat"]["by_mass"][mass_s]["hodge_pure"]["by_r"][str(r)]["V_dip_mean"] for r in r_vals]
+        ye = [hp["Cryst_2D_N100_best"]["by_mass"][mass_s]["hodge_pure"]["by_r"][str(r)]["V_dip_mean"] for r in r_vals]
+        yerr = [hp["Cryst_2D_N100_best"]["by_mass"][mass_s]["hodge_pure"]["by_r"][str(r)]["V_dip_std"] for r in r_vals]
+        ax.plot(r_vals, yf, "--", color=col, linewidth=1.6, label=f"Flat 10x10 Hodge (m={mass_s})")
         ax.errorbar(r_vals, ye, yerr=yerr, fmt="o-", color=col, markersize=4.2, capsize=2.5,
-                    linewidth=1.5, alpha=0.9, label=f"Emerg. N100 (m={mass_s})")
-    ax.set_ylim(0.042, 0.272)
+                    linewidth=1.5, alpha=0.9, label=f"Emerg. N100 Hodge (m={mass_s})")
+    ax.set_ylim(0.052, 0.238)
     ax.set_xlabel(r"Dual-graph Dirac-string distance $r$")
-    ax.set_ylabel(r"Flux-dipole stiffness $V_{\mathrm{dip}}(r)$")
-    ax.set_title(r"(c) Coordinate-Free Emergent Crystal Matches Flat Torus (98.5-99.5%)")
+    ax.set_ylabel(r"Hodge-projected $V_{\mathrm{dip}}^{\mathrm{pure}}(r)$")
+    ax.set_title(r"(c) Coordinate-Free Hodge Dipoles: Emerg. N100 vs Flat Torus (95-98%)")
     ax.legend(ncol=2, loc="lower right", frameon=True, fontsize=7.0)
 
     # --- Panel (d): Continuum QED3 Vacuum Polarization Pi(q)/q on T2_16x16 ---
@@ -113,10 +112,13 @@ def make_fig1(d43a, d43b, d43c, out_dir):
         ax.plot(qs, poq, marker=mk, color=col, linewidth=1.8, markersize=5.0, label=lbl)
     ax.axhline(0.25, color="#111111", linestyle=":", linewidth=1.4,
                label=r"Exact continuum $\mathrm{QED}_3$: $N_f v_F / 16 = 0.25$")
-    ax.annotate(r"$q_1=0.39$: $\Pi/q=0.244$ (97.6%)" + "\n" + r"$\Pi/q_{\mathrm{lat}}=0.246$ (98.2%)",
-                xy=(0.3927, 0.2440), xytext=(1.02, 0.205),
+    q24_m0 = d43d["qed3_L24_check"]["by_mass"]["0.00"]["1"]
+    ax.plot([q24_m0["q"]], [q24_m0["Pi_over_q"]], marker="*", color="#0d47a1", markersize=9.5, linestyle="None",
+            label=r"$T^2_{24\times 24}$ $q_1$: $\Pi/q=0.2525$ (101.0%)")
+    ax.annotate(r"$L=16$: $\Pi/q_{\mathrm{lat}}=0.246$ (98.2%)" + "\n" + r"$L=24$: $\Pi/q_{\mathrm{lat}}=0.253$ (101.3%)",
+                xy=(0.3927, 0.2440), xytext=(1.02, 0.200),
                 arrowprops=dict(arrowstyle="->", color="#1f6feb", lw=1.1),
-                fontsize=8.0, color="#1f6feb", fontweight="bold")
+                fontsize=7.8, color="#1f6feb", fontweight="bold")
     ax.set_xlabel(r"Transverse gauge momentum $q$")
     ax.set_ylabel(r"Vacuum polarization ratio $\Pi(q)/q$")
     ax.set_ylim(0.0, 0.285)
@@ -270,8 +272,9 @@ def main():
     d43a = load_json("results/part43/part43a_u1_maxwell_results.json")
     d43b = load_json("results/part43/part43b_jb_xray_results.json")
     d43c = load_json("results/part43/part43c_droplet_and_dislocation_results.json")
+    d43d = load_json("results/part43/part43d_hodge_audit_results.json")
 
-    p1 = make_fig1(d43a, d43b, d43c, out_dir)
+    p1 = make_fig1(d43a, d43b, d43c, d43d, out_dir)
     p2 = make_fig2(d43b, d43c, out_dir)
     print("Generated polished figures:")
     for p in p1 + p2:
