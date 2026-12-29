@@ -26,7 +26,7 @@ Do NOT enforce 50% stiffness everywhere at once. Separate creative exploration f
 
 ---
 
-## 3. Weighted Heuristics Ledger (Seeded from Parts I–XLII)
+## 3. Weighted Heuristics Ledger (Seeded from Parts I–XLIIII)
 
 Status legend:
 - `🟢 ACTIVE` — High-confidence proven practice; prioritize strongly.
@@ -36,8 +36,8 @@ Status legend:
 
 | ID | Status | Score | Heuristic & Verified Scope | Evidence / Origin |
 |---|---|---|---|---|
-| **H-001** | `🟢 ACTIVE` | `[+27 / -0]` | **By-hand analytical estimate FIRST, GPU sweep SECOND.** Any discrepancy $\ge 1.3\times$ flags either a bug or a missing physical DOF. | Caught $\sqrt{2}$ CM velocity factor & $T_{1/2} \approx 0.550 M(\Delta v_w)^2$ (Part XXXVIII). |
-| **H-002** | `🟢 ACTIVE` | `[+11 / -0]` | **Subspace- & binding-energy-matched null controls.** Never compare a constrained manifold or super-threshold pair against an unmatched ambient null. | Killed $E_6$ memory ($p=1.000$, #21) and unmatched SG breather (#32). |
+| **H-001** | `🟢 ACTIVE` | `[+31 / -0]` | **By-hand analytical estimate FIRST, GPU sweep SECOND.** Any discrepancy $\ge 1.3\times$ flags either a bug or a missing physical DOF. | Caught $\sqrt{2}$ CM velocity factor & $T_{1/2} \approx 0.550 M(\Delta v_w)^2$ (Part XXXVIII). |
+| **H-002** | `🟢 ACTIVE` | `[+13 / -0]` | **Subspace- & binding-energy-matched null controls.** Never compare a constrained manifold or super-threshold pair against an unmatched ambient null. | Killed $E_6$ memory ($p=1.000$, #21) and unmatched SG breather (#32). |
 | **H-003** | `🟢 ACTIVE` | `[+8 / -0]` | **Phase-immune conserved-energy + topological-plateau classifiers** for soliton scattering (using exact lattice forward-diff matching Störmer–Verlet). | Eliminated breathing-oscillon aliasing (#33); enabled 4-channel DSG. |
 | **H-004** | `🟢 ACTIVE` | `[+6 / -0]` | **Exact relativity-of-simultaneity boosts** $t' = \mp\gamma v(x \pm x_0)$ when initializing moving oscillating bound modes at lab $t=0$. | Cut spurious momentum kick $87\times$ (`19.2% -> 0.23%`), aligned 8/8 ablation probes. |
 | **H-005** | `🟢 ACTIVE` | `[+7 / -0]` | **"Don't make the LLM do the linter's job."** Move deterministic syntax, link, encoding, and SHA-256 checks into `scripts/common/verify_harness.py`. | Prevents Context Rot & keeps LLM attention free for physics. |
@@ -56,6 +56,7 @@ Status legend:
 | **H-018** | `🟢 ACTIVE` | `[+2 / -0]` | **Intensive quench-time normalization ($\tau_Q / M$ sweeps per bond) in FSS & finite-torus antipodal echo checks** (adding small mass $m$ to separate wrap-around Fermi-surface interference from true long-range forces). | Caught $(L/2,L/2,L/2)$ $360\times$ 3D echo spike & unnormalized FSS drift (Part XL, #35). |
 | **H-019** | `🟢 ACTIVE` | `[+3 / -0]` | **`splitmix64` + warmup RNG self-check (`assert |std(N(0,1))-1|<0.015`) + $O(\Delta x^4)$ Laplacian + exact inhomogeneous eigenmode Gibbs bath** for stiff asymmetric-vacuum PDEs ($\phi^6$). | Caught `1.55x` unwarmed `xorshift64` inflation & coarse-grid drift (#36), recovered $v_{\mathrm{cr}}=0.0454$, proved $\omega_1$ dominance & $F_{\mathrm{ent}}=\frac{1}{2}(m_1-m_0)T$ (`55 sigma`, Part XLI). |
 | **H-020** | `🟢 ACTIVE` | `[+4 / -0]` | **Always test both 0-flux and staggered $\pi$-flux ($\mathbb{Z}_2$ gauge phases, Lieb theorem)** on emergent fermionic graphs: $\pi$-flux flips Casimir slope, turns plaquettes into spontaneous quantum glue even at $\kappa_{\mathrm{surf}}=0$, and gives positive defect rest mass ($\Delta E_1 > 0$). | Predicted & verified 4/4 $\pi$-flux results: concave $\mathbb{Z}^d$, `64` $\pi$-plaquettes at `ks=0`, Casimir flip (`+16.7% -> -12.2%`), & `3.5x` attraction (Part XLII). |
+| **H-021** | `🟢 ACTIVE` | `[+4 / -0]` | **Project out global torus holonomies on Dirac-string dipoles, audit $\mathbb{Z}_2$ frustration algebraically over $\mathbb{F}_2$ ($C x = \mathbf{1}\bmod 2$), and test Cauchy–Schwarz droplet bounds ($E_{\mathrm{vac}}/N \ge -\sqrt{k}/2$).** Always distinguish vacancies ($k=3$) from fixed-valence 2-swap dislocations ($k=4$). | Caught 16% holonomy drift (#37), proved 153 $\mathbb{F}_2$ 3D obstructions, $\Pi/q_{\mathrm{lat}}=0.2456$ (`98.2%` $\text{QED}_3$), Affleck–Marston currents (8 digits), & $\kappa_c=0.0210$ (Part XLIII). |
 
 ---
 
@@ -105,4 +106,14 @@ HARNESS RETRO — 2026-12-28 (Part XLII: Staggered pi-Flux Dirac Space & Lieb Qu
 2. Surprise: Pure Z2 (ks=0) spontaneously formed a connected 64-plaquette 100% pi-flux 2D manifold (D=8, ds=2.40, r_ent=0.804) without splitting into Q4!
 3. Mechanical gate promotion: Extended verify_harness.py Check 5 & Check 7 to Part XLII & log_part42.
 4. Human Ratification (Igor): Live-verified via part42 & part42b runs.
+```
+
+### Recorded Milestone Retrospective — 2026-12-29 (Part XLIII / v21.11.0)
+```text
+HARNESS RETRO — 2026-12-29 (Part XLIII: Continuous U(1) Gauge, Induced QED3 & Droplet Bound, v21.11.0):
+1. Worked: H-001 derived Cauchy-Schwarz droplet bound (-sqrt(k)/2=-1.000, ks_c=0.0210), K23 fractional flux, Hellmann-Feynman I=0 at J_B=0, C4 K=sqrt(2)/8 (2.5e-11), and caught Artifact #37 (16% holonomy drift); H-002 GF(2)+SA audit proved 153 3D obstructions & true 2D T-breaking -> [+4 H-001, +2 H-002, add H-021].
+2. Falsified/Corrected: Rejected defect-localized current hypothesis via 10k-perm test (ratio=0.48-0.97x), uncovering exact Affleck-Marston law |I|=p_e J_B |sin Phi_0| (8 digits) & Kirchhoff halo; replaced k=3 vacancy with fixed-valence k=4 2-swap dislocation; fixed 4 minor figure label overlaps in visual QA.
+3. Mechanical gate promotion: Extended verify_harness.py Check 5 & Check 7 to Part XLIII report, log_part43 & scripts/part43/.
+4. Context-Rot Check: AGENTS.md remains concise (~160 lines); all 37 artifacts catalogued cleanly.
+5. Human Ratification (Igor): Live-verified via part43a, part43b, part43c & visual PDF QA.
 ```
