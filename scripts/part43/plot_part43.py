@@ -77,7 +77,7 @@ def make_fig1(d43a, d43b, d43c, d43d, out_dir):
     ax.set_ylim(0.055, 0.255)
     ax.set_xlabel(r"Euclidean flux-antiflux separation $r_{\mathrm{eucl}}$")
     ax.set_ylabel(r"Dipole stiffness $V_{\mathrm{dip}}(r)$")
-    ax.set_title(r"(b) Artifact #37 Audit: Holonomy Drift vs. Pure Local Maxwell ($T^2_{10\times 10}$)")
+    ax.set_title(r"(b) Holonomy Drift Audit vs. Pure Local Maxwell ($T^2_{10\times 10}$)")
     ax.legend(ncol=2, loc="lower right", frameon=True, fontsize=7.3)
 
     # --- Panel (c): Coordinate-Free Hodge-Projected Emergent N100 vs Flat T2_10x10 ---
@@ -114,7 +114,7 @@ def make_fig1(d43a, d43b, d43c, d43d, out_dir):
                label=r"Exact continuum $\mathrm{QED}_3$: $N_f v_F / 16 = 0.25$")
     q24_m0 = d43d["qed3_L24_check"]["by_mass"]["0.00"]["1"]
     ax.plot([q24_m0["q"]], [q24_m0["Pi_over_q"]], marker="*", color="#0d47a1", markersize=9.5, linestyle="None",
-            label=r"$T^2_{24\times 24}$ $q_1$: $\Pi/q=0.2525$ (101.0%)")
+            label=r"$T^2_{24\times 24}$ $q_1$: $\Pi/q_1=0.2525$ (101.0%)")
     ax.annotate(r"$L=16$: $\Pi/q_{\mathrm{lat}}=0.246$ (98.2%)" + "\n" + r"$L=24$: $\Pi/q_{\mathrm{lat}}=0.253$ (101.3%)",
                 xy=(0.3927, 0.2440), xytext=(1.02, 0.200),
                 arrowprops=dict(arrowstyle="->", color="#1f6feb", lw=1.1),
@@ -125,9 +125,7 @@ def make_fig1(d43a, d43b, d43c, d43d, out_dir):
     ax.set_title(r"(d) Induced $\mathrm{QED}_3$ Polarization Bubble ($T^2_{16\times 16}$, $N=256$)")
     ax.legend(loc="lower right", frameon=True, fontsize=7.6)
 
-    fig.suptitle(r"Part XLIII: Continuous $U(1)$ Gauge Phases, Curvature $\mathcal{T}$-Breaking & Induced $\mathrm{QED}_3$",
-                 fontsize=12.0, fontweight="bold", y=0.985)
-    fig.tight_layout(rect=[0, 0, 1, 0.96])
+    fig.tight_layout()
     png_path = os.path.join(out_dir, "fig43_1_u1_flux_and_induced_qed3.png")
     pdf_path = os.path.join(out_dir, "fig43_1_u1_flux_and_induced_qed3.pdf")
     fig.savefig(png_path, dpi=220, pil_kwargs={"optimize": True})
@@ -247,17 +245,15 @@ def make_fig2(d43b, d43c, out_dir):
     ax.set_ylim(0, 130)
     ax.set_yticks([0, 20, 40, 60, 80, 100])
     ax.set_ylabel("Assembled 2D plaquette fill (%)")
-    ax.set_title(r"(d) Hadamard Bound ($\kappa_c=0.021$) & Random Assembly Scaling")
+    ax.set_title(r"(d) Hadamard Bound ($\kappa_c^\infty=0.02095$) & Random Assembly Scaling")
     ax.legend(loc="lower right", frameon=True, fontsize=7.5)
     ax.text(0.03, 0.96,
             r"Flat 2D $\pi$-torus metastable at $\kappa_{\mathrm{surf}}=0$ (0/64 melted, barrier $+0.160$)" + "\n"
-            + r"True global ground state above $\kappa_c = 0.0210$ (beats $Q_4$ & $K_{4,4}$)",
+            + r"Connected-sector ground state above $\kappa_c^\infty = 0.02095$ (beats $Q_4$ & $K_{4,4}$)",
             transform=ax.transAxes, va="top", ha="left", fontsize=7.4,
             bbox=dict(boxstyle="round,pad=0.32", facecolor="#fff8e1", edgecolor="#d4a017", alpha=0.95))
 
-    fig.suptitle(r"Part XLIII: Unified $(J_B)$ Phase Diagram, Affleck-Marston Currents, Zero-Casimir Point & Droplet Bound",
-                 fontsize=11.8, fontweight="bold", y=0.985)
-    fig.tight_layout(rect=[0, 0, 1, 0.96])
+    fig.tight_layout()
     png_path = os.path.join(out_dir, "fig43_2_jb_phase_diagram_and_droplets.png")
     pdf_path = os.path.join(out_dir, "fig43_2_jb_phase_diagram_and_droplets.pdf")
     fig.savefig(png_path, dpi=220, pil_kwargs={"optimize": True})

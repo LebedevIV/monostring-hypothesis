@@ -162,14 +162,14 @@ Emerg.\ 3D ($N=216$, GPU) & 216 (6, 4) & $-0.98862$ & 589 & 630 & 7 & 3.830 & 3.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.96\textwidth]{p3_fig1.pdf}
+\includegraphics[trim=0 0 0 30pt,clip,width=0.96\textwidth]{p3_fig1.pdf}
 \caption{\label{fig:p3_fig1}Coordinate-free $U(1)$ self-crystallization of 2D ($N=64, 100$) and bulk 3D ($N=216=6^3$, strictly $p_0=4$) manifolds on dual-T4 GPUs ($6.94\times 10^7$ moves), demonstrating spectral dimension convergence, ballistic light cones, ER=EPR antipodal boosts, $1\to 2$ Bell CHSH survival, and universal zero-flux Casimir deepening on under-glued defect bonds.}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.96\textwidth]{p3_fig2.pdf}
-\caption{\label{fig:p3_fig2}Zero-flux Van~Hove 3D selection (5.1$\times$ wider window than 4D), zero-parameter Kesten--McKay $L^2$ Casimir bond-energy law ($+0.0541$/plaq in 2D, $+0.0270$/plaq in 3D), and two-defect interaction versus separation showing transverse 3D attraction and the mass-quenched antipodal Fermi echo.}
+\includegraphics[trim=0 0 0 30pt,clip,width=0.96\textwidth]{p3_fig2.pdf}
+\caption{\label{fig:p3_fig2}Zero-flux Van~Hove 3D selection (5.1$\times$ wider window than 4D), zero-parameter Kesten--McKay $L^2$ Casimir bond-energy law ($+0.0541$/plaq in 2D, $+0.0270$/plaq in 3D), and two-defect interaction versus separation showing transverse 3D attraction and the mass-quenched antipodal Fermi echo. In panel~(f), the dashed 3D torus reference ($d_s=3.34$) corresponds to the $N=64$ ($4^3$) lattice matching the $N=64$ dimension-blind runs (cf.\ the bulk $N=216=6^3$ torus $d_s^{\mathrm{peak}}=3.636$ in Table~\ref{tab:cryst}).}
 \end{figure*}
 
 Table~\ref{tab:cryst} and Fig.~\ref{fig:p3_fig1} summarize the coordinate-free self-crystallization campaign across $6.94\times 10^7$ GPU moves ($1.64\times 10^7$ for 2D $N=64$, $2.87\times 10^7$ for 2D $N=100$, and $2.43\times 10^7$ for bulk 3D $N=216=6^3$ with strictly bulk $p_0=4$). Starting from unstructured random $U(1)$ expanders ($\mathrm{err}_2=302$ in 2D $N=64$, $\mathrm{err}_2=6{,}622$ in 3D $N=216$), every seed condenses into a single connected manifold (\texttt{GCC = 100\%}) reproducing the spectral dimension ($d_s=2.454\text{--}2.478$ vs $2.435$ in 2D; $3.830$ vs $3.636$ in 3D), ballistic light cone ($R^2=0.964\text{--}0.984$), ER=EPR antipodal mutual-information boost ($1.96\times 10^{15}\times$ at $N=64$, $145.8\times$ at $N=100$, $61.4\times$ in 3D), and $1\to 2$ Bell survival ($\mathrm{CHSH}=2.565\text{--}2.707$, well above the classical ceiling $2.0$).
@@ -180,17 +180,17 @@ Across all three emergent scales (2D $N=64, 100$ and 3D $N=216$), frozen Kibble-
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.96\textwidth]{p3_fig3.pdf}
+\includegraphics[trim=0 0 0 30pt,clip,width=0.96\textwidth]{p3_fig3.pdf}
 \caption{\label{fig:p3_fig3}Dynamical Kibble--Zurek scaling of residual curvature defect density $\rho_{\mathrm{sq}}=\mathrm{err}_2/M$ and defective bond fraction $f_{\mathrm{def}}$ on dual-T4 GPUs in 2D ($N=100$, $128$ universes per $\tau_Q$, $\beta_{\mathrm{2D}}=0.2240\pm 0.0054$, $R^2=0.9971$) and bulk 3D ($N=216=6^3$, $\beta_{\mathrm{3D}}=0.2901\pm 0.0181$, $R^2=0.9885$).}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.96\textwidth]{p3_fig4.pdf}
-\caption{\label{fig:p3_fig4}Intensive quench-time finite-size scaling ($\tilde{\tau}_Q = \tau_Q/M = 400$ sweeps/bond across $N=36, 64, 100, 144$) and structural audit of spontaneously assembled exact zero-defect ($E=0$) flat twisted 2D tori at $N=36$ ($18.8\%\text{--}26.6\%$ yield, $r_{\mathrm{ent}}=0.861$, eternal $\mathrm{CHSH}=2\sqrt{2}$).}
+\includegraphics[trim=0 0 0 27pt,clip,width=0.96\textwidth]{p3_fig4.pdf}
+\caption{\label{fig:p3_fig4}Intensive quench-time finite-size scaling ($\tilde{\tau}_Q = \tau_Q/M = 400$ sweeps/bond across $N=36, 64, 100, 144$) and structural audit of spontaneously assembled exact zero-defect ($E=0$) flat twisted 2D tori at $N=36$ ($18.8\%\text{--}26.6\%$ yield, eternal $\mathrm{CHSH}=2\sqrt{2}$; panel~(b) shows a representative $E=0$ isomer with zero-flux $r_{\mathrm{ent}}=0.813$, rising to $0.912$ under $\pi$-flux in Sec.~\ref{sec:pi_flux}, while other $E=0$ isomers reach $r_{\mathrm{ent}}=0.861$).}
 \end{figure*}
 
-To test whether the frozen loops obey dynamical Kibble--Zurek freezing~\cite{Kibble1976,Zurek1985}, we ran linear cooling quenches across $2.8$ decades of quench time $\tau_Q$ on dual-T4 GPUs (Fig.~\ref{fig:p3_fig3}). In 2D ($N=100$, $128$ independent universes at each of 7 $\tau_Q\in[500, 320{,}000]$), the residual squared curvature density $\rho_{\mathrm{sq}}=\mathrm{err}_2/M$ drops cleanly from $1.0137\pm 0.0065$ to $0.2366\pm 0.0027$, obeying $\rho_{\mathrm{sq}} \propto \tau_Q^{-0.2240\pm 0.0054}$ ($R^2 = 0.9971$; defective bond fraction $f_{\mathrm{def}}\propto \tau_Q^{-0.1647\pm 0.0075}$, $R^2=0.9898$). In bulk 3D ($N=216=6^3$, $32$ universes per $\tau_Q$), $\rho_{\mathrm{sq}}\propto \tau_Q^{-0.2901\pm 0.0181}$ ($R^2=0.9885$; $f_{\mathrm{def}}\propto\tau_Q^{-0.0691\pm 0.0027}$, $R^2=0.9954$). Under intensive FSS normalization ($\tau_Q/M \equiv 400$, Fig.~\ref{fig:p3_fig4}), $\rho_{\mathrm{sq}}$ climbs with decaying increments across $N=36, 64, 100, 144$ ($0.1059, 0.2339, 0.3134, 0.3733$; steps $+0.128\to +0.080\to +0.060$), and at $N=36$ finite-size annihilation yields $18.75\%$ ($6/32$ at $\tau_Q=28{,}800$; $26.56\% = 17/64$ at $\tau_Q=50{,}000$) \textbf{exact zero-defect ($\mathrm{err}_2=0$) flat twisted 2D tori} (\texttt{diam=6}, $E_{\mathrm{vac}}/N=-0.7887$ to $-0.8101$, $r_{\mathrm{ent}}=0.861$, and non-decaying $\mathrm{CHSH}=2.8284$).
+To test whether the frozen loops obey dynamical Kibble--Zurek freezing~\cite{Kibble1976,Zurek1985}, we ran linear cooling quenches across $2.8$ decades of quench time $\tau_Q$ on dual-T4 GPUs (Fig.~\ref{fig:p3_fig3}). In 2D ($N=100$, $128$ independent universes at each of 7 $\tau_Q\in[500, 320{,}000]$), the residual squared curvature density $\rho_{\mathrm{sq}}=\mathrm{err}_2/M$ drops cleanly from $1.0137\pm 0.0065$ to $0.2366\pm 0.0027$, obeying $\rho_{\mathrm{sq}} \propto \tau_Q^{-0.2240\pm 0.0054}$ ($R^2 = 0.9971$; defective bond fraction $f_{\mathrm{def}}\propto \tau_Q^{-0.1647\pm 0.0075}$, $R^2=0.9898$). In bulk 3D ($N=216=6^3$, $32$ universes per $\tau_Q$), $\rho_{\mathrm{sq}}\propto \tau_Q^{-0.2901\pm 0.0181}$ ($R^2=0.9885$; $f_{\mathrm{def}}\propto\tau_Q^{-0.0691\pm 0.0027}$, $R^2=0.9954$). Under intensive FSS normalization ($\tau_Q/M \equiv 400$, Fig.~\ref{fig:p3_fig4}), $\rho_{\mathrm{sq}}$ climbs with decaying increments across $N=36, 64, 100, 144$ ($0.1059, 0.2339, 0.3134, 0.3733$; steps $+0.128\to +0.080\to +0.060$), and at $N=36$ finite-size annihilation yields $18.75\%$ ($6/32$ at $\tau_Q=28{,}800$; $26.56\% = 17/64$ at $\tau_Q=50{,}000$) \textbf{exact zero-defect ($\mathrm{err}_2=0$) flat twisted 2D tori} (\texttt{diam=6}, $E_{\mathrm{vac}}/N=-0.7887$ to $-0.8101$, $r_{\mathrm{ent}}=0.813$ for the representative isomer in Fig.~\ref{fig:p3_fig4}(b) and up to $0.861$ across the $E=0$ ensemble, with non-decaying $\mathrm{CHSH}=2.8284$).
 
 % =============================================================================
 \section{Staggered $\pi$-Flux Dirac Fermions and Lieb's Quantum Glue}
@@ -199,8 +199,8 @@ To test whether the frozen loops obey dynamical Kibble--Zurek freezing~\cite{Kib
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.96\textwidth]{p3_fig5.pdf}
-\caption{\label{fig:p3_fig5}Staggered $\pi$-flux Dirac fermions ($\mathbb{Z}_2$ link signs): removal of the 2D Van~Hove skip yielding a strictly concave $\mathbb{Z}^d$ staircase, spontaneous bare ($\kappa_{\mathrm{surf}}=0$) nucleation of $\pi$-flux plaquettes, exact Casimir bond-energy and mutual-information sign-flip ($+16.7\%\to -12.2\%$, $p=10^{-4}$), and positive dislocation rest mass with $3.5\times$ enhanced two-defect attraction.}
+\includegraphics[trim=0 0 0 30pt,clip,width=0.96\textwidth]{p3_fig5.pdf}
+\caption{\label{fig:p3_fig5}Staggered $\pi$-flux Dirac fermions ($\mathbb{Z}_2$ link signs): removal of the 2D Van~Hove skip yielding a strictly concave $\mathbb{Z}^d$ staircase, spontaneous bare ($\kappa_{\mathrm{surf}}=0$) nucleation of $\pi$-flux plaquettes, exact Casimir bond-energy and mutual-information sign-flip ($+16.7\%\to -12.2\%$, $p=10^{-4}$), and positive dislocation rest mass with $3.5\times$ enhanced two-defect attraction. In panel~(b), the $\pi$-flux 2D torus bar ($0.9577$) uses periodic boundary holonomy on $T^2_{8\times 8}$, compared with the optimal antiperiodic $T^2_{8\times 8}$ ground state ($0.96194$, Table~\ref{tab:u1}) and the thermodynamic limit ($0.95809$, Sec.~\ref{sec:pi_flux}).}
 \end{figure*}
 
 Promoting links to dynamical $\mathbb{Z}_2$ signs $J_{ij}\in\{\pm 1\}$ triggers Lieb's flux theorem~\cite{Lieb1994}, transforming the emergent phase diagram across four axes (Fig.~\ref{fig:p3_fig5}):
@@ -221,7 +221,7 @@ Promoting links to dynamical $\mathbb{Z}_2$ signs $J_{ij}\in\{\pm 1\}$ triggers 
 \subsection{Spontaneous $U(1)\to\mathbb{Z}_2$ Quantization vs.\ Curvature $\mathcal{T}$-Breaking and Algebraic $\mathbb{F}_2$ Obstructions}
 
 \begin{table*}[t]
-\caption{\label{tab:u1}Continuous $U(1)$ L-BFGS-B relaxation ($3\text{--}5$ random seeds per graph) versus exact $\mathbb{F}_2$ solvability ($C x=\mathbf{1}\bmod 2$), heavy $\mathbb{Z}_2$ simulated annealing ($E_{\mathbb{Z}_2\text{-SA}}$), and exact $M\times M$ Hessian stability ($m=0$; every manifold has $0$ negative modes). On all four flat manifolds continuous $U(1)$ quantizes to $100\%$ $\pi$-flux; on all four Kibble--Zurek crystals it spontaneously breaks time-reversal symmetry $\mathcal{T}$, resolving algebraic $\mathbb{F}_2$ unsolvability ($\dim\ker C^T = 199$) in bulk 3D.}
+\caption{\label{tab:u1}Continuous $U(1)$ L-BFGS-B relaxation ($3\text{--}5$ random seeds per graph) versus exact $\mathbb{F}_2$ solvability ($C x=\mathbf{1}\bmod 2$), heavy $\mathbb{Z}_2$ simulated annealing ($E_{\mathbb{Z}_2\text{-SA}}$), and exact $M\times M$ Hessian stability ($m=0$; every manifold has $0$ negative modes). On all four flat manifolds continuous $U(1)$ quantizes to $100\%$ $\pi$-flux; on all four Kibble--Zurek crystals it spontaneously breaks time-reversal symmetry $\mathcal{T}$, resolving algebraic $\mathbb{F}_2$ unsolvability ($\dim\ker C^T = 199$) in bulk 3D. Parenthetical fractions $(r/n_{\square})$ in the $\mathrm{GF}(2)$ column denote $\mathrm{rank}_{\mathbb{F}_2}(C)/n_{\square}$; on the closed flat $N=36$ torus, $r=35<36$ reflects the single global surface constraint $\sum_p\Phi_p\equiv 0\pmod{2\pi}$, which is satisfied by $36\pi\equiv 0$ so all $36/36$ plaquettes achieve $\pi$-flux.}
 \begin{ruledtabular}
 \begin{tabular}{lccccccccc}
 Graph & $N/M/n_{\square}$ & $E_0/N$ & $E_{\mathbb{Z}_2\text{-SA}}/N$ & $E_{U(1)}/N$ & $\mathrm{GF}(2)$ $\pi$ & $\Delta E_{U(1)-\mathbb{Z}_2}$ & $\langle|\sin\Phi|\rangle$ & $\max|\sin\Phi|$ & $\mathcal{H}$ zeros \\
@@ -274,7 +274,7 @@ At the fundamental momentum $q_1=2\pi/L$ ($m=0$), we obtain $\Pi(q_1)/q_1 = 0.24
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.96\textwidth]{p3_fig7.pdf}
-\caption{\label{fig:p3_fig7}Unified Wilson--Dirac phase diagram and Hadamard droplet bound: (a)~three phases versus $J_B$ ($\pi$-flux $\to$ staggered chiral $\to$ $0$-flux); (b)~live persistent currents obeying the exact Affleck--Marston law $|I_e|=p_e J_B|\sin\Phi_0|$ to 8 digits plus the delocalized Kirchhoff halo around KZ loops at $J_B=0.80$; (c)~universal Zero-Casimir crossing ($J_{B,\mathrm{Cas}}\approx 0.073$) and fixed-valence $k=4$ 2-swap dislocation rest-mass sign flip ($+0.155\to -0.045$); (d)~Cauchy--Schwarz droplet bound ($\kappa_c=0.0210$), flat-torus metastability at $\kappa_{\mathrm{surf}}=0$, and random-graph assembly scaling at $N=64, 100$.}
+\caption{\label{fig:p3_fig7}Unified Wilson--Dirac phase diagram and Hadamard droplet bound: (a)~three phases versus $J_B$ ($\pi$-flux $\to$ staggered chiral $\to$ $0$-flux); (b)~live persistent currents obeying the exact Affleck--Marston law $|I_e|=p_e J_B|\sin\Phi_0|$ to 8 digits plus the delocalized Kirchhoff halo around KZ loops at $J_B=0.80$; (c)~universal Zero-Casimir crossing ($J_{B,\mathrm{Cas}}\approx 0.073$) and fixed-valence $k=4$ 2-swap dislocation rest-mass sign flip ($+0.155\to -0.045$); (d)~Cauchy--Schwarz droplet bound ($\kappa_c^\infty=0.02095$), flat-torus metastability at $\kappa_{\mathrm{surf}}=0$, and random-graph assembly scaling at $N=64, 100$.}
 \end{figure*}
 
 Sweeping the bare Wilson magnetic coupling $J_B \in [0, 0.80]$ bidirectionally (forward and backward continuation to monitor hysteresis) in Eq.~(\ref{eq:ftot}) unifies the zero-flux (Sec.~\ref{sec:zero_flux}) and $\pi$-flux (Sec.~\ref{sec:pi_flux}) regimes into a single three-phase diagram (Fig.~\ref{fig:p3_fig7}(a--c)):
@@ -321,13 +321,13 @@ The author is an independent researcher with no external grant funding and thank
 \end{acknowledgments}
 
 \section*{Data Availability}
-All Python/Numba/PyTorch simulation scripts, raw JSON and adjacency-matrix datasets, figure-generation scripts, and the standalone Lean~4 formalization file (\texttt{EmergentSpaceTheorems.lean}) are openly archived in release \texttt{v21.11.1} of the repository~\cite{LebedevZenodo2026} at \url{https://github.com/LebedevIV/monostring-hypothesis} and on Zenodo (\url{https://doi.org/10.5281/zenodo.18890266}).
+The data and code that support the findings of this article are openly available in Zenodo~\cite{LebedevZenodo2026} (release \texttt{v21.11.1}, \url{https://doi.org/10.5281/zenodo.18890266}) and on GitHub (\url{https://github.com/LebedevIV/monostring-hypothesis}), including all Python/Numba/PyTorch simulation scripts, raw JSON and adjacency-matrix datasets, figure-generation scripts, and the standalone Lean~4 formalization (\texttt{EmergentSpaceTheorems.lean}).
 
 \section*{Conflicts of Interest}
 The author declares no conflicts of interest.
 
 \section*{AI Use Disclosure}
-In accordance with APS policy on the appropriate use of AI tools, the author discloses the use of Google Gemini (2026 model family) during this study. The AI tool assisted with drafting Python simulation and plotting scripts, structuring core Lean~4 proof tactics, checking algebraic manipulations, and editing English manuscript prose. All scientific hypotheses, model definitions, simulation executions on local hardware and Kaggle GPUs, independent floating-point numerical validations, live Lean~4 kernel verifications, and final physical interpretations were directed, executed, audited, and ratified exclusively by the human author, who assumes full responsibility for the accuracy and originality of the work.
+In accordance with APS policy on the appropriate use of AI tools, the author discloses the use of Google Gemini (Gemini Pro web/AI Studio models, December 2026 release) during this study. The AI tool assisted with drafting Python simulation and plotting scripts, structuring core Lean~4 proof tactics, checking algebraic manipulations, and editing English manuscript prose. All scientific hypotheses, model definitions, simulation executions on local hardware and Kaggle GPUs, independent floating-point numerical validations, live Lean~4 kernel verifications, and final physical interpretations were directed, executed, audited, and ratified exclusively by the human author, who assumes full responsibility for the accuracy and originality of the work.
 
 % =============================================================================
 \begin{thebibliography}{99}
