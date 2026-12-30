@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "Monostring Interactive Physics Lab \u2014 Agent Tool Manifest",
-  "version": "21.11.0",
+  "version": "21.12.0",
   "protocol": "monostring.agent.v1",
   "live_url": "https://lebedeviv.github.io/monostring-hypothesis/",
   "adapters": {
@@ -31,7 +31,7 @@
     {
       "name": "get_research_knowledge",
       "title": "Get Verified Research Benchmarks & Citations",
-      "description": "Returns verified quantitative results from the 43-part Monostring Hypothesis study (26 theorems, 37 numerical artifacts, Part XXXVIII 2-DOF law, 1.64M-D two-field QFT, 1.95M-D 2D QED3, Parts XXXIX-XLIII U(1) 2D/3D space crystallization, phi^6 cavity modes & entropic force, Lieb pi-flux glue, continuous U(1) induced QED3, unified (J_B) phase diagram, Lean 4 Sec. 1-6 proofs, and DOIs). Call before citing numbers.",
+      "description": "Returns verified quantitative results from the 44-part Monostring Hypothesis study (27 theorems, 38 numerical artifacts, Part XXXVIII 2-DOF law, 1.64M-D two-field QFT, 1.95M-D 2D QED3, Parts XXXIX-XLIV U(1) 2D/3D space crystallization, phi^6 cavity modes & entropic force, Lieb pi-flux glue, continuous U(1) induced QED3, unified (J_B) phase diagram, Lean 4 Sec. 1-6 proofs, and DOIs). Call before citing numbers.",
       "inputSchema": {
         "type": "object",
         "properties": {

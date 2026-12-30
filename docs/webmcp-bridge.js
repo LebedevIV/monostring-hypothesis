@@ -1,5 +1,5 @@
 /**
- * Monostring Interactive Physics Lab — Unified Agent Core & WebMCP Bridge (v21.11.0)
+ * Monostring Interactive Physics Lab — Unified Agent Core & WebMCP Bridge (v21.12.0)
  * =================================================================================
  * Single validated command core -> 4 clean adapters (zero eval, zero hidden DOM prompts):
  *   1. W3C WebMCP (Dec 2026 spec): document.modelContext.registerTool(spec, { signal })
@@ -10,17 +10,17 @@
 (function initMonostringWebMCP() {
   "use strict";
 
-  const VERSION = "21.11.0";
+  const VERSION = "21.12.0";
   const PROTOCOL = "monostring.agent.v1";
   const SKILL_REL_URL = ".well-known/agent-skills/monostring-web-lab/SKILL.md";
   const MANIFEST_REL_URL = ".well-known/agent-skills/index.json";
   const TOOLS_JSON_URL = "https://lebedeviv.github.io/monostring-hypothesis/agent-tools.json";
 
-  const EMBEDDED_SKILL_FALLBACK = "Monostring Interactive Physics Lab Agent Playbook (v21.11.0). Fetch full SKILL.md from .well-known/agent-skills/monostring-web-lab/SKILL.md or call registered WebMCP tools directly via agent-tools.json.";
+  const EMBEDDED_SKILL_FALLBACK = "Monostring Interactive Physics Lab Agent Playbook (v21.12.0). Fetch full SKILL.md from .well-known/agent-skills/monostring-web-lab/SKILL.md or call registered WebMCP tools directly via agent-tools.json.";
 
   const RESEARCH_KNOWLEDGE = {
-    version: "v21.11.0",
-    counters: { experiments: 43, theorems: 26, main_catalogue_artifacts: 37, agent_skills: 12 },
+    version: "v21.12.0",
+    counters: { experiments: 44, theorems: 27, main_catalogue_artifacts: 38, agent_skills: 12 },
     links: {
       live_lab: "https://lebedeviv.github.io/monostring-hypothesis/",
       genesis_film: "https://lebedeviv.github.io/monostring-hypothesis/genesis.html",
@@ -67,8 +67,8 @@
         ]
       },
       pillar3_emergent_space_39_40: {
-        parts: "XXXIX-XL, XLII-XLIII",
-        theorems: "Theorems 22-23, 25-26 | Artifacts #34-#35, #37 | Lean 4 Sections 5-6 (Dimension Quantization, F2 Obstruction & Hadamard Ceiling)",
+        parts: "XXXIX-XL, XLII-XLIV",
+        theorems: "Theorems 22-23, 25-27 | Artifacts #34-#35, #37-#38 | Lean 4 Sections 5-6 (Dimension Quantization, F2 Obstruction & Hadamard Ceiling)",
         key_results: [
           "Part XXXIX (Theorem 22 & #34): Zero-hidden-coordinate self-folding U(1) monostring. Balanced MH verifies k=0 (T0>1), ideal EPR dimers (k=1, CHSH_vac=2*sqrt(2)=2.8284 at 0.30<T0<1), and finite valence k*(T0)~(0.45/T0)^2. Dual monogamy + U(1) bipartiteness dissolves blind 5-cycle glass (#34) and self-crystallizes 2D space (N=64: 8/8 seeds, 62-63/64 plaquettes, d_s=2.43-2.45 = 99.8% torus, CHSH=2.770, ER=EPR 1.97e15x; N=100: 91/100 plaquettes) and true bulk 3D (N=216=6^3, strict p0=4: err2 6622->630, 589/648 3D faces, d_s=3.83 vs 3.64, CHSH=2.565, 69.4M Dual-T4 GPU moves).",
           "Frozen Kibble-Zurek topological loops (10-node closed loop at err2=10 in 2D) obey a universal Casimir & entanglement law across 2D (N=64,100) and bulk 3D (N=216, 6-step staircase p_e=1..6): under-glued defect bonds bind +13.4%-16.7% deeper and hold +28.5%-36.7% excess mutual information (p<=1e-4), while lifting Dirac zero modes (14->2..8) and weakly scattering free waves (P_inf=0.94x, no Jackiw-Rebbi localization).",
@@ -77,7 +77,8 @@
           "Zero-parameter Kesten-McKay L2 cubic theory predicts 2D Casimir slope +0.0541/plaq matching empirical +0.0541 to 4 digits; 3D transverse dislocation attraction V=-0.0133 drives loop assembly (catching finite-torus antipodal echo #35).",
           "Dynamical Kibble-Zurek power laws (Kaggle Dual-T4, 1,312 independent quenches): rho_sq ~ tau_Q^(-0.224+-0.005) (R^2=0.9971) in 2D N=100 and tau_Q^(-0.290+-0.018) (R^2=0.9885) in bulk 3D N=216=6^3; intensive FSS (tau_Q/M=400) yields 18.8%-26.6% exact zero-defect (E=0) flat twisted 2D tori at N=36 (E_vac/N=-0.8101, r_ent=0.861, eternal CHSH=2.8284).",
           "Part XLII (Theorem 25): Staggered pi-flux Dirac fermions (Z2 link signs) remove 2D Van Hove skip (+18.2%-22.0% Lieb gain, concave Z^d staircase), spontaneously nucleate 64 pi-plaquettes even at ks=0 (GCC=100%, D=8, ds=2.40, r_ent=0.804), mirror-flip Casimir bond contrast (+16.7% -> -12.2%, MI +36.7% -> -23.4%, p=1e-4), stabilize dislocations with positive rest mass (dE_1=+0.22..+0.34), and boost two-defect attraction 3.5x.",
-          "Part XLIII (Theorem 26 & #37): Continuous U(1) link phases J_ij=exp(i*theta_ij) spontaneously quantize to 100% pi-flux on flat 2D/3D tori (incl. emergent N=36 E=0) yet break T-symmetry on all KZ crystals (GF(2) unsolvability (rank 390/589, coker=199) in bulk 3D N=216, -3.955 below Z2-SA). Exact M x M Hessians certify induced continuum QED3 (Pi(q)/q_lat=0.2456 = 98.2% of exact 0.25 on T2_16x16 at m=0; local Maxwell g_eff^-2~0.119 at m=1) matched 98.5%-99.5% by coordinate-free N=100 crystal across 3,600 Dirac strings after removing finite-torus holonomy drift (#37). Bare Wilson coupling J_B unifies pi-flux and 0-flux through an Affleck-Marston staggered chiral phase (|I|=p_e*J_B*|sin Phi_0| to 8 digits, Zero-Casimir J_B,Cas~0.073, k=4 dislocation mass flip +0.160->-0.077), while Lean 4 Cauchy-Schwarz bound (E/N >= -1, K44/Q4) sets global stability above ks_c=0.0210."
+          "Part XLIII (Theorem 26 & #37): Continuous U(1) link phases J_ij=exp(i*theta_ij) spontaneously quantize to 100% pi-flux on flat 2D/3D tori (incl. emergent N=36 E=0) yet break T-symmetry on all KZ crystals (GF(2) unsolvability (rank 390/589, coker=199) in bulk 3D N=216, -3.955 below Z2-SA). Exact M x M Hessians certify induced continuum QED3 (Pi(q)/q_lat=0.2456 = 98.2% of exact 0.25 on T2_16x16 at m=0; local Maxwell g_eff^-2~0.119 at m=1) matched 98.5%-99.5% by coordinate-free N=100 crystal across 3,600 Dirac strings after removing finite-torus holonomy drift (#37). Bare Wilson coupling J_B unifies pi-flux and 0-flux through an Affleck-Marston staggered chiral phase (|I|=p_e*J_B*|sin Phi_0| to 8 digits, Zero-Casimir J_B,Cas~0.073, k=4 dislocation mass flip +0.160->-0.077), while Lean 4 Cauchy-Schwarz bound (E/N >= -1, K44/Q4) sets global stability above ks_c=0.0210.",
+          "Part XLIV (Theorem 27 & #38): Proves Two-Sided Spectral No-Go for heat-kernel actions (Jensen Q4/C24xC6 for alpha>0; amorphous expanders for alpha<0; Hubbard U_H=5..8 suppresses C24xC6 by 87%-99%). Discovers 3-stage 3D gauge awakening Z2->U(1)->SU(2) Yang-Mills (n_c in (8,16), tachyonic U(1)->SU(2) instability -0.511/color on 3D N=216, 91.65% non-Abelian, max c_NA=1.963). Proves det(-I_3)=-1 bars pure SU(3) from Lieb pi-flux (+4.25 penalty), while cut-locus-free polar-SVD (#38) shows U(2)->SU(2) and U(3)->SU(2)+U(1) splitting exact to 12 digits."
         ]
       },
       methodology_cpc_and_lean4: {
@@ -382,7 +383,7 @@
   {
     "name": "get_research_knowledge",
     "title": "Get Verified Research Benchmarks & Citations",
-    "description": "Returns verified quantitative results from the 43-part Monostring Hypothesis study (26 theorems, 37 numerical artifacts, Part XXXVIII 2-DOF law, 1.64M-D two-field QFT, 1.95M-D 2D QED3, Parts XXXIX-XL U(1) 2D/3D space crystallization, Van Hove 3D selection, Kibble-Zurek scaling, Lean 4 proofs, and DOIs). Call before citing numbers.",
+    "description": "Returns verified quantitative results from the 44-part Monostring Hypothesis study (27 theorems, 38 numerical artifacts, Part XXXVIII 2-DOF law, 1.64M-D two-field QFT, 1.95M-D 2D QED3, Parts XXXIX-XL U(1) 2D/3D space crystallization, Van Hove 3D selection, Kibble-Zurek scaling, Lean 4 proofs, and DOIs). Call before citing numbers.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -813,7 +814,7 @@
     if (!el) return;
     const st = await toolGetLabState();
     el.textContent =
-      `LIVE TELEMETRY (v21.11.0 | 43 parts, 26 theorems, 37 artifacts): ` +
+      `LIVE TELEMETRY (v21.12.0 | 44 parts, 27 theorems, 38 artifacts): ` +
       `ActiveTab=${st.view.tab} | ` +
       `DSG[v=${st.dsg.v_in}, eta=${st.dsg.eta}, T=${st.dsg.T_eff}, t=${st.dsg.t}, status=${st.dsg.status}] | ` +
       `Sieve[mode=${st.sieve.mode}, RNG=0, N=${st.sieve.quanta_emitted}, r=${st.sieve.pearson_r}, err=${st.sieve.l1_error_pct}] | ` +

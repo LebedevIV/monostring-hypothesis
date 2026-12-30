@@ -26,7 +26,7 @@ Do NOT enforce 50% stiffness everywhere at once. Separate creative exploration f
 
 ---
 
-## 3. Weighted Heuristics Ledger (Seeded from Parts I–XLIIII)
+## 3. Weighted Heuristics Ledger (Seeded from Parts I–XLIVI)
 
 Status legend:
 - `🟢 ACTIVE` — High-confidence proven practice; prioritize strongly.
@@ -36,12 +36,12 @@ Status legend:
 
 | ID | Status | Score | Heuristic & Verified Scope | Evidence / Origin |
 |---|---|---|---|---|
-| **H-001** | `🟢 ACTIVE` | `[+31 / -0]` | **By-hand analytical estimate FIRST, GPU sweep SECOND.** Any discrepancy $\ge 1.3\times$ flags either a bug or a missing physical DOF. | Caught $\sqrt{2}$ CM velocity factor & $T_{1/2} \approx 0.550 M(\Delta v_w)^2$ (Part XXXVIII). |
+| **H-001** | `🟢 ACTIVE` | `[+35 / -0]` | **By-hand analytical estimate FIRST, GPU sweep SECOND.** Any discrepancy $\ge 1.3\times$ flags either a bug or a missing physical DOF. | Caught $\sqrt{2}$ CM velocity factor & $T_{1/2} \approx 0.550 M(\Delta v_w)^2$ (Part XXXVIII). |
 | **H-002** | `🟢 ACTIVE` | `[+13 / -0]` | **Subspace- & binding-energy-matched null controls.** Never compare a constrained manifold or super-threshold pair against an unmatched ambient null. | Killed $E_6$ memory ($p=1.000$, #21) and unmatched SG breather (#32). |
 | **H-003** | `🟢 ACTIVE` | `[+8 / -0]` | **Phase-immune conserved-energy + topological-plateau classifiers** for soliton scattering (using exact lattice forward-diff matching Störmer–Verlet). | Eliminated breathing-oscillon aliasing (#33); enabled 4-channel DSG. |
 | **H-004** | `🟢 ACTIVE` | `[+6 / -0]` | **Exact relativity-of-simultaneity boosts** $t' = \mp\gamma v(x \pm x_0)$ when initializing moving oscillating bound modes at lab $t=0$. | Cut spurious momentum kick $87\times$ (`19.2% -> 0.23%`), aligned 8/8 ablation probes. |
 | **H-005** | `🟢 ACTIVE` | `[+7 / -0]` | **"Don't make the LLM do the linter's job."** Move deterministic syntax, link, encoding, and SHA-256 checks into `scripts/common/verify_harness.py`. | Prevents Context Rot & keeps LLM attention free for physics. |
-| **H-006** | `🟢 ACTIVE` | `[+5 / -0]` | **Cold second-model Red-Team audit** (standalone PDF + `.py` only, zero philosophical backstory) **followed by mechanical `float64` verification of every auditor claim.** | Caught Ref. `[17]` optics, Eq. (8) $E_{\mathrm{rem}}$, $t'$ boost; filtered auditor's `11.16×` vs `13.83×` slip. |
+| **H-006** | `🟢 ACTIVE` | `[+7 / -0]` | **Cold second-model Red-Team audit** (standalone PDF + `.py` only, zero philosophical backstory) **followed by mechanical `float64` verification of every auditor claim.** | Caught Ref. `[17]` optics, Eq. (8) $E_{\mathrm{rem}}$, $t'$ boost; filtered auditor's `11.16×` vs `13.83×` slip. |
 | **H-007** | `🟢 ACTIVE` | `[+5 / -0]` | **Live web verification of EVERY `\bibitem` title/vol/page** prior to journal submission. | Caught AI-paraphrased `Quintero2001` & `Simas2016`; certified all 30/30 *Physica D* journal refs (+1 Zenodo dataset = 31 total). |
 | **H-008** | `🟢 ACTIVE` | `[+4 / -0]` | **Standalone domain-specific Zenodo Dataset DOI** for narrow journal papers (separate from umbrella multi-topic repo). | Clean `10.5281/zenodo.25504694` for Paper #1 (`PHYSD-D-26-03547`). |
 | **H-009** | `🟢 ACTIVE` | `[+6 / -0]` | **Boundary-truncation audit $P(|m|=\Lambda)$ / $P(n=n_{\max})$** on every truncated QFT Hilbert space. | Certified `0.19%` Fock convergence (Part XXXVI) & caught $\Lambda=1$ fake re-confinement (#31). |
@@ -57,6 +57,7 @@ Status legend:
 | **H-019** | `🟢 ACTIVE` | `[+3 / -0]` | **`splitmix64` + warmup RNG self-check (`assert |std(N(0,1))-1|<0.015`) + $O(\Delta x^4)$ Laplacian + exact inhomogeneous eigenmode Gibbs bath** for stiff asymmetric-vacuum PDEs ($\phi^6$). | Caught `1.55x` unwarmed `xorshift64` inflation & coarse-grid drift (#36), recovered $v_{\mathrm{cr}}=0.0454$, proved $\omega_1$ dominance & $F_{\mathrm{ent}}=\frac{1}{2}(m_1-m_0)T$ (`55 sigma`, Part XLI). |
 | **H-020** | `🟢 ACTIVE` | `[+4 / -0]` | **Always test both 0-flux and staggered $\pi$-flux ($\mathbb{Z}_2$ gauge phases, Lieb theorem)** on emergent fermionic graphs: $\pi$-flux flips Casimir slope, turns plaquettes into spontaneous quantum glue even at $\kappa_{\mathrm{surf}}=0$, and gives positive defect rest mass ($\Delta E_1 > 0$). | Predicted & verified 4/4 $\pi$-flux results: concave $\mathbb{Z}^d$, `64` $\pi$-plaquettes at `ks=0`, Casimir flip (`+16.7% -> -12.2%`), & `3.5x` attraction (Part XLII). |
 | **H-021** | `🟢 ACTIVE` | `[+4 / -0]` | **Project out global torus holonomies on Dirac-string dipoles, audit $\mathbb{Z}_2$ frustration algebraically over $\mathbb{F}_2$ ($C x = \mathbf{1}\bmod 2$), and test Cauchy–Schwarz droplet bounds ($E_{\mathrm{vac}}/N \ge -\sqrt{k}/2$).** Always distinguish vacancies ($k=3$) from fixed-valence 2-swap dislocations ($k=4$). | Caught 16% holonomy drift (#37), proved 3D $\mathbb{F}_2$ unsolvability (`coker=199`), $\Pi/q_{\mathrm{lat}}=0.2456$ (`98.2%` $\text{QED}_3$), Affleck–Marston currents (8 digits), & $\kappa_c=0.0210$ (Part XLIII). |
+| **H-022** | `🟢 ACTIVE` | `[+4 / -0]` | **Use cut-locus-free quaternions / polar-SVD ($U=Q V^\dagger$) instead of `expm(iA)` for non-Abelian gauge optimization near $\pi$-flux, always seed $U(N_c)$ from subgroup embeddings ($SU(2)$, $SU(2)\oplus U(1)$) to catch chiral $\det\neq 1$ glass traps (#38), and test Jensen convexity before proposing spectral heat-kernel actions.** | Proved Two-Sided Spectral No-Go, 3D $SU(2)$ Yang–Mills awakening ($n_c\in(8,16)$, `91.65%`), $\det(-I_3)=-1$ penalty, & 12-digit $U(3)\to SU(2)\oplus U(1)$ splitting (Part XLIV). |
 
 ---
 
@@ -116,4 +117,14 @@ HARNESS RETRO — 2026-12-29 (Part XLIII: Continuous U(1) Gauge, Induced QED3 & 
 3. Mechanical gate promotion: Extended verify_harness.py Check 5 & Check 7 to Part XLIII report, log_part43 & scripts/part43/.
 4. Context-Rot Check: AGENTS.md remains concise (~160 lines); all 37 artifacts catalogued cleanly.
 5. Human Ratification (Igor): Live-verified via part43a, part43b, part43c & visual PDF QA.
+```
+
+### Recorded Milestone Retrospective — 2026-12-30 (Part XLIV / v21.12.0)
+```text
+HARNESS RETRO — 2026-12-30 (Part XLIV: Spectral No-Go, 3D SU(2) Yang-Mills & U(3) Splitting, v21.12.0):
+1. Worked: H-006 two-turn Carbon math/prior-art audit armor-plated Paper #3 (37/37 live-verified refs, 6 scope caveats, C24xC6 counterexample) and confirmed Part XLI phi^6 as the #1 NPB weapon; H-001 derived Jensen No-Go (falsifying Carbon's +alpha*Tr(e^-sH^2)), det(-I_Nc)=(-1)^Nc SU(3) parity obstruction, and Kramers SU(2)+U(1) splitting -> [+4 H-001, +2 H-006, add H-022].
+2. Caught/Fixed: Caught expm(iA) pi-cut-locus slowdown & chiral det!=1 U(2) trap (#38), resolved via smooth polar-SVD & subgroup stability tests (12-digit match).
+3. Mechanical gate promotion: Extended verify_harness.py Check 5 & Check 7 to Part XLIV report, log_part44 & scripts/part44/.
+4. Context-Rot Check: AGENTS.md stays concise; 38 artifacts catalogued; 12 skills valid LF.
+5. Human Ratification (Igor): Live-verified via part44a..f & visual PDF QA.
 ```

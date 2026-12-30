@@ -182,6 +182,7 @@ def check_5_links_and_dois():
         (os.path.join("paper", "part41_phi6_cavity_modes_and_entropic_force_ru.md"), "paper"),
         (os.path.join("paper", "part42_pi_flux_dirac_emergent_space_ru.md"), "paper"),
         (os.path.join("paper", "part43_u1_gauge_induced_qed3_ru.md"), "paper"),
+        (os.path.join("paper", "part44_nonabelian_su2_yang_mills_and_spectral_nogo_ru.md"), "paper"),
         (os.path.join("paper", "research_log", "INDEX_DECISION_SPINE.md"), os.path.join("paper", "research_log")),
         (os.path.join("paper", "research_log", "log_part25_35_closure_solitons_mera_qed2.md"), os.path.join("paper", "research_log")),
         (os.path.join("paper", "research_log", "log_part36_38_qft_phi4_webmcp_harness.md"), os.path.join("paper", "research_log")),
@@ -189,6 +190,7 @@ def check_5_links_and_dois():
         (os.path.join("paper", "research_log", "log_part41_phi6_cavity_and_entropic_force.md"), os.path.join("paper", "research_log")),
         (os.path.join("paper", "research_log", "log_part42_pi_flux_dirac_space.md"), os.path.join("paper", "research_log")),
         (os.path.join("paper", "research_log", "log_part43_u1_induced_qed3.md"), os.path.join("paper", "research_log")),
+        (os.path.join("paper", "research_log", "log_part44_su2_yang_mills_and_nogo.md"), os.path.join("paper", "research_log")),
     ]
     for md_path, base_dir in targets:
         if not os.path.exists(md_path):
@@ -243,10 +245,10 @@ def check_6_latex_preprints():
 
 
 def check_7_python_traps():
-    print("\n[7/8] Modern Python/Matplotlib Trap Gate (scripts/part35..43 & scripts/common)")
+    print("\n[7/8] Modern Python/Matplotlib Trap Gate (scripts/part35..44 & scripts/common)")
     banned = ["\\" + "implies", "\\" + "square", "\\" + "Box"]
     scan_paths = []
-    for pat in ("scripts/part35/*.py", "scripts/part36/*.py", "scripts/part37/*.py", "scripts/part38/*.py", "scripts/part39/*.py", "scripts/part40/*.py", "scripts/part41/*.py", "scripts/part42/*.py", "scripts/part43/*.py", "scripts/common/*.py"):
+    for pat in ("scripts/part35/*.py", "scripts/part36/*.py", "scripts/part37/*.py", "scripts/part38/*.py", "scripts/part39/*.py", "scripts/part40/*.py", "scripts/part41/*.py", "scripts/part42/*.py", "scripts/part43/*.py", "scripts/part44/*.py", "scripts/common/*.py"):
         scan_paths.extend(glob.glob(pat))
     issues = 0
     for sp in sorted(scan_paths):
