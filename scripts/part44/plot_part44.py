@@ -186,7 +186,7 @@ def make_fig2(d44b, d44c, d44d, d44e, d44f, out_dir):
         ("Z2-SA\n(75% pi)", abs(e_z2), "#7f8c8d"),
         ("Pure SU(3)\n(det=-1 trap)", abs(e_su3), "#c0392b"),
         ("Abelian\nU(1)", abs(e_u1), "#2980b9"),
-        ("U(2) rand\n(Art. #38)", abs(e_u2_trap), "#95a5a6"),
+        ("U(2) rand\n(det!=1 trap)", abs(e_u2_trap), "#95a5a6"),
         ("U(3)\nSU(2)+U(1)", abs(e_u3), "#8e44ad"),
         ("SU(2) &\nU(2)->SU(2)", abs(e_su2), "#27ae60"),
     ]

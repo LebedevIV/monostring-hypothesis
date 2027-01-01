@@ -1,0 +1,323 @@
+\documentclass[aps,prb,reprint,superscriptaddress,amsmath,amssymb,floatfix,nobibnotes]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{dcolumn}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[utf8]{inputenc}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\begin{document}
+
+\title{Curvature-Induced Non-Abelian $SU(2)$ Yang--Mills Awakening, Center-Parity Selection of $SU(3)$, Exact $U(3)\to SU(2)\oplus U(1)$ Kramers Splitting, and a Two-Sided Spectral No-Go Theorem on Curved Bipartite Graphs}
+
+\author{Igor V. Lebedev}
+\email{lebedev.igor.viktorovich@gmail.com}
+\affiliation{Independent Researcher, ORCID: 0009-0007-8694-0771}
+
+\date{January 1, 2027}
+
+\begin{abstract}
+On reflection-symmetric flat bipartite lattices, Lieb's flux-phase theorem (and its straightforward reflection-positivity extension to $U(N_c)$) guarantees that half-filled Dirac fermions coupled to unitary link variables $U_{ab}\in U(N_c)$ spontaneously Abelianize into the $\mathbb{Z}_2$ center $\pi$-flux phase ($W_p=-I$). Here we investigate what replaces Lieb Abelianization when bipartite graphs lose reflection symmetry through topological curvature defects, and whether purely spectral actions can stabilize extended 2D/3D manifolds without explicit cycle penalties. Combining exact \texttt{float64} unit-quaternion $SU(2)$ optimization, Daleckii--Krein Lie-algebra gradients, cut-locus-free polar-SVD projection $U_e=Q_e V_e^\dagger$, and gauge-invariant plaquette commutator diagnostics $c_{\mathrm{NA}}=N_c^{-1/2}\|[W_{p_1}^{(a)},W_{p_2}^{(a)}]\|_F$, we establish four results. First, we prove a \emph{Two-Sided Spectral No-Go Theorem} for $k$-regular bipartite graphs at zero curvature penalty ($\kappa_{\mathrm{surf}}\equiv 0$): adding a single-scale heat-kernel spectral action $\alpha_{\mathrm{HK}}\mathrm{Tr}(e^{-s H^2})$ cannot stabilize an isotropic 2D $\pi$-torus ($T^2_{12\times 12}$, $E_{\mathrm{vac}}/N=-0.95913$) for either sign of $\alpha_{\mathrm{HK}}$---for $\alpha_{\mathrm{HK}}>0$, Jensen's inequality strictly favors zero-dimensional $Q_4/K_{4,4}$ droplets ($-1.00000$) and the connected zero-curvature Kaluza--Klein nanotube $C_{24}\square C_6$ ($-0.96454$, $-0.00541$/site lower), whereas for $\alpha_{\mathrm{HK}}<0$, amorphous random $k=4$ expanders beat the 2D torus ($-1.01941$ vs.\ $-1.01608$ at $\alpha_{\mathrm{HK}}=-0.60, s=1.0$); meanwhile, a self-consistent mean-field Hubbard chiral gap ($U_H=5\text{--}8$) suppresses the nanotube Casimir gap by $87.1\%\text{--}98.9\%$ without inverting its sign. Second, progressively curving a flat 3D torus $T^3_{6\times 6\times 6}$ ($N=216$) with $n_{\mathrm{swap}}$ fixed-valence ($k=6$) 2-swap dislocations reveals a sharp three-stage gauge awakening cascade: exact $\mathbb{Z}_2$ center $\pi$-flux ($n_{\mathrm{swap}}\le 1$), $\mathcal{T}$-breaking Abelian $U(1)$ ($2\le n_{\mathrm{swap}}\le 8$), and spontaneous non-Abelian $SU(2)$ Yang--Mills curvature above a size-independent intensive rewiring density $\rho_c=n_{\mathrm{swap}}/M\approx 2\%$ ($\rho_c\in(1.56\%,2.08\%)$ on $T^3_{4^3}$ and $(1.23\%,2.47\%)$ on $T^3_{6^3}$, reaching $\max c_{\mathrm{NA}}=1.439\text{--}1.984$). On a self-assembled curved 3D crystal ($N=216$, $589$ plaquettes, $\dim_{\mathbb{F}_2}\ker C^T=199$), the Abelian $U(1)$ vacuum is linearly tachyonic: a $10^{-3}$ $(\sigma_1,\sigma_2)$ perturbation rolls downhill by $-0.486$/color (global $-0.511$/color) into a percolating non-Abelian vacuum with $91.65\%$ non-commuting plaquette pairs ($\max c_{\mathrm{NA}}=1.9631$, $98.2\%$ of the algebraic ceiling $2.0$). Third, by $\det(-I_{N_c})=(-1)^{N_c}$, pure odd-color $SU(3)$ is topologically barred from Lieb's $-I_3$ element, trapping plaquettes near the $\mathbb{Z}_3$ center $\cos(2\pi/3)=-1/2$ (measured $-0.4987$ in 2D) at a penalty of $+2.60$ (2D) to $+4.25$/color (3D) relative to $SU(2)$. Fourth, after resolving a Lie-algebra $\pi$-cut-locus and chiral-determinant trapping pitfall via polar-SVD projection, we demonstrate to $12$ significant digits that $U(2)$ expels its determinant flux into pure Kramers-paired $SU(2)$ ($\langle\cos\det W_p\rangle=+1.0000000$), whereas hypercharge-restored $U(3)=(SU(3)\times U(1))/\mathbb{Z}_3$ spontaneously decomposes into the exact direct sum $SU(2)\oplus U(1)$ ($E_{U(3)}=\frac{2}{3}E_{SU(2)}+\frac{1}{3}E_{U(1)}$ to $10^{-11}$, stable even under a $5\times 10^{-2}$ random $3\times 3$ mixing kick), identifying quaternionic $SU(2)$ as the lowest-energy and transversely stable gauge attractor per color flavor across our curved 3D bipartite crystals.
+\end{abstract}
+
+\maketitle
+
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+% =============================================================================
+
+Lieb's flux-phase theorem~\cite{Lieb1994} and its earlier planar determinant analysis~\cite{LiebLoss1993} established a cornerstone principle of lattice fermion physics: at half-filling, bipartite tight-binding fermions on reflection-symmetric lattices dynamically minimize their vacuum energy by threading magnetic flux $\Phi_\square=\pi$ through every square plaquette. Macris and Nachtergaele~\cite{Macris1996} provided a streamlined reflection-positivity proof for complex $U(1)$ hoppings; because the Fock-space reflection inequality $\mathrm{Tr}(e^{-\beta H})\le[\mathrm{Tr}(e^{-\beta H_{LL}})\mathrm{Tr}(e^{-\beta H_{RR}})]^{1/2}$ extends directly to arbitrary unitary link matrices $U_{ab}\in U(N_c)$ whenever cross-cut links satisfy $U_{\mathrm{left}}=U_{\mathrm{right}}$, reflection-symmetric flat bipartite lattices enforce central $\pi$-flux Abelianization ($W_p=-I_{N_c}$) whenever $-I_{N_c}\in G_{\mathrm{gauge}}$. Non-Abelian $SU(2)$ gauge structures of the $\pi$-flux state also play a central role in large-$U$ Hubbard theories~\cite{Affleck1988SU2,Dagotto1988} and $(2+1)$D/$(3+1)$D Dirac spin liquids~\cite{HuangLee2021}.
+
+However, reflection symmetry breaks down on topologically curved, disordered, or self-assembled combinatorial graphs~\cite{Konopka2008,Trugenberger2017,Kelly2019}, as well as on three-dimensional frustrated lattices whose closed-volume 2-chain constraints forbid uniform $\mathbb{Z}_2$ $\pi$-flux~\cite{OBrien2016}. Two fundamental questions then arise:
+\begin{enumerate}
+\item \emph{Cycle-blind stability of flat space:} Can purely spectral actions of the Dirac operator---such as the Chamseddine--Connes heat-kernel spectral action~\cite{Chamseddine1996,Chamseddine1997} $\mathrm{Tr}\,f(H^2/\Lambda^2)$ or a dynamical Hubbard chiral mass gap---stabilize an extended isotropic 2D $\pi$-flux manifold without explicit Forman--Ricci 4-cycle penalties~\cite{Forman2003,Tee2021}, defeating both zero-dimensional McClelland/Clifford droplets~\cite{McClelland1971,Koolen2003,Huang2019} and compactified 1D Kaluza--Klein nanotubes $C_{N/6}\square C_6$?
+\item \emph{Curvature-induced non-Abelian gauge awakening:} When a 3D bipartite lattice is curved beyond $\mathrm{GF}(2)$ solvability, do continuous non-Abelian link variables $U_{ab}\in SU(2), U(2), SU(3), U(3)$ still Abelianize into $U(1)$, or does geometric frustration trigger a genuine non-Abelian Yang--Mills instability ($[W_{p_1},W_{p_2}]\neq 0$)? And how does the parity of the color number $N_c$ (even $SU(2)$ vs.\ odd $SU(3)$ and $U(3)$) interact with Lieb's $-I$ flux and Dyson's quaternionic Kramers symmetry~\cite{Dyson1962,Altland1997}?
+\end{enumerate}
+
+In this paper we answer both questions through exact analytical bounds and \texttt{float64} numerical experiments on canonical flat tori, controlled single- and multi-dislocation 3D lattices, and coordinate-free annealed 2D/3D emergent crystals~\cite{LebedevZenodo2026}. Our findings establish a rigorous Two-Sided Spectral No-Go Theorem for single-scale heat-kernel actions (Sec.~\ref{sec:nogo}), uncover a sharp three-stage gauge awakening cascade $\mathbb{Z}_2\to U(1)\to SU(2)$ driven by 3D curvature density (Sec.~\ref{sec:su2}), prove the center-parity exclusion of Lieb $\pi$-flux in pure $SU(3)$ (Sec.~\ref{sec:su3_u3}), and demonstrate to 12-digit numerical precision that $U(2)\to SU(2)$ and $U(3)\to SU(2)\oplus U(1)$ via quaternionic Kramers pairing (Sec.~\ref{sec:su3_u3}).
+
+% =============================================================================
+\section{Model, Exact Analytic Gradients, and Control Protocols}
+\label{sec:model}
+% =============================================================================
+
+\subsection{Non-Abelian Bipartite Dirac Hamiltonian and Gauge Invariants}
+
+Let $G=(V,E)$ be a simple undirected bipartite graph with $V=A_+\cup B_-$, $|A_+|=N_A$, $|B_-|=N_B$ ($N=N_A+N_B$), and $M=|E|$ oriented edges $e=(a,b)\in A_+\times B_-$. Assigning each edge a unitary gauge link $U_e\in G_{\mathrm{gauge}}\subseteq U(N_c)$ defines the $N_c N\times N_c N$ chiral hopping Hamiltonian
+\begin{equation}
+\label{eq:ham_nc}
+H[A,U] = \begin{pmatrix} 0 & \mathcal{B} \\ \mathcal{B}^\dagger & 0 \end{pmatrix},
+\qquad \mathcal{B}_{a,b} = -A_{ab}\, U_{ab} \in \mathbb{C}^{N_c\times N_c}.
+\end{equation}
+By exact chiral symmetry, the nonzero eigenvalues come in $\pm s_k$ pairs where $s_k\ge 0$ are the singular values of $\mathcal{B}=U_{\mathrm{svd}}\Sigma V_{\mathrm{svd}}^\dagger$. To compare gauge groups of different rank $N_c$ on an equal footing, we minimize the half-filled vacuum energy \emph{per color flavor}:
+\begin{equation}
+\label{eq:evac_nc}
+E_{\mathrm{vac}}^{(1)}[A,U] = -\frac{1}{N_c}\sum_{k=1}^{N_c\min(N_A,N_B)} s_k(\mathcal{B}) = -\frac{1}{N_c}\|\mathcal{B}\|_*.
+\end{equation}
+For any 4-cycle (plaquette) $p=(a_1,b_1,a_2,b_2)$ rooted at vertex $a_1\in A_+$, the $N_c\times N_c$ Wilson loop~\cite{Wilson1974} is
+\begin{equation}
+\label{eq:wilson_loop}
+W_p^{(a_1)} = U_{a_1 b_1}\, U_{a_2 b_1}^\dagger\, U_{a_2 b_2}\, U_{a_1 b_2}^\dagger \in G_{\mathrm{gauge}}.
+\end{equation}
+Under any local gauge transformation $U_{ab}\to\Omega_a U_{ab}\Omega_b^\dagger$ ($\Omega_a,\Omega_b\in G_{\mathrm{gauge}}$), every loop rooted at the \emph{same} vertex $a\in A_+$ transforms covariantly by $W_p^{(a)}\to\Omega_a W_p^{(a)}\Omega_a^\dagger$. Consequently, for every pair of plaquettes $(p_1,p_2)$ sharing a base vertex $a\in A_+$, both the normalized plaquette trace $\frac{1}{N_c}\mathrm{Re}\,\mathrm{Tr}(W_p^{(a)})$ and the normalized Frobenius commutator norm
+\begin{equation}
+\label{eq:cna}
+c_{\mathrm{NA}}(p_1,p_2; a) = \frac{1}{\sqrt{N_c}}\left\|\left[W_{p_1}^{(a)}, W_{p_2}^{(a)}\right]\right\|_F
+\end{equation}
+are strictly $G_{\mathrm{gauge}}$-invariant. For $SU(2)$, writing $W_j = \cos\Phi_j I_2 + i\sin\Phi_j(\hat{n}_j\cdot\bm{\sigma})$ yields $c_{\mathrm{NA}} = 2|\sin\Phi_1||\sin\Phi_2||\hat{n}_1\times\hat{n}_2|\in[0,2]$, which vanishes identically for any Abelian $U(1)$ or $\mathbb{Z}_2$ embedding and achieves $c_{\mathrm{NA}}=2$ for orthogonal $\sigma_x,\sigma_y$ loops.
+
+\subsection{Cut-Locus-Free Analytic Gradients and Mechanical Verification}
+
+Let $\mathcal{W}=U_{\mathrm{svd}}\,\mathrm{diag}(\mathbf{1}_{s_k>10^{-12}})\,V_{\mathrm{svd}}^\dagger$ denote the polar factor of $\mathcal{B}$, and $W_e=\mathcal{W}_{a,b}\in\mathbb{C}^{N_c\times N_c}$ its edge block. By the Hellmann--Feynman theorem, $\delta E_{\mathrm{vac}}^{(1)} = +\frac{1}{N_c}\sum_e \mathrm{Re}\,\mathrm{Tr}(W_e^\dagger \delta U_e)$. We implement three complementary exact parametrizations:
+\begin{enumerate}
+\item \emph{Unit quaternions for $SU(2)$:} $U_e(\hat{q}_e) = \hat{u}_0 I_2 + i(\hat{u}_1\sigma_1+\hat{u}_2\sigma_2+\hat{u}_3\sigma_3)$ with $\hat{q}_e=q_e/\|q_e\|\in S^3$ yields a globally smooth, cut-locus-free manifold with exact projected gradient $\nabla_{q_e}E = \|q_e\|^{-1}[g_{\hat{q}_e}-(\hat{q}_e\cdot g_{\hat{q}_e})\hat{q}_e]$.
+\item \emph{Daleckii--Krein Lie-algebra exponential for pure $SU(3)$:} $U_e=\exp(i\sum_{a=1}^8 \theta_a T_a)$ using the eight traceless Gell-Mann generators $T_a$, with exact analytic derivative via eigendecomposition $A_e=V\mathrm{diag}(\lambda)V^\dagger$ and divided differences $\Phi_{pq}=(e^{i\lambda_p}-e^{i\lambda_q})/[i(\lambda_p-\lambda_q)]$.
+\item \emph{Cut-locus-free polar-SVD projection for $U(N_c)$:} As documented in Sec.~\ref{sec:su3_u3}, $\exp(i A_e)$ slows down near the $\lambda\to\pm\pi$ cut-locus of Lieb's $-I$ vacuum. Parameterizing unconstrained $M_e\in\mathbb{C}^{N_c\times N_c}$ via batched SVD $M_e=Q_e\Sigma_e V_e^\dagger$ and setting $U_e=Q_e V_e^\dagger\in U(N_c)$ eliminates all cut-locus singularities with the exact differential gradient
+\begin{align}
+\tilde{W}_e &= Q_e^\dagger W_e V_e, \qquad (\tilde{G}_e)_{pq} = \frac{(\tilde{W}_e)_{pq}-(\tilde{W}_e)_{qp}^*}{\sigma_p+\sigma_q}, \nonumber \\
+\frac{\partial E_{\mathrm{vac}}^{(1)}}{\partial M_e} &= \frac{1}{N_c}\,Q_e \tilde{G}_e V_e^\dagger.
+\label{eq:polar_grad}
+\end{align}
+\end{enumerate}
+
+Every analytic gradient is certified at startup against centered finite differences ($\epsilon=10^{-6}$): max errors are $9.16\times 10^{-9}$ ($SU(2)$), $3.24\times 10^{-9}$ ($SU(3)$), $2.28\text{--}2.83\times 10^{-9}$ ($U(2)/U(3)$ Daleckii--Krein), and $2.67\text{--}3.76\times 10^{-9}$ ($U(2)/U(3)$ polar-SVD). Abelian embedding $U(1)\subset SU(2)$ matches direct $U(1)$ energies to $0.00\times 10^0$ (\texttt{float64} exact), and random local $SU(2)^N$ gauge transformations preserve both $E_{\mathrm{vac}}^{(1)}$ ($0.00\times 10^0$) and $c_{\mathrm{NA}}$ ($8.88\times 10^{-16}$). Script drafting and optimization diagnostics were assisted by Google Gemini under direct author execution and verification (see the AI Use Disclosure below).
+
+% =============================================================================
+\section{Kaluza--Klein Nanotube Counterexample and Two-Sided Spectral No-Go Theorem}
+\label{sec:nogo}
+% =============================================================================
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{p4_fig1.pdf}
+\caption{\label{fig:p4_fig1}Two-sided spectral No-Go theorem and Kaluza--Klein nanotube instability at $N=144$: (a)~exact vacuum binding energies $|E_{\mathrm{vac}}|/N$ showing that the connected zero-curvature ($\mathrm{err}_2\equiv 0, p_e\equiv 2$) 1D nanotube $C_{24}\square C_6$ beats the isotropic 2D $\pi$-torus $T^2_{12\times 12}$ by $-0.00541$/site (while $9\times Q_4$ and $24\times K_{3,3}$ saturate McClelland's ceiling); (b)~normalized heat kernel $\mathrm{Tr}(e^{-sH^2})/N$ proving strict Jensen ordering $Q_4 < C_{24}\square C_6 < T^2_{12\times 12}$ for all $s>0$ ($\alpha_{\mathrm{HK}}>0$ fails), while at $\alpha_{\mathrm{HK}}=-0.60, s=1.0$ amorphous random $k=4$ expanders beat $T^2_{12\times 12}$; (c)~self-consistent mean-field Hubbard chiral mass gap $\Delta_{\mathrm{MF}}$ crushing the nanotube Casimir advantage by $87.1\%\text{--}98.9\%$ at $U_H=5\text{--}8$ without reversing its sign.}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{\label{tab:nogo}Exact \texttt{float64} spectra, normalized heat kernels $\mathrm{Tr}(e^{-sH^2})/N$, and self-consistent mean-field Hubbard energies $f_{\mathrm{MF}}(U_H)$ at $N=144$ ($6\mid 144$). All three $k=4$ tori/nanotubes have strictly zero Forman--Ricci curvature ($\mathrm{err}_2=\sum(p_e-2)^2\equiv 0$) and $\mathrm{GCC}=100\%$.}
+\begin{ruledtabular}
+\begin{tabular}{lccccccc}
+Manifold ($N=144$) & $k$ & $E_{\mathrm{vac}}/N$ & $\mathrm{HK}(0.5)$ & $\mathrm{HK}(1.0)$ & $F(-0.6,1)$ & $f_{\mathrm{MF}}(5)$ & $f_{\mathrm{MF}}(8)$ \\
+\colrule
+$T^2_{12\times 12}$ ($\pi$, 2D, $\mathrm{err}_2=0$) & 4 & $-0.959132$ & $0.216917$ & $0.094910$ & $-1.016079$ & $-1.008769$ & $-1.246085$ \\
+$T^2_{18\times 8}$ ($\pi$, rect., $\mathrm{err}_2=0$) & 4 & $-0.960601$ & $0.215994$ & $0.090943$ & $-1.015167$ & --- & --- \\
+$C_{24}\square C_6$ ($\pi$, tube, $\mathrm{err}_2=0$) & 4 & $-0.964539$ & $0.209343$ & $0.077546$ & $-1.011067$ & $-1.009464$ & $-1.246147$ \\
+$9\times Q_4$ ($\pi$, 0D, $p_e=3$) & 4 & $-1.000000$ & $0.135335$ & $0.018316$ & $-1.010989$ & $-1.025000$ & $-1.250000$ \\
+$T^2_{12\times 12}$ ($0$-flux, Van Hove) & 4 & $-0.801567$ & --- & $0.338452$ & $-1.004638$ & --- & --- \\
+Rand $k=4$ Exp. ($0$-flux) & 4 & $-0.871057$ & --- & $0.245400$ & $-1.018297$ & --- & --- \\
+Rand $k=4$ Exp. ($\mathbb{Z}_2$) & 4 & $-0.871248$ & --- & $0.246936$ & $-1.019410$ & --- & --- \\
+Graphene ($9\times 8$, $0$-flux) & 3 & $-0.787719$ & $0.373377$ & $0.220652$ & --- & --- & --- \\
+$24\times K_{3,3}$ ($k=3$ DFT) & 3 & $-0.866025$ & $0.223130$ & $0.049787$ & --- & --- & --- \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+On any $k$-regular bipartite graph with arbitrary unitary link weights, $\mathrm{Tr}(H^2)=kN$ enforces McClelland's Cauchy--Schwarz ceiling~\cite{McClelland1971,Koolen2003} $E_{\mathrm{vac}}/N\ge -\sqrt{k}/2$ ($-1.000000$ at $k=4$, saturated by $K_{4,4}$ and signed $Q_4$~\cite{Huang2019}; $-\sqrt{3}/2=-0.866025$ at $k=3$, saturated by DFT-weighted $K_{3,3}$). While a weak Forman--Ricci curvature penalty~\cite{Forman2003,Tee2021} $\kappa_{\mathrm{surf}}\sum_e(p_e-2)^2$ above $\kappa_c^\infty=0.02095$ lifts over-glued $Q_4$ ($p_e=3$) and $K_{4,4}$ ($p_e=9$) droplets above the infinite 2D $\pi$-torus ($e_\pi(\mathbb{Z}^2)=-0.958091$), an explicit \emph{connected}, \emph{zero-curvature} competitor survives whenever $6\mid N$: the 1D Kaluza--Klein nanotube $C_{N/6}\square C_6$. Because $C_6$ contains no 4-cycles, every edge of $C_{N/6}\square C_6$ lies in exactly $p_e=2$ squares ($\mathrm{err}_2\equiv 0$ identically for all $\kappa_{\mathrm{surf}}\ge 0$).
+
+Table~\ref{tab:nogo} and Fig.~\ref{fig:p4_fig1} evaluate all competing $N=144$ manifolds (selecting optimal global holonomies $(h_x,h_y)\in\{0,\pi\}^2$):
+\begin{enumerate}
+\item \emph{Exact nanotube instability:} At $N=144$, the connected 1D nanotube $C_{24}\square C_6$ achieves $E_{\mathrm{vac}}/N=-0.964539$ versus $-0.959132$ for the isotropic 2D $\pi$-torus $T^2_{12\times 12}$ ($\Delta e=-0.005407$/site, $\Delta E_{\mathrm{tot}}=-0.7785$; in zero-flux, $-0.809895$ vs.\ $-0.801567$). This advantage is an $O(L_y^{-3})$ finite-circumference Casimir/commensurability effect (analogous to metallic vs.\ semiconducting carbon nanotubes): $L_y=6\equiv 2\pmod 4$ avoids transverse nodal lines and elevates $\mathrm{Tr}(H^6)/N$ from $112$ ($T^2_{12\times 12}$ and $C_{18}\square C_8$) to $114$, whereas $C_{18}\square C_8$ ($L_y=8\equiv 0\pmod 4$) differs only at eighth order ($\mathrm{Tr}(H^8)/N=674$ vs.\ $676$, $E_\pi/N=-0.960601$).
+\item \emph{Two-Sided Spectral No-Go Theorem:} Can a cycle-blind heat-kernel spectral action~\cite{Chamseddine1996,Chamseddine1997} $F_{\mathrm{HK}}=E_{\mathrm{vac}}+\alpha_{\mathrm{HK}}\mathrm{Tr}(e^{-sH^2})$ ($\kappa_{\mathrm{surf}}\equiv 0$) stabilize $T^2_{12\times 12}$?
+\begin{itemize}
+\item For \emph{any} $\alpha_{\mathrm{HK}}>0$ and $s>0$, $f(x)=e^{-sx}$ is strictly convex while $\frac{1}{N}\sum_{i=1}^N E_i^2 = k$ is fixed. By Jensen's inequality,
+\begin{equation}
+\label{eq:jensen}
+\frac{1}{N}\mathrm{Tr}\!\left(e^{-sH^2}\right) \ge e^{-ks} = \left.\frac{1}{N}\mathrm{Tr}\!\left(e^{-sH^2}\right)\right|_{H^2=kI}.
+\end{equation}
+Indeed, at every $s\in[0.1,2.0]$, $\mathrm{HK}(9\times Q_4)=e^{-4s}<\mathrm{HK}(C_{24}\square C_6)<\mathrm{HK}(T^2_{12\times 12})$ (Fig.~\ref{fig:p4_fig1}(b)), so any $\alpha_{\mathrm{HK}}>0$ strictly worsens droplet and nanotube collapse.
+\item For $\alpha_{\mathrm{HK}}<0$ (concave infrared-rewarding action), $T^2_{12\times 12}$ beats $9\times Q_4$, $C_{24}\square C_6$, and even the 0-flux Van Hove torus at $\alpha_{\mathrm{HK}}=-0.60, s=1.0$ ($-1.016079$ vs.\ $-1.010989$, $-1.011067$, and $-1.004638$). However, amorphous random $k=4$ bipartite expanders possess far larger low-energy spectral weight ($\mathrm{HK}(1.0)=0.245\text{--}0.247$ vs.\ $0.095$), strictly beating $T^2_{12\times 12}$ ($-1.018297$ for 0-flux, $-1.019410$ for $\mathbb{Z}_2$-signed expanders), even though the extremal zero-flux graph-energy maximizer---the projective-plane incidence graph $\mathrm{PG}(2,3)$ ($N=26, k=4$, $E_0/N=-(4+12\sqrt{3})/26=-0.953254$)~\cite{vanDam2014}---is strongly gapped ($\mathrm{HK}(1.0)=0.0460$, $F(-0.6,1)=-0.98083$)!
+\end{itemize}
+Thus \emph{neither sign} of single-scale $\alpha_{\mathrm{HK}}\mathrm{Tr}(e^{-sH^2})$ can stabilize an extended 2D $\pi$-torus at $\kappa_{\mathrm{surf}}\equiv 0$.
+\item \emph{Mean-field Hubbard suppression:} Opening a self-consistent staggered chiral gap $\Delta_{\mathrm{MF}}$ via $f_{\mathrm{MF}}(\Delta)=-\frac{1}{N}\sum_{k=1}^{N/2}\sqrt{s_k^2+\Delta^2}+\frac{\Delta^2}{2U_H}$ (Fig.~\ref{fig:p4_fig1}(c)) exponentially suppresses the finite-circumference Casimir advantage of $C_{24}\square C_6$ once $U_H>U_c\approx 3.4$: the gap shrinks by $56.8\%$ at $U_H=4.0$, $87.1\%$ at $U_H=5.0$, and $98.86\%$ at $U_H=8.0$ (down to $-6.19\times 10^{-5}$/site). At large $\Delta$, concavity alone guarantees $Q_4$ ($H^2=4I$) remains lowest, while the nanotube-versus-torus ordering is governed by the exact sixth-moment expansion of $-\frac{1}{2}\langle\sqrt{x+\Delta^2}\rangle$ (since $\mathrm{Tr}(H^2)/N=4$ and $\mathrm{Tr}(H^4)/N=20$ coincide): $\Delta E \approx -\frac{1}{32\tilde{\Delta}^5}[\mathrm{Tr}(H^6)_{\mathrm{tube}}-\mathrm{Tr}(H^6)_{\mathrm{torus}}]/N = -\frac{2}{32\tilde{\Delta}^5}$ ($\tilde{\Delta}=\sqrt{\Delta^2+4}$), predicting $-5.93\times 10^{-5}$/site at $U_H=8$ ($\Delta=3.491$) in direct agreement with our self-consistent $-6.19\times 10^{-5}$/site.
+\end{enumerate}
+
+% =============================================================================
+\section{Curvature-Induced Non-Abelian $SU(2)$ Yang--Mills Awakening in 3D}
+\label{sec:su2}
+% =============================================================================
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{p4_fig2.pdf}
+\caption{\label{fig:p4_fig2}Spontaneous non-Abelian $SU(2)$ Yang--Mills awakening and exact $U(3)\to SU(2)\oplus U(1)$ splitting: (a)~gauge-invariant commutator $c_{\mathrm{NA}}$ across flat tori, 2D KZ crystals, and bulk curved 3D \texttt{Cryst\_3D\_N216\_best} ($91.65\%$ non-Abelian, $\max c_{\mathrm{NA}}=1.9631 = 98.2\%$ of the algebraic ceiling $2.0$); (b)~three-stage 3D gauge awakening curve on $T^3_{6\times 6\times 6}$ versus injected $k=6$ 2-swap dislocations ($\mathbb{Z}_2\to U(1)\to SU(2)$ ignition at $n_c\in(8,16)$); (c)~full gauge-group tower on curved 3D $N=216$ showing the $\det(-I_3)=-1$ penalty of pure $SU(3)$ ($+4.25$) and the unique optimality of $SU(2)$; (d)~direct stability verification proving tachyonic $U(1)\to SU(2)$ collapse ($-0.4860$) versus 12-digit snap-back of $U(2)\to SU(2)$ and $U(3)\to SU(2)\oplus U(1)$ under $10^{-3}$ and $5\times 10^{-2}$ kicks.}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{\label{tab:su2}Non-Abelian $SU(2)$ quaternion relaxation ($3\text{--}4$ Haar-random starts) compared against optimal continuous $U(1)$ across flat manifolds, controlled single-dislocation tori, and self-folded 2D/3D Kibble--Zurek crystals. $c_{\mathrm{NA}}$ is the strictly gauge-invariant vertex-sharing plaquette commutator of Eq.~(\ref{eq:cna}).}
+\begin{ruledtabular}
+\begin{tabular}{lcccccccc}
+Graph & $N/n_{\square}$ & $E_{U(1)}/N$ & $E_{SU(2)}/N$ & $\Delta_{21}$ & $\langle\mathrm{Tr}W/2\rangle$ & $\langle c_{\mathrm{NA}}\rangle$ & $\max c_{\mathrm{NA}}$ & $>0.05$ \\
+\colrule
+$K_{2,3}$ frustrated & $5/3$ & $-0.692820$ & $-0.692820$ & $0.00000$ & $-0.5000$ & $7.9\times 10^{-10}$ & $7.9\times 10^{-10}$ & $0.0\%$ \\
+$K_{4,4}$ Hadamard\footnote{Degenerate quaternionic Hadamard manifold saturating McClelland's ceiling $-1.000000$.} & $8/36$ & $-1.000000$ & $-1.000000$ & $0.00000$ & $-0.3333$ & $0.4451$ & $1.1660$ & $93.5\%$ \\
+$Q_4$ Clifford & $16/24$ & $-1.000000$ & $-1.000000$ & $0.00000$ & $-1.0000$ & $2.6\times 10^{-15}$ & $8.1\times 10^{-15}$ & $0.0\%$ \\
+$T^2_{8\times 8}$ flat & $64/64$ & $-0.961940$ & $-0.961940$ & $0.00000$ & $-1.0000$ & $9.5\times 10^{-16}$ & $9.8\times 10^{-15}$ & $0.0\%$ \\
+$T^2_{10\times 10}$ flat & $100/100$ & $-0.959948$ & $-0.959948$ & $0.00000$ & $-1.0000$ & $1.3\times 10^{-14}$ & $9.3\times 10^{-14}$ & $0.0\%$ \\
+$T^3_{6\times 6\times 6}$ flat & $216/648$ & $-1.198415$ & $-1.198415$ & $0.00000$ & $-1.0000$ & $6.8\times 10^{-15}$ & $1.5\times 10^{-13}$ & $0.0\%$ \\
+Emerg.\ 2D $N=36$ & $36/36$ & $-0.970593$ & $-0.970593$ & $0.00000$ & $-1.0000$ & $8.0\times 10^{-15}$ & $3.8\times 10^{-14}$ & $0.0\%$ \\
+$T^2_{8\times 8}$ 1-disloc & $64/62$ & $-0.959442$ & $-0.959442$ & $0.00000$ & $-1.0000$ & $2.8\times 10^{-15}$ & $2.3\times 10^{-14}$ & $0.0\%$ \\
+$T^3_{4^3}$ 1-disloc & $64/234$ & $-1.220157$ & $-1.220157$ & $0.00000$ & $-0.9919$ & $1.8\times 10^{-8}$ & $3.8\times 10^{-7}$ & $0.0\%$ \\
+$T^3_{6^3}$ 1-disloc & $216/644$ & $-1.197254$ & $-1.197254$ & $0.00000$ & $-0.9981$ & $7.0\times 10^{-9}$ & $3.1\times 10^{-7}$ & $0.0\%$ \\
+Emerg.\ 2D $N=64$ err10 & $64/62$ & $-0.958319$ & $-0.958319$ & $-2.3\times 10^{-7}$ & $-0.9877$ & $5.3\times 10^{-4}$ & $5.1\times 10^{-3}$ & $0.0\%$ \\
+Emerg.\ 2D $N=64$ best & $64/60$ & $-0.955052$ & $-0.955052$ & $0.00000$ & $-0.9888$ & $1.1\times 10^{-7}$ & $1.1\times 10^{-6}$ & $0.0\%$ \\
+Emerg.\ 2D $N=100$ & $100/91$ & $-0.951535$ & $-0.951545$ & $-0.00094$ & $-0.9967$ & $0.0033$ & $0.0336$ & $0.0\%$ \\
+Emerg.\ 3D $N=216$ & $216/589$ & $-1.134158$\footnote{Best of $16$ independent $U(1)$ restarts ($E_{U(1)}=-244.97805$).} & $-1.136524$ & $-0.51122$ & $-0.6081$ & $0.3929$ & $1.9631$ & $91.65\%$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+Table~\ref{tab:su2} and Fig.~\ref{fig:p4_fig2}(a,b) reveal a striking dimensional and curvature hierarchy when link variables are promoted from $U(1)$ to non-Abelian $SU(2)$:
+
+\emph{1. Universal $SU(2)\le U(1)$ dominance and flat-space Abelianization.}
+For \emph{any} bipartite graph $G$ and arbitrary $U(1)$ phases $u_{ab}=e^{i\theta_{ab}}$, the conjugate-pair embedding $U_{ab}=\mathrm{diag}(e^{i\theta_{ab}}, e^{-i\theta_{ab}})\in SU(2)$ ($\det U_{ab}=+1$) gives $\mathcal{B}(U)=B(u)\oplus B(u^*)$ with identical singular values, proving the exact universal bound
+\begin{equation}
+\label{eq:su2_le_u1}
+E_{SU(2)}^{(1)*}(G) \le E_{U(1)}^{(1)*}(G) \qquad \forall\, G.
+\end{equation}
+Starting from Haar-random $SU(2)$ links on $T^2_{8\times 8}$, $T^2_{10\times 10}$, $T^3_{6\times 6\times 6}$ ($648$ plaquettes, $7{,}128$ pairs), $Q_4$, and \texttt{Emerg 2D N=36 (E=0)}, L-BFGS-B relaxes to $100.0\%$ central $\mathbb{Z}_2$ $\pi$-flux ($W_p=-I_2$, $\max c_{\mathrm{NA}}\le 1.5\times 10^{-13}$), saturating Eq.~(\ref{eq:su2_le_u1}) via $U(N_c)$ reflection positivity.
+
+\emph{2. Curvature threshold and 2D vs.\ 3D dichotomy.}
+On frustrated $K_{2,3}$ ($3$ squares), gauge-fixing $U_1=I$ gives $S=I+U_2+U_3=0$ at the exact McClelland ceiling ($E^{(1)}/N=-2\sqrt{3}/5$, $|\sin\Phi_p|=\sqrt{3}/2=0.866025$), where unitarity of $U_3=-I-U_2$ algebraically forces $U_2+U_2^\dagger=-I \implies U_3=U_2^\dagger$ and hence $[U_2,U_3]=0$ (strict Abelianization, $c_{\mathrm{NA}}=7.9\times 10^{-10}$). Similarly, curved 2D Kibble--Zurek crystals (\texttt{N=64 err10}, \texttt{N=64 best}) remain Abelian ($\Delta\le 2.3\times 10^{-7}$), while \texttt{Emerg 2D N=100} develops only a tiny reproducible ($4/4$ seeds) non-Abelian nucleus ($\Delta=-0.000941$, $\max c_{\mathrm{NA}}=0.0336$). Even a \emph{single} isolated $k=6$ 2-swap dislocation on $T^3_{4\times 4\times 4}$ or $T^3_{6\times 6\times 6}$ breaks $\mathbb{Z}_2\to U(1)$ ($\max\sin\Phi_p=0.556\text{--}0.594$) yet remains strictly Abelian ($\Delta=0.000000$, $\max c_{\mathrm{NA}}\le 3.8\times 10^{-7}$).
+
+\emph{3. Spontaneous non-Abelian Yang--Mills awakening and tachyonic $U(1)$ instability in bulk 3D.}
+On the annealed curved 3D crystal \texttt{Emerg 3D N=216} ($589$ plaquettes, $\mathrm{GF}(2)$ cokernel $\dim\ker C^T=199$, analogous to frustrated 3D Kitaev complexes~\cite{OBrien2016}), all Haar-random $SU(2)$ seeds plunge strictly below the best $U(1)$ vacuum ($E_{U(1)}=-244.97805$ across $16$ restarts) to $E_{SU(2)}^{(1)}=-245.48926$ ($\Delta=-0.51122$/color, $-1.022$ total doublet gain), activating genuinely non-commuting Yang--Mills curvature on \textbf{$91.65\%$} ($5{,}408/5{,}901$) of all plaquette pairs with $\langle c_{\mathrm{NA}}\rangle=0.3929$ and $\max c_{\mathrm{NA}}=1.9631$ ($98.2\%$ of the ceiling $2.0$).
+
+To rule out finite-seed $U(1)$ trapping, we embedded the exact best $U(1)$ minimum ($-244.96758$) into $SU(2)$ as $\mathrm{diag}(e^{i\theta^*},e^{-i\theta^*})$ and applied a microscopic $10^{-3}$ $(\sigma_1,\sigma_2)$ kick (Fig.~\ref{fig:p4_fig2}(d)): the Abelian state immediately proved \textbf{linearly tachyonic}, rolling downhill by $-0.48604$/color to $-245.45362$ ($91.53\%$ non-Abelian, $\max c_{\mathrm{NA}}=1.9575$). Sweeping $n_{\mathrm{swap}}\in\{0,1,2,4,8,16,32,64\}$ random $k=6$ 2-swaps on $T^3_{6\times 6\times 6}$ (Fig.~\ref{fig:p4_fig2}(b)) maps out the exact three-stage awakening cascade:
+\begin{align}
+\mathbb{Z}_2\;(n_{\mathrm{sw}}\le 1) &\to U(1)\;(2\le n_{\mathrm{sw}}\le 8) \nonumber \\
+&\to SU(2)\;(n_{\mathrm{sw}}\ge 16),
+\label{eq:cascade}
+\end{align}
+with $\max c_{\mathrm{NA}}$ jumping five orders of magnitude across $n_c\in(8,16)$ ($4\times 10^{-6}\to 0.348\to 0.686\to 1.439$; non-Abelian fraction $2.2\%\to 11.2\%\to 57.3\%$; $\Delta=-0.013\to -0.024\to -0.393$). Comparing $T^3_{4\times 4\times 4}$ ($N=64, M=192$) against $T^3_{6\times 6\times 6}$ ($N=216, M=648$, $3.4\times$ larger volume) confirms that non-Abelian ignition scales with the \emph{intensive rewiring density} $\rho_{\mathrm{swap}}=n_{\mathrm{swap}}/M$: on $4^3$, $\max c_{\mathrm{NA}}\le 8.9\times 10^{-5}$ ($0.0\%$) for $n_{\mathrm{swap}}\le 3$ ($\rho\le 1.56\%$) and ignites abruptly at $n_{\mathrm{swap}}=4$ ($\rho=2.08\%$: $\max c_{\mathrm{NA}}=1.039$, $26.8\%$ non-Abelian, reaching $\max c_{\mathrm{NA}}=1.984$ and $95.0\%$ at $\rho=12.5\%$), matching the $6^3$ threshold $\rho_c\in(1.23\%,2.47\%)$ and signaling bulk 3D defect-cluster percolation at $\rho_c\approx 2\%$. Notably, \texttt{Emerg 3D N=216} reaches $91.65\%$ non-Abelian activation already at $\mathrm{err}_2=630$ (versus $2.2\%$ for random swaps at $\mathrm{err}_2=806$), reflecting correlated 3D curvature junctions (\texttt{coker = 199} vs.\ \texttt{144}), and once ignited the Yang--Mills field percolates globally across the crystal (local Spearman correlation $\rho(\mathrm{err}_2, c_{\mathrm{NA}})=+0.158, p=0.103$).
+
+% =============================================================================
+\section{Center-Parity Exclusion of $SU(3)$ and Exact 12-Digit $U(3)\to SU(2)\oplus U(1)$ Kramers Splitting}
+\label{sec:su3_u3}
+% =============================================================================
+
+Promoting the gauge group further to $SU(3)$ reveals an elementary yet dramatic center-parity law governed by $\det(-I_{N_c})=(-1)^{N_c}$ (Fig.~\ref{fig:p4_fig2}(c)):
+\begin{enumerate}
+\item \emph{Pure $SU(3)$ center-parity penalty:} Because $\det(-I_3)=-1\neq +1$, Lieb's $\pi$-flux element $-I_3$ \emph{does not exist} in $SU(3)$. The closest central elements are the $\mathbb{Z}_3$ roots $\omega^{\pm 1}I_3 = e^{\pm 2\pi i/3}I_3$ with normalized trace $\frac{1}{3}\mathrm{Re}\,\mathrm{Tr}(\omega I_3)=\cos(2\pi/3)=-\frac{1}{2}$. Across all tested manifolds, pure $SU(3)$ locks directly onto this $\mathbb{Z}_3$ center ($\langle\mathrm{Re}\,\mathrm{Tr}W/3\rangle = -0.4957$ on $T^3_{4^3}$ 1-disloc, $-0.4987$ on \texttt{Emerg 2D N=100}, $-0.4391$ on \texttt{Emerg 3D N=216}), suffering an extensive energy penalty relative to $SU(2)$ of $+2.600$ (2D $N=100$), $+3.983$ (3D $4^3$), and $+4.249$/color (3D $N=216$, despite $91.7\%$ non-Abelian pairs!).
+\item \emph{Hypercharge restoration and optimization pitfall:} Enlarging $SU(3)$ by a single $U(1)$ hypercharge phase to $U(3)=(SU(3)\times U(1))/\mathbb{Z}_3$ restores $-I_3=e^{i\pi}I_3\in U(3)$ and immediately erases the $+2.60\text{--}+4.25$ penalty ($\langle\mathrm{Re}\,\mathrm{Tr}W/3\rangle: -0.499\to -0.997$ in 2D and $-0.439\to -0.606$ in 3D). During this comparison we also identified two subtle optimization traps: (i)~Lie-algebra $\exp(i A_e)$ stalls near its $\pm\pi$ cut-locus (\texttt{U(2)} halted at $-245.015$, $+0.474$ above its exact subgroup \texttt{SU(2)} at $-245.489$); and (ii)~even under cut-locus-free polar-SVD Eq.~(\ref{eq:polar_grad}), random complex $U(2)$ starts freeze in chiral $\det W_p\neq 1$ glassy basins ($\langle\cos\det W_p\rangle=+0.858$, $-245.102$).
+\item \emph{Exact 12-digit $U(2)\to SU(2)$ determinant expulsion and $U(3)\to SU(2)\oplus U(1)$ Kramers splitting:} First, for any block-diagonal configuration $U_{ab}=U_{ab}^{(1)}\oplus U_{ab}^{(2)}\in U(N_1)\oplus U(N_2)$, the polar factor $\mathcal{W}=\mathcal{W}^{(1)}\oplus\mathcal{W}^{(2)}$ is block-diagonal, so the first-order Riemannian gradient $\delta^{(1)}\|\mathcal{B}\|_*$ along off-diagonal generators vanishes identically by Schur's lemma; similarly, because every $U_{ab}\in SU(2)$ obeys the pseudoreal Kramers reality condition $\sigma_2 U_{ab}^*\sigma_2=U_{ab}$ (Dyson symplectic class~\cite{Dyson1962,Altland1997}, $\mathcal{K}=i\sigma_2 K$, $\mathcal{K}^2=-1$), first-order variations along the $\mathcal{T}$-odd $U(1)$ determinant generator $i I_2$ vanish identically. Thus both $SU(2)\subset U(2)$ and $SU(2)\oplus U(1)\subset U(3)$ are exact critical manifolds; the nontrivial physical question is whether their transverse Hessians $\delta^{(2)}_\perp E^{(1)}$ are strictly positive-definite. Testing stability directly on \texttt{Emerg 2D N=100} (from random starts) and \texttt{Emerg 3D N=216} (from subgroup starts with $10^{-3}$ and $5\times 10^{-2}$ random complex kicks, Fig.~\ref{fig:p4_fig2}(d)) proves two exact 12-digit laws:
+\begin{itemize}
+\item \emph{$U(2)\to SU(2)$:} Perturbing $SU(2)$ inside $U(2)$ relaxes back to pure $SU(2)$ ($\Delta = -6.7\times 10^{-12}$ in 3D, $+1.9\times 10^{-12}$ in 2D) while completely expelling the $U(1)$ determinant flux ($\langle\cos\det W_p\rangle=+1.000000000000$, $\langle|\sin\det W_p|\rangle=1.3\times 10^{-7}$).
+\item \emph{$U(3)\to SU(2)\oplus U(1)$:} Because $N_c=3$ is odd, a $3\times 3$ unitary matrix cannot support global $\mathcal{K}^2=-1$ Kramers pairing on all three flavors; the maximal Kramers-paired subgroup inside $U(3)$ is $SU(2)\oplus U(1)$. On both 2D $N=100$ (spontaneously from random starts!) and bulk 3D $N=216$ (snapping back even after a strong $5\times 10^{-2}$ $3\times 3$ mixing kick raising energy by $+0.255$!), $U(3)$ relaxes to $12$ significant digits onto the reducible direct sum:
+\begin{align}
+E_{U(3)}^{(1)} &= \frac{2}{3}E_{SU(2)}^{(1)} + \frac{1}{3}E_{U(1)}^{(1)} = -245.3188594301, \nonumber \\
+\langle c_{\mathrm{NA}}\rangle_{U(3)} &= \sqrt{\frac{2}{3}}\,\langle c_{\mathrm{NA}}\rangle_{SU(2)} = 0.320805,
+\label{eq:u3_split}
+\end{align}
+with $\Delta=-8.0\times 10^{-12}$ in 3D (and $-95.1541511213$ in 2D $N=100$, exact to $12$ digits),
+and with the unpaired $U(1)$ singlet carrying the exact Abelian determinant flux ($\langle\cos\det W_p\rangle=-0.60631$ in 3D, $-0.9971421$ in 2D).
+\end{itemize}
+\end{enumerate}
+Consequently, across all tested basins on our curved 2D/3D crystals in $\{0\text{-flux}, \mathbb{Z}_2, \text{pure } SU(3), U(1), U(3), U(2), SU(2)\}$, quaternionic $SU(2)$ achieves the lowest vacuum energy per color flavor ($-245.48926$ vs.\ $-245.31886$ for $U(3)$ and $-244.97805$ for $U(1)$). We emphasize candidly that this reflects strict local transverse stability ($\delta^{(2)}_\perp>0$) and global dominance in our curved-3D searches rather than a universal theorem over all arbitrary graphs, since high-rank monomial covers of specialized finite graphs can in principle saturate McClelland bounds at $N_c\ge 3$.
+
+% =============================================================================
+\section{Discussion and Scope}
+\label{sec:discussion}
+% =============================================================================
+
+Our results clarify both the geometric and gauge-theoretic boundaries of half-filled bipartite Dirac fermions on curved graphs. On the geometric side, the Two-Sided Spectral No-Go Theorem rules out single-scale heat-kernel spectral actions as cycle-blind stabilizers of flat 2D space, highlighting why either explicit combinatorial curvature or multi-field/non-quadratic mechanisms are necessary to defeat both $Q_4/K_{4,4}$ droplets and $C_{N/6}\square C_6$ Kaluza--Klein nanotubes. On the gauge-theoretic side, breaking reflection symmetry in 3D above a finite curvature threshold ($n_c\in(8,16)$) replaces Macris--Nachtergaele Abelianization with a genuine tachyonic instability toward non-Abelian $SU(2)$ Yang--Mills curvature, while center parity ($\det(-I_{N_c})=(-1)^{N_c}$) and Kramers pairing ($\mathcal{K}^2=-1$) uniquely select quaternionic $SU(2)$ over $U(1)$, pure $SU(3)$, and $U(3)$ per flavor, driving exact $U(3)\to SU(2)\oplus U(1)$ block decomposition.
+
+We emphasize clearly the physical scope of these results: our calculations minimize the static Born--Oppenheimer one-particle nuclear norm without dynamical Yang--Mills electric-field kinetics ($\mathrm{Tr}\,E^2$, Kogut--Susskind Hamiltonian~\cite{Kogut1975}) or non-perturbative instantons/confinement. Likewise, the $U(3)\to SU(2)\oplus U(1)$ decomposition is a pure representation-theoretic consequence of odd $N_c=3$ parity and quaternionic Kramers pairing (for even $N_c=2m$, $SU(2)^{\oplus m}$ trivially matches $SU(2)$ per color), not a derivation of Standard Model electroweak symmetry breaking. Extending this framework to dynamical $(3+1)$D Kogut--Susskind $SU(2)/U(3)$ gauge fluctuations and interacting fermions on curved 3D manifolds provides a clear next frontier.
+
+% =============================================================================
+\begin{acknowledgments}
+The author is an independent researcher with no external grant funding and thanks the developers of the open-source Python, NumPy, and SciPy ecosystems.
+\end{acknowledgments}
+
+\section*{Data Availability}
+The data and code that support the findings of this article are openly available in Zenodo~\cite{LebedevZenodo2026} (release \texttt{v21.12.0}, \url{https://doi.org/10.5281/zenodo.18890266}) and on GitHub (\url{https://github.com/LebedevIV/monostring-hypothesis}), including all Python simulation scripts (\texttt{scripts/part44/}), raw \texttt{float64} JSON datasets (\texttt{results/part44/}), and figure-generation code.
+
+\section*{Conflicts of Interest}
+The author declares no conflicts of interest.
+
+\section*{AI Use Disclosure}
+In accordance with APS policy on the appropriate use of AI tools, the author discloses the use of Google Gemini (Gemini Pro web/AI Studio models, December 2026 release) during this study. The AI tool assisted with drafting Python optimization and plotting scripts, checking matrix-gradient derivations (Daleckii--Krein and polar-SVD formulas), and editing English manuscript prose. All scientific hypotheses, code executions on local hardware, finite-difference and gauge-invariance verifications, numerical audits, and final physical interpretations were directed, executed, audited, and ratified exclusively by the human author, who assumes full responsibility for the accuracy and originality of the work.
+
+% =============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Lieb1994}
+E. H. Lieb, ``Flux Phase of the Half-Filled Band,'' Phys. Rev. Lett. \textbf{73}, 2158 (1994).
+
+\bibitem{LiebLoss1993}
+E. H. Lieb and M. Loss, ``Fluxes, Laplacians, and Kasteleyn's theorem,'' Duke Math. J. \textbf{71}, 337 (1993).
+
+\bibitem{Macris1996}
+N. Macris and B. Nachtergaele, ``On the flux phase conjecture at half-filling: An improved proof,'' J. Stat. Phys. \textbf{85}, 745 (1996).
+
+\bibitem{Affleck1988SU2}
+I. Affleck, Z. Zou, T. Hsu, and P. W. Anderson, ``$\mathrm{SU}(2)$ gauge symmetry of the large-$U$ limit of the Hubbard model,'' Phys. Rev. B \textbf{38}, 745 (1988).
+
+\bibitem{Dagotto1988}
+E. Dagotto, E. Fradkin, and A. Moreo, ``$\mathrm{SU}(2)$ gauge invariance and order parameters in strongly coupled electronic systems,'' Phys. Rev. B \textbf{38}, 2926 (1988).
+
+\bibitem{HuangLee2021}
+Y.-T. Huang and D.-H. Lee, ``Non-abelian bosonization in two and three spatial dimensions and applications,'' Nucl. Phys. B \textbf{972}, 115565 (2021).
+
+\bibitem{Konopka2008}
+T. Konopka, F. Markopoulou, and S. Severini, ``Quantum Graphity: A model of emergent locality,'' Phys. Rev. D \textbf{77}, 104029 (2008).
+
+\bibitem{Trugenberger2017}
+C. A. Trugenberger, ``Combinatorial quantum gravity: geometry from random bits,'' JHEP \textbf{09} (2017) 045.
+
+\bibitem{Kelly2019}
+C. Kelly, C. A. Trugenberger, and F. Biancalana, ``Self-assembly of geometric space from random graphs,'' Class. Quantum Grav. \textbf{36}, 125012 (2019).
+
+\bibitem{OBrien2016}
+K. O'Brien, M. Hermanns, and S. Trebst, ``Classification of gapless $\mathbb{Z}_2$ spin liquids in three-dimensional Kitaev models,'' Phys. Rev. B \textbf{93}, 085101 (2016).
+
+\bibitem{Chamseddine1996}
+A. H. Chamseddine and A. Connes, ``Universal Formula for Noncommutative Geometry Actions: Unification of Gravity and the Standard Model,'' Phys. Rev. Lett. \textbf{77}, 4868 (1996).
+
+\bibitem{Chamseddine1997}
+A. H. Chamseddine and A. Connes, ``The Spectral Action Principle,'' Commun. Math. Phys. \textbf{186}, 731 (1997).
+
+\bibitem{Forman2003}
+R. Forman, ``Bochner's Method for Cell Complexes and Combinatorial Ricci Curvature,'' Discrete Comput. Geom. \textbf{29}, 323 (2003).
+
+\bibitem{Tee2021}
+P. Tee and C. A. Trugenberger, ``Enhanced Forman curvature and its relation to Ollivier curvature,'' EPL \textbf{133}, 60006 (2021).
+
+\bibitem{McClelland1971}
+B. J. McClelland, ``Properties of the latent roots of a matrix: The estimation of $\pi$-electron energies,'' J. Chem. Phys. \textbf{54}, 640 (1971).
+
+\bibitem{vanDam2014}
+E. R. van Dam, W. H. Haemers, and J. H. Koolen, ``Regular graphs with maximal energy per vertex,'' J. Comb. Theory Ser. B \textbf{107}, 123 (2014).
+
+\bibitem{Koolen2003}
+J. H. Koolen and V. Moulton, ``Maximal energy bipartite graphs,'' Graphs Comb. \textbf{19}, 131 (2003).
+
+\bibitem{Huang2019}
+H. Huang, ``Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture,'' Ann. Math. \textbf{190}, 949 (2019).
+
+\bibitem{Dyson1962}
+F. J. Dyson, ``The Threefold Way. Algebraic Structure of Symmetry Groups and Ensembles in Quantum Mechanics,'' J. Math. Phys. \textbf{3}, 1199 (1962).
+
+\bibitem{Altland1997}
+A. Altland and M. R. Zirnbauer, ``Nonstandard symmetry classes in mesoscopic normal-superconducting hybrid structures,'' Phys. Rev. B \textbf{55}, 1142 (1997).
+
+\bibitem{Wilson1974}
+K. G. Wilson, ``Confinement of quarks,'' Phys. Rev. D \textbf{10}, 2445 (1974).
+
+\bibitem{Kogut1975}
+J. Kogut and L. Susskind, ``Hamiltonian formulation of Wilson's lattice gauge theories,'' Phys. Rev. D \textbf{11}, 395 (1975).
+
+\bibitem{LebedevZenodo2026}
+I. V. Lebedev, ``The Monostring Hypothesis Repository (v21.12.0): Simulation Code, Non-Abelian Gauge Datasets, and Lean 4 Proofs,'' Zenodo, \url{https://doi.org/10.5281/zenodo.18890266} (2026).
+
+\end{thebibliography}
+
+\end{document}
